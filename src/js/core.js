@@ -1,5 +1,5 @@
 /* ============================================================
-   Monte Analisi · core: utilità, stato, parser dei contenuti, markup, MathJax, suoni
+   Monte Analisi · core: utilità, stato, parser dei contenuti, markup, formule, suoni
    ============================================================ */
 'use strict';
 const $ = (s, el = document) => el.querySelector(s);
@@ -169,7 +169,9 @@ function parseChapter(txt) {
   return ch;
 }
 function loadContent() {
-  $$('script.chapter-src').forEach(s => CH.push(parseChapter(s.textContent)));
+  // la build scrive i caratteri non ASCII come &#xHH; (pagina indipendente dalla codifica)
+  const unescape = t => t.replace(/&#x([0-9a-f]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)));
+  $$('script.chapter-src').forEach(s => CH.push(parseChapter(unescape(s.textContent))));
   CH.sort((a, b) => a.n - b.n);
   for (const ch of CH) {
     ch.alt = parseInt(ch.alt || '0', 10);
@@ -193,10 +195,11 @@ const chapter = n => CH.find(c => c.n === +n);
 const allQuestions = (filter = () => true) => Object.values(Q).filter(q => q.k !== 'th' && filter(q));
 
 /* ---------------- markup: markdown minimale + matematica ---------------- */
+const MATH_SPLIT = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/;
 function inline(s) {
-  const parts = String(s).split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/);
+  const parts = String(s).split(MATH_SPLIT);
   return parts.map((p, i) => {
-    if (i % 2) return esc(p);
+    if (i % 2) return mathSeg(p);
     let h = esc(p);
     h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, '$1<i>$2</i>')
       .replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -220,14 +223,101 @@ function md(text) {
   }).join('');
 }
 
-/* ---------------- MathJax ---------------- */
-let mjReady = false; const mjQueue = [];
-window.__mjReady = () => { mjReady = true; mjQueue.splice(0).forEach(el => typeset(el)); };
+/* ---------------- formule ----------------
+   Tutte le formule sono già disegnate in SVG dalla build (tools/math.js): nessuna libreria esterna,
+   nessuna attesa, funziona offline. I glifi stanno una volta sola in #mj-glyphs; ogni formula li richiama. */
+const MATHDB = (() => {
+  try { return JSON.parse(document.getElementById('math-db').textContent); } catch (e) { return { t: {}, f: {} }; }
+})();
+const MATH_CACHE = new Map();
+const mathMiss = window.__mathMiss = [];
+const mathKey = (tex, display) => (display ? 'D:' : 'I:') + String(tex).replace(/\s+/g, ' ').trim();
+function mathHTML(tex, display) {
+  const k = mathKey(tex, display);
+  if (MATH_CACHE.has(k)) return MATH_CACHE.get(k);
+  const raw = MATHDB.f[k]; let h;
+  if (raw) {
+    const svg = raw.replace(/[~[\]{}|]/g, c => MATHDB.t[c]);
+    // in linea: il contenitore porta l'allineamento sulla riga e scorre se la formula è più larga del testo
+    const va = (raw.match(/^<svg style='vertical-align:([-\d.]+ex)'/) || [])[1] || '0';
+    h = display ? `<span class="mxd">${svg}</span>` : `<span class="mx" style="vertical-align:${va}">${svg}</span>`;
+  }
+  else { mathMiss.push(k); h = `<span class="${display ? 'mxd' : 'mx'} mx-alt">${texFallback(tex)}</span>`; }
+  MATH_CACHE.set(k, h);
+  return h;
+}
+const mathSeg = p => p.startsWith('$$') ? mathHTML(p.slice(2, -2), true) : mathHTML(p.slice(1, -1), false);
+
+/* rete di sicurezza: una formula non pre-renderizzata diventa testo leggibile, mai codice TeX */
+const TEX_SYM = {
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', theta: 'θ', vartheta: 'ϑ', lambda: 'λ', mu: 'μ',
+  pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', omega: 'ω', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Phi: 'Φ', Omega: 'Ω',
+  Sigma: 'Σ', partial: '∂', nabla: '∇', infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', to: '→', rightarrow: '→',
+  Rightarrow: '⇒', implies: '⇒', Leftarrow: '⇐', Leftrightarrow: '⇔', iff: '⇔', mapsto: '↦', in: '∈', notin: '∉', subset: '⊂',
+  subseteq: '⊆', cup: '∪', cap: '∩', emptyset: '∅', forall: '∀', exists: '∃', cdot: '·', cdots: '⋯', ldots: '…', dots: '…', times: '×',
+  pm: '±', approx: '≈', sim: '∼', equiv: '≡', int: '∫', iint: '∬', iiint: '∭', oint: '∮', sum: '∑', prod: '∏', circ: '∘', neg: '¬',
+  langle: '⟨', rangle: '⟩', lVert: '‖', rVert: '‖', Vert: '‖', vert: '|', mid: '|', quad: ' ', qquad: '  ', setminus: '∖'
+};
+function texFallback(tex) {
+  const arg = (s, i) => {                                   // legge {…} o un singolo carattere da s[i]
+    while (s[i] === ' ') i++;
+    if (s[i] !== '{') return [s[i] || '', i + 1];
+    let d = 0, j = i;
+    for (; j < s.length; j++) { if (s[j] === '{') d++; else if (s[j] === '}' && --d === 0) break; }
+    return [s.slice(i + 1, j), j + 1];
+  };
+  const conv = s => {
+    let out = '', i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === '\\') {
+        const m = s.slice(i + 1).match(/^([a-zA-Z]+|.)/); const name = m ? m[1] : ''; i += 1 + name.length;
+        if (name === 'frac' || name === 'dfrac' || name === 'tfrac') {
+          const [a, i1] = arg(s, i); const [b, i2] = arg(s, i1); i = i2; out += `(${conv(a)})/(${conv(b)})`;
+        } else if (name === 'sqrt') { const [a, i1] = arg(s, i); i = i1; out += `√(${conv(a)})`; }
+        else if (/^(text|mathrm|mathbf|mathit|operatorname|textbf|boldsymbol|vec|overline|bar|hat|tilde)$/.test(name)) {
+          const [a, i1] = arg(s, i); i = i1; out += conv(a);
+        } else if (name === 'mathbb') { const [a, i1] = arg(s, i); i = i1; out += ({ R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' })[a] || a; }
+        else if (/^(left|right|big|Big|bigg|Bigg|displaystyle|limits|nolimits)$/.test(name)) { /* solo spaziatura */ }
+        else if (name === ',' || name === ';' || name === ':' || name === ' ') out += ' ';
+        else if (name === '!') { /* nulla */ }
+        else if (name === '{' || name === '}') out += name;
+        else if (name === '|') out += '‖';
+        else if (name === '\\') out += '; ';
+        else out += TEX_SYM[name] || name;
+      } else if (c === '^' || c === '_') {
+        const [a, i1] = arg(s, i + 1); i = i1; const t = c === '^' ? 'sup' : 'sub'; out += `<${t}>${conv(a)}</${t}>`;
+      } else if (c === '{' || c === '}') { i++; }
+      else if (c === '&') { out += ' '; i++; }
+      else { out += esc(c); i++; }
+    }
+    return out;
+  };
+  try { return conv(String(tex)); } catch (e) { return esc(tex); }
+}
+
+/* compatibilità: converte le formule rimaste come testo $…$ dentro un elemento */
 function typeset(el) {
   if (!el) return Promise.resolve();
-  if (!mjReady || !window.MathJax || !MathJax.typesetPromise) { if (!mjQueue.includes(el)) mjQueue.push(el); return Promise.resolve(); }
-  return MathJax.typesetPromise([el]).catch(err => console.warn('MathJax', err));
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.nodeValue.includes('$') && !(n.parentElement && n.parentElement.closest('script,style,textarea,code,svg'))
+      ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+  });
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  for (const n of nodes) {
+    const parts = n.nodeValue.split(MATH_SPLIT); if (parts.length < 2) continue;
+    const box = document.createElement('span');
+    box.innerHTML = parts.map((p, i) => i % 2 ? mathSeg(p) : esc(p)).join('');
+    n.replaceWith(...box.childNodes);
+  }
+  requestAnimationFrame(() => markOverflow(el));
+  return Promise.resolve();
 }
+/* una formula più larga della colonna sfuma a destra: segnala che si può scorrere */
+const fadeMath = e => e.classList.toggle('more', e.scrollLeft + e.clientWidth < e.scrollWidth - 2);
+function markOverflow(root) { (root || document).querySelectorAll('.mx,.mxd').forEach(fadeMath); }
+document.addEventListener('scroll', e => { const t = e.target; if (t.classList && (t.classList.contains('mx') || t.classList.contains('mxd'))) fadeMath(t); }, true);
+window.addEventListener('resize', () => markOverflow());
 
 /* ---------------- suoni sintetizzati (nessun file esterno) ---------------- */
 let AC = null;

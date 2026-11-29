@@ -3,7 +3,7 @@
    ============================================================ */
 const NAV = [
   ['mappa', 'Mappa', 'map-trifold'], ['allena', 'Allenamento', 'lightning'], ['esame', 'Simulazione', 'exam'],
-  ['lab', 'Laboratori', 'flask'], ['formulario', 'Formulario', 'function'], ['libretto', 'Libretto', 'stamp']
+  ['lab', 'Laboratori', 'flask'], ['formulario', 'Formulario', 'function'], ['libretto', 'Libretto', 'stamp'], ['guida', 'Guida', 'signpost']
 ];
 const TABS = ['mappa', 'allena', 'esame', 'lab', 'libretto'];
 let currentMap = null;
@@ -19,6 +19,7 @@ function navKey(route) {
   if (/^(cap|lez|parete)-/.test(route) || route === 'mappa') return 'mappa';
   if (/^(ripasso|zaino|sprint|teoria|mix)/.test(route) || route === 'allena') return 'allena';
   if (/^lab/.test(route)) return 'lab';
+  if (route === 'impostazioni') return 'libretto';
   return route;
 }
 function refreshChrome() {
@@ -41,30 +42,88 @@ function syncBadge(kind = 'line') {
   return `<span class="sync ${cls}">${icon(ic)} ${esc(t)}</span>`;
 }
 
+/* ---------------- GUIDA ---------------- */
+const GUIDE = [
+  ['book-open-text', 'Studia la lezione', 'Idea, definizioni ed enunciati esatti, metodo, esempi svolti da scoprire un passo alla volta, errori da evitare e cosa chiede l\'esame.'],
+  ['target', 'Mettiti alla prova', 'Domande nel formato dello scritto, con spiegazione. Metà giuste: una stella; tre quarti: due; tutte: tre. La prima stella apre la lezione successiva.'],
+  ['mountains', 'Scala la parete', 'Con tutte le lezioni del capitolo superate si apre la sua parete: 13 quesiti estratti, soprattutto dalle prove reali, con il punteggio dello scritto.'],
+  ['backpack', 'Ripassa gli errori', 'Ogni risposta sbagliata entra nello zaino e torna dopo 1, 3, 7 e 16 giorni. Il ripasso del giorno richiede pochi minuti.'],
+  ['flag-pennant', 'Simula lo scritto', 'Simulazione completa con timer e correzione alla fine: l\'obiettivo è stare sopra 16/33 con margine. Per le 2 domande aperte c\'è la sezione Teoria.']
+];
+const guideSteps = () => `<ol class="guide">${GUIDE.map(([ic, t, d], i) => `<li><span class="g-n">${i + 1}</span><span class="g-i">${icon(ic)}</span><div><b>${t}</b><span>${d}</span></div></li>`).join('')}</ol>`;
+function viewGuida(v) {
+  v.innerHTML = `<div class="wrap mid">
+    <div><div class="eyebrow">Guida</div><h1 class="h-display">Come si <em>sale</em></h1>
+      <p class="lead">Il programma è diviso in 10 capitoli, i rifugi della mappa. Ogni capitolo ha lezioni brevi, una parete d'esame, domande di teoria e una mappa tascabile delle formule.</p></div>
+    <section class="panel"><div class="eyebrow">Il percorso, in cinque mosse</div>${guideSteps()}</section>
+    <section class="panel"><div class="eyebrow">Allo scritto: rispondere o saltare?</div>
+      <div class="prose"><p>Con il punteggio delle prove cartacee 2025 una risposta sbagliata toglie 1 punto e una bianca vale 0.</p>
+      <ul><li><b>Vero/Falso, +2/−1</b>: rispondere conviene se hai più di una probabilità su tre di avere ragione. Anche tirando a indovinare il guadagno medio è positivo (+0,5 a quesito).</li>
+      <li><b>Multipla, +3/−1</b>: conviene se hai più di una probabilità su quattro. A caso fra quattro opzioni il guadagno medio è 0; appena ne escludi una diventa positivo.</li>
+      <li>«Nessuna delle precedenti» è sempre la quarta opzione e a volte è quella giusta: verifica il calcolo prima di sceglierla.</li></ul></div></section>
+    <section class="panel"><div class="eyebrow">I segni in alto</div>
+      <div class="legend">
+        <div>${icon('mountains')}<span><b>Quota</b>i punti esperienza: salgono con risposte giuste, stelle, pareti, sprint, teoria e simulazioni. A 600, 1600, 3300 e 6000 m cambi grado.</span></div>
+        <div>${icon('fire')}<span><b>Giorni di fila</b>giorni consecutivi in cui hai risposto ad almeno una domanda.</span></div>
+        <div>${icon('cloud-check')}<span><b>Salvataggio</b>se la nuvola è verde i progressi sono salvati nel tuo account e si ritrovano da ogni dispositivo.</span></div>
+        <div>${icon('star')}<span><b>Stelle</b>il risultato migliore della prova di ogni lezione.</span></div>
+      </div></section>
+    <section class="panel"><div class="eyebrow">Vuoi studiare fuori ordine?</div>
+      <p class="muted">Le lezioni si aprono una dopo l'altra per accompagnarti, ma se un argomento lo conosci già puoi aprire tutto subito. Si richiude dal Libretto.</p>
+      <div class="row"><button type="button" class="btn ${S.settings.unlockAll ? 'ghost' : ''}" id="gUnl">${icon(S.settings.unlockAll ? 'lock' : 'lock-open')} ${S.settings.unlockAll ? 'Ripristina la progressione' : 'Sblocca tutte le lezioni'}</button>
+        <a class="btn primary" href="${nextLesson() ? `#lez-${nextLesson().ch}-${nextLesson().idx}` : '#esame'}">${icon('play')} ${nextLesson() ? 'Vai alla prossima lezione' : 'Vai alla simulazione'}</a></div></section>
+  </div>`;
+  $('#gUnl').onclick = () => { setUnlockAll(!S.settings.unlockAll); viewGuida(v); };
+}
+function setUnlockAll(on) {
+  S.settings.unlockAll = on; save();
+  toast(on ? 'Tutte le lezioni e le pareti sono aperte.' : 'Progressione normale ripristinata.', { icon: on ? 'lock-open' : 'lock' });
+}
+/* contenuto chiuso: spiega come si apre invece di non rispondere al tocco */
+function lockedSheet(title, why, goHref, goLabel) {
+  openSheet(`<div class="row spread"><h2 class="h3">${icon('lock')} ${title}</h2><button class="icon-btn" data-close aria-label="Chiudi">${icon('x')}</button></div>
+    <p>${why}</p>
+    <div class="row">${goHref ? `<a class="btn primary" href="${goHref}" data-close>${goLabel}</a>` : ''}<button type="button" class="btn ghost" id="lkAll">${icon('lock-open')} Sblocca tutto</button></div>
+    <p class="small muted">«Sblocca tutto» apre ogni lezione e ogni parete; si richiude dal Libretto.</p>`, (card, close) => {
+    $('#lkAll', card).onclick = () => { setUnlockAll(true); close(); route(); };
+  });
+}
+/* tabella dei contenuti: sul telefono ogni riga diventa una scheda, con l'intestazione davanti a ogni cella */
+function tableHTML(head, rows) {
+  const two = head.length <= 2;
+  return `<div class="tw"><table class="t stack ${two ? 'two' : ''}"><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((x, j) => `<td>${j && head[j] ? `<span class="tl">${inline(head[j])}</span>` : ''}${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
 /* ---------------- MAPPA ---------------- */
 function viewMap(v) {
   const nx = nextLesson(), due = dueItems().length, last = S.sims[S.sims.length - 1], pred = predicted();
   const thCount = CH.reduce((s, c) => s + c.theory.length, 0);
+  const started = Object.keys(S.lessons).length > 0;
   v.innerHTML = `<div class="wrap">
     <div class="map-frame" id="mapHost"></div>
-    <div class="cartiglio" aria-label="Cartiglio">
-      <div><span>Corso</span><b>Analisi Matematica 2</b></div><div><span>Corso di laurea</span><b>Ing. Meccanica e Gestionale · UniFI</b></div>
-      <div><span>Scritto</span><b>13 quesiti: 6 V/F + 7 multipla</b></div><div><span>Soglia</span><b>16/33 + 2 domande di teoria</b></div></div>
     <section class="today">
       <div class="next-card">
         ${nx ? `<div class="eyebrow">Prossima tappa · Capitolo ${nx.ch} · ${esc(chapter(nx.ch).place)}</div>
           <h2 class="h2">${esc(nx.l.key)} · ${esc(nx.l.title)}</h2><p class="muted">${inline(nx.l.goal)}</p>
-          <div class="row"><a class="btn primary" href="#lez-${nx.ch}-${nx.idx}">${icon('play')} Riprendi la salita</a><a class="btn ghost" href="#cap-${nx.ch}">Apri il capitolo</a></div>`
+          <div class="row"><a class="btn primary" href="#lez-${nx.ch}-${nx.idx}">${icon('play')} ${started ? 'Riprendi la salita' : 'Inizia la salita'}</a><a class="btn ghost" href="#cap-${nx.ch}">Apri il capitolo</a></div>`
         : `<div class="eyebrow">Tutti i sentieri percorsi</div><h2 class="h2">Hai finito le lezioni: ora la cima.</h2><p class="muted">Fai simulazioni d'esame e ripassa lo zaino finché resti sopra 16 con margine.</p>
           <div class="row"><a class="btn primary" href="#esame">${icon('flag-pennant')} Simulazione d'esame</a></div>`}
       </div>
       <div class="quick">
         <a href="#ripasso">${icon('backpack')}<b>Ripasso del giorno</b><span>${due ? `${due} ${due === 1 ? 'domanda sbagliata torna' : 'domande sbagliate tornano'} oggi` : 'Un giro misto di 8 domande'}</span></a>
         <a href="#esame">${icon('exam')}<b>Simulazione</b><span>${last ? `Ultima: ${last.score}/33 ${last.score >= 16 ? '· sopra soglia' : '· sotto soglia'}` : '13 quesiti, timer, punteggio vero'}</span></a>
-        <a href="#sprint">${icon('lightning')}<b>Sprint 60 s</b><span>${S.sprintBest ? `Record: ${S.sprintBest}` : 'Vero/Falso a raffica'}</span></a>
         <a href="#teoria">${icon('notebook')}<b>Domande di teoria</b><span>${thCount} risposte modello</span></a>
+        <a href="#formulario">${icon('function')}<b>Formulario</b><span>Tutte le formule, con ricerca</span></a>
+        <a href="#sprint">${icon('lightning')}<b>Sprint 60 s</b><span>${S.sprintBest ? `Record: ${S.sprintBest}` : 'Vero/Falso a raffica'}</span></a>
+        <a href="#guida">${icon('signpost')}<b>Come funziona</b><span>Percorso, punteggi, segni</span></a>
       </div>
     </section>
+    ${S.settings.guideSeen ? '' : `<section class="panel guide-card"><div class="panel-h"><div class="eyebrow">Come funziona</div><button type="button" class="icon-btn" id="guideX" aria-label="Nascondi la guida">${icon('x')}</button></div>
+      ${guideSteps()}
+      <div class="row"><button type="button" class="btn" id="guideOk">${icon('check')} Ho capito</button><a class="btn ghost" href="#guida">Guida completa</a></div></section>`}
+    <div class="cartiglio" aria-label="Cartiglio">
+      <div><span>Corso</span><b>Analisi Matematica 2</b></div><div><span>Corso di laurea</span><b>Ing. Meccanica e Gestionale · UniFI</b></div>
+      <div><span>Scritto</span><b>13 quesiti: 6 V/F + 7 multipla</b></div><div><span>Soglia</span><b>16/33 + 2 domande di teoria</b></div></div>
     <section class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="panel"><div class="panel-h"><div class="eyebrow">Profilo altimetrico · padronanza per capitolo</div>
         <span class="chip ${pred === null ? '' : pred >= 16 ? 'ok' : 'red'}">${pred === null ? 'Punteggio stimato: servono più risposte' : 'Punteggio stimato ' + pred + '/33'}</span></div>
@@ -75,6 +134,8 @@ function viewMap(v) {
       }).join('')}</div></div>
     </section>
   </div>`;
+  const hideGuide = () => { S.settings.guideSeen = true; save(); $('.guide-card', v)?.remove(); };
+  if ($('#guideX', v)) { $('#guideX', v).onclick = hideGuide; $('#guideOk', v).onclick = hideGuide; }
   if (currentMap) currentMap.destroy();
   currentMap = new TopoMap($('#mapHost'));
   fitChart($('#profHost'), profileChart);
@@ -126,16 +187,16 @@ function viewChapter(v, n) {
     <section class="lessons" aria-label="Lezioni">
       ${c.lessons.map(l => {
         const un = lessonUnlocked(l), st = S.lessons[l.key]?.stars || 0;
-        const tag = un ? 'a' : 'div';
-        return `<${tag} class="lesson-row ${lessonDone(l) ? 'done' : ''} ${un ? '' : 'locked'}" ${un ? `href="#lez-${c.n}-${l.idx}"` : 'aria-disabled="true"'}>
+        const tag = un ? 'a' : 'button';
+        return `<${tag} class="lesson-row ${lessonDone(l) ? 'done' : ''} ${un ? '' : 'locked'}" ${un ? `href="#lez-${c.n}-${l.idx}"` : `type="button" data-locked="${l.idx}" aria-label="${esc(l.title)}: lezione chiusa"`}>
           <span class="num">${lessonDone(l) ? icon('check') : un ? l.key : icon('lock')}</span>
           <span><span class="tt">${esc(l.title)}</span><span class="gg" style="display:block">${inline(l.goal)}</span></span>
           ${starsHTML(st)}</${tag}>`;
       }).join('')}
     </section>
-    <a class="boss ${bu ? '' : 'locked'}" href="${bu ? '#parete-' + c.n : '#cap-' + c.n}" ${bu ? '' : 'aria-disabled="true"'}>
-      ${icon('mountains', 'big')}<span><b>Parete d'esame</b><span>${bu ? `${c.bank.length} quesiti con il punteggio dello scritto${bb ? ` · record ${Math.round(bb.best * 100)}%` : ''}` : 'Si apre quando hai finito le lezioni del capitolo (oppure: Libretto › Sblocca tutto).'}</span></span>
-      ${bu ? `<span class="btn primary small">${icon('play')} Attacca</span>` : `<span class="chip">${icon('lock')} chiusa</span>`}</a>
+    <${bu ? 'a' : 'button type="button" id="bossLocked"'} class="boss ${bu ? '' : 'locked'}" ${bu ? `href="#parete-${c.n}"` : ''}>
+      ${icon('mountains', 'big')}<span><b>Parete d'esame</b><span>${bu ? `${c.bank.length} quesiti con il punteggio dello scritto${bb ? ` · record ${Math.round(bb.best * 100)}%` : ''}` : `Si apre quando tutte le lezioni del capitolo hanno almeno una stella (${done}/${c.lessons.length}).`}</span></span>
+      ${bu ? `<span class="btn primary small">${icon('play')} Attacca</span>` : `<span class="chip">${icon('lock')} chiusa</span>`}</${bu ? 'a' : 'button'}>
     <div class="grid2">
       <a class="panel flat" href="#teoria-${c.n}" style="text-decoration:none;color:inherit"><div class="row">${icon('notebook')}<b>Domande di teoria del capitolo</b></div><span class="muted small">${c.theory.length} domande aperte con risposta modello e checklist.</span></a>
       <button type="button" class="panel flat" id="openSheet" style="text-align:left;cursor:pointer"><div class="row">${icon('function')}<b>Mappa tascabile del capitolo</b></div><span class="muted small">Le formule e i fatti da avere in testa, in una tabella.</span></button>
@@ -144,12 +205,20 @@ function viewChapter(v, n) {
       ${n < CH.length ? `<a class="btn ghost" href="#cap-${n + 1}">Capitolo ${n + 1} ${icon('arrow-right')}</a>` : `<a class="btn ghost" href="#esame">Cima Esame ${icon('flag-pennant')}</a>`}</nav>
   </div>`;
   $('#openSheet').onclick = () => openSheet(`<div class="row spread"><div class="eyebrow">Mappa tascabile · Capitolo ${c.n}</div><button class="icon-btn" data-close aria-label="Chiudi">${icon('x')}</button></div>${sheetTable(c)}`);
+  const firstTodo = c.lessons.find(l => !lessonDone(l) && lessonUnlocked(l));
+  $$('[data-locked]', v).forEach(b => b.onclick = () => {
+    const l = c.lessons[+b.dataset.locked - 1], prev = c.lessons[l.idx - 2];
+    lockedSheet('Lezione chiusa', `<b>${esc(l.key)} · ${esc(l.title)}</b> si apre quando la lezione precedente, ${esc(prev.key)} · ${esc(prev.title)}, ha almeno una stella: basta la metà delle risposte giuste nella sua prova.`,
+      firstTodo ? `#lez-${c.n}-${firstTodo.idx}` : null, firstTodo ? `${icon('play')} Vai alla ${firstTodo.key}` : '');
+  });
+  const bl = $('#bossLocked', v);
+  if (bl) bl.onclick = () => lockedSheet('Parete chiusa', `La parete del capitolo ${c.n} si apre quando tutte le sue lezioni hanno almeno una stella: ne hai ${done} su ${c.lessons.length}.`,
+    firstTodo ? `#lez-${c.n}-${firstTodo.idx}` : null, firstTodo ? `${icon('play')} Vai alla ${firstTodo.key}` : '');
 }
 function sheetTable(c, filter = '') {
   const rows = c.sheet.slice(1).filter(r => !filter || r.join(' ').toLowerCase().includes(filter));
   if (!rows.length) return '';
-  const head = c.sheet[0] || ['Argomento', 'Da ricordare'];
-  return `<div class="tw"><table class="t"><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return tableHTML(c.sheet[0] || ['Argomento', 'Da ricordare'], rows);
 }
 
 /* ---------------- LEZIONE ---------------- */
@@ -179,7 +248,7 @@ function renderBlock(b, bi) {
       <div class="row"><button type="button" class="btn small reveal-btn" data-reveal="${bi}">${icon('eye')} Mostra il primo passo</button><button type="button" class="btn ghost small" data-revealall="${bi}">Mostra tutto</button></div>`;
   } else if (b.t === 'table') {
     const rows = b.lines.filter(l => l.trim()).map(l => l.split(' ¦ '));
-    body = `<div class="tw"><table class="t"><thead><tr>${(rows[0] || []).map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(x => `<td>${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    body = tableHTML(rows[0] || [], rows.slice(1));
   } else if (b.t === 'lab') {
     body = `<div class="lab-mini" data-lab="${esc(b.head)}"></div>`;
   } else body = `<div class="prose">${md(text)}</div>`;
@@ -579,14 +648,15 @@ function viewLibretto(v) {
   const r = rankOf(S.xp || 0), tot = S.log.length, ok = S.log.filter(e => e.ok).length, pred = predicted(), stamps = STAMPS();
   const got = stamps.filter(s => S.stamps[s.id]).length;
   v.innerHTML = `<div class="wrap mid">
-    <div><div class="eyebrow">Libretto del rifugio</div><h1 class="h-display">${esc(r.name)}</h1><p class="lead">${S.xp || 0} m di quota · prossimo grado: ${esc(r.next)} a ${r.to} m.</p></div>
+    <div><div class="eyebrow">Libretto del rifugio</div><h1 class="h-display">${esc(r.name)}</h1><p class="lead">${S.xp || 0} m di quota · prossimo grado: ${esc(r.next)} a ${r.to} m.</p>
+      <div class="row" style="margin-top:6px"><a class="chip" href="#impostazioni">${icon('gear-six')} Impostazioni e salvataggio</a><a class="chip" href="#guida">${icon('signpost')} Come funziona</a></div></div>
     <div class="meter" role="img" aria-label="Avanzamento di grado"><i style="width:${clamp(((S.xp || 0) - r.from) / (r.to - r.from) * 100, 0, 100)}%"></i></div>
     <div class="score-board">
       <div class="kpi"><b>${tot}</b><span>risposte date</span></div><div class="kpi"><b>${tot ? Math.round(ok / tot * 100) + '%' : '—'}</b><span>giuste</span></div>
       <div class="kpi"><b>${S.streak.n || 0}</b><span>giorni di fila · max ${S.streak.best || 0}</span></div><div class="kpi"><b>${pred === null ? '—' : pred + '/33'}</b><span>punteggio stimato</span></div></div>
     <section class="panel"><div class="panel-h"><div class="eyebrow">Timbri · ${got}/${stamps.length}</div></div>
       <div class="stamps">${stamps.map(s => `<div class="stamp ${S.stamps[s.id] ? '' : 'off'}" title="${esc(s.desc)}">${stampSVG(s, S.stamps[s.id] ? new Date(S.stamps[s.id]).toLocaleDateString('it-IT') : '', S.stamps[s.id] ? 'var(--red)' : 'var(--muted)')}<span>${esc(s.desc)}</span></div>`).join('')}</div></section>
-    <section class="panel"><div class="eyebrow">Impostazioni</div>
+    <section class="panel" id="impostazioni-box"><div class="eyebrow">Impostazioni e salvataggio</div>
       <div class="set-row"><span><b>Tema</b></span><div class="seg" id="thSel">${[['system', 'Sistema'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="${S.settings.theme === k}">${t}</button>`).join('')}</div></div>
       <div class="set-row"><label for="sndT"><b>Suoni</b><br><span class="muted small">Brevi segnali per giusto, sbagliato e timbri</span></label><span class="switch"><input type="checkbox" id="sndT" ${S.settings.sound ? 'checked' : ''}><span></span></span></div>
       <div class="set-row"><label for="unlT"><b>Sblocca tutto</b><br><span class="muted small">Apre tutte le lezioni e le pareti, se hai già studiato e vuoi saltare</span></label><span class="switch"><input type="checkbox" id="unlT" ${S.settings.unlockAll ? 'checked' : ''}><span></span></span></div>
@@ -600,7 +670,7 @@ function viewLibretto(v) {
   </div>`;
   $$('#thSel button').forEach(b => b.onclick = () => { S.settings.theme = b.dataset.t; save(); applyTheme(); viewLibretto(v); });
   $('#sndT').onchange = e => { S.settings.sound = e.target.checked; save(); if (e.target.checked) SFX.ok(); };
-  $('#unlT').onchange = e => { S.settings.unlockAll = e.target.checked; save(); toast(e.target.checked ? 'Tutte le lezioni e le pareti sono aperte.' : 'Progressione normale ripristinata.', { icon: 'lock-open' }); };
+  $('#unlT').onchange = e => setUnlockAll(e.target.checked);
   const sb = $('#syncB'); if (sb) sb.onclick = () => { S.updatedAt = Date.now(); persistLocal(); cloudPush().then(() => toast(CLOUD.status === 'cloud' ? 'Progressi salvati nel tuo account.' : 'Salvataggio non riuscito: riprova tra poco.', { icon: CLOUD.status === 'cloud' ? 'cloud-check' : 'cloud-slash' })); };
   $('#expB').onclick = () => {
     const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));

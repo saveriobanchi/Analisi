@@ -349,6 +349,20 @@ K: Indipendenza da parametrizzazione e verso
 K: Massa e baricentro del filo
 K: Esempio
 
+?th
+Q: Scrivi la lunghezza di una curva cartesiana e di una curva in coordinate polari, e il versore tangente di una curva regolare.
+A: Grafico $y=g(x)$, $x\in[a,b]$, $g\in C^1$: con $\gamma(x)=(x,g(x))$ la curva è sempre regolare perché $\gamma'=(1,g')\ne0$, e
+$$L=\int_a^b\sqrt{1+g'(x)^2}\,dx .$$
+Curva polare $\rho=\rho(\theta)$, $\theta\in[\alpha,\beta]$: con $\gamma(\theta)=(\rho\cos\theta,\rho\sin\theta)$ si ha $|\gamma'|^2=\rho^2+\rho'^2$, quindi
+$$L=\int_\alpha^\beta\sqrt{\rho(\theta)^2+\rho'(\theta)^2}\,d\theta .$$
+Il versore tangente di una curva regolare è $T(t)=\frac{\gamma'(t)}{|\gamma'(t)|}$; la retta tangente in $\gamma(t_0)$ è $\gamma(t_0)+s\,\gamma'(t_0)$, $s\in\mathbb R$.
+
+Esempio: la cardioide $\rho=1+\cos\theta$, $\theta\in[0,2\pi]$, ha $\rho^2+\rho'^2=2+2\cos\theta=4\cos^2\frac\theta2$ e lunghezza $\int_0^{2\pi}2\left|\cos\frac\theta2\right|d\theta=8$.
+K: Lunghezza di un grafico con $\sqrt{1+g'^2}$
+K: Lunghezza in polari con $\sqrt{\rho^2+\rho'^2}$
+K: Versore tangente e retta tangente
+K: Un esempio calcolato
+
 #sheet
 Argomento ¦ Da ricordare
 Regolare ¦ $\gamma\in C^1$ e $\gamma'(t)\ne0$; cuspidi dove $\gamma'=0$

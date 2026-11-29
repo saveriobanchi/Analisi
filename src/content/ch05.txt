@@ -633,6 +633,20 @@ K: Formule del baricentro
 K: Enunciato preciso della simmetria (dominio e funzione)
 K: Esempio
 
+?th
+Q: Come si calcola un integrale triplo per fili e per strati? Scrivi le coordinate cilindriche e sferiche con l'elemento di volume.
+A: **Per fili**: se $E=\{(x,y,z):(x,y)\in D,\ g_1(x,y)\le z\le g_2(x,y)\}$ con $D$ misurabile e $g_1\le g_2$ continue, allora
+$$\iiint_E f\,dx\,dy\,dz=\iint_D\left(\int_{g_1(x,y)}^{g_2(x,y)}f\,dz\right)dx\,dy .$$
+**Per strati**: se $E=\{(x,y,z):a\le z\le b,\ (x,y)\in E_z\}$, dove $E_z$ è la sezione all'altezza $z$, allora
+$$\iiint_E f\,dx\,dy\,dz=\int_a^b\left(\iint_{E_z}f\,dx\,dy\right)dz ;$$
+conviene quando $f$ dipende solo da $z$: $\iiint_E g(z)\,dx\,dy\,dz=\int_a^b g(z)\,\text{area}(E_z)\,dz$.
+
+Cilindriche: $(\rho\cos\theta,\rho\sin\theta,z)$ con $dx\,dy\,dz=\rho\,d\rho\,d\theta\,dz$. Sferiche: $(r\sin\varphi\cos\theta,\ r\sin\varphi\sin\theta,\ r\cos\varphi)$ con $\varphi\in[0,\pi]$, $\theta\in[0,2\pi]$ e $dx\,dy\,dz=r^2\sin\varphi\,dr\,d\varphi\,d\theta$. Esempio: il volume della palla è $\int_0^{2\pi}\!\int_0^\pi\!\int_0^R r^2\sin\varphi\,dr\,d\varphi\,d\theta=\frac43\pi R^3$.
+K: Fili: dominio normale rispetto a $z$, prima l'integrale in $dz$
+K: Strati: sezioni $E_z$ e loro area
+K: Jacobiani $\rho$ e $r^2\sin\varphi$, con $\varphi\in[0,\pi]$
+K: Un esempio calcolato
+
 #sheet
 Argomento ¦ Da ricordare
 Fubini (rettangolo) ¦ $\iint_R f=\int_a^b\int_c^d f\,dy\,dx$; se $f=g(x)h(y)$, prodotto

@@ -20,6 +20,8 @@ function route() {
     else if (h === 'esame') viewEsame(v);
     else if (h === 'formulario') viewFormulario(v);
     else if (h === 'libretto') viewLibretto(v);
+    else if (h === 'impostazioni') { viewLibretto(v); requestAnimationFrame(() => document.getElementById('impostazioni-box')?.scrollIntoView({ block: 'start' })); }
+    else if (h === 'guida') viewGuida(v);
     else if (h === 'lab') viewLabs(v);
     else if ((m = h.match(/^lab-([a-z0-9]+)$/))) viewLab(v, m[1]);
     else viewMap(v);
@@ -29,7 +31,7 @@ function route() {
   }
   refreshChrome();
   typeset(v);
-  if (!/^(lez|parete)/.test(h) || !document.activeElement || document.activeElement === document.body) window.scrollTo({ top: 0 });
+  if (h !== 'impostazioni' && (!/^(lez|parete)/.test(h) || !document.activeElement || document.activeElement === document.body)) window.scrollTo({ top: 0 });
 }
 function boot() {
   loadState(); applyTheme(); loadContent();

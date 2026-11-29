@@ -1,0 +1,8 @@
+{
+  "name": "monte-analisi",
+  "private": true,
+  "description": "Build tools for Monte Analisi (formula pre-rendering)",
+  "devDependencies": {
+    "mathjax": "3.2.2"
+  }
+}

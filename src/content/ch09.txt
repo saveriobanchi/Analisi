@@ -583,6 +583,20 @@ K: I tre casi dell'equazione caratteristica
 K: Non omogenea = omogenea + particolare
 K: Metodo di somiglianza con la risonanza
 
+?th
+Q: Come si risolve un'equazione differenziale a variabili separabili? E una lineare del primo ordine?
+A: **Variabili separabili**: $y'=a(x)\,b(y)$ con $a,b$ continue. Ogni zero $\bar y$ di $b$ dà una soluzione costante $y\equiv\bar y$. Dove $b(y)\ne0$ si separa: $\int\frac{dy}{b(y)}=\int a(x)\,dx+c$, poi si ricava $y$ se possibile. Se $b\in C^1$ le soluzioni non costanti non toccano mai quelle costanti (unicità).
+
+**Lineare del primo ordine**: $y'+a(x)\,y=f(x)$ con $a,f$ continue su un intervallo $I$. Detta $A(x)$ una primitiva di $a$,
+$$y(x)=e^{-A(x)}\left(\int e^{A(x)}f(x)\,dx+c\right),\qquad c\in\mathbb R ;$$
+le soluzioni sono definite su tutto $I$ e il problema di Cauchy con $x_0\in I$ ha una e una sola soluzione.
+
+Esempi: $y'=2xy^2$ ha la soluzione costante $y\equiv0$ e, separando, $-\frac1y=x^2+c$, cioè $y=-\frac1{x^2+c}$. $y'+y=1$ dà $y=1+c\,e^{-x}$.
+K: Soluzioni costanti dagli zeri di $b(y)$
+K: Separazione e integrazione dei due membri
+K: Formula risolutiva con il fattore $e^{A(x)}$
+K: Le lineari hanno soluzioni su tutto l'intervallo
+
 #sheet
 Argomento ¦ Da ricordare
 Esistenza e unicità ¦ $f$ continua + lipschitziana in $y$ ⇒ soluzione locale unica

@@ -192,7 +192,7 @@ LABS.fubini = {
       const inner = xx => { const a = D.g1(xx), b = D.g2(xx), n = 60; let s = 0; for (let k = 0; k <= n; k++) { const y = a + (b - a) * k / n, wgt = k === 0 || k === n ? 1 : k % 2 ? 4 : 2; s += wgt * F(xx, y); } return s * (b - a) / (3 * n); };
       let tot = 0; const n = 200; for (let k = 0; k <= n; k++) { const xx = D.a + (D.b - D.a) * k / n, wgt = k === 0 || k === n ? 1 : k % 2 ? 4 : 2; tot += wgt * inner(xx); } tot *= (D.b - D.a) / (3 * n);
       L.ro.innerHTML = `fetta x = ${fmt(x)}: y da ${fmt(y1)} a ${fmt(y2)}<br>∫ f dy = ${fmt(inner(x), 4)}<br>∬ f = <b>${fmt(tot, 4)}</b>`;
-      const v = document.getElementById(u + 'v'); v.innerHTML = `<b>Formula di riduzione</b><div>$$${D.tex}$$</div><span class="small">Rosso: g₁(x), bordo inferiore. Ambra: g₂(x), bordo superiore. Prima l'integrale della fetta in y, poi si sommano le fette in x.</span>`; typeset(v);
+      const v = document.getElementById(u + 'v'); v.innerHTML = `<b>Formula di riduzione</b><div>${mathHTML(D.tex, true)}</div><span class="small">Rosso: g₁(x), bordo inferiore. Ambra: g₂(x), bordo superiore. Prima l'integrale della fetta in y, poi si sommano le fette in x.</span>`; typeset(v);
     };
     document.getElementById(u + 'd').onchange = e => { st.d = e.target.value; L.redraw(); };
     document.getElementById(u + 'f').onchange = e => { st.f = e.target.value; L.redraw(); };

@@ -80,13 +80,15 @@ function checkChapterStamps(n) {
 
 /* ---------------- rendering di una domanda ---------------- */
 function qTypeLabel(q) { return q.k === 'vf' ? 'Vero / Falso · +2 −1' : 'Risposta multipla · +3 −1'; }
-function renderQuestion(q, { selected = null, locked = false, showKeys = true } = {}) {
+function renderQuestion(q, { selected = null, locked = false, showKeys = true, mark = false } = {}) {
   let opts = '';
+  // mark: correzione, la risposta giusta in verde e quella scelta (se sbagliata) in rosso
+  const cls = v => mark ? (v === q.ans ? ' right' : v === selected ? ' wrong' : '') : '';
   if (q.k === 'vf') {
     opts = `<div class="opts vf" role="group" aria-label="Vero o falso">
-      ${[[true, 'Vero', 'V'], [false, 'Falso', 'F']].map(([v, t, k]) => `<button type="button" class="opt" data-v="${v}" aria-pressed="${selected === v}" ${locked ? 'disabled' : ''}><span class="k">${k}</span><span>${t}</span></button>`).join('')}</div>`;
+      ${[[true, 'Vero', 'V'], [false, 'Falso', 'F']].map(([v, t, k]) => `<button type="button" class="opt${cls(v)}" data-v="${v}" aria-pressed="${selected === v}" ${locked ? 'disabled' : ''}><span class="k">${k}</span><span>${t}</span></button>`).join('')}</div>`;
   } else {
-    opts = `<div class="opts" role="group" aria-label="Opzioni">${q.O.map((o, i) => `<button type="button" class="opt" data-v="${i}" aria-pressed="${selected === i}" ${locked ? 'disabled' : ''}><span class="k">${i + 1}</span><span>${inline(o)}</span></button>`).join('')}</div>`;
+    opts = `<div class="opts" role="group" aria-label="Opzioni">${q.O.map((o, i) => `<button type="button" class="opt${cls(i)}" data-v="${i}" aria-pressed="${selected === i}" ${locked ? 'disabled' : ''}><span class="k">${i + 1}</span><span>${inline(o)}</span></button>`).join('')}</div>`;
   }
   const chp = chapter(q.ch);
   return `<div class="qmeta"><span class="chip ${q.k === 'vf' ? 'blue' : 'amber'}">${qTypeLabel(q)}</span>
@@ -177,7 +179,8 @@ const starsFor = f => f >= 1 ? 3 : f >= .75 ? 2 : f >= .5 ? 1 : 0;
 function reviewHTML(items, res) {
   return `<div class="review">${items.map((q, i) => {
     const r = res[i] || { skip: true }, cls = r.skip ? 'skip' : r.ok ? 'ok' : 'ko';
-    return `<div class="rv ${cls}"><span class="m">${i + 1}</span><details ${r.ok ? '' : 'open'}><summary>${inline(clip(q.Q, 160))}</summary>
-      <div>${renderQuestion(q, { locked: true }).replace(/<div class="opts[\s\S]*$/, '')}${feedbackHTML(q, r.ok, r.skip)}</div></details></div>`;
+    const tag = r.skip ? 'In bianco' : r.ok ? 'Giusta' : 'Sbagliata';
+    return `<div class="rv ${cls}"><span class="m">${i + 1}</span><details ${r.ok ? '' : 'open'}><summary><span class="rv-t">${tag}</span><span class="rv-q">${inline(clip(q.Q, 160))}</span></summary>
+      <div>${renderQuestion(q, { locked: true, selected: r.skip ? null : r.picked ?? null, mark: true })}${feedbackHTML(q, r.ok, r.skip)}</div></details></div>`;
   }).join('')}</div>`;
 }

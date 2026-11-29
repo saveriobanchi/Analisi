@@ -634,6 +634,18 @@ K: Teorema delle funzioni combinate
 K: Metodo: limite di $g$ nel punto confrontato con il valore assegnato
 K: Esempio con parametro
 
+?th
+Q: Definisci punto interno e di frontiera, insieme aperto, chiuso, limitato e compatto in $\mathbb R^n$. Enuncia la disuguaglianza di Cauchy-Schwarz.
+A: Sia $E\subseteq\mathbb R^n$ e $B_r(x_0)=\{x:\|x-x_0\|<r\}$. Il punto $x_0$ è **interno** a $E$ se esiste $r>0$ con $B_r(x_0)\subseteq E$; è **esterno** se è interno al complementare; è **di frontiera** se ogni palla $B_r(x_0)$ contiene punti di $E$ e punti del complementare. $E$ è **aperto** se ogni suo punto è interno, **chiuso** se il complementare è aperto (equivalentemente se contiene la propria frontiera), **limitato** se esiste $R$ con $E\subseteq B_R(0)$, **compatto** se è chiuso e limitato.
+
+Cauchy-Schwarz: per ogni $x,y\in\mathbb R^n$ vale $|x\cdot y|\le\|x\|\,\|y\|$, con l'uguaglianza se e solo se $x$ e $y$ sono paralleli. Ne segue la disuguaglianza triangolare $\|x+y\|\le\|x\|+\|y\|$.
+
+Esempi: $\{x^2+y^2<1\}$ è aperto, $\{x^2+y^2\le1\}$ è compatto, $\{x^2+y^2\le1,\ y>0\}$ non è né aperto né chiuso; $\mathbb R^n$ e $\emptyset$ sono sia aperti sia chiusi.
+K: Definizioni con le palle $B_r(x_0)$
+K: Aperto, chiuso (contiene la frontiera), limitato, compatto = chiuso e limitato
+K: Cauchy-Schwarz con il caso di uguaglianza
+K: Un insieme né aperto né chiuso
+
 #sheet
 Argomento ¦ Da ricordare
 Stime ¦ $|x|,|y|\le r$; $|xy|\le r^2/2$; $\frac{x^2}{x^2+y^2}\le1$; $r\le|x|+|y|\le\sqrt2 r$

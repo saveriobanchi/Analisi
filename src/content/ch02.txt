@@ -684,6 +684,20 @@ K: Tesi: differenziabile; sufficiente ma non necessaria
 K: Formula del piano tangente con il termine noto
 K: Il piano esiste solo dove $f$ è differenziabile
 
+?th
+Q: Definisci la derivata direzionale. Quando vale $\frac{\partial f}{\partial v}=\nabla f\cdot v$? Che significato geometrico ha il gradiente?
+A: Sia $f:A\subseteq\mathbb R^n\to\mathbb R$, $x_0$ interno ad $A$ e $v$ un versore. La derivata direzionale è
+$$\frac{\partial f}{\partial v}(x_0)=\lim_{t\to0}\frac{f(x_0+tv)-f(x_0)}{t},$$
+se il limite esiste finito; le derivate parziali sono i casi $v=e_i$.
+
+Se $f$ è **differenziabile** in $x_0$ vale la formula del gradiente $\frac{\partial f}{\partial v}(x_0)=\nabla f(x_0)\cdot v$ per ogni $v$. Senza differenziabilità può fallire: $f=\frac{x^2y}{x^2+y^2}$, $f(0,0)=0$, ha in $(0,0)$ tutte le derivate direzionali, $\frac{\partial f}{\partial v}=v_1^2v_2$, mentre $\nabla f(0,0)\cdot v=0$.
+
+Se $\nabla f(x_0)\ne0$, per Cauchy-Schwarz $\frac{\partial f}{\partial v}$ è massima nella direzione di $\frac{\nabla f}{\|\nabla f\|}$ (dove vale $\|\nabla f\|$), minima nella direzione opposta e nulla nelle direzioni ortogonali. Il gradiente è ortogonale all'insieme di livello che passa per $x_0$.
+K: Definizione con il limite lungo un versore
+K: Formula del gradiente solo se $f$ è differenziabile
+K: Un controesempio alla formula
+K: Direzione di massima crescita e ortogonalità alle curve di livello
+
 #sheet
 Argomento ¦ Da ricordare
 Parziali nei punti speciali ¦ $f_x(0,0)=\lim\frac{f(t,0)-f(0,0)}{t}$, con il valore assegnato

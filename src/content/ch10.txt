@@ -622,6 +622,18 @@ K: Confronto (nei due versi)
 K: Confronto asintotico
 K: Rapporto con il caso $\ell=1$
 
+?th
+Q: Che cos'è la serie di Taylor di una funzione? Scrivi gli sviluppi notevoli e spiega cosa succede derivando e integrando termine a termine una serie di potenze.
+A: Se $f\in C^\infty$ in un intorno di $x_0$, la sua serie di Taylor è $\sum_{n\ge0}\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n$; $f$ è **sviluppabile** in $x_0$ se la serie converge a $f$ in un intorno di $x_0$, cosa che non è automatica.
+
+Sviluppi notevoli in $x_0=0$: $e^x=\sum\frac{x^n}{n!}$, $\sin x=\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}$, $\cos x=\sum\frac{(-1)^nx^{2n}}{(2n)!}$ per ogni $x\in\mathbb R$; $\frac1{1-x}=\sum x^n$ per $|x|<1$; $\log(1+x)=\sum_{n\ge1}\frac{(-1)^{n+1}x^n}{n}$ per $-1<x\le1$; $\arctan x=\sum\frac{(-1)^nx^{2n+1}}{2n+1}$ per $|x|\le1$.
+
+Una serie di potenze con raggio $R>0$ si può derivare e integrare termine a termine in $(x_0-R,x_0+R)$: le serie ottenute hanno **lo stesso raggio** $R$, ma il comportamento negli estremi può cambiare. Esempio: integrando $\frac1{1+t}=\sum(-1)^nt^n$ da $0$ a $x$ si ottiene lo sviluppo di $\log(1+x)$, che converge anche in $x=1$.
+K: Definizione di serie di Taylor e di funzione sviluppabile
+K: Almeno quattro sviluppi con l'insieme di convergenza
+K: Derivazione e integrazione conservano il raggio, non gli estremi
+K: Un esempio ottenuto integrando o derivando
+
 #sheet
 Argomento ¦ Da ricordare
 Condizione necessaria ¦ converge ⇒ $a_n\to0$; non vale il viceversa ($\sum\frac1n$)

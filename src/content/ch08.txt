@@ -409,6 +409,18 @@ K: Formula circuitazione = flusso del rotore
 K: Caso piano = Green
 K: Conseguenza o esempio
 
+?th
+Q: Definisci superficie regolare, versore normale, area e integrale di superficie. Che cos'è il flusso di un campo?
+A: Una superficie parametrica è $r:K\to\mathbb R^3$, con $K\subset\mathbb R^2$ chiuso e limitato e $r(u,v)$ di classe $C^1$; è **regolare** se è iniettiva all'interno di $K$ e $r_u\times r_v\ne0$ (salvo il bordo). Il versore normale è $n=\frac{r_u\times r_v}{|r_u\times r_v|}$; il piano tangente in $r(u_0,v_0)$ è generato da $r_u$ e $r_v$.
+
+Area: $\iint_K|r_u\times r_v|\,du\,dv$. Integrale di superficie di $f$ continua: $\iint_\Sigma f\,dS=\iint_K f(r(u,v))\,|r_u\times r_v|\,du\,dv$. Per un grafico $z=g(x,y)$ si ha $dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$.
+
+Flusso di $F$ attraverso $\Sigma$ orientata da $n$: $\iint_\Sigma F\cdot n\,dS=\iint_K F(r(u,v))\cdot(r_u\times r_v)\,du\,dv$ se $n$ ha il verso di $r_u\times r_v$; invertendo la normale il flusso cambia segno.
+K: Regolarità: $C^1$, iniettiva all'interno, $r_u\times r_v\ne0$
+K: Versore normale e piano tangente
+K: Area e $dS$, anche per un grafico
+K: Flusso con $F\cdot(r_u\times r_v)$ e dipendenza dall'orientazione
+
 #sheet
 Argomento ¦ Da ricordare
 Normale ¦ $r_u\times r_v$; grafico: $(-g_x,-g_y,1)$

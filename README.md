@@ -4,7 +4,9 @@ Gioco di preparazione allo scritto di **Analisi Matematica 2** (Ingegneria Mecca
 L'esame è una montagna: la mappa è una carta topografica generata da una vera funzione $z=f(x,y)$, il sentiero passa per
 10 rifugi (i capitoli) e arriva a **Cima Esame, 3300 m = 33/33 punti**. La curva di livello a 1600 m è la soglia 16/33.
 
-Apri `dist/index.html` in un browser: è un unico file, funziona anche offline salvo font e formule (MathJax da CDN).
+Apri `dist/index.html` in un browser: è un unico file e funziona anche offline. Le formule sono già disegnate in SVG
+dentro la pagina (nessuna libreria esterna); da Google Fonts arrivano solo i caratteri tipografici, e senza rete si usano
+quelli di sistema. La pagina è scritta tutta in ASCII, quindi si legge uguale qualunque codifica assuma il browser.
 
 ## Cosa contiene
 
@@ -15,11 +17,12 @@ Apri `dist/index.html` in un browser: è un unico file, funziona anche offline s
 | Pareti d'esame (221 quesiti) | Una per capitolo: a ogni attacco 13 quesiti estratti (6 V/F + 7 multipla), punteggio dello scritto (+2/−1, +3/−1, 0 se salti) |
 | 184 quesiti delle prove reali | 5 appelli 2025 (fila A e B), esempio di gennaio 2026, test online di luglio 2026: risposte confrontate con le chiavi ufficiali |
 | Simulazione d'esame | 13 quesiti (6 V/F + 7 multipla), timer, consegna, correzione, storico dei punteggi |
-| 26 domande di teoria | Risposta modello e checklist per autovalutarsi |
+| 34 domande di teoria | Risposta modello e checklist per autovalutarsi, almeno due per capitolo |
 | Zaino degli errori | Ripasso a intervalli (1, 3, 7, 16 giorni) delle domande sbagliate |
 | Sprint 60 s | Vero/Falso a raffica |
 | 11 laboratori | Superfici 3D e limiti lungo i percorsi, gradiente, forme quadratiche, polari, Fubini, curve, campi e Green, campo di direzioni, Taylor, serie, mappa delle implicazioni |
 | Libretto | Quota, gradi, 28 timbri, punteggio stimato, impostazioni, trasferimento dei progressi |
+| Guida | Il percorso in cinque mosse, quando conviene rispondere o saltare, il significato dei segni |
 
 ## Salvataggio dei risultati
 
@@ -42,7 +45,7 @@ una copia locale, e dal Libretto si può copiare un codice di backup. Aperta com
 ```
 src/index.html        modello della pagina
 src/css/app.css       sistema visivo (token chiaro/scuro)
-src/js/core.js        stato, parser dei contenuti, markup, MathJax, suoni
+src/js/core.js        stato, parser dei contenuti, markup, formule, suoni
 src/js/plot.js        superfici 3D, curve di livello, piano 2D
 src/js/map.js         carta topografica
 src/js/quiz.js        quiz, zaino, quota, timbri
@@ -52,9 +55,11 @@ src/js/main.js        router
 src/content/chNN.txt  contenuti, un file per capitolo
 assets/icons/         icone Phosphor (MIT)
 tools/build.py        genera dist/index.html e dist/artifact.html
+tools/math.js         disegna ogni formula in SVG (MathJax in Node, solo durante la build)
 ```
 
-Dopo una modifica: `python3 tools/build.py`.
+Dopo una modifica: `npm install` (la prima volta) e `python3 tools/build.py`. La build si ferma se una formula
+non compila.
 
 ### Formato dei contenuti
 

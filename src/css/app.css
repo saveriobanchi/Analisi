@@ -55,9 +55,15 @@ p{margin:0}
 .ico{width:1.25em;height:1.25em;flex:none;vertical-align:-.25em}
 .ico.big{width:40px;height:40px;color:var(--red)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-mjx-container{max-width:100%}
-mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:.2em 0;margin:.4em 0!important}
-mjx-container:not([display]) svg{vertical-align:-.25em}
+/* formule pre-renderizzate (SVG): se una formula è più larga della colonna scorre in orizzontale, non si rimpicciolisce */
+.mx{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:0 .05em;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.mx>svg{display:block;overflow:visible}
+.mxd{display:block;margin:.5em 0;padding:.25em 0;text-align:center;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.mxd>svg{overflow:visible;max-width:none}
+td .mx,th .mx{max-width:none}
+.mx.more,.mxd.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+.mx-alt{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.mx-alt sup,.mx-alt sub{font-size:.72em}
 .math-pending{opacity:.6}
 
 /* ---------- app frame ---------- */
@@ -275,6 +281,7 @@ a.lesson-row:hover{border-color:var(--ink)}
 .ex-step{display:grid;grid-template-columns:minmax(80px,auto) minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line)}
 .ex-step dt{font:600 13px/1.4 var(--f-sign);letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
 .ex-step dd{margin:0;min-width:0}
+@media (max-width:560px){.ex-step{grid-template-columns:minmax(0,1fr);gap:2px}.blk-b{padding:12px 13px}}
 .ex-ans{padding:10px 12px;border-radius:var(--r);background:var(--ok-soft);border:1.5px solid var(--ok);font-weight:550}
 .reveal-btn{justify-self:start}
 .lvl{font:600 11.5px/1 var(--f-mono);padding:3px 6px;border-radius:3px;border:1px solid currentColor;margin-left:auto;text-transform:uppercase;letter-spacing:.06em}
@@ -450,3 +457,53 @@ hr.rule{border:0;border-top:1.5px solid var(--ink);margin:4px 0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ---------- guida ---------- */
+.guide{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.guide li{display:grid;grid-template-columns:30px 30px minmax(0,1fr);gap:10px;align-items:start}
+.guide .g-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--sheet);font:600 13px/1 var(--f-mono)}
+.guide .g-i .ico{width:26px;height:26px;color:var(--red);margin-top:1px}
+.guide b{display:block;font:650 15.5px/1.3 var(--f-text)}
+.guide li span:not(.g-n):not(.g-i){display:block;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.guide-card{border-color:var(--ink)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.legend>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.legend .ico{width:24px;height:24px;color:var(--red)}
+.legend b{display:block;color:var(--ink);font-weight:650}
+a.chip{text-decoration:none}
+a.chip:hover{border-color:var(--ink);color:var(--ink)}
+#impostazioni-box{scroll-margin-top:84px}
+
+/* righe e pareti chiuse: si possono toccare e spiegano come aprirle */
+button.lesson-row{width:100%;font:inherit;text-align:left;cursor:pointer}
+button.lesson-row:hover{opacity:.75}
+button.boss{width:100%;font:inherit;text-align:left;cursor:pointer;color:inherit}
+
+/* tabelle dei contenuti: sul telefono ogni riga diventa una scheda */
+.tl{display:none}
+@media (max-width:560px){
+  table.t.stack,table.t.stack tbody,table.t.stack tr,table.t.stack td{display:block;width:auto}
+  table.t.stack thead{display:none}
+  table.t.stack tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  table.t.stack tr:first-child{border-top:1.5px solid var(--ink)}
+  table.t.stack td{border:0;padding:1px 0}
+  table.t.stack td:first-child{font-weight:650;color:var(--ink);margin-bottom:2px}
+  table.t.stack .tl{display:block;font:600 11.5px/1.3 var(--f-sign);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  table.t.stack.two .tl{display:none}
+  table.t.stack td .mx{max-width:100%}
+  .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rule b{font-size:26px}
+  .stamps{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .stamp svg{width:84px;height:84px}
+  .stamp span{font-size:10.5px}
+}
+/* correzione: etichetta dell'esito; il testo breve sparisce quando la domanda è aperta (compare per intero sotto) */
+.rv summary{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;list-style:none}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary::after{content:"Apri";margin-left:auto;font:600 11.5px/1.2 var(--f-sign);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);text-decoration:underline}
+.rv details[open]>summary::after{content:"Chiudi"}
+.rv .rv-t{font:600 12px/1.2 var(--f-sign);letter-spacing:.1em;text-transform:uppercase}
+.rv.ok .rv-t{color:var(--ok)} .rv.ko .rv-t{color:var(--bad)} .rv.skip .rv-t{color:var(--muted)}
+.rv details[open]>summary .rv-q{display:none}
+.rv .opts .opt{cursor:default}
+.rv .opts .opt:not(.right):not(.wrong){opacity:.72}

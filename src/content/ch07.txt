@@ -494,6 +494,20 @@ K: Ipotesi: dominio regolare, bordo orientato positivamente, $P,Q\in C^1$ su $D$
 K: Formula con $Q_x-P_y$
 K: Formula dell'area o un altro esempio
 
+?th
+Q: Definisci l'integrale curvilineo di seconda specie (lavoro di un campo). Come dipende dalla parametrizzazione e dall'orientazione?
+A: Sia $F$ un campo continuo su un aperto $A\subseteq\mathbb R^n$ e $\gamma:[a,b]\to A$ una curva regolare a tratti. Il lavoro di $F$ lungo $\gamma$ è
+$$\int_\gamma F\cdot dr=\int_a^b F(\gamma(t))\cdot\gamma'(t)\,dt ,$$
+che nel piano si scrive $\int_\gamma P\,dx+Q\,dy$. Equivale a $\int_\gamma F\cdot T\,ds$: l'integrale di prima specie della componente tangente del campo.
+
+Non cambia se si riparametrizza la curva conservando il verso; **cambia segno** se si inverte l'orientazione: $\int_{-\gamma}F\cdot dr=-\int_\gamma F\cdot dr$. È additivo sull'unione di archi. Invece l'integrale di prima specie $\int_\gamma f\,ds$ non dipende dal verso.
+
+Esempio: $F=(-y,x)$ sulla circonferenza unitaria in senso antiorario, $\gamma(t)=(\cos t,\sin t)$: $\int_0^{2\pi}(\sin^2t+\cos^2t)\,dt=2\pi$; in senso orario il lavoro è $-2\pi$.
+K: Formula $\int_a^b F(\gamma(t))\cdot\gamma'(t)\,dt$
+K: Invarianza per riparametrizzazioni che conservano il verso
+K: Cambio di segno invertendo l'orientazione
+K: Differenza con la prima specie, che non dipende dal verso
+
 #sheet
 Argomento ¦ Da ricordare
 Lavoro ¦ $\int_\gamma F\cdot dr=\int_a^bF(\gamma)\cdot\gamma'\,dt$; cambia segno con il verso
