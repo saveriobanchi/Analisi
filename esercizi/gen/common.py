@@ -22,8 +22,35 @@ def tex(e):
     s = latex(e, ln_notation=True, order="rev-lex" if not e.free_symbols else None)
     s = s.replace(r"\left(", "(").replace(r"\right)", ")")
     s = s.replace(r"\operatorname{asin}", r"\arcsin").replace(r"\operatorname{atan}", r"\arctan")
-    s = re.sub(r"\\(ln|arcsin|arctan|sinh|cosh|tanh|sin|cos|tan|log)(\^\{\d+\})?\{\((.*?)\s*\)\}", r"\\\1\2(\3)", s)
-    return s
+    return unbrace(s)
+
+
+FUNC_RE = re.compile(r"\\(ln|arcsin|arctan|sinh|cosh|tanh|cot|sin|cos|tan|log)(\^\{\d+\})?\{\(")
+
+
+def unbrace(s):
+    """\\sin{(x + 1 )} -> \\sin(x + 1), with balanced parentheses (arguments may nest)."""
+    pos = 0
+    while True:
+        mt = FUNC_RE.search(s, pos)
+        if not mt:
+            return s
+        i = mt.end()  # just after "{("
+        depth = 1
+        j = i
+        while j < len(s) and depth:
+            if s[j] == "(":
+                depth += 1
+            elif s[j] == ")":
+                depth -= 1
+            j += 1
+        # s[j-1] is the matching ")", expect "}" right after
+        if j < len(s) and s[j] == "}":
+            inner = s[i:j - 1].strip()
+            s = s[:mt.start()] + "\\" + mt.group(1) + (mt.group(2) or "") + "(" + inner + ")" + s[j + 1:]
+            pos = mt.start()
+        else:
+            pos = mt.end()
 
 
 def m(e):
