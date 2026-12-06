@@ -1,0 +1,80 @@
+# Capitolo 6: quesiti delle prove reali
+
+@ex p250122a13
+ch: 6
+sec: ?
+k: mc
+src: 22 gennaio 2025, fila A, n. 13
+Q: Calcolare l'integrale curvilineo $I=\displaystyle\int_\gamma\sqrt{x^2+y^2}\,ds$, dove $\gamma(t)=(2t\cos t,\ 2t\sin t)$, $t\in[0,2\pi]$.
+O: $I=\frac23\big[(1+\pi^2)^{3/2}-1\big]$
+O: $I=\frac13\big[(1+4\pi^2)^{3/2}+1\big]$
+O: $I=\frac43\big[(1+4\pi^2)^{3/2}-1\big]$
+O: Nessuna delle precedenti
+A: 3
+# W: $\sqrt{x^2+y^2}=2t$; $\gamma'=(2\cos t-2t\sin t,\ 2\sin t+2t\cos t)$, $|\gamma'|=2\sqrt{1+t^2}$. $\int_0^{2\pi}4t\sqrt{1+t^2}\,dt=\frac43\big[(1+t^2)^{3/2}\big]_0^{2\pi}$.
+
+@ex p250122b13
+ch: 6
+sec: ?
+k: mc
+src: 22 gennaio 2025, fila B, n. 13
+Q: Calcolare l'integrale curvilineo $I=\displaystyle\int_\gamma3\sqrt{x^2+y^2}\,ds$, dove $\gamma(t)=(2t\sin t,\ 2t\cos t)$, $t\in[0,\pi]$.
+O: $I=(1+4\pi^2)^{3/2}-1$
+O: $I=4\big[(1+\pi^2)^{3/2}-1\big]$
+O: $I=3\big[(1+\pi^2)^{3/2}+1\big]$
+O: Nessuna delle precedenti
+A: 2
+# W: $3\sqrt{x^2+y^2}=6t$, $|\gamma'|=2\sqrt{1+t^2}$: $\int_0^\pi12t\sqrt{1+t^2}\,dt=4\big[(1+t^2)^{3/2}\big]_0^\pi$.
+
+@ex p250205a13
+ch: 6
+sec: ?
+k: mc
+src: 5 febbraio 2025, fila A, n. 13
+Q: Si consideri l'insieme $\Gamma=\{(x,y):x^2+y^2=1,\ y\ge0\}$ con densità costante uguale a 2. Indicato con $G_\Gamma=(x_\Gamma,y_\Gamma)$ il suo baricentro, vale
+O: $y_\Gamma=\frac{1}{2\pi}$
+O: $y_\Gamma=\frac{2}{\pi}$
+O: $y_\Gamma=\frac{4}{\pi}$
+O: Nessuna delle precedenti
+A: 2
+# W: È un filo (curva), non una lamina: $y_\Gamma=\frac{\int y\,ds}{L}=\frac{2}{\pi}$. La densità costante si semplifica.
+
+@ex p250205b10
+ch: 6
+sec: ?
+k: mc
+src: 5 febbraio 2025, fila B, n. 10
+Q: Si consideri l'insieme $\Gamma=\{(x,y):x^2+y^2=4,\ x\ge0\}$ con densità costante uguale a 2. Indicato con $G_\Gamma=(x_\Gamma,y_\Gamma)$ il suo baricentro, vale
+O: $x_\Gamma=\frac{1}{2\pi}$
+O: $x_\Gamma=\frac{2}{\pi}$
+O: $x_\Gamma=\frac{4}{\pi}$
+O: Nessuna delle precedenti
+A: 3
+# W: Semicirconferenza di raggio $R=2$: $x_\Gamma=\frac{2R}{\pi}=\frac4\pi$.
+
+@ex p260128x04
+ch: 6
+sec: ?
+k: vf
+src: esempio gennaio 2026, n. 4
+Q: Sia $f:(1,2)\to\mathbb R$ con $f\in C^1((1,2))$. Definita la curva $\gamma(t)=(t,f(t))$, $t\in(1,2)$, la lunghezza di $\gamma$ è $\ell_\gamma=\displaystyle\int_1^2\sqrt{1+(f'(t))^2}\,dt$.
+A: V
+# W: È la formula della lunghezza di un grafico: $|\gamma'(t)|=\sqrt{1+f'(t)^2}$.
+
+@ex p260701x01
+ch: 6
+sec: ?
+k: vf
+src: 1 luglio 2026, n. 1
+Q: Sia $\vec\gamma$ una curva equivalente ma non equiorientata (discorde) a $\vec\psi$, e sia $\displaystyle\int_{\vec\gamma}x\,ds=3$. Allora $\displaystyle\int_{\vec\psi}x\,ds=-3$.
+A: F
+# W: L'integrale di prima specie non dipende dal verso: vale 3 anche su $\vec\psi$.
+
+@ex p260715x01
+ch: 6
+sec: ?
+k: vf
+src: 15 luglio 2026, n. 1
+Q: Sia $f\in C^1([a,b])$ e $\gamma(t)=(t,f(t))$. Allora la lunghezza della curva è $\ell_\gamma=\displaystyle\int_a^b\sqrt{t^2+(f'(t))^2}\,dt$.
+A: F
+# W: $\gamma'(t)=(1,f'(t))$: sotto radice c'è $1+f'(t)^2$, non $t^2+f'(t)^2$.

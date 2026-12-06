@@ -1,0 +1,278 @@
+# Capitolo 3: quesiti delle prove reali
+
+@ex p250122a01
+ch: 3
+sec: ?
+k: vf
+src: 22 gennaio 2025, fila A, n. 1
+Q: Sia $f\in C^1(\mathbb R^2)$ e $D$ il quadrato chiuso $[-1,1]\times[-1,1]$. Se $(0,0)$ è un punto critico di $f|_D$, allora $(0,0)$ è di massimo o di minimo assoluto per $f|_D$.
+A: F
+# W: Può essere una sella o un estremo solo locale: $f=x^2-y^2$.
+
+@ex p250122a10
+ch: 3
+sec: ?
+k: mc
+src: 22 gennaio 2025, fila A, n. 10
+Q: Sia $f(x,y)=x^2y(x+y+2)$. Allora
+O: $(-2,0)$ è di minimo relativo
+O: sulla retta $x=0$ non ci sono punti di sella
+O: esiste $y_0$ tale che $\det H_f(0,y_0)\ne0$
+O: Nessuna delle precedenti
+A: 4
+# W: In $(-2,0)$ $\det H=-16$: sella. Sulla retta $x=0$ il determinante è sempre 0 e in $(0,0)$, $(0,-2)$ ci sono selle.
+
+@ex p250122b04
+ch: 3
+sec: ?
+k: vf
+src: 22 gennaio 2025, fila B, n. 4
+Q: Sia $f\in C^1(\mathbb R^2)$ e $D$ il disco chiuso di centro $(0,0)$ e raggio 1. Se $(0,0)$ è un punto critico di $f|_D$, allora $(0,0)$ è di massimo o di minimo assoluto per $f|_D$.
+A: F
+# W: Stesso controesempio: $x^2-y^2$ ha una sella nell'origine.
+
+@ex p250122b12
+ch: 3
+sec: ?
+k: mc
+src: 22 gennaio 2025, fila B, n. 12
+Q: Si consideri la funzione $f(x,y)=x^2y(x-y+1)$ su $\mathbb R^2$. Allora
+O: $(-1,0)$ è un punto di massimo relativo
+O: $\exists\,y_0\in\mathbb R$ tale che $\det H_f(0,y_0)\ne0$
+O: sulla retta $x=0$ non ci sono punti di sella
+O: Nessuna delle precedenti
+A: 4
+# W: In $(-1,0)$: $f_{xx}=0$, $f_{xy}=1$, $f_{yy}=-2$, $\det=-1$: sella. Sulla retta $x=0$ l'Hessiana ha sempre determinante 0, e il segno di $f=x^2\cdot y(x-y+1)$ vicino a $(0,0)$ è quello di $y$, che cambia: sella.
+
+@ex p250205a02
+ch: 3
+sec: ?
+k: vf
+src: 5 febbraio 2025, fila A, n. 2
+Q: Sia $A$ simmetrica $2\times2$ con $a_{11}=4$, $a_{22}=9$ e $\det A\ne0$. $A$ è definita positiva se e solo se $a_{12}<6$.
+A: F
+# W: La condizione giusta è $|a_{12}|<6$: con $a_{12}=-7$ il determinante è negativo.
+
+@ex p250205a08
+ch: 3
+sec: ?
+k: mc
+src: 5 febbraio 2025, fila A, n. 8
+Q: Si consideri la funzione $f(x,y)=|xy|(x+y-2)$. La funzione ha esattamente
+O: 1 punto critico
+O: 2 punti critici
+O: 4 punti critici
+O: Nessuna delle precedenti
+A: 3
+# W: $(0,0)$, $(2,0)$, $(0,2)$ sugli assi e $(\frac23,\frac23)$ fuori.
+
+@ex p250205b03
+ch: 3
+sec: ?
+k: vf
+src: 5 febbraio 2025, fila B, n. 3
+Q: Sia $A$ simmetrica $2\times2$ con $a_{11}=-25$, $a_{22}=-4$. $A$ è indefinita solo se $a_{12}>10$.
+A: F
+# W: Indefinita $\iff|a_{12}|>10$: con $a_{12}=-11$ è indefinita ma $a_{12}>10$ è falso.
+
+@ex p250205b11
+ch: 3
+sec: ?
+k: mc
+src: 5 febbraio 2025, fila B, n. 11
+Q: Si consideri la funzione $f(x,y)=|xy|(y-2)$. La funzione ha esattamente
+O: 1 punto critico
+O: 2 punti critici
+O: 4 punti critici
+O: Nessuna delle precedenti
+A: 2
+# W: Fuori dagli assi nessuno. Sull'asse $x$ solo $(0,0)$; sull'asse $y$: $(0,0)$ e $(0,2)$. Totale 2.
+
+@ex p250611a05
+ch: 3
+sec: ?
+k: vf
+src: 11 giugno 2025, fila A, n. 5
+Q: $P_0=(x_0,y_0)$ è di massimo relativo per $f$ se e solo se esiste $r>0$ tale che $f(x,y)>f(x_0,y_0)$ per ogni $(x,y)\in B_r(P_0)\cap\Omega$.
+A: F
+# W: Il verso è sbagliato e la disuguaglianza stretta non può valere in $P_0$ stesso.
+
+@ex p250611a08
+ch: 3
+sec: ?
+k: mc
+src: 11 giugno 2025, fila A, n. 8
+Q: Il punto $(0,0)$ per la funzione $f(x,y)=x^2+xy+y^2-3x^2y^2$ è di
+O: massimo locale
+O: minimo locale
+O: sella
+O: Nessuna delle precedenti
+A: 2
+# W: $H(0,0)=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $\det=3>0$, $f_{xx}>0$.
+
+@ex p250611b05
+ch: 3
+sec: ?
+k: vf
+src: 11 giugno 2025, fila B, n. 5
+Q: $P_0=(x_0,y_0)$ è di minimo relativo per $f$ se e solo se esiste $r>0$ tale che $f(x,y)<f(x_0,y_0)$ per ogni $(x,y)\in B_r(P_0)\cap\Omega$.
+A: F
+# W: Verso sbagliato e disuguaglianza stretta impossibile in $P_0$.
+
+@ex p250611b09
+ch: 3
+sec: ?
+k: mc
+src: 11 giugno 2025, fila B, n. 9
+Q: Il punto $(0,0)$ per la funzione $f=4x^2y^2-xy-x^2-y^2$ è di
+O: sella
+O: massimo locale
+O: minimo locale
+O: Nessuna delle precedenti
+A: 2
+# W: Termini di grado 2: $-x^2-xy-y^2$, $H=\begin{pmatrix}-2&-1\\-1&-2\end{pmatrix}$, $\det=3>0$, $f_{xx}<0$.
+
+@ex p250625a06
+ch: 3
+sec: ?
+k: vf
+src: 25 giugno 2025, fila A, n. 6
+Q: $(0,0)$ non è né di massimo né di minimo locale per $f(x,y)=\sin(x+y)$.
+A: V
+# W: $\nabla f(0,0)=(1,1)\ne0$ e il punto è interno: per Fermat non è un estremo.
+
+@ex p250625a13
+ch: 3
+sec: ?
+k: mc
+src: 25 giugno 2025, fila A, n. 13
+Q: Sia $f(x,y)=(|x|-1)^2+(|y|-1)^2+(|x-y|-2)^2$. Allora
+O: $f$ ha un minimo assoluto in $(-1,1)$ e un minimo locale in $(-\frac53,-\frac13)$
+O: $f$ ha un minimo assoluto in $(1,-1)$ e un massimo locale in $(-\frac53,-\frac13)$
+O: $(-\frac53,-\frac13)$ non è un punto critico di $f$
+O: Nessuna delle precedenti
+A: 1
+# W: $f\ge0$ e $f=0$ in $(\pm1,\mp1)$. In $(-\frac53,-\frac13)$: $f=(x+1)^2+(y+1)^2+(y-x-2)^2$, gradiente nullo, $H=\begin{pmatrix}4&-2\\-2&4\end{pmatrix}$: minimo locale.
+
+@ex p250625b01
+ch: 3
+sec: ?
+k: vf
+src: 25 giugno 2025, fila B, n. 1
+Q: $(0,0)$ non è né di massimo né di minimo per $f(x,y)=\cos(x+y+\frac\pi2)$.
+A: V
+# W: $\nabla f(0,0)=(-1,-1)\ne0$.
+
+@ex p250625b10
+ch: 3
+sec: ?
+k: mc
+src: 25 giugno 2025, fila B, n. 10
+Q: Sia $f(x,y)=(|x|-1)^2+(|y|-1)^2+(|x+y|-2)^2$. Allora
+O: $f$ ha minimo assoluto in $(1,1)$ e un minimo locale in $(-\frac53,\frac13)$
+O: $f$ ha minimo assoluto in $(-1,-1)$ e un massimo locale in $(-\frac53,\frac13)$
+O: $(-\frac53,\frac13)$ non è un punto critico per $f$
+O: Nessuna delle precedenti
+A: 1
+# W: $f=0$ in $(1,1)$ e $(-1,-1)$: minimi assoluti. In $(-\frac53,\frac13)$: $x<0<y$, $x+y<0$, quindi $f=(x+1)^2+(y-1)^2+(x+y+2)^2$, gradiente nullo e Hessiana $\begin{pmatrix}4&2\\2&4\end{pmatrix}$: minimo locale.
+
+@ex p250709a03
+ch: 3
+sec: ?
+k: vf
+src: 9 luglio 2025, fila A, n. 3
+Q: La matrice $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$ è definita negativa.
+A: F
+# W: $\det=2-1=1>0$ e $a=1>0$: definita positiva.
+
+@ex p250709a08
+ch: 3
+sec: ?
+k: mc
+src: 9 luglio 2025, fila A, n. 8
+Q: I punti stazionari (critici) della funzione $f(x,y)=e^{2x-2y}(x^2+y^2-3)$ sono
+O: $(-1,1)$ e $(-\frac32,\frac32)$
+O: $(1,-1)$ e $(-\frac12,\frac12)$
+O: $(1,-1)$ e $(-\frac32,\frac32)$
+O: Nessuna delle precedenti
+A: 3
+# W: Sommando le equazioni semplificate: $x+y=0$; poi $2x^2+x-3=0$, cioè $x=1$ o $x=-\frac32$.
+
+@ex p250709b01
+ch: 3
+sec: ?
+k: vf
+src: 9 luglio 2025, fila B, n. 1
+Q: La matrice $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$ è definita negativa.
+A: F
+# W: $\det=1$, $a_{11}>0$: definita positiva.
+
+@ex p250709b11
+ch: 3
+sec: ?
+k: mc
+src: 9 luglio 2025, fila B, n. 11
+Q: I punti critici di $f=e^{2x+2y}(x^2+y^2-1)$ sono
+O: $(-1,-1)$ e $(\frac12,\frac12)$
+O: $(-1,-1)$ e $(-\frac12,-\frac12)$
+O: $(1,1)$ e $(-\frac32,-\frac32)$
+O: Nessuna delle precedenti
+A: 1
+# W: $x^2+y^2-1+x=0$, $x^2+y^2-1+y=0\Rightarrow x=y$, $2x^2+x-1=0\Rightarrow x=\frac12$ o $x=-1$.
+
+@ex p260128x06
+ch: 3
+sec: ?
+k: vf
+src: esempio gennaio 2026, n. 6
+Q: $g\in C^2$, $(0,0)$ è critico e in $(0,0)$ valgono $g_{xx}=0$, $g_{xy}=0$, $g_{yy}=3$. Allora $(0,0)$ non è di massimo relativo.
+A: V
+# W: Lungo l'asse $y$, $t\mapsto g(0,t)$ ha derivata seconda $3>0$: minimo stretto lì, quindi vicino ci sono valori maggiori. Per un massimo l'Hessiana dovrebbe essere semidefinita negativa.
+
+@ex p260128x07
+ch: 3
+sec: ?
+k: mc
+src: esempio gennaio 2026, n. 7
+Q: Sia $f(x,y)=y^3+x^2-6xy+3x+6y-10$. Allora
+O: $f$ ha un massimo in $(\frac{27}{2},5)$ e una sella in $(\frac32,1)$
+O: $f$ ammette minimo assoluto
+O: $f$ ha un minimo in $(\frac{27}{2},5)$ e una sella in $(\frac32,1)$
+O: Nessuna delle precedenti
+A: 3
+# W: $\det H=12y-36$: sella in $y=1$, minimo in $y=5$. Nessun minimo assoluto: $f(0,y)\to-\infty$.
+
+@ex p260701x12
+ch: 3
+sec: ?
+k: mc
+src: 1 luglio 2026, n. 12
+Q: La funzione $f(x,y)=x^2+2y^2-xy^2$
+O: ha un massimo e due selle
+O: è illimitata superiormente
+O: è limitata inferiormente
+O: Nessuna delle precedenti
+A: 2
+# W: Critici: $(0,0)$ minimo, $(2,\pm2)$ selle. $f(x,0)=x^2\to+\infty$ e $f(3,y)=9-y^2\to-\infty$.
+
+@ex p260715x06
+ch: 3
+sec: ?
+k: vf
+src: 15 luglio 2026, n. 6
+Q: $(1,0)$ è un punto di sella per $f=x^2\big[(x-1)^2-y^2\big]$.
+A: V
+# W: Vicino a $(1,0)$, $x^2\approx1$ e $(x-1)^2-y^2$ cambia segno (positivo su $y=0$, negativo su $x=1$).
+
+@ex p260715x13
+ch: 3
+sec: ?
+k: mc
+src: 15 luglio 2026, n. 13
+Q: Sia $f(x,y)=x^2-y^2+xy-x$ sul triangolo $T=\{x\ge0,\ y\ge0,\ x+y\le2\}$. Allora
+O: $f$ non assume massimo sulla frontiera di $T$
+O: $\min_T f=-\frac15$ e $\max_T f=2$
+O: $\min_T f=-2$ e $\max_T f=4$
+O: Nessuna delle precedenti
+A: 4
+# W: $\min=-4$ in $(0,2)$, $\max=2$ in $(2,0)$.

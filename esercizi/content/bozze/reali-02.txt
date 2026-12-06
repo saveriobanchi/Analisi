@@ -1,0 +1,287 @@
+# Capitolo 2: quesiti delle prove reali
+
+@ex p250122a03
+ch: 2
+sec: ?
+k: vf
+src: 22 gennaio 2025, fila A, n. 3
+Q: Se $f\in C^2(\mathbb R^2)$, l'Hessiana di $f$ è simmetrica in ogni punto.
+A: V
+# W: Teorema di Schwarz.
+
+@ex p250122b03
+ch: 2
+sec: ?
+k: vf
+src: 22 gennaio 2025, fila B, n. 3
+Q: Se $f$ è derivabile due volte in un punto, allora l'Hessiana in quel punto è simmetrica.
+A: F
+# W: Serve la continuità delle derivate miste.
+
+@ex p250205a01
+ch: 2
+sec: ?
+k: vf
+src: 5 febbraio 2025, fila A, n. 1
+Q: Se esiste $\frac{\partial f}{\partial v}(P_0)$, allora $g(t)=f(P_0+tv)$ è continua in $t=0$.
+A: V
+# W: $g$ è derivabile in 0, quindi continua in 0.
+
+@ex p250205a03
+ch: 2
+sec: ?
+k: vf
+src: 5 febbraio 2025, fila A, n. 3
+Q: Sia $f\in C^1(\mathbb R^2)$, $\gamma(t)=(2t+1,t^2)$ e $g(t)=f(\gamma(t))$. Allora $g'(0)=2\,\partial_xf(1,0)$.
+A: V
+# W: $\gamma(0)=(1,0)$, $\gamma'(0)=(2,0)$.
+
+@ex p250205a09
+ch: 2
+sec: ?
+k: mc
+src: 5 febbraio 2025, fila A, n. 9
+Q: Sia $f(x,y)=\dfrac{x^2y^3-\sin(x^5)}{(2x^2+3y^2)^2}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ non è continua in $(0,0)$
+O: $f$ è continua e derivabile ma non differenziabile in $(0,0)$
+O: $f$ è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 2
+# W: $|f|\le\frac{2r^5}{4r^4}$: continua. $\nabla f=(-\frac14,0)$. Su $h=k=t$: $f(t,t)\approx0$ contro il piano $-\frac t4$: $R\not\to0$.
+
+@ex p250205b05
+ch: 2
+sec: ?
+k: vf
+src: 5 febbraio 2025, fila B, n. 5
+Q: Sia $f\in C^1(\mathbb R^2)$, $\gamma(t)=((t-1)^2,3t-1)$ e $g(t)=f(\gamma(t))$. Allora $g'(1)=2\,\partial_xf(0,2)+3\,\partial_yf(0,2)$.
+A: F
+# W: $\gamma'(1)=(0,3)$: $g'(1)=3\,\partial_yf(0,2)$.
+
+@ex p250205b06
+ch: 2
+sec: ?
+k: vf
+src: 5 febbraio 2025, fila B, n. 6
+Q: Se la funzione $g(t)=f(p+t\nu)$ è continua in $t=0$, allora esiste $\partial_\nu f(p)$.
+A: F
+# W: Continua non implica derivabile: $f=\sqrt{x^2+y^2}$, $p=0$.
+
+@ex p250205b13
+ch: 2
+sec: ?
+k: mc
+src: 5 febbraio 2025, fila B, n. 13
+Q: Sia $f(x,y)=\dfrac{x^3y^3-\ln(1+x^6)}{(4x^2+y^2)^2}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ non è continua in $(0,0)$
+O: $f$ è continua e derivabile ma non differenziabile in $(0,0)$
+O: $f$ è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 3
+# W: $|x^3y^3|\le r^6$, $\ln(1+x^6)\le r^6$, denominatore $\ge r^4$: $|f|\le2r^2$, quindi $\nabla f=0$ e $|R|\le2r\to0$.
+
+@ex p250611a01
+ch: 2
+sec: ?
+k: vf
+src: 11 giugno 2025, fila A, n. 1
+Q: Sia $f\in C^1(\mathbb R^2)$, $v=(v_1,v_2)$ un versore e $g(t)=f(3+tv_1,5+tv_2)$. Allora $\frac{\partial f}{\partial v}(3,5)=g'(0)$.
+A: V
+# W: È la definizione di derivata direzionale.
+
+@ex p250611a02
+ch: 2
+sec: ?
+k: vf
+src: 11 giugno 2025, fila A, n. 2
+Q: Se $f$ è continua in $(x_0,y_0)$, allora è derivabile in $(x_0,y_0)$.
+A: F
+# W: $\sqrt{x^2+y^2}$ in $(0,0)$: continua, non derivabile.
+
+@ex p250611a10
+ch: 2
+sec: ?
+k: mc
+src: 11 giugno 2025, fila A, n. 10
+Q: Sia $f(x,y)=\dfrac{x^5}{(x^2+3y^2)^2}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ è differenziabile in $(0,0)$
+O: $f$ è continua ma non differenziabile in $(0,0)$
+O: $f$ è continua e $\nabla f(0,0)=(0,0)$
+O: Nessuna delle precedenti
+A: 2
+# W: $|f|\le r$; $\nabla f=(1,0)$; $f(t,t)=\frac{t}{16}$ contro il piano $t$.
+
+@ex p250611b03
+ch: 2
+sec: ?
+k: vf
+src: 11 giugno 2025, fila B, n. 3
+Q: Se $f$ è derivabile in $P_0$, allora $f$ è continua in $P_0$.
+A: F
+# W: Controesempio $\frac{xy}{x^2+y^2}$, $f(0,0)=0$: parziali nulle, non continua.
+
+@ex p250611b13
+ch: 2
+sec: ?
+k: mc
+src: 11 giugno 2025, fila B, n. 13
+Q: Sia $f(x,y)=\dfrac{y^5}{(2x^2+y^2)^2}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ è differenziabile in $(0,0)$
+O: $f$ è continua ma non differenziabile in $(0,0)$
+O: $f$ è derivabile ma non continua in $(0,0)$
+O: Nessuna delle precedenti
+A: 2
+# W: $|f|\le r$; $f_x=0$, $f_y=1$; $f(t,t)=\frac t9$ contro il piano $t$.
+
+@ex p250625a05
+ch: 2
+sec: ?
+k: vf
+src: 25 giugno 2025, fila A, n. 5
+Q: Se $f$ è continua, derivabile e dotata di tutte le derivate direzionali in $(x_0,y_0)$, allora è differenziabile in $(x_0,y_0)$.
+A: F
+# W: Controesempio $\frac{x^2y}{x^2+y^2}$, $f(0,0)=0$.
+
+@ex p250625a08
+ch: 2
+sec: ?
+k: mc
+src: 25 giugno 2025, fila A, n. 8
+Q: Sia $f(x,y)=|x(y+1)|$. Quale affermazione è vera?
+O: $f$ è derivabile in $(0,0)$
+O: $f$ è differenziabile in $(0,-1)$
+O: $f$ è derivabile ma non differenziabile in $(0,-1)$
+O: Nessuna delle precedenti
+A: 2
+# W: In $(0,0)$: $f(t,0)=|t|$, niente $f_x$. In $(0,-1)$: $\nabla f=0$ e $|R|\le\frac r2$.
+
+@ex p250625a11
+ch: 2
+sec: ?
+k: mc
+src: 25 giugno 2025, fila A, n. 11
+Q: Il piano tangente al grafico di $f(x,y)=y^3\sin(x^2+y^2)+x$ nel punto $(0,\sqrt\pi,f(0,\sqrt\pi))$ ha equazione
+O: $z=x+2\pi^2(y-\sqrt\pi)$
+O: $z=x-\pi^{3/2}(y-\sqrt\pi)$
+O: $z=x-2\pi^2(y-\sqrt\pi)$
+O: Nessuna delle precedenti
+A: 3
+# W: $f=0$, $f_x=1$, $f_y=2\pi^2\cos\pi=-2\pi^2$. La prima opzione sbaglia il segno di $\cos\pi$.
+
+@ex p250625b06
+ch: 2
+sec: ?
+k: vf
+src: 25 giugno 2025, fila B, n. 6
+Q: Se $f$ è differenziabile in $(x_0,y_0)$, esistono tutte le derivate direzionali in $(x_0,y_0)$.
+A: V
+# W: E valgono $\nabla f\cdot v$.
+
+@ex p250625b08
+ch: 2
+sec: ?
+k: mc
+src: 25 giugno 2025, fila B, n. 8
+Q: Il piano tangente al grafico di $f(x,y)=x^2\cos(x^2+y^2)+y$ nel punto $(\sqrt\pi,0,f(\sqrt\pi,0))$ ha equazione
+O: $z=-\pi-2\sqrt\pi(x-\sqrt\pi)+y$
+O: $z=-\pi+2\pi(x-\sqrt\pi)+y$
+O: $z=-\pi+2\sqrt\pi(x-\sqrt\pi)+y$
+O: Nessuna delle precedenti
+A: 1
+# W: $f=\pi\cos\pi=-\pi$; $f_x=2x\cos(x^2+y^2)-2x^3\sin(x^2+y^2)=-2\sqrt\pi$; $f_y=1$.
+
+@ex p250625b12
+ch: 2
+sec: ?
+k: mc
+src: 25 giugno 2025, fila B, n. 12
+Q: Sia $f(x,y)=|(x-1)y|$. Quale affermazione è vera?
+O: $f$ è derivabile in $(0,0)$
+O: $f$ è differenziabile in $(1,0)$
+O: $f$ è derivabile ma non differenziabile in $(1,0)$
+O: Nessuna delle precedenti
+A: 2
+# W: In $(0,0)$: $f(0,t)=|t|$, niente $f_y$. In $(1,0)$: $\nabla f=0$ e $|R|\le\frac r2\to0$.
+
+@ex p250709a12
+ch: 2
+sec: ?
+k: mc
+src: 9 luglio 2025, fila A, n. 12
+Q: Sia $f(x,y)=\dfrac{(x+y)^2}{x^2+y^2}$ per $(x,y)\ne(0,0)$, $f(0,0)=1$. Allora
+O: $f$ è continua in $(0,0)$
+O: non esistono le derivate parziali di $f$ in $(0,0)$
+O: $f$ non è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 3
+# W: Non continua (0 su $y=-x$), quindi non differenziabile. Le parziali esistono e valgono 0.
+
+@ex p250709b10
+ch: 2
+sec: ?
+k: mc
+src: 9 luglio 2025, fila B, n. 10
+Q: $f=\dfrac{\sin^2(x+y)}{x^2+y^2}$, $f(0,0)=1$. Allora $f$
+O: è continua in $(0,0)$
+O: non ha derivate parziali in $(0,0)$
+O: non è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 3
+# W: Su $y=-x$ vale 0: non continua, quindi non differenziabile. Le parziali esistono: $\frac{f(t,0)-1}{t}=\frac{\sin^2t-t^2}{t^3}\to0$.
+
+@ex p260128x01
+ch: 2
+sec: ?
+k: vf
+src: esempio gennaio 2026, n. 1
+Q: $f(x,y)=x-y$, $v=\frac{(1,1)}{\sqrt2}$. Allora $\frac{\partial f}{\partial v}(0,0)=\sqrt2$.
+A: F
+# W: $\nabla f=(1,-1)$, $\nabla f\cdot v=\frac{1-1}{\sqrt2}=0$.
+
+@ex p260128x09
+ch: 2
+sec: ?
+k: mc
+src: esempio gennaio 2026, n. 9
+Q: Sia $f(x,y)=\dfrac{\sin(x^2)\,y+x^3}{\sqrt{3x^2+y^2}}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ non è continua in $(0,0)$
+O: $\nabla f(0,0)=(\frac{1}{\sqrt3},0)$
+O: $f$ è continua ma non differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 4
+# W: $|f|\le2r^2$: differenziabile con gradiente nullo.
+
+@ex p260701x04
+ch: 2
+sec: ?
+k: vf
+src: 1 luglio 2026, n. 4
+Q: $f=|\sin(x)\,y|$ è differenziabile in $(0,0)$.
+A: V
+# W: $\nabla f=(0,0)$ e $|f|\le|x||y|\le\frac{r^2}2$, quindi $R\to0$.
+
+@ex p260701x07
+ch: 2
+sec: ?
+k: mc
+src: 1 luglio 2026, n. 7
+Q: Sia $f(x,y)=xe^{xy}-ye^x$ e $w=(\frac35,\frac45)$. Allora $\frac{\partial f}{\partial w}(-1,1)$ vale
+O: $\frac{1}{5e}$
+O: $-\frac{1}{5e}$
+O: $-\frac{12}{5e}$
+O: Nessuna delle precedenti
+A: 4
+# W: $\nabla f(-1,1)=(-\frac1e,0)$: $\frac{\partial f}{\partial w}=-\frac{3}{5e}$.
+
+@ex p260715x10
+ch: 2
+sec: ?
+k: mc
+src: 15 luglio 2026, n. 10
+Q: Sia $f(x,y)=\dfrac{\cos(x^2+y^2)-1}{(4x^2+y^2)^{3/2}}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ non è continua in $(0,0)$
+O: $\nabla f(0,0)=(0,0)$
+O: $f$ è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 4
+# W: Continua, ma $\frac{f(t,0)}{t}\sim-\frac{|t|}{16t}$: $f_x(0,0)$ non esiste, quindi né la 2 né la 3.

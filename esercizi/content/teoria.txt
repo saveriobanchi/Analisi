@@ -1,0 +1,257 @@
+# Enunciati citati nelle correzioni.
+# @chiave | nome | sezione del manuale
+# Il testo segue fino alla riga @ successiva; una riga vuota separa i paragrafi.
+
+# ---------------------------------------------------------------- 1. Lo spazio R^n, limiti, continuità
+@norma | Norma e disuguaglianze di base | 1.1
+$\|(x,y)\|=\sqrt{x^2+y^2}$. Ogni coordinata è controllata dalla norma e viceversa: $|x|,|y|\le\|(x,y)\|\le|x|+|y|$. Inoltre $2|xy|\le x^2+y^2$ e vale la disuguaglianza di Cauchy–Schwarz $|u\cdot v|\le\|u\|\,\|v\|$.
+
+@stime | Stime elementari | 1.1
+Per ogni $u\in\mathbb R$: $|\sin u|\le|u|$, $\ 0\le1-\cos u\le\dfrac{u^2}{2}$, $\ |\cos u|\le1$. Servono a maggiorare $|f-l|$ con una funzione che tende a 0.
+
+@topologia | Interno, frontiera, aperto, chiuso, compatto | 1.2
+$P_0$ è **interno** ad $A$ se una palla $B_r(P_0)$ è contenuta in $A$; è **di frontiera** se ogni palla contiene punti di $A$ e del complementare. $A$ è **aperto** se ogni suo punto è interno, **chiuso** se contiene la propria frontiera, **limitato** se sta in una palla, **compatto** se è chiuso e limitato.
+
+@lim-def | Definizione di limite | 1.4
+Sia $P_0$ di accumulazione per il dominio $A$ di $f$. $\lim_{P\to P_0}f(P)=l$ se per ogni $\varepsilon>0$ esiste $\delta>0$ tale che $|f(P)-l|<\varepsilon$ per ogni $P\in A$ con $0<\|P-P_0\|<\delta$. Contano **tutti** i punti vicini a $P_0$ insieme, non una direzione alla volta.
+
+@lim-restr | Restrizione a un sottoinsieme | 1.4
+Se $\lim_{P\to P_0}f(P)=l$, allora per ogni sottoinsieme $C$ del dominio che ha $P_0$ come punto di accumulazione anche il limite di $f$ ristretta a $C$ vale $l$ (in particolare lungo ogni curva che arriva in $P_0$). Quindi: **due restrizioni con limiti diversi, o una restrizione senza limite, provano che il limite non esiste.** Il viceversa è falso: restrizioni con lo stesso limite non provano nulla.
+
+@lim-dir | I limiti direzionali non bastano | 1.4
+Anche se lungo **ogni** retta per $P_0$ il limite vale $l$, il limite può non esistere: $f=\dfrac{x^2y}{x^4+y^2}$ tende a 0 lungo ogni retta per l'origine ma vale $\frac12$ sulla parabola $y=x^2$. Per dimostrare che il limite esiste serve una stima valida per tutti i punti vicini.
+
+@equiv | Equivalenze asintotiche e Taylor | 1.5
+Per $u\to0$: $\sin u\sim u$, $\ 1-\cos u\sim\dfrac{u^2}{2}$, $\ \ln(1+u)\sim u$, $\ e^u-1\sim u$, $\ \tan u\sim u$, $\ \arcsin u\sim u$. Al secondo ordine: $e^u=1+u+\dfrac{u^2}{2}+o(u^2)$, $\ \cos u=1-\dfrac{u^2}{2}+o(u^2)$. In un limite un fattore si può sostituire con il suo equivalente: il limite non cambia.
+
+@gradi | Confronto dei gradi (omogeneità) | 1.5
+Se vicino all'origine il numeratore si comporta come una potenza $\|P\|^p$ e il denominatore, positivo, come $\|P\|^q$: con $p>q$ il limite è 0; con $p\le q$ in genere **non** è 0 e va controllato su curve. Quando il denominatore mescola potenze diverse (come $x^4+y^2$) si danno pesi diversi alle variabili ($x\sim t$, $y\sim t^2$) in modo che i suoi termini abbiano lo stesso grado, e si confrontano i gradi pesati; la curva che equilibra il denominatore ($y=kx^2$) è quella da provare per dimostrare la non esistenza.
+
+@confronto | Teorema del confronto | 1.6
+Se $|f(P)-l|\le g(P)$ in un intorno di $P_0$ (escluso $P_0$) e $g(P)\to0$, allora $\lim_{P\to P_0}f(P)=l$.
+
+@polari | Limiti in coordinate polari | 1.6
+Posto $x=x_0+\rho\cos\theta$, $y=y_0+\rho\sin\theta$: se $|f-l|\le g(\rho)$ con $g(\rho)\to0$ per $\rho\to0^+$ e $g$ **indipendente da** $\theta$, il limite vale $l$. Non basta che per ogni $\theta$ fissato il limite in $\rho$ sia $l$: quello è solo il limite lungo le rette.
+
+@continuita | Continuità | 1.7
+$f$ è continua in $P_0\in A$ se $\lim_{P\to P_0}f(P)=f(P_0)$ (oppure $P_0$ è isolato). Somme, prodotti, quozienti con denominatore non nullo e composizioni di funzioni continue sono continue. Per una funzione definita a tratti, nel punto di raccordo si calcola il limite della formula e lo si confronta con il valore assegnato.
+
+@weierstrass | Teorema di Weierstrass | 1.7
+Una funzione continua su un insieme compatto (chiuso e limitato) non vuoto ammette massimo e minimo assoluti.
+
+# ---------------------------------------------------------------- 2. Derivate e differenziabilità
+@parziali | Derivate parziali | 2.1
+$f_x(x_0,y_0)=\displaystyle\lim_{h\to0}\frac{f(x_0+h,y_0)-f(x_0,y_0)}{h}$, e analogamente $f_y$ muovendo solo $y$. Nel punto di raccordo di una funzione a tratti non si derivano le formule: si applica la definizione. $f$ si dice **derivabile** in $P_0$ se esistono entrambe le derivate parziali.
+
+@direz | Derivata direzionale | 2.2
+Per un versore $v$ ($\|v\|=1$): $\dfrac{\partial f}{\partial v}(P_0)=\displaystyle\lim_{t\to0}\frac{f(P_0+tv)-f(P_0)}{t}$. Posto $g(t)=f(P_0+tv)$, è la derivata $g'(0)$ della restrizione di $f$ alla retta per $P_0$ di direzione $v$.
+
+@grad-formula | Formula del gradiente | 2.2
+Se $f$ è differenziabile in $P_0$, allora per ogni versore $v$: $\dfrac{\partial f}{\partial v}(P_0)=\nabla f(P_0)\cdot v$. La derivata direzionale è massima nella direzione di $\nabla f(P_0)$ e vale $\|\nabla f(P_0)\|$. Senza differenziabilità la formula può essere falsa.
+
+@diff-def | Differenziabilità | 2.3
+$f$ è differenziabile in $(x_0,y_0)$ se è derivabile e
+$$\lim_{(h,k)\to(0,0)}\frac{f(x_0+h,y_0+k)-f(x_0,y_0)-f_x\,h-f_y\,k}{\sqrt{h^2+k^2}}=0,$$
+con le derivate calcolate in $(x_0,y_0)$: l'errore commesso sostituendo $f$ con il piano tangente è $o(\|(h,k)\|)$.
+
+@diff-totale | Teorema del differenziale totale | 2.3
+Se $f$ ha derivate parziali continue in un intorno di $P_0$ (in particolare se $f\in C^1$), allora $f$ è differenziabile in $P_0$. Per le funzioni costruite con operazioni elementari lontano dai punti problematici è il modo più rapido di concludere.
+
+@diff-impl | Implicazioni tra le proprietà | 2.4
+Valgono: $C^1\Rightarrow$ differenziabile; differenziabile $\Rightarrow$ continua; differenziabile $\Rightarrow$ esistono tutte le derivate direzionali (quindi derivabile) e $\partial_vf=\nabla f\cdot v$.
+
+Non valgono: derivabile $\not\Rightarrow$ continua ($\frac{xy}{x^2+y^2}$); continua $\not\Rightarrow$ derivabile ($|x|+|y|$); tutte le direzionali, anche con la continuità, $\not\Rightarrow$ differenziabile.
+
+@omog | Funzioni omogenee nell'origine | 2.6
+Sia $f$ continua fuori dall'origine con $f(tx,ty)=t^\alpha f(x,y)$ per $t>0$ e non identicamente nulla, $f(0,0)=0$. Se $\alpha\le0$, $f$ non è continua in $(0,0)$. Se $\alpha>0$ è continua. Se $\alpha=1$ esistono tutte le derivate direzionali, $\partial_vf(0,0)=f(v)$, e $f$ è differenziabile **solo se è lineare**. Se $\alpha>1$ è differenziabile con $\nabla f(0,0)=(0,0)$, perché $|f|\le M\|P\|^\alpha=o(\|P\|)$.
+
+@abs-diff | Differenziabilità di un valore assoluto | 2.4
+Sia $g$ differenziabile in $P_0$. Se $g(P_0)\ne0$, $|g|$ è differenziabile in $P_0$ (vicino a $P_0$ coincide con $g$ o con $-g$). Se $g(P_0)=0$ e $\nabla g(P_0)\ne0$, $|g|$ **non** è differenziabile in $P_0$: lungo ogni direzione $v$ con $\nabla g(P_0)\cdot v\ne0$ ha uno spigolo, come $|t|$, e la derivata direzionale non esiste. Se $g(P_0)=0$ e $\nabla g(P_0)=0$, $|g|$ è differenziabile in $P_0$ con gradiente nullo, perché $|g(P)|=o(\|P-P_0\|)$.
+
+@piano-tg | Piano tangente | 2.5
+Se $f$ è differenziabile in $(x_0,y_0)$, il piano tangente al grafico nel punto $(x_0,y_0,f(x_0,y_0))$ è
+$$z=f(x_0,y_0)+f_x(x_0,y_0)\,(x-x_0)+f_y(x_0,y_0)\,(y-y_0).$$
+
+@catena | Derivata lungo una curva | 2.7
+Se $f$ è differenziabile e $\gamma(t)=(x(t),y(t))$ è derivabile, $g(t)=f(\gamma(t))$ è derivabile e $g'(t)=\nabla f(\gamma(t))\cdot\gamma'(t)=f_x\,x'(t)+f_y\,y'(t)$, con le derivate di $f$ calcolate nel punto $\gamma(t)$.
+
+@schwarz | Teorema di Schwarz | 2.7
+Se $f_{xy}$ e $f_{yx}$ esistono in un intorno di $P_0$ e sono continue in $P_0$ (in particolare se $f\in C^2$), allora $f_{xy}(P_0)=f_{yx}(P_0)$: la matrice Hessiana è simmetrica. Senza la continuità delle derivate seconde le derivate miste possono essere diverse.
+
+# ---------------------------------------------------------------- 3. Massimi e minimi
+@estremi-def | Massimi e minimi relativi | 3.1
+$P_0\in A$ è di **massimo relativo** (locale) per $f$ se esiste $r>0$ con $f(P)\le f(P_0)$ per ogni $P\in B_r(P_0)\cap A$; di **minimo relativo** se $f(P)\ge f(P_0)$. La disuguaglianza è debole: con $<$ o $>$ stretti per $P\ne P_0$ si parla di estremo stretto.
+
+@fermat | Teorema di Fermat | 3.1
+Se $P_0$ è un punto **interno** di estremo relativo per $f$ e $f$ è derivabile in $P_0$, allora $\nabla f(P_0)=0$. I punti con gradiente nullo si chiamano **critici** (o stazionari). Il viceversa è falso: un punto critico può essere una sella.
+
+@forme-quad | Matrici simmetriche 2×2 | 3.2
+Sia $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$. Se $\det A=ac-b^2>0$ e $a>0$, $A$ è **definita positiva**; se $\det A>0$ e $a<0$, **definita negativa**; se $\det A<0$, **indefinita**; se $\det A=0$, semidefinita (positiva se $a+c>0$, negativa se $a+c<0$).
+
+@hessiana | Test dell'Hessiana | 3.3
+Sia $f\in C^2$ vicino a un punto critico interno $P_0$, $H=H_f(P_0)$. Se $H$ è definita positiva, $P_0$ è di minimo relativo stretto; se è definita negativa, di massimo relativo stretto; se è indefinita ($\det H<0$), $P_0$ è un punto di sella. Se $\det H=0$ il test non decide.
+
+@caso-dubbio | Quando il test non decide | 3.4
+Se $\det H_f(P_0)=0$, o se $f$ non è derivabile due volte, si studia direttamente il segno di $f(P)-f(P_0)$ vicino a $P_0$: se cambia segno (ad esempio su due rette o curve per $P_0$) è una sella; se ha segno costante, è un estremo.
+
+@abs-val | Funzioni con valori assoluti | 3.4
+Dove l'argomento di un valore assoluto si annulla la funzione può non essere derivabile: quei punti vanno aggiunti ai candidati, insieme ai punti critici delle zone in cui il valore assoluto si scioglie con un segno fisso. In quei punti si studia il segno di $f-f(P_0)$.
+
+@max-assoluti | Massimi e minimi assoluti su un compatto | 3.5
+Se $f$ è continua sul compatto $K$, massimo e minimo esistono (Weierstrass) e si trovano tra: punti critici interni, punti interni in cui $f$ non è derivabile, punti di frontiera (estremi di $f$ ristretta a ogni lato parametrizzato, compresi i vertici). Si confrontano i valori di $f$: il più grande è il massimo, il più piccolo il minimo. L'Hessiana non serve.
+
+# ---------------------------------------------------------------- 4. Funzioni vettoriali e coordinate
+@jacobiana | Matrice jacobiana | 4.1
+Per $F=(F_1,\dots,F_m):\mathbb R^n\to\mathbb R^m$, la jacobiana $J_F$ è la matrice $m\times n$ con elementi $\dfrac{\partial F_i}{\partial x_j}$: la riga $i$ è il gradiente di $F_i$.
+
+@catena-mat | Regola della catena con le matrici | 4.2
+Se $G$ è differenziabile in $P$ e $F$ in $G(P)$, allora $J_{F\circ G}(P)=J_F(G(P))\,J_G(P)$.
+
+@coord-polari | Coordinate polari ed ellittiche | 4.3
+Polari: $x=x_0+\rho\cos\theta$, $y=y_0+\rho\sin\theta$, $\rho\ge0$, $\theta\in[0,2\pi)$, con $|\det J|=\rho$. Ellittiche: $x=a\rho\cos\theta$, $y=b\rho\sin\theta$, con $|\det J|=ab\rho$; l'ellisse $\frac{x^2}{a^2}+\frac{y^2}{b^2}\le r^2$ diventa $\rho\le r$.
+
+@coord-spazio | Coordinate cilindriche e sferiche | 4.4
+Cilindriche: $x=\rho\cos\theta$, $y=\rho\sin\theta$, $z=z$, con $|\det J|=\rho$. Sferiche: $x=r\sin\varphi\cos\theta$, $y=r\sin\varphi\sin\theta$, $z=r\cos\varphi$, $r\ge0$, $\varphi\in[0,\pi]$, $\theta\in[0,2\pi)$, con $|\det J|=r^2\sin\varphi$.
+
+@operatori | Gradiente, divergenza, rotore | 4.5
+Per $f$ scalare: $\nabla f=(f_x,f_y,f_z)$, un **vettore**. Per $F=(P,Q,R)$: $\operatorname{div}F=P_x+Q_y+R_z$, uno **scalare**; $\operatorname{rot}F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)$, un **vettore**. Nel piano il rotore si riduce a $Q_x-P_y$. Per $f\in C^2$: $\operatorname{div}\nabla f=f_{xx}+f_{yy}+f_{zz}=\Delta f$ e $\operatorname{rot}\nabla f=0$; per $F\in C^2$: $\operatorname{div}\operatorname{rot}F=0$.
+
+# ---------------------------------------------------------------- 5. Integrali multipli
+@fubini | Teorema di Fubini sul rettangolo | 5.1
+Se $f$ è continua su $R=[a,b]\times[c,d]$: $\displaystyle\iint_Rf=\int_a^b\!\Big(\int_c^df(x,y)\,dy\Big)dx=\int_c^d\!\Big(\int_a^bf(x,y)\,dx\Big)dy$. Se $f(x,y)=g(x)h(y)$ l'integrale è il prodotto $\int_a^bg\cdot\int_c^dh$.
+
+@normali | Domini normali e formule di riduzione | 5.2
+Se $D=\{a\le x\le b,\ \alpha(x)\le y\le\beta(x)\}$ (normale rispetto a $x$) e $f$ è continua, $\displaystyle\iint_Df=\int_a^b\Big(\int_{\alpha(x)}^{\beta(x)}f\,dy\Big)dx$; analogamente per $D=\{c\le y\le d,\ \gamma(y)\le x\le\delta(y)\}$ si integra prima in $x$. Gli estremi interni dipendono dalla variabile esterna, quelli esterni sono numeri.
+
+@scambio | Scambio dell'ordine di integrazione | 5.2
+Se un dominio è normale rispetto a entrambi gli assi, si può descrivere nell'altro modo e integrare nell'ordine opposto. Si fa quando la primitiva interna non esiste in forma elementare (come $e^{y^2}$, $\sin(y^2)$): si integra prima nella variabile che **non** compare nella funzione difficile.
+
+@cambio-var | Cambio di variabili | 5.3
+Se $\Phi:D'\to D$ è biiettiva, di classe $C^1$, con $\det J_\Phi\ne0$ (salvo insiemi di area nulla): $\displaystyle\iint_Df(x,y)\,dx\,dy=\iint_{D'}f(\Phi(u,v))\,|\det J_\Phi(u,v)|\,du\,dv$. Non si dimentica mai il fattore $|\det J|$.
+
+@polari-int | Integrali in coordinate polari | 5.3
+$\displaystyle\iint_Df\,dx\,dy=\iint_{D'}f(\rho\cos\theta,\rho\sin\theta)\,\rho\,d\rho\,d\theta$. È la scelta naturale quando il dominio è un disco, una corona o un settore e la funzione dipende da $x^2+y^2$. Se $D'$ è un rettangolo $[\rho_1,\rho_2]\times[\theta_1,\theta_2]$ e l'integrando si scompone in un fattore in $\rho$ per uno in $\theta$, l'integrale è il prodotto dei due integrali.
+
+@fili-strati | Integrali tripli per fili e per strati | 5.4
+**Per fili**: se $E=\{(x,y)\in D,\ g_1(x,y)\le z\le g_2(x,y)\}$, $\displaystyle\iiint_Ef=\iint_D\Big(\int_{g_1}^{g_2}f\,dz\Big)dx\,dy$. **Per strati**: se $E=\{c\le z\le d,\ (x,y)\in E_z\}$, $\displaystyle\iiint_Ef=\int_c^d\Big(\iint_{E_z}f\,dx\,dy\Big)dz$; conviene quando $f$ dipende solo da $z$ e l'area di $E_z$ è nota.
+
+@cil-sfer-int | Cilindriche e sferiche negli integrali tripli | 5.5
+In cilindriche $dx\,dy\,dz=\rho\,d\rho\,d\theta\,dz$; in sferiche $dx\,dy\,dz=r^2\sin\varphi\,dr\,d\varphi\,d\theta$. Le cilindriche servono per solidi con asse (cilindri, coni, paraboloidi), le sferiche per sfere e coni con vertice nell'origine.
+
+@simmetria | Simmetrie | 5.6
+Se il dominio è simmetrico rispetto all'asse $y$ ($(x,y)\in D\Rightarrow(-x,y)\in D$) e $f(-x,y)=-f(x,y)$, allora $\iint_Df=0$; se $f(-x,y)=f(x,y)$, l'integrale è il doppio di quello su metà dominio. Lo stesso vale scambiando i ruoli delle variabili, nello spazio, e per gli integrali su curve e superfici.
+
+@baricentro | Massa e baricentro | 5.6
+Per una lamina $D$ di densità $\delta(x,y)$: $m=\iint_D\delta$, $\ x_G=\dfrac1m\iint_Dx\,\delta$, $\ y_G=\dfrac1m\iint_Dy\,\delta$. Con densità costante $\delta$ si semplifica: il baricentro dipende solo dalla forma e coincide con il centroide $x_G=\frac{1}{\text{Area}}\iint_Dx$. Se $D$ è simmetrico rispetto a una retta, il baricentro sta su quella retta. Per il semidisco $\{x^2+y^2\le R^2,\ y\ge0\}$: $y_G=\dfrac{4R}{3\pi}$.
+
+# ---------------------------------------------------------------- 6. Curve
+@curve | Curve regolari | 6.1
+$\gamma:[a,b]\to\mathbb R^n$ è una curva **regolare** se è di classe $C^1$ e $\gamma'(t)\ne0$ per ogni $t$; **chiusa** se $\gamma(a)=\gamma(b)$; **semplice** se non passa due volte per lo stesso punto (salvo gli estremi di una curva chiusa). Il versore tangente è $T=\gamma'/\|\gamma'\|$. Due parametrizzazioni sono **equivalenti** se si ottengono una dall'altra con un cambio di parametro: equiorientate se esso è crescente, discordi se decrescente.
+
+@lunghezza | Lunghezza di una curva | 6.2
+$\ell(\gamma)=\displaystyle\int_a^b\|\gamma'(t)\|\,dt$. Per il grafico $y=f(x)$, $x\in[a,b]$, cioè $\gamma(t)=(t,f(t))$: $\ell=\displaystyle\int_a^b\sqrt{1+f'(t)^2}\,dt$. In polari $\rho=\rho(\theta)$: $\ell=\displaystyle\int\sqrt{\rho^2+\rho'^2}\,d\theta$.
+
+@prima-specie | Integrale curvilineo di prima specie | 6.3
+$\displaystyle\int_\gamma f\,ds=\int_a^bf(\gamma(t))\,\|\gamma'(t)\|\,dt$. Non dipende dalla parametrizzazione né dal verso di percorrenza: cambia solo se cambia la curva come insieme di punti. Massa di un filo di densità $\delta$: $m=\int_\gamma\delta\,ds$; baricentro $x_G=\frac1m\int_\gamma x\,\delta\,ds$, e così via.
+
+# ---------------------------------------------------------------- 7. Campi vettoriali e Green
+@lavoro | Lavoro (integrale di seconda specie) | 7.1
+$\displaystyle\int_\gamma F\cdot dr=\int_a^bF(\gamma(t))\cdot\gamma'(t)\,dt=\int_\gamma\langle F,T\rangle\,ds$; nel piano si scrive anche $\int_\gamma P\,dx+Q\,dy$. Non dipende dalla parametrizzazione se il verso resta lo stesso, e **cambia segno** se si inverte il verso.
+
+@conservativo | Campi conservativi | 7.2
+$F$, continuo sull'aperto connesso $A$, è **conservativo** se esiste $U\in C^1(A)$ con $\nabla U=F$ ($U$ è un **potenziale**, unico a meno di una costante). Sono equivalenti: $F$ conservativo; il lavoro lungo ogni curva chiusa in $A$ è nullo; il lavoro tra due punti non dipende dalla curva. Un singolo lavoro nullo su una curva chiusa non basta.
+
+@lavoro-potenziale | Lavoro di un campo conservativo | 7.2
+Se $\nabla U=F$ e $\gamma$ va da $P_1$ a $P_2$: $\displaystyle\int_\gamma F\cdot dr=U(P_2)-U(P_1)$. La forma della curva non conta: servono solo i suoi estremi $\gamma(a)$ e $\gamma(b)$.
+
+@potenziale-metodo | Calcolo di un potenziale | 7.2
+Si integra la prima componente rispetto alla prima variabile, $U=\int P\,dx+\varphi(y,z)$; si deriva rispetto a $y$ e si impone $U_y=Q$ per trovare $\varphi$ (e poi $z$ allo stesso modo). Alla fine si controlla che $\nabla U=F$.
+
+@irrot | Condizione necessaria: irrotazionalità | 7.3
+Se $F\in C^1(A)$ è conservativo, allora è **irrotazionale**: $\operatorname{rot}F=0$, cioè nel piano $P_y=Q_x$ (Schwarz applicato a $U$). Se $P_y\ne Q_x$ anche in un solo punto, $F$ non è conservativo.
+
+@sempl-conn | Irrotazionale su un semplicemente connesso | 7.3
+Un aperto connesso è **semplicemente connesso** se ogni curva chiusa al suo interno si deforma con continuità in un punto senza uscirne (nel piano: senza buchi; semipiani, dischi, convessi lo sono; $\mathbb R^2\setminus\{0\}$ no; $\mathbb R^3$ privato di un punto sì). Se $A$ è semplicemente connesso e $F\in C^1(A)$ è irrotazionale, allora $F$ è conservativo su $A$.
+
+@vortice | Il campo vortice | 7.3
+$F=\Big(\dfrac{-y}{x^2+y^2},\dfrac{x}{x^2+y^2}\Big)$ è irrotazionale su $\mathbb R^2\setminus\{(0,0)\}$ ma la circuitazione sulla circonferenza unitaria antioraria vale $2\pi$: **non** è conservativo, perché il dominio ha un buco. Su un semipiano, che è semplicemente connesso, invece lo è.
+
+@green | Formula di Gauss–Green | 7.4
+Sia $D$ un dominio regolare del piano con bordo $\partial^+D$ orientato positivamente (il dominio resta a sinistra) e $P,Q\in C^1$ su un aperto che contiene $D$. Allora
+$$\oint_{\partial^+D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dx\,dy.$$
+In particolare $\text{Area}(D)=\oint x\,dy=-\oint y\,dx=\frac12\oint(x\,dy-y\,dx)$.
+
+# ---------------------------------------------------------------- 8. Superfici
+@superfici | Superfici parametriche e normale | 8.1
+Per $r(u,v)$ regolare la normale è $N=r_u\times r_v\ne0$. Per un grafico $z=g(x,y)$: $N=(-g_x,-g_y,1)$ e $\|N\|=\sqrt{1+g_x^2+g_y^2}$. Per la sfera di raggio $R$ in coordinate sferiche $\|N\|=R^2\sin\varphi$; per il cilindro $x=R\cos\theta$, $y=R\sin\theta$, $z=z$: $\|N\|=R$.
+
+@int-sup | Area e integrali di superficie | 8.2
+$\displaystyle\iint_\Sigma f\,d\sigma=\iint_Kf(r(u,v))\,\|r_u\times r_v\|\,du\,dv$; con $f=1$ si ottiene l'area. Per un grafico $z=g(x,y)$ su $D$: $d\sigma=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$. Come la prima specie, non dipende dall'orientazione.
+
+@flusso | Flusso | 8.3
+Il flusso di $F$ attraverso $\Sigma$ orientata dal versore $n$ è $\displaystyle\iint_\Sigma F\cdot n\,d\sigma=\iint_KF(r(u,v))\cdot(r_u\times r_v)\,du\,dv$, con il segno da cambiare se $r_u\times r_v$ punta dalla parte opposta a $n$.
+
+@gauss | Teorema della divergenza | 8.4
+Se $E\subset\mathbb R^3$ è un dominio regolare con bordo $\partial E$ orientato con la normale **uscente** e $F\in C^1$ su un aperto che contiene $E$: $\displaystyle\iint_{\partial E}F\cdot n\,d\sigma=\iiint_E\operatorname{div}F\,dx\,dy\,dz$.
+
+@stokes | Teorema di Stokes | 8.5
+Se $\Sigma$ è una superficie regolare orientata con bordo $\partial\Sigma$ percorso in modo che la superficie resti a sinistra rispetto alla normale scelta, e $F\in C^1$: $\displaystyle\oint_{\partial\Sigma}F\cdot dr=\iint_\Sigma\operatorname{rot}F\cdot n\,d\sigma$.
+
+# ---------------------------------------------------------------- 9. Equazioni differenziali
+@cauchy | Esistenza e unicità locale | 9.1
+Per $y'=f(t,y)$, $y(t_0)=y_0$: se $f$ e $\partial f/\partial y$ sono continue vicino a $(t_0,y_0)$, esiste un intervallo attorno a $t_0$ su cui il problema ha una e una sola soluzione. Se $\partial_yf$ non è continua l'unicità può mancare: $y'=2\sqrt{|y|}$, $y(0)=0$ ha $y\equiv0$ e $y=t|t|$.
+
+@globale | Esistenza globale per le lineari | 9.1
+Se $a(t)$ e $b(t)$ sono continue su un intervallo $I$, ogni soluzione di $y'+a(t)y=b(t)$ è definita su **tutto** $I$ (lo stesso per le lineari di ordine superiore a coefficienti continui). Le equazioni non lineari, invece, possono avere soluzioni che esplodono in tempo finito.
+
+@autonome | Soluzioni costanti e monotonia | 9.1
+Per $y'=g(y)$ (con unicità): se $g(c)=0$ la costante $y\equiv c$ è una soluzione. Due soluzioni distinte non si incontrano, quindi una soluzione che parte tra due zeri di $g$ resta tra di essi; inoltre $y'=g(y)$ ha il segno di $g$, perciò la soluzione è crescente dove $g>0$ e decrescente dove $g<0$.
+
+@separabili | Equazioni a variabili separabili | 9.2
+Per $y'=a(t)\,b(y)$: gli zeri di $b$ danno soluzioni costanti; altrimenti si separa e si integra, $\displaystyle\int\frac{dy}{b(y)}=\int a(t)\,dt+C$, si impone il dato iniziale e si ricava $y$, scegliendo l'intervallo che contiene $t_0$.
+
+@lineari1 | Lineari del primo ordine | 9.3
+Le soluzioni di $y'+a(t)y=b(t)$ sono $y(t)=e^{-A(t)}\Big(\displaystyle\int b(t)\,e^{A(t)}\,dt+C\Big)$, con $A$ una primitiva di $a$. Il dato iniziale fissa $C$.
+
+@car | Equazione caratteristica | 9.4
+Per $y''+ay'+by=0$ si risolve $\lambda^2+a\lambda+b=0$. Due radici reali $\lambda_1\ne\lambda_2$: $y=c_1e^{\lambda_1t}+c_2e^{\lambda_2t}$. Una radice doppia $\lambda$: $y=(c_1+c_2t)e^{\lambda t}$. Radici complesse $\alpha\pm i\beta$: $y=e^{\alpha t}(c_1\cos\beta t+c_2\sin\beta t)$.
+
+@struttura | Struttura delle soluzioni e sovrapposizione | 9.5
+Le soluzioni di un'equazione lineare non omogenea sono tutte e sole $y=y_{om}+y_p$: integrale generale dell'omogenea più **una** soluzione particolare. L'equazione è lineare: se $y_1$ risolve con termine noto $g_1$ e $y_2$ con $g_2$, allora $\alpha y_1+\beta y_2$ risolve con termine noto $\alpha g_1+\beta g_2$. In particolare $\alpha y_O+\beta y_P$ risolve la non omogenea se e solo se $\beta=1$.
+
+@somiglianza | Metodo di somiglianza | 9.5
+Se il termine noto è $e^{\mu t}\big(p(t)\cos\nu t+q(t)\sin\nu t\big)$ con $p,q$ polinomi di grado al più $m$, si cerca $y_p=t^k e^{\mu t}\big(P(t)\cos\nu t+Q(t)\sin\nu t\big)$, con $P,Q$ polinomi completi di grado $m$ a coefficienti incogniti, dove $k$ è la molteplicità di $\mu+i\nu$ come radice dell'equazione caratteristica (0 se non è radice: **risonanza** quando $k\ge1$).
+
+# ---------------------------------------------------------------- 10. Serie
+@serie-cond | Serie e condizione necessaria | 10.1
+$\sum a_n$ converge se la successione delle somme parziali $s_N=\sum_{n\le N}a_n$ ha limite finito. Se la serie converge, allora $a_n\to0$; se $a_n\not\to0$ la serie non converge. Il viceversa è falso: $\sum\frac1n$ diverge.
+
+@serie-note | Serie di riferimento | 10.1
+**Geometrica**: $\sum_{n\ge0}q^n$ converge se e solo se $|q|<1$, e vale $\frac1{1-q}$. **Armonica generalizzata**: $\sum_{n\ge1}\frac1{n^\alpha}$ converge se e solo se $\alpha>1$. **Telescopica**: $\sum(b_n-b_{n+1})=b_1-\lim b_n$.
+
+@confronto-serie | Confronto e confronto asintotico | 10.2
+Per serie a termini non negativi: se $a_n\le b_n$ e $\sum b_n$ converge, converge anche $\sum a_n$; se $\sum a_n$ diverge, diverge $\sum b_n$. Se $a_n\sim c\,b_n$ con $c>0$, le due serie hanno lo stesso carattere. Se $a_n=o(b_n)$ e $\sum b_n$ converge, converge $\sum a_n$.
+
+@rapporto-radice | Criteri del rapporto e della radice | 10.2
+Per $a_n>0$: se $\dfrac{a_{n+1}}{a_n}\to L$ oppure $\sqrt[n]{a_n}\to L$, la serie converge se $L<1$ e diverge se $L>1$; con $L=1$ il criterio non decide. Utile ricordare $\big(1+\frac kn\big)^n\to e^k$.
+
+@assoluta | Convergenza assoluta | 10.3
+Se $\sum|a_n|$ converge, allora $\sum a_n$ converge. Il viceversa è falso: $\sum\frac{(-1)^n}{n}$ converge ma non assolutamente.
+
+@leibniz | Criterio di Leibniz | 10.3
+Se $b_n\ge0$ è **decrescente** (almeno definitivamente) e $b_n\to0$, la serie $\sum(-1)^nb_n$ converge. Se $b_n\not\to0$ la serie non converge.
+
+@raggio | Raggio di convergenza | 10.4
+Per $\sum a_n(x-x_0)^n$ esiste $R\in[0,+\infty]$ tale che la serie converge assolutamente per $|x-x_0|<R$ e non converge per $|x-x_0|>R$. Se $\big|\frac{a_{n+1}}{a_n}\big|\to L$ oppure $\sqrt[n]{|a_n|}\to L$, allora $R=\frac1L$ (con $R=+\infty$ se $L=0$). Nei punti $|x-x_0|=R$ il comportamento va studiato a parte.
+
+@abel | Convergenza in un punto e raggio | 10.4
+Se una serie di potenze centrata in $x_0$ converge in un punto $x_1$, allora $R\ge|x_1-x_0|$ e la serie converge **assolutamente** per ogni $x$ con $|x-x_0|<|x_1-x_0|$. Sul bordo $|x-x_0|=|x_1-x_0|$ non si può dire nulla in generale.
+
+@estremi-serie | Gli estremi dell'intervallo | 10.4
+In $x=x_0\pm R$ la serie diventa numerica e si studia con i criteri: confronto con $\sum\frac1{n^\alpha}$ per la convergenza assoluta, Leibniz per i segni alterni. Può convergere in entrambi, in uno o in nessuno.
+
+@taylor | Serie di Taylor | 10.5
+Se $f(x)=\sum a_n(x-x_0)^n$ per $|x-x_0|<R$, allora $f$ è derivabile infinite volte, la serie si può derivare e integrare termine a termine (con lo stesso raggio) e $a_n=\dfrac{f^{(n)}(x_0)}{n!}$, cioè $f^{(n)}(x_0)=n!\,a_n$.
+
+@sviluppi | Sviluppi notevoli | 10.5
+Per ogni $x\in\mathbb R$: $e^x=\sum\frac{x^n}{n!}$, $\sin x=\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}$, $\cos x=\sum\frac{(-1)^nx^{2n}}{(2n)!}$. Per $|x|<1$: $\frac1{1-x}=\sum x^n$, $\ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n+1}x^n}{n}$ (vale anche in $x=1$), $\arctan x=\sum\frac{(-1)^nx^{2n+1}}{2n+1}$ (vale anche in $x=\pm1$).

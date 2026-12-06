@@ -1,0 +1,498 @@
+# Domande di teoria aperte (come la domanda 14 dello scritto 2026): risposta modello e checklist.
+
+@open t0101
+ch: 1
+sec: 1.4
+k: open
+t: Limite e non esistenza
+Q: Dai la definizione di limite per una funzione di due variabili e spiega come si dimostra che un limite non esiste.
+A: Sia $f:A\subseteq\mathbb R^2\to\mathbb R$ e $P_0$ punto di accumulazione di $A$. Si dice che $\lim_{P\to P_0}f(P)=l$ se per ogni $\varepsilon>0$ esiste $\delta>0$ tale che per ogni $P\in A$ con $0<\|P-P_0\|<\delta$ si ha $|f(P)-l|<\varepsilon$.
+
+Vale il **teorema di restrizione**: se il limite è $l$, allora per ogni $C\subseteq A$ di cui $P_0$ è punto di accumulazione anche il limite di $f$ ristretta a $C$ è $l$. Quindi, se si trovano due sottoinsiemi (due rette, una retta e una parabola) lungo i quali $f$ ha limiti diversi, il limite non esiste. Esempio: $\frac{xy}{x^2+y^2}$ vale $\frac{m}{1+m^2}$ sulla retta $y=mx$.
+
+Il viceversa non vale: limiti uguali lungo tutte le rette non garantiscono l'esistenza. $\frac{x^2y}{x^4+y^2}$ tende a 0 lungo ogni retta ma vale $\frac12$ sulla parabola $y=x^2$.
+K: Definizione con $\varepsilon$, $\delta$ e $0<\|P-P_0\|<\delta$, con $P_0$ di accumulazione
+K: Enunciato del teorema di restrizione, con l'ipotesi "di accumulazione per $C$"
+K: Esempio di non esistenza con due percorsi
+K: Avvertenza: rette tutte uguali non bastano, con controesempio
+
+@open t0102
+ch: 1
+sec: 1.7
+k: open
+t: Teorema di Weierstrass
+Q: Enuncia il teorema di Weierstrass e discuti le ipotesi.
+A: Se $K\subset\mathbb R^n$ è non vuoto, chiuso e limitato e $f:K\to\mathbb R$ è continua, allora $f$ ammette massimo e minimo assoluti su $K$.
+
+Nessuna ipotesi si può togliere: sul disco aperto $x^2+y^2<1$ la funzione $x^2+y^2$ non ha massimo (manca la chiusura); sul semipiano $x\ge0$ la funzione $x$ non ha massimo (manca la limitatezza); sul disco chiuso, $f=\frac{1}{x^2+y^2}$ con $f(0,0)=0$ non ha massimo (manca la continuità). La condizione è sufficiente ma non necessaria: $e^{-x^2-y^2}$ ha massimo su $\mathbb R^2$.
+K: Ipotesi: $K$ non vuoto, chiuso, limitato; $f$ continua
+K: Tesi: esistono massimo e minimo assoluti
+K: Un controesempio per ogni ipotesi tolta
+K: Osservazione: sufficiente ma non necessaria
+
+@open t0103
+ch: 1
+sec: 1.7
+k: open
+t: Continuità e funzioni a tratti
+Q: Quando una funzione è continua? Come si studia la continuità di una funzione definita a tratti?
+A: $f$ è continua in $P_0\in A$ se $P_0$ è isolato oppure se $\lim_{P\to P_0}f(P)=f(P_0)$. Somme, prodotti, quozienti con denominatore non nullo e composizioni di funzioni continue sono continue.
+
+Per $f$ che vale $g$ fuori da $P_0$ e $a$ in $P_0$: fuori da $P_0$ è continua se lo è $g$ (funzioni combinate); in $P_0$ è continua se e solo se $\lim_{P\to P_0}g(P)$ esiste e vale $a$. Esempio: $\frac{\sin(x^2+y^2)}{x^2+y^2}$ con $f(0,0)=a$ è continua se e solo se $a=1$.
+K: Definizione di continuità (con il caso del punto isolato)
+K: Teorema delle funzioni combinate
+K: Metodo: limite di $g$ nel punto confrontato con il valore assegnato
+K: Esempio con parametro
+
+@open t0104
+ch: 1
+sec: 1.2
+k: open
+t: Topologia e Cauchy–Schwarz
+Q: Definisci punto interno e di frontiera, insieme aperto, chiuso, limitato e compatto in $\mathbb R^n$. Enuncia la disuguaglianza di Cauchy-Schwarz.
+A: Sia $E\subseteq\mathbb R^n$ e $B_r(x_0)=\{x:\|x-x_0\|<r\}$. Il punto $x_0$ è **interno** a $E$ se esiste $r>0$ con $B_r(x_0)\subseteq E$; è **esterno** se è interno al complementare; è **di frontiera** se ogni palla $B_r(x_0)$ contiene punti di $E$ e punti del complementare. $E$ è **aperto** se ogni suo punto è interno, **chiuso** se il complementare è aperto (equivalentemente se contiene la propria frontiera), **limitato** se esiste $R$ con $E\subseteq B_R(0)$, **compatto** se è chiuso e limitato.
+
+Cauchy-Schwarz: per ogni $x,y\in\mathbb R^n$ vale $|x\cdot y|\le\|x\|\,\|y\|$, con l'uguaglianza se e solo se $x$ e $y$ sono paralleli. Ne segue la disuguaglianza triangolare $\|x+y\|\le\|x\|+\|y\|$.
+
+Esempi: $\{x^2+y^2<1\}$ è aperto, $\{x^2+y^2\le1\}$ è compatto, $\{x^2+y^2\le1,\ y>0\}$ non è né aperto né chiuso; $\mathbb R^n$ e $\emptyset$ sono sia aperti sia chiusi.
+K: Definizioni con le palle $B_r(x_0)$
+K: Aperto, chiuso (contiene la frontiera), limitato, compatto = chiuso e limitato
+K: Cauchy-Schwarz con il caso di uguaglianza
+K: Un insieme né aperto né chiuso
+
+@open t0205
+ch: 2
+sec: 2.4
+k: open
+t: Implicazioni tra le proprietà
+Q: Discuti le implicazioni tra continuità, derivabilità e differenziabilità. È vero che se esistono le derivate parziali in un punto allora $f$ è continua in quel punto?
+A: Sia $f:A\to\mathbb R$, $A\subseteq\mathbb R^2$ aperto, $P_0\in A$. $f$ è **derivabile** in $P_0$ se esistono finite $f_x(P_0)$ e $f_y(P_0)$; è **differenziabile** se è derivabile e
+$$\lim_{(h,k)\to(0,0)}\frac{f(x_0+h,y_0+k)-f(x_0,y_0)-f_x(P_0)h-f_y(P_0)k}{\sqrt{h^2+k^2}}=0.$$
+
+**Implicazioni vere.** Se $f$ è differenziabile in $P_0$, allora è continua, derivabile, ammette tutte le derivate direzionali e $\frac{\partial f}{\partial v}(P_0)=\nabla f(P_0)\cdot v$. Se le parziali esistono in un intorno di $P_0$ e sono continue in $P_0$ (in particolare se $f\in C^1$), allora $f$ è differenziabile (teorema del differenziale totale).
+
+**Implicazioni false.** Continuità e derivabilità non sono legate in nessun verso: $\sqrt{x^2+y^2}$ è continua in $(0,0)$ ma non derivabile; la derivabilità non implica la differenziabilità: $\sqrt{|xy|}$.
+
+L'affermazione è **falsa**. Controesempio: $f=\frac{xy}{x^2+y^2}$, $f(0,0)=0$. Poiché $f(t,0)=f(0,t)=0$, si ha $f_x(0,0)=f_y(0,0)=0$; ma sulla retta $y=x$ vale $\frac12$, quindi $f$ non è continua. Le parziali guardano solo le due rette degli assi, la continuità riguarda tutti i punti vicini.
+K: Definizioni di derivabile e differenziabile (con il limite del resto)
+K: Conseguenze della differenziabilità, inclusa $\frac{\partial f}{\partial v}=\nabla f\cdot v$
+K: Teorema del differenziale totale ($C^1$ ⇒ differenziabile)
+K: Controesempi: $\sqrt{x^2+y^2}$ e $\sqrt{|xy|}$
+K: Risposta "falso" con il controesempio $\frac{xy}{x^2+y^2}$ verificato
+
+@open t0206
+ch: 2
+sec: 2.7
+k: open
+t: Teorema di Schwarz
+Q: Enuncia il teorema di Schwarz.
+A: Se $f$ ammette derivate seconde miste $f_{xy}$ e $f_{yx}$ in un intorno di $P_0$ e queste sono continue in $P_0$, allora $f_{xy}(P_0)=f_{yx}(P_0)$. In particolare, se $f\in C^2(A)$, la matrice Hessiana è simmetrica in ogni punto di $A$. Senza l'ipotesi di continuità la tesi può fallire: $f=\frac{xy(x^2-y^2)}{x^2+y^2}$, $f(0,0)=0$, ha $f_{xy}(0,0)=-1$ e $f_{yx}(0,0)=1$.
+K: Ipotesi: miste esistenti in un intorno e continue in $P_0$
+K: Tesi: $f_{xy}(P_0)=f_{yx}(P_0)$
+K: Conseguenza: $C^2$ ⇒ Hessiana simmetrica
+K: Controesempio senza continuità
+
+@open t0207
+ch: 2
+sec: 2.3
+k: open
+t: Differenziale totale e piano tangente
+Q: Cosa dice il teorema del differenziale totale? Definisci il piano tangente al grafico.
+A: Se $f$ ammette derivate parziali in un intorno di $P_0$, continue in $P_0$, allora $f$ è differenziabile in $P_0$. La condizione è sufficiente ma non necessaria. Se $f$ è differenziabile in $(x_0,y_0)$, il piano tangente al grafico nel punto $(x_0,y_0,f(x_0,y_0))$ è
+$$z=f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0),$$
+ed è il piano che approssima $f$ con errore $o(\sqrt{h^2+k^2})$.
+K: Ipotesi: parziali in un intorno, continue nel punto
+K: Tesi: differenziabile; sufficiente ma non necessaria
+K: Formula del piano tangente con il termine noto
+K: Il piano esiste solo dove $f$ è differenziabile
+
+@open t0208
+ch: 2
+sec: 2.2
+k: open
+t: Derivata direzionale e gradiente
+Q: Definisci la derivata direzionale. Quando vale $\frac{\partial f}{\partial v}=\nabla f\cdot v$? Che significato geometrico ha il gradiente?
+A: Sia $f:A\subseteq\mathbb R^n\to\mathbb R$, $x_0$ interno ad $A$ e $v$ un versore. La derivata direzionale è
+$$\frac{\partial f}{\partial v}(x_0)=\lim_{t\to0}\frac{f(x_0+tv)-f(x_0)}{t},$$
+se il limite esiste finito; le derivate parziali sono i casi $v=e_i$.
+
+Se $f$ è **differenziabile** in $x_0$ vale la formula del gradiente $\frac{\partial f}{\partial v}(x_0)=\nabla f(x_0)\cdot v$ per ogni $v$. Senza differenziabilità può fallire: $f=\frac{x^2y}{x^2+y^2}$, $f(0,0)=0$, ha in $(0,0)$ tutte le derivate direzionali, $\frac{\partial f}{\partial v}=v_1^2v_2$, mentre $\nabla f(0,0)\cdot v=0$.
+
+Se $\nabla f(x_0)\ne0$, per Cauchy-Schwarz $\frac{\partial f}{\partial v}$ è massima nella direzione di $\frac{\nabla f}{\|\nabla f\|}$ (dove vale $\|\nabla f\|$), minima nella direzione opposta e nulla nelle direzioni ortogonali. Il gradiente è ortogonale all'insieme di livello che passa per $x_0$.
+K: Definizione con il limite lungo un versore
+K: Formula del gradiente solo se $f$ è differenziabile
+K: Un controesempio alla formula
+K: Direzione di massima crescita e ortogonalità alle curve di livello
+
+@open t0309
+ch: 3
+sec: 3.1
+k: open
+t: Teorema di Fermat
+Q: Enuncia il teorema di Fermat in più variabili e spiega perché non dà una condizione sufficiente.
+A: Sia $f:A\subseteq\mathbb R^n\to\mathbb R$ e $P_0$ un punto **interno** ad $A$ di massimo o di minimo locale per $f$. Se $f$ è **derivabile** in $P_0$, allora $\nabla f(P_0)=0$.
+
+La condizione è solo necessaria: $f=xy$ (o $x^2-y^2$) ha $\nabla f(0,0)=0$, ma $(0,0)$ è una sella ($xy>0$ nel primo quadrante, $<0$ nel secondo). Per classificare un punto critico serve la condizione del secondo ordine; se $\det H=0$ si studia il segno di $f-f(P_0)$.
+
+Le ipotesi contano: in un punto di frontiera ($f=x$ su $[0,1]^2$ ha minimo in $(0,0)$ con gradiente $(1,0)$) o in un punto non derivabile ($\sqrt{x^2+y^2}$ ha minimo in $(0,0)$) il gradiente può non essere nullo o non esistere.
+K: Ipotesi: punto interno, estremo locale, $f$ derivabile
+K: Tesi: $\nabla f(P_0)=0$
+K: Controesempio al viceversa: una sella con gradiente nullo
+K: Esempi che mostrano perché servono "interno" e "derivabile"
+
+@open t0310
+ch: 3
+sec: 3.3
+k: open
+t: Test dell'Hessiana
+Q: Enuncia la condizione sufficiente per gli estremi con la matrice Hessiana.
+A: Sia $f\in C^2(A)$, $A$ aperto, $P_0\in A$ con $\nabla f(P_0)=0$. Se $H_f(P_0)$ è definita positiva ($\det>0$, $f_{xx}>0$), $P_0$ è di minimo locale stretto; se è definita negativa ($\det>0$, $f_{xx}<0$), di massimo locale stretto; se è indefinita ($\det<0$), è un punto di sella. Se $\det H_f(P_0)=0$ il test non permette di concludere: ad esempio $x^4+y^4$ (minimo) e $x^2-y^4$ (sella) hanno entrambe Hessiana con determinante nullo nell'origine.
+K: Ipotesi: $f\in C^2$, punto critico interno
+K: I tre casi con determinante e $f_{xx}$
+K: Il caso $\det=0$: il test non decide, con esempi
+
+@open t0311
+ch: 3
+sec: 3.5
+k: open
+t: Estremi assoluti su un compatto
+Q: Come si trovano massimo e minimo assoluti di una funzione su un insieme chiuso e limitato?
+A: Se $f$ è continua e $K$ è compatto, massimo e minimo esistono per il teorema di Weierstrass. Si cercano i candidati: punti critici interni, punti interni di non derivabilità, punti della frontiera (estremi delle restrizioni di $f$ ai pezzi della frontiera, parametrizzati, vertici inclusi). Il massimo e il minimo assoluti sono il più grande e il più piccolo dei valori di $f$ nei candidati; non serve l'Hessiana.
+K: Esistenza garantita da Weierstrass (continua su compatto)
+K: Candidati: critici interni, non derivabili, frontiera con vertici
+K: Confronto dei valori, senza Hessiana
+
+@open t0412
+ch: 4
+sec: 4.1
+k: open
+t: Jacobiana e regola della catena
+Q: Definisci la matrice jacobiana di una funzione vettoriale ed enuncia la regola della catena.
+A: Sia $F:A\subseteq\mathbb R^n\to\mathbb R^m$, $F=(F_1,\dots,F_m)$, con componenti derivabili in $x_0$. La matrice jacobiana $J_F(x_0)$ è la matrice $m\times n$ il cui elemento $(i,j)$ è $\frac{\partial F_i}{\partial x_j}(x_0)$: la riga $i$ è il gradiente di $F_i$. Se $F$ è differenziabile, $F(x_0+h)=F(x_0)+J_F(x_0)h+o(\|h\|)$.
+
+Regola della catena: se $f:\mathbb R^n\to\mathbb R^m$ è differenziabile in $x_0$ e $g:\mathbb R^m\to\mathbb R^p$ è differenziabile in $f(x_0)$, allora $g\circ f$ è differenziabile in $x_0$ e $J_{g\circ f}(x_0)=J_g(f(x_0))\,J_f(x_0)$. Caso particolare: $\frac{d}{dt}f(\gamma(t))=\nabla f(\gamma(t))\cdot\gamma'(t)$.
+K: Jacobiana $m\times n$: righe = componenti, colonne = variabili
+K: Approssimazione lineare con $o(\|h\|)$
+K: Catena: prodotto $J_g(f(x_0))J_f(x_0)$ nell'ordine giusto, $J_g$ nel punto immagine
+K: Caso particolare lungo una curva
+
+@open t0413
+ch: 4
+sec: 4.4
+k: open
+t: Coordinate e Jacobiani
+Q: Scrivi le coordinate polari, cilindriche e sferiche con i loro Jacobiani.
+A: Polari: $(\rho\cos\theta,\rho\sin\theta)$, $\rho\ge0$, $\theta\in[0,2\pi)$, Jacobiano $\rho$. Cilindriche: $(\rho\cos\theta,\rho\sin\theta,z)$, Jacobiano $\rho$. Sferiche: $(r\sin\varphi\cos\theta,\ r\sin\varphi\sin\theta,\ r\cos\varphi)$ con $r\ge0$, $\varphi\in[0,\pi]$ angolo dall'asse $z$, $\theta\in[0,2\pi)$, Jacobiano $r^2\sin\varphi$. Ellittiche: $(a\rho\cos\theta,b\rho\sin\theta)$, Jacobiano $ab\rho$.
+K: Polari con Jacobiano $\rho$
+K: Cilindriche con Jacobiano $\rho$
+K: Sferiche con Jacobiano $r^2\sin\varphi$ e $\varphi\in[0,\pi]$
+
+@open t0414
+ch: 4
+sec: 4.5
+k: open
+t: Gradiente, divergenza, rotore
+Q: Definisci gradiente, divergenza e rotore, indicando dominio e codominio.
+A: Sia $f:\mathbb R^3\to\mathbb R$ derivabile e $F=(P,Q,R):\mathbb R^3\to\mathbb R^3$ derivabile.
+$$\nabla f=(f_x,f_y,f_z):\mathbb R^3\to\mathbb R^3,\qquad \operatorname{div}F=P_x+Q_y+R_z:\mathbb R^3\to\mathbb R,$$
+$$\operatorname{rot}F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y):\mathbb R^3\to\mathbb R^3.$$
+Se $f$ e $F$ sono $C^2$: $\operatorname{rot}\nabla f=0$ e $\operatorname{div}\operatorname{rot}F=0$.
+K: Gradiente: scalare → vettore
+K: Divergenza: vettore → scalare
+K: Rotore con le tre componenti corrette
+K: Le identità $\operatorname{rot}\nabla f=0$, $\operatorname{div}\operatorname{rot}F=0$
+
+@open t0515
+ch: 5
+sec: 5.2
+k: open
+t: Teorema di riduzione
+Q: Enuncia il teorema di riduzione (Fubini) per gli integrali doppi su un dominio normale.
+A: Sia $D=\{(x,y):a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$ con $g_1\le g_2$ continue su $[a,b]$ (dominio normale rispetto all'asse $x$) e sia $f$ continua su $D$. Allora $f$ è integrabile su $D$ e
+$$\iint_Df(x,y)\,dx\,dy=\int_a^b\left(\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\right)dx .$$
+Analogamente per un dominio normale rispetto all'asse $y$. Su un rettangolo l'ordine di integrazione si può scambiare. Con $f=1$ si ottiene l'area di $D$.
+K: Definizione di dominio normale con $g_1\le g_2$ continue
+K: Ipotesi: $f$ continua su $D$
+K: Formula con l'integrale interno dagli estremi variabili
+K: Caso del rettangolo e scambio dell'ordine
+
+@open t0516
+ch: 5
+sec: 5.3
+k: open
+t: Cambio di variabili e polari
+Q: Enuncia la formula del cambiamento di variabili negli integrali doppi e scrivila in coordinate polari.
+A: Sia $\Phi:D'\to D$ una trasformazione biiettiva di classe $C^1$ con $\det J_\Phi\ne0$ in $D'$ (salvo insiemi di area nulla), e sia $f$ continua su $D$. Allora
+$$\iint_Df(x,y)\,dx\,dy=\iint_{D'}f(\Phi(u,v))\,|\det J_\Phi(u,v)|\,du\,dv .$$
+In polari $\Phi(\rho,\theta)=(\rho\cos\theta,\rho\sin\theta)$, $|\det J_\Phi|=\rho$: $\iint_Df=\iint_{D'}f(\rho\cos\theta,\rho\sin\theta)\,\rho\,d\rho\,d\theta$. Esempio: $\iint_{x^2+y^2\le1}(x^2+y^2)=\int_0^{2\pi}\!\int_0^1\rho^3\,d\rho\,d\theta=\frac\pi2$.
+K: Ipotesi: $\Phi$ biiettiva, $C^1$, Jacobiano non nullo
+K: Formula con il valore assoluto del determinante
+K: Caso polari con il fattore $\rho$
+K: Un esempio calcolato
+
+@open t0517
+ch: 5
+sec: 5.6
+k: open
+t: Masse, baricentri, simmetrie
+Q: Come si calcolano massa e baricentro di una lamina piana? Come si usano le simmetrie?
+A: Una lamina che occupa $D$ con densità superficiale $\mu(x,y)\ge0$ ha massa $m=\iint_D\mu\,dx\,dy$ e baricentro $\bar x=\frac1m\iint_Dx\mu$, $\bar y=\frac1m\iint_Dy\mu$. Se $D$ è simmetrico rispetto all'asse $y$ e la funzione integranda è dispari in $x$, l'integrale è nullo; in particolare, con densità simmetrica, il baricentro sta sull'asse di simmetria. Esempio: semidisco omogeneo di raggio $R$, $\bar x=0$ e $\bar y=\frac{4R}{3\pi}$.
+K: Formula della massa
+K: Formule del baricentro
+K: Enunciato preciso della simmetria (dominio e funzione)
+K: Esempio
+
+@open t0518
+ch: 5
+sec: 5.4
+k: open
+t: Integrali tripli
+Q: Come si calcola un integrale triplo per fili e per strati? Scrivi le coordinate cilindriche e sferiche con l'elemento di volume.
+A: **Per fili**: se $E=\{(x,y,z):(x,y)\in D,\ g_1(x,y)\le z\le g_2(x,y)\}$ con $D$ misurabile e $g_1\le g_2$ continue, allora
+$$\iiint_E f\,dx\,dy\,dz=\iint_D\left(\int_{g_1(x,y)}^{g_2(x,y)}f\,dz\right)dx\,dy .$$
+**Per strati**: se $E=\{(x,y,z):a\le z\le b,\ (x,y)\in E_z\}$, dove $E_z$ è la sezione all'altezza $z$, allora
+$$\iiint_E f\,dx\,dy\,dz=\int_a^b\left(\iint_{E_z}f\,dx\,dy\right)dz ;$$
+conviene quando $f$ dipende solo da $z$: $\iiint_E g(z)\,dx\,dy\,dz=\int_a^b g(z)\,\text{area}(E_z)\,dz$.
+
+Cilindriche: $(\rho\cos\theta,\rho\sin\theta,z)$ con $dx\,dy\,dz=\rho\,d\rho\,d\theta\,dz$. Sferiche: $(r\sin\varphi\cos\theta,\ r\sin\varphi\sin\theta,\ r\cos\varphi)$ con $\varphi\in[0,\pi]$, $\theta\in[0,2\pi]$ e $dx\,dy\,dz=r^2\sin\varphi\,dr\,d\varphi\,d\theta$. Esempio: il volume della palla è $\int_0^{2\pi}\!\int_0^\pi\!\int_0^R r^2\sin\varphi\,dr\,d\varphi\,d\theta=\frac43\pi R^3$.
+K: Fili: dominio normale rispetto a $z$, prima l'integrale in $dz$
+K: Strati: sezioni $E_z$ e loro area
+K: Jacobiani $\rho$ e $r^2\sin\varphi$, con $\varphi\in[0,\pi]$
+K: Un esempio calcolato
+
+@open t0619
+ch: 6
+sec: 6.1
+k: open
+t: Curve regolari e lunghezza
+Q: Definisci curva regolare, chiusa e semplice, e la lunghezza di una curva.
+A: Una curva è una funzione continua $\gamma:[a,b]\to\mathbb R^n$; il suo sostegno è $\gamma([a,b])$. È **regolare** se $\gamma\in C^1([a,b])$ e $\gamma'(t)\ne0$ per ogni $t$; **chiusa** se $\gamma(a)=\gamma(b)$; **semplice** se $\gamma(t_1)\ne\gamma(t_2)$ per $t_1\ne t_2$, salvo eventualmente $t_1=a$, $t_2=b$. La lunghezza di una curva regolare è
+$$L(\gamma)=\int_a^b|\gamma'(t)|\,dt,$$
+e non dipende dalla parametrizzazione regolare scelta. Esempio: $(t^2,t^3)$ non è regolare in $t=0$ (cuspide).
+K: Definizione di regolare con $\gamma'\ne0$
+K: Chiusa e semplice
+K: Formula della lunghezza
+K: Invarianza per riparametrizzazione
+
+@open t0620
+ch: 6
+sec: 6.3
+k: open
+t: Prima specie e massa di un filo
+Q: Definisci l'integrale curvilineo di prima specie e spiega come si calcola la massa di un filo.
+A: Sia $\gamma:[a,b]\to\mathbb R^n$ regolare e $f$ continua sul sostegno. L'integrale curvilineo di prima specie è
+$$\int_\gamma f\,ds=\int_a^b f(\gamma(t))\,|\gamma'(t)|\,dt .$$
+Non dipende dalla parametrizzazione regolare né dal verso di percorrenza; con $f=1$ dà la lunghezza. Un filo con sostegno $\gamma$ e densità lineare $\mu$ ha massa $m=\int_\gamma\mu\,ds$ e baricentro $\bar x_i=\frac1m\int_\gamma x_i\,\mu\,ds$. Esempio: semicirconferenza omogenea di raggio $R$, $\bar y=\frac{2R}{\pi}$.
+K: Formula con $|\gamma'(t)|$
+K: Indipendenza da parametrizzazione e verso
+K: Massa e baricentro del filo
+K: Esempio
+
+@open t0621
+ch: 6
+sec: 6.2
+k: open
+t: Lunghezza: cartesiane e polari
+Q: Scrivi la lunghezza di una curva cartesiana e di una curva in coordinate polari, e il versore tangente di una curva regolare.
+A: Grafico $y=g(x)$, $x\in[a,b]$, $g\in C^1$: con $\gamma(x)=(x,g(x))$ la curva è sempre regolare perché $\gamma'=(1,g')\ne0$, e
+$$L=\int_a^b\sqrt{1+g'(x)^2}\,dx .$$
+Curva polare $\rho=\rho(\theta)$, $\theta\in[\alpha,\beta]$: con $\gamma(\theta)=(\rho\cos\theta,\rho\sin\theta)$ si ha $|\gamma'|^2=\rho^2+\rho'^2$, quindi
+$$L=\int_\alpha^\beta\sqrt{\rho(\theta)^2+\rho'(\theta)^2}\,d\theta .$$
+Il versore tangente di una curva regolare è $T(t)=\frac{\gamma'(t)}{|\gamma'(t)|}$; la retta tangente in $\gamma(t_0)$ è $\gamma(t_0)+s\,\gamma'(t_0)$, $s\in\mathbb R$.
+
+Esempio: la cardioide $\rho=1+\cos\theta$, $\theta\in[0,2\pi]$, ha $\rho^2+\rho'^2=2+2\cos\theta=4\cos^2\frac\theta2$ e lunghezza $\int_0^{2\pi}2\left|\cos\frac\theta2\right|d\theta=8$.
+K: Lunghezza di un grafico con $\sqrt{1+g'^2}$
+K: Lunghezza in polari con $\sqrt{\rho^2+\rho'^2}$
+K: Versore tangente e retta tangente
+K: Un esempio calcolato
+
+@open t0722
+ch: 7
+sec: 7.2
+k: open
+t: Campi conservativi
+Q: Definisci campo conservativo e potenziale. Quali condizioni lo caratterizzano?
+A: Un campo $F$ continuo su un aperto $A\subseteq\mathbb R^n$ è conservativo se esiste $U\in C^1(A)$ con $\nabla U=F$; $U$ si chiama potenziale ed è unico a meno di una costante su ogni componente connessa. Su un aperto connesso sono equivalenti: (1) $F$ conservativo; (2) $\oint_\gamma F\cdot dr=0$ per ogni curva chiusa regolare a tratti in $A$; (3) il lavoro tra due punti non dipende dal cammino. In tal caso $\int_\gamma F\cdot dr=U(\gamma(b))-U(\gamma(a))$.
+
+Se $F\in C^1$ è conservativo allora è irrotazionale ($Q_x=P_y$, ovvero $\operatorname{rot}F=0$); il viceversa vale se $A$ è semplicemente connesso. Controesempio sul piano bucato: $\frac{(-y,x)}{x^2+y^2}$, irrotazionale con circuitazione $2\pi$ attorno all'origine.
+K: Definizione di potenziale con $\nabla U=F$
+K: Le tre condizioni equivalenti
+K: Lavoro come differenza di potenziale
+K: Irrotazionale: necessaria; sufficiente su semplicemente connessi
+K: Controesempio del campo vortice
+
+@open t0723
+ch: 7
+sec: 7.4
+k: open
+t: Formula di Gauss–Green
+Q: Enuncia la formula di Gauss-Green nel piano e mostrane un'applicazione.
+A: Sia $D\subset\mathbb R^2$ un dominio regolare con frontiera $\partial D$ orientata positivamente (percorrendola, $D$ resta a sinistra) e siano $P,Q$ di classe $C^1$ in un aperto contenente $D$. Allora
+$$\oint_{\partial D}P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dx\,dy .$$
+Applicazione: con $P=-\frac y2$, $Q=\frac x2$ si ottiene $\text{area}(D)=\frac12\oint_{\partial D}(x\,dy-y\,dx)$; per l'ellisse di semiassi $a,b$ dà $\pi ab$.
+K: Ipotesi: dominio regolare, bordo orientato positivamente, $P,Q\in C^1$ su $D$
+K: Formula con $Q_x-P_y$
+K: Formula dell'area o un altro esempio
+
+@open t0724
+ch: 7
+sec: 7.1
+k: open
+t: Lavoro e orientazione
+Q: Definisci l'integrale curvilineo di seconda specie (lavoro di un campo). Come dipende dalla parametrizzazione e dall'orientazione?
+A: Sia $F$ un campo continuo su un aperto $A\subseteq\mathbb R^n$ e $\gamma:[a,b]\to A$ una curva regolare a tratti. Il lavoro di $F$ lungo $\gamma$ è
+$$\int_\gamma F\cdot dr=\int_a^b F(\gamma(t))\cdot\gamma'(t)\,dt ,$$
+che nel piano si scrive $\int_\gamma P\,dx+Q\,dy$. Equivale a $\int_\gamma F\cdot T\,ds$: l'integrale di prima specie della componente tangente del campo.
+
+Non cambia se si riparametrizza la curva conservando il verso; **cambia segno** se si inverte l'orientazione: $\int_{-\gamma}F\cdot dr=-\int_\gamma F\cdot dr$. È additivo sull'unione di archi. Invece l'integrale di prima specie $\int_\gamma f\,ds$ non dipende dal verso.
+
+Esempio: $F=(-y,x)$ sulla circonferenza unitaria in senso antiorario, $\gamma(t)=(\cos t,\sin t)$: $\int_0^{2\pi}(\sin^2t+\cos^2t)\,dt=2\pi$; in senso orario il lavoro è $-2\pi$.
+K: Formula $\int_a^b F(\gamma(t))\cdot\gamma'(t)\,dt$
+K: Invarianza per riparametrizzazioni che conservano il verso
+K: Cambio di segno invertendo l'orientazione
+K: Differenza con la prima specie, che non dipende dal verso
+
+@open t0825
+ch: 8
+sec: 8.4
+k: open
+t: Teorema della divergenza
+Q: Enuncia il teorema della divergenza (di Gauss).
+A: Sia $E\subset\mathbb R^3$ un dominio regolare (limitato, con frontiera $\partial E$ superficie regolare a pezzi), con $\partial E$ orientata dalla normale uscente $n$, e sia $F$ un campo vettoriale di classe $C^1$ in un aperto contenente $E$. Allora
+$$\iint_{\partial E}F\cdot n\,dS=\iiint_E\operatorname{div}F\,dx\,dy\,dz .$$
+Esempio: per $F=(x,y,z)$ e la sfera di raggio $R$, $\operatorname{div}F=3$ e il flusso uscente è $4\pi R^3$. Conseguenza: un campo a divergenza nulla ha flusso nullo attraverso ogni superficie chiusa che racchiude un dominio in cui è $C^1$.
+K: Ipotesi: dominio regolare, normale uscente, $F\in C^1$
+K: Formula flusso = integrale triplo della divergenza
+K: Esempio o conseguenza
+
+@open t0826
+ch: 8
+sec: 8.5
+k: open
+t: Teorema di Stokes
+Q: Enuncia il teorema di Stokes e spiega il legame con la formula di Green.
+A: Sia $S$ una superficie regolare orientata dal versore normale $n$, con bordo $\partial S$ curva regolare a tratti orientata coerentemente con $n$ (regola della mano destra), e sia $F$ di classe $C^1$ in un aperto contenente $S$. Allora
+$$\oint_{\partial S}F\cdot dr=\iint_S\operatorname{rot}F\cdot n\,dS .$$
+Se $S$ è un dominio $D$ del piano $z=0$ con $n=(0,0,1)$ e $F=(P,Q,0)$, si ha $\operatorname{rot}F\cdot n=Q_x-P_y$ e si ottiene la formula di Green. Conseguenza: il flusso del rotore dipende solo dal bordo della superficie.
+K: Ipotesi con orientazione coerente bordo/normale
+K: Formula circuitazione = flusso del rotore
+K: Caso piano = Green
+K: Conseguenza o esempio
+
+@open t0827
+ch: 8
+sec: 8.2
+k: open
+t: Superfici, area, flusso
+Q: Definisci superficie regolare, versore normale, area e integrale di superficie. Che cos'è il flusso di un campo?
+A: Una superficie parametrica è $r:K\to\mathbb R^3$, con $K\subset\mathbb R^2$ chiuso e limitato e $r(u,v)$ di classe $C^1$; è **regolare** se è iniettiva all'interno di $K$ e $r_u\times r_v\ne0$ (salvo il bordo). Il versore normale è $n=\frac{r_u\times r_v}{|r_u\times r_v|}$; il piano tangente in $r(u_0,v_0)$ è generato da $r_u$ e $r_v$.
+
+Area: $\iint_K|r_u\times r_v|\,du\,dv$. Integrale di superficie di $f$ continua: $\iint_\Sigma f\,dS=\iint_K f(r(u,v))\,|r_u\times r_v|\,du\,dv$. Per un grafico $z=g(x,y)$ si ha $dS=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$.
+
+Flusso di $F$ attraverso $\Sigma$ orientata da $n$: $\iint_\Sigma F\cdot n\,dS=\iint_K F(r(u,v))\cdot(r_u\times r_v)\,du\,dv$ se $n$ ha il verso di $r_u\times r_v$; invertendo la normale il flusso cambia segno.
+K: Regolarità: $C^1$, iniettiva all'interno, $r_u\times r_v\ne0$
+K: Versore normale e piano tangente
+K: Area e $dS$, anche per un grafico
+K: Flusso con $F\cdot(r_u\times r_v)$ e dipendenza dall'orientazione
+
+@open t0928
+ch: 9
+sec: 9.1
+k: open
+t: Esistenza e unicità
+Q: Enuncia il teorema di esistenza e unicità locale per il problema di Cauchy del primo ordine. Mostra con esempi che le ipotesi sono importanti.
+A: Sia $f:A\to\mathbb R$, $A\subseteq\mathbb R^2$ aperto, continua e localmente lipschitziana in $y$ uniformemente rispetto a $t$ (ad esempio con $\partial_yf$ continua), e sia $(t_0,y_0)\in A$. Allora esiste $\delta>0$ tale che il problema $y'=f(t,y)$, $y(t_0)=y_0$ ammette una e una sola soluzione definita in $[t_0-\delta,t_0+\delta]$.
+
+Senza Lipschitz può mancare l'unicità: $y'=\sqrt{|y|}$, $y(0)=0$ ha le soluzioni $y\equiv0$ e $y=\frac{t^2}4$ per $t\ge0$ (0 per $t<0$). Il risultato è locale: $y'=y^2$, $y(0)=1$ ha soluzione $\frac1{1-t}$, che esiste solo per $t<1$.
+K: Ipotesi: $f$ continua e localmente lipschitziana in $y$
+K: Tesi: esiste un intervallo con una e una sola soluzione
+K: Controesempio alla unicità ($\sqrt{|y|}$)
+K: Esempio di soluzione che esplode (carattere locale)
+
+@open t0929
+ch: 9
+sec: 9.4
+k: open
+t: Lineari del secondo ordine
+Q: Descrivi la struttura delle soluzioni di un'equazione lineare del secondo ordine a coefficienti costanti e come si trova l'integrale generale.
+A: Per l'equazione omogenea $y''+a_1y'+a_0y=0$ le soluzioni formano uno spazio vettoriale di dimensione 2; con le radici $\lambda_1,\lambda_2$ di $\lambda^2+a_1\lambda+a_0=0$: se reali distinte $c_1e^{\lambda_1t}+c_2e^{\lambda_2t}$; se reale doppia $(c_1+c_2t)e^{\lambda t}$; se complesse $\alpha\pm i\beta$, $e^{\alpha t}(c_1\cos\beta t+c_2\sin\beta t)$.
+
+Per la non omogenea $y''+a_1y'+a_0y=g(t)$ l'integrale generale è la somma dell'integrale generale dell'omogenea e di una soluzione particolare, che per termini noti di tipo polinomio·esponenziale o seno/coseno si cerca con il metodo di somiglianza (moltiplicando per $t^m$ in caso di risonanza). Il problema di Cauchy con $y(t_0)$, $y'(t_0)$ assegnati ha una e una sola soluzione su $\mathbb R$.
+K: Spazio delle soluzioni dell'omogenea di dimensione 2
+K: I tre casi dell'equazione caratteristica
+K: Non omogenea = omogenea + particolare
+K: Metodo di somiglianza con la risonanza
+
+@open t0930
+ch: 9
+sec: 9.2
+k: open
+t: Separabili e lineari del primo ordine
+Q: Come si risolve un'equazione differenziale a variabili separabili? E una lineare del primo ordine?
+A: **Variabili separabili**: $y'=a(x)\,b(y)$ con $a,b$ continue. Ogni zero $\bar y$ di $b$ dà una soluzione costante $y\equiv\bar y$. Dove $b(y)\ne0$ si separa: $\int\frac{dy}{b(y)}=\int a(x)\,dx+c$, poi si ricava $y$ se possibile. Se $b\in C^1$ le soluzioni non costanti non toccano mai quelle costanti (unicità).
+
+**Lineare del primo ordine**: $y'+a(x)\,y=f(x)$ con $a,f$ continue su un intervallo $I$. Detta $A(x)$ una primitiva di $a$,
+$$y(x)=e^{-A(x)}\left(\int e^{A(x)}f(x)\,dx+c\right),\qquad c\in\mathbb R ;$$
+le soluzioni sono definite su tutto $I$ e il problema di Cauchy con $x_0\in I$ ha una e una sola soluzione.
+
+Esempi: $y'=2xy^2$ ha la soluzione costante $y\equiv0$ e, separando, $-\frac1y=x^2+c$, cioè $y=-\frac1{x^2+c}$. $y'+y=1$ dà $y=1+c\,e^{-x}$.
+K: Soluzioni costanti dagli zeri di $b(y)$
+K: Separazione e integrazione dei due membri
+K: Formula risolutiva con il fattore $e^{A(x)}$
+K: Le lineari hanno soluzioni su tutto l'intervallo
+
+@open t1031
+ch: 10
+sec: 10.3
+k: open
+t: Leibniz e convergenza assoluta
+Q: Enuncia il criterio di Leibniz e spiega la differenza tra convergenza semplice e assoluta.
+A: **Leibniz.** Sia $(b_n)$ una successione con $b_n\ge0$, decrescente e infinitesima. Allora la serie $\sum_{n\ge0}(-1)^nb_n$ converge; inoltre, detta $S$ la somma, $|S-S_n|\le b_{n+1}$.
+
+Una serie $\sum a_n$ converge assolutamente se converge $\sum|a_n|$. La convergenza assoluta implica quella semplice, ma non viceversa: $\sum\frac{(-1)^{n+1}}{n}$ converge a $\ln2$ per Leibniz, mentre $\sum\frac1n$ diverge.
+K: Ipotesi: $b_n\ge0$, decrescente, infinitesima
+K: Tesi: convergenza e stima dell'errore $\le b_{n+1}$
+K: Definizione di convergenza assoluta
+K: Assoluta ⇒ semplice, con controesempio al viceversa
+
+@open t1032
+ch: 10
+sec: 10.4
+k: open
+t: Raggio e insieme di convergenza
+Q: Definisci il raggio di convergenza di una serie di potenze e spiega come si determina l'insieme di convergenza.
+A: Data $\sum a_n(x-x_0)^n$, esiste $R\in[0,+\infty]$ tale che la serie converge assolutamente per $|x-x_0|<R$ e non converge per $|x-x_0|>R$: è il raggio di convergenza. Se $\left|\frac{a_{n+1}}{a_n}\right|\to\ell$ oppure $\sqrt[n]{|a_n|}\to\ell$, allora $R=\frac1\ell$ (convenzioni $\frac10=+\infty$, $\frac1\infty=0$).
+
+Per l'insieme di convergenza si studiano a parte gli estremi $x_0\pm R$, dove si ottengono serie numeriche. Esempio: $\sum\frac{x^n}{n}$ ha $R=1$ e insieme $[-1,1)$. All'interno la somma si può derivare e integrare termine a termine con lo stesso raggio.
+K: Definizione di raggio di convergenza
+K: Calcolo con rapporto o radice
+K: Studio separato degli estremi, con esempio
+K: Derivazione e integrazione termine a termine
+
+@open t1033
+ch: 10
+sec: 10.1
+k: open
+t: Condizione necessaria e criteri
+Q: Enuncia la condizione necessaria per la convergenza di una serie e i criteri del confronto e del rapporto.
+A: Se $\sum a_n$ converge allora $a_n\to0$ (non sufficiente: serie armonica). Per serie a termini non negativi: **confronto**: se $0\le a_n\le b_n$ definitivamente e $\sum b_n$ converge, allora converge $\sum a_n$ (e se $\sum a_n$ diverge, diverge $\sum b_n$); **confronto asintotico**: se $\frac{a_n}{b_n}\to\ell\in(0,+\infty)$ le due serie hanno lo stesso carattere; **rapporto**: se $\frac{a_{n+1}}{a_n}\to\ell$, la serie converge per $\ell<1$, diverge per $\ell>1$; per $\ell=1$ il criterio non decide.
+K: Condizione necessaria e controesempio
+K: Confronto (nei due versi)
+K: Confronto asintotico
+K: Rapporto con il caso $\ell=1$
+
+@open t1034
+ch: 10
+sec: 10.5
+k: open
+t: Serie di Taylor
+Q: Che cos'è la serie di Taylor di una funzione? Scrivi gli sviluppi notevoli e spiega cosa succede derivando e integrando termine a termine una serie di potenze.
+A: Se $f\in C^\infty$ in un intorno di $x_0$, la sua serie di Taylor è $\sum_{n\ge0}\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n$; $f$ è **sviluppabile** in $x_0$ se la serie converge a $f$ in un intorno di $x_0$, cosa che non è automatica.
+
+Sviluppi notevoli in $x_0=0$: $e^x=\sum\frac{x^n}{n!}$, $\sin x=\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}$, $\cos x=\sum\frac{(-1)^nx^{2n}}{(2n)!}$ per ogni $x\in\mathbb R$; $\frac1{1-x}=\sum x^n$ per $|x|<1$; $\log(1+x)=\sum_{n\ge1}\frac{(-1)^{n+1}x^n}{n}$ per $-1<x\le1$; $\arctan x=\sum\frac{(-1)^nx^{2n+1}}{2n+1}$ per $|x|\le1$.
+
+Una serie di potenze con raggio $R>0$ si può derivare e integrare termine a termine in $(x_0-R,x_0+R)$: le serie ottenute hanno **lo stesso raggio** $R$, ma il comportamento negli estremi può cambiare. Esempio: integrando $\frac1{1+t}=\sum(-1)^nt^n$ da $0$ a $x$ si ottiene lo sviluppo di $\log(1+x)$, che converge anche in $x=1$.
+K: Definizione di serie di Taylor e di funzione sviluppabile
+K: Almeno quattro sviluppi con l'insieme di convergenza
+K: Derivazione e integrazione conservano il raggio, non gli estremi
+K: Un esempio ottenuto integrando o derivando

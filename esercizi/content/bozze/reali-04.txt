@@ -1,0 +1,63 @@
+# Capitolo 4: quesiti delle prove reali
+
+@ex p250122a04
+ch: 4
+sec: ?
+k: vf
+src: 22 gennaio 2025, fila A, n. 4
+Q: Siano $E_r=\{(x,y):\frac{x^2}{9}+\frac{y^2}{4}\le r^2\}$ e $B_r=\{x^2+y^2\le r^2\}$. La formula $\displaystyle\iint_{E_2\setminus E_1}e^{\frac{x^2}{9}+\frac{y^2}{4}}dx\,dy=\lambda\iint_{B_2\setminus B_1}e^{x^2+y^2}dx\,dy$ è corretta se $\lambda=6$.
+A: V
+# W: Coordinate ellittiche con $a=3$, $b=2$: fattore $6\rho$ contro $\rho$.
+
+@ex p250122a05
+ch: 4
+sec: ?
+k: vf
+src: 22 gennaio 2025, fila A, n. 5
+Q: Sia $f:\mathbb R^3\to\mathbb R$ di classe $C^2$ e $\Phi(x)=\operatorname{div}(\nabla f(x))-x\cdot\nabla f(x)$. Allora $\Phi:\mathbb R^3\to\mathbb R^3$.
+A: F
+# W: Scalare meno scalare: $\Phi$ è a valori reali.
+
+@ex p250122b01
+ch: 4
+sec: ?
+k: vf
+src: 22 gennaio 2025, fila B, n. 1
+Q: Sia $f:\mathbb R^3\to\mathbb R$ di classe $C^2$ e $\Phi(x)=x\cdot\nabla f(x)+\operatorname{div}(x-\nabla f(x))$. Allora $\Phi:\mathbb R^3\to\mathbb R$.
+A: V
+# W: $x\cdot\nabla f$ è S; $\operatorname{div}(x-\nabla f)=3-\Delta f$ è S.
+
+@ex p250122b02
+ch: 4
+sec: ?
+k: vf
+src: 22 gennaio 2025, fila B, n. 2
+Q: Siano $E_r=\{(x,y):\frac{x^2}{9}+y^2\le r^2\}$ e $B_r=\{x^2+y^2\le r^2\}$. La formula $\displaystyle\iint_{E_2\setminus E_1}e^{\frac{x^2}{9}+y^2}dx\,dy=\lambda\iint_{B_2\setminus B_1}e^{x^2+y^2}dx\,dy$ è corretta se $\lambda=9$.
+A: F
+# W: $a=3$, $b=1$: $\lambda=3$.
+
+@ex p250709a09
+ch: 4
+sec: ?
+k: mc
+src: 9 luglio 2025, fila A, n. 9
+Q: Si consideri il campo vettoriale $F(x,y)=\left(\dfrac{Ax+By}{x^2+y^2},\ \dfrac{Cx+Dy}{x^2+y^2}\right)$ con $A,B,C,D\in\mathbb R$, definito su $\mathbb R^2\setminus\{(0,0)\}$. Allora il campo è irrotazionale quando
+O: $A=D$ e $B=-C$
+O: $A=D$ e $B=C$
+O: $A=C$ e $B=-D$
+O: Nessuna delle precedenti
+A: 1
+# W: $P_y=\frac{B(x^2-y^2)-2Axy}{(x^2+y^2)^2}$, $Q_x=\frac{C(y^2-x^2)-2Dxy}{(x^2+y^2)^2}$, quindi $Q_x-P_y=\frac{(C+B)(y^2-x^2)+2(A-D)xy}{(x^2+y^2)^2}$: nullo se e solo se $A=D$ e $B=-C$.
+
+@ex p250709b07
+ch: 4
+sec: ?
+k: mc
+src: 9 luglio 2025, fila B, n. 7
+Q: Si consideri il campo vettoriale $F(x,y)=\left(\dfrac{Ax-By}{x^2+y^2},\ \dfrac{Cx+Dy}{x^2+y^2}\right)$ con $A,B,C,D\in\mathbb R$, definito su $\mathbb R^2\setminus\{(0,0)\}$. Allora il campo è irrotazionale quando
+O: $A=D$ e $B=-C$
+O: $A=D$ e $B=C$
+O: $A=C$ e $B=-D$
+O: Nessuna delle precedenti
+A: 2
+# W: Con $-B$ al posto di $B$: $Q_x-P_y=\frac{(C-B)(y^2-x^2)+2(A-D)xy}{(x^2+y^2)^2}$, nullo se e solo se $A=D$ e $B=C$.

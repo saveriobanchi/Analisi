@@ -1,0 +1,277 @@
+# Capitolo 1: quesiti delle prove reali, svolti.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p250122a07
+ch: 1
+sec: 1.6
+k: mc
+t: Limite con Taylor e moduli
+src: 22 gennaio 2025, fila A, n. 7
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{e^{x-y}-x-1+y}{2|x|+|y|}$ vale
+O: non esiste
+O: 0
+O: $\frac12$
+O: Nessuna delle precedenti
+A: 2
+> Il numeratore è un'esponenziale meno il suo sviluppo al primo ordine: è un infinitesimo di secondo grado contro un denominatore di primo grado. Ci si aspetta 0 e lo si dimostra con una stima.
++ **Riconosci la struttura.** Il numeratore dipende solo da $u=x-y$: vale $e^u-1-u$. Dallo sviluppo $e^u=1+u+\frac{u^2}{2}+o(u^2)$ si ha $e^u-1-u=\frac{u^2}{2}+o(u^2)$ [[equiv]]: il numeratore è di **secondo** grado, il denominatore $2|x|+|y|$ di **primo**. Il limite dovrebbe essere 0 [[gradi]].
++ **Stima del numeratore.** Per $|u|\le1$ vale $|e^u-1-u|=\Big|\sum_{n\ge2}\frac{u^n}{n!}\Big|\le u^2$. Poiché $|u|=|x-y|\le|x|+|y|$, vicino all'origine $|e^{x-y}-x-1+y|\le(|x|+|y|)^2$.
++ **Stima del denominatore.** Fuori dall'origine $2|x|+|y|\ge|x|+|y|>0$.
++ **Confronto.** Mettendo insieme le due stime: $$|f(x,y)|\le\frac{(|x|+|y|)^2}{|x|+|y|}=|x|+|y|\to0.$$ Per il teorema del confronto il limite vale 0 [[confronto]].
+= Risposta **2**: il limite vale 0.
+! Rispondere «non esiste» perché il denominatore contiene valori assoluti: i moduli lo rendono non derivabile, ma non impediscono al limite di esistere.
+
+@ex p250122a08
+ch: 1
+sec: 1.5
+k: mc
+t: Continuità con gradi pesati
+src: 22 gennaio 2025, fila A, n. 8
+Q: Sia $f(x,y)=\dfrac{3y\sqrt{|xy|}}{|y|^3+2|x|}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ non è continua in $(0,0)$
+O: $f$ è continua e derivabile ma non differenziabile in $(0,0)$
+O: $f$ è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 1
+> Le opzioni 2 e 3 presuppongono la continuità: si controlla prima quella. Il denominatore mescola $|y|^3$ e $|x|$, quindi si usano gradi pesati.
++ **Che cosa controllare.** $f$ è continua in $(0,0)$ se $\lim_{(x,y)\to(0,0)}f=f(0,0)=0$ [[continuita]].
++ **Pesi.** $|y|^3$ e $|x|$ hanno lo stesso grado se $x\sim t^3$ e $y\sim t$. Con questi pesi il numeratore $3y\sqrt{|x|\,|y|}$ ha grado $1+\frac{3+1}{2}=3$, uguale a quello del denominatore: il limite probabilmente **non** è 0, e la curva da provare è $x=y^3$ [[gradi]].
++ **Prova sulla curva** $x=y^3$, con $y>0$: $$f(y^3,y)=\frac{3y\sqrt{y^4}}{y^3+2y^3}=\frac{3y^3}{3y^3}=1.$$ Sull'asse $x$ ($y=0$) invece $f=0$.
++ **Conclusione.** Due restrizioni hanno limiti diversi, 1 e 0, quindi il limite in $(0,0)$ non esiste [[lim-restr]] e $f$ non è continua. Le opzioni 2 e 3 sono escluse anche perché la differenziabilità implicherebbe la continuità [[diff-impl]].
+= Risposta **1**: $f$ non è continua in $(0,0)$.
+! Provare solo le rette $y=mx$: su ognuna il limite è 0 e la funzione sembra continua. Le rette non bastano [[lim-dir]].
+
+@ex p250122b08
+ch: 1
+sec: 1.6
+k: mc
+t: Limite con Taylor e moduli
+src: 22 gennaio 2025, fila B, n. 8
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{e^{y-x}-y-1+x}{|x|+3|y|}$ vale
+O: 0
+O: non esiste
+O: $\frac13$
+O: Nessuna delle precedenti
+A: 1
+> Numeratore di secondo grado (esponenziale meno sviluppo al primo ordine), denominatore di primo grado: limite 0, da dimostrare con una stima.
++ **Riconosci la struttura.** Con $u=y-x$ il numeratore è $e^u-1-u=\frac{u^2}{2}+o(u^2)$ [[equiv]]: secondo grado contro il primo grado di $|x|+3|y|$ [[gradi]].
++ **Stima.** Per $|u|\le1$, $|e^u-1-u|\le u^2\le(|x|+|y|)^2$. Il denominatore è $|x|+3|y|\ge|x|+|y|$.
++ **Confronto.** $$|f(x,y)|\le\frac{(|x|+|y|)^2}{|x|+|y|}=|x|+|y|\to0,$$ quindi il limite vale 0 [[confronto]].
+= Risposta **1**: il limite vale 0.
+! Confondere il coefficiente 3 del denominatore con il valore del limite: l'opzione $\frac13$ nasce da lì.
+
+@ex p250122b11
+ch: 1
+sec: 1.5
+k: mc
+t: Continuità con gradi pesati
+src: 22 gennaio 2025, fila B, n. 11
+Q: Sia $f(x,y)=\dfrac{2x\sqrt{|xy|}}{|x|^3+3|y|}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ è differenziabile in $(0,0)$
+O: $f$ è continua e derivabile ma non differenziabile in $(0,0)$
+O: $f$ non è continua in $(0,0)$
+O: Nessuna delle precedenti
+A: 3
+> Prima la continuità, che le opzioni 1 e 2 presuppongono. Denominatore misto $|x|^3+3|y|$: gradi pesati con $x\sim t$, $y\sim t^3$.
++ **Pesi.** $|x|^3$ e $|y|$ hanno lo stesso grado se $x\sim t$, $y\sim t^3$. Il numeratore $2x\sqrt{|x|\,|y|}$ ha allora grado $1+\frac{1+3}{2}=3$, come il denominatore: va provata la curva $y=x^3$ [[gradi]].
++ **Prova sulla curva** $y=x^3$, con $x>0$: $$f(x,x^3)=\frac{2x\sqrt{x^4}}{x^3+3x^3}=\frac{2x^3}{4x^3}=\frac12.$$ Sull'asse $y$ ($x=0$) invece $f=0$.
++ **Conclusione.** Limiti diversi lungo due restrizioni: il limite non esiste [[lim-restr]], quindi $f$ non è continua in $(0,0)$ [[continuita]], e di conseguenza non è nemmeno differenziabile [[diff-impl]].
+= Risposta **3**: $f$ non è continua in $(0,0)$.
+! Fermarsi alle rette: lungo $y=mx$ si ha $|f|\le\frac{2\sqrt{|m|}\,x^2}{3|m|\,|x|}\to0$ e la funzione sembra continua.
+
+@ex p250205a07
+ch: 1
+sec: 1.6
+k: mc
+t: Limite in un punto diverso dall'origine
+src: 5 febbraio 2025, fila A, n. 7
+Q: $\displaystyle\lim_{(x,y)\to(1,0)}\frac{y^2\ln x+\sin\big((x-1)^2+y^2\big)}{(x-1)^2+y^2}$ vale
+O: non esiste
+O: 0
+O: 1
+O: Nessuna delle precedenti
+A: 3
+> Si porta il punto nell'origine con $u=x-1$ e si spezza la frazione in due addendi, ognuno con un limite facile.
++ **Trasla.** Con $u=x-1$ e $\rho^2=u^2+y^2$, il punto $(1,0)$ diventa l'origine e il denominatore è $\rho^2$. La frazione si spezza: $$f=\frac{y^2}{\rho^2}\,\ln(1+u)+\frac{\sin\rho^2}{\rho^2}.$$
++ **Primo addendo.** $0\le\frac{y^2}{\rho^2}\le1$ e $\ln(1+u)\to0$: è una funzione limitata per una infinitesima, quindi tende a 0 [[confronto]].
++ **Secondo addendo.** Dipende solo da $s=\rho^2\to0^+$: $\frac{\sin s}{s}\to1$ [[equiv]].
++ **Somma.** Il limite è $0+1=1$.
+= Risposta **3**: il limite vale 1.
+! Concludere «0» perché il primo addendo tende a 0, dimenticando il secondo; oppure provare due rette diverse e, sbagliando i conti, dire che non esiste.
+
+@ex p250205b08
+ch: 1
+sec: 1.6
+k: mc
+t: Limite in un punto diverso dall'origine
+src: 5 febbraio 2025, fila B, n. 8
+Q: $\displaystyle\lim_{(x,y)\to(0,2)}\frac{x^2\log(y-1)+2\log\big(1+x^2+(y-2)^2\big)}{x^2+(y-2)^2}$ vale
+O: non esiste
+O: 0
+O: 2
+O: Nessuna delle precedenti
+A: 3
+> Si trasla il punto nell'origine con $v=y-2$ e si spezza la frazione: un addendo «limitato per infinitesimo» e uno che dipende solo da $\rho^2$.
++ **Trasla.** Con $v=y-2$ e $\rho^2=x^2+v^2$: $$f=\frac{x^2}{\rho^2}\,\log(1+v)+\frac{2\log(1+\rho^2)}{\rho^2}.$$
++ **Primo addendo.** $0\le\frac{x^2}{\rho^2}\le1$ e $\log(1+v)\to0$: tende a 0 [[confronto]].
++ **Secondo addendo.** Con $s=\rho^2\to0^+$: $\frac{2\log(1+s)}{s}\to2$, perché $\log(1+s)\sim s$ [[equiv]].
++ **Somma.** Il limite vale $0+2=2$.
+= Risposta **3**: il limite vale 2. Nel foglio originale il primo logaritmo era stampato come $\log(y-2)$, che non è definito in $y=2$: la chiave ufficiale (2) corrisponde al testo con $\log(y-1)$, come nella fila A con $\log x$.
+! Sostituire subito $y=2$ nel primo addendo e scrivere $\log1=0$ «quindi sparisce»: è corretto solo perché è moltiplicato per una quantità limitata, e va detto.
+
+@ex p250611a03
+ch: 1
+sec: 1.6
+k: vf
+t: Limitata per infinitesima
+src: 11 giugno 2025, fila A, n. 3
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{y^2\ln(1+2|x|)}{x^2+y^2}$ esiste e vale 0.
+> Il fattore $\frac{y^2}{x^2+y^2}$ è compreso tra 0 e 1; l'altro fattore tende a 0. Basta il confronto.
++ **Separa i fattori.** $f=\dfrac{y^2}{x^2+y^2}\cdot\ln(1+2|x|)$, con $0\le\dfrac{y^2}{x^2+y^2}\le1$ e $\ln(1+2|x|)\ge0$.
++ **Stima.** $0\le f(x,y)\le\ln(1+2|x|)$, e $\ln(1+2|x|)\to\ln1=0$.
++ **Confronto.** Per il teorema del confronto il limite esiste e vale 0 [[confronto]].
+A: V
+= **Vero**: il limite vale 0.
+! Vedere un quoziente di grado 2 su grado 2 e concludere che il limite non esiste: il numeratore ha in più il fattore $\ln(1+2|x|)\sim2|x|$, quindi è di grado 3 [[gradi]].
+
+@ex p250611a07
+ch: 1
+sec: 1.5
+k: mc
+t: Limite che non esiste (parabola)
+src: 11 giugno 2025, fila A, n. 7
+Q: Sia $f(x,y)=\dfrac{x^2\sin y}{x^4+y^2}$. Il limite di $f$ per $(x,y)\to(0,0)$ vale
+O: 0
+O: $\frac12$
+O: $-1$
+O: Nessuna delle precedenti
+A: 4
+> Denominatore $x^4+y^2$: pesi $x\sim t$, $y\sim t^2$. Con $\sin y\sim y$ numeratore e denominatore hanno lo stesso grado pesato, quindi si confronta la parabola $y=x^2$ con un asse.
++ **Semplifica con l'equivalenza.** $\sin y\sim y$ [[equiv]], quindi $f$ si comporta come $\dfrac{x^2y}{x^4+y^2}$.
++ **Pesi.** Con $x\sim t$, $y\sim t^2$ il denominatore ha grado 4 e il numeratore $x^2y$ ha grado $2+2=4$: stesso grado, il limite probabilmente non esiste. La curva che equilibra il denominatore è $y=x^2$ [[gradi]].
++ **Due restrizioni.** Su $y=0$: $f=0$. Su $y=x^2$: $$f(x,x^2)=\frac{x^2\sin(x^2)}{2x^4}=\frac12\cdot\frac{\sin(x^2)}{x^2}\to\frac12.$$
++ **Conclusione.** Limiti diversi lungo due curve: il limite non esiste [[lim-restr]]. Nessuno dei valori proposti è giusto.
+= Risposta **4**: il limite non esiste.
+! Scegliere $\frac12$: è il limite lungo la parabola, non il limite della funzione. E provare solo le rette dà sempre 0 [[lim-dir]].
+
+@ex p250611b01
+ch: 1
+sec: 1.6
+k: vf
+t: Limitata per infinitesima
+src: 11 giugno 2025, fila B, n. 1
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2\ln(1+3|y|)}{x^2+y^2}$ esiste e vale 0.
+> Un fattore è compreso tra 0 e 1, l'altro tende a 0: confronto.
++ **Separa i fattori.** $f=\dfrac{x^2}{x^2+y^2}\cdot\ln(1+3|y|)$ con $0\le\dfrac{x^2}{x^2+y^2}\le1$.
++ **Stima e confronto.** $0\le f\le\ln(1+3|y|)\to0$, quindi il limite vale 0 [[confronto]].
+A: V
+= **Vero**.
+! Dimenticare che $\ln(1+3|y|)\ge0$ e preoccuparsi del segno: qui la funzione è sempre non negativa.
+
+@ex p250611b10
+ch: 1
+sec: 1.5
+k: mc
+t: Limite che non esiste (stesso grado)
+src: 11 giugno 2025, fila B, n. 10
+Q: Sia $f(x,y)=\dfrac{y^2(1-\cos x)}{x^4+y^4}$. Il limite di $f$ per $(x,y)\to(0,0)$ vale
+O: 1
+O: 2
+O: 0
+O: Nessuna delle precedenti
+A: 4
+> Con $1-\cos x\sim\frac{x^2}{2}$ numeratore e denominatore sono entrambi di grado 4: il limite probabilmente non esiste. Si confrontano la bisettrice e un asse.
++ **Equivalenza.** $1-\cos x\sim\frac{x^2}{2}$ [[equiv]], quindi $f$ si comporta come $\dfrac{x^2y^2}{2(x^4+y^4)}$: grado 4 su grado 4 [[gradi]].
++ **Su** $y=0$: $f=0$ per ogni $x\ne0$, limite 0.
++ **Su** $y=x$: $$f(x,x)=\frac{x^2(1-\cos x)}{2x^4}=\frac{1-\cos x}{2x^2}\to\frac14.$$
++ **Conclusione.** Due restrizioni con limiti diversi: il limite non esiste [[lim-restr]].
+= Risposta **4**: il limite non esiste (e nessuno dei valori 1, 2, 0 è il limite).
+! Rispondere 0 dopo aver provato solo gli assi, dove la funzione è identicamente nulla.
+
+@ex p250625a04
+ch: 1
+sec: 1.5
+k: vf
+t: Limite che non esiste (stesso grado)
+src: 25 giugno 2025, fila A, n. 4
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{xy}{x^2+y^4}$ esiste finito.
+> Lungo la bisettrice il denominatore si comporta come $x^2$, come il numeratore: il quoziente tende a 1, mentre sugli assi vale 0.
++ **Su** $x=0$: $f=0$, limite 0.
++ **Su** $y=x$: $$f(x,x)=\frac{x^2}{x^2+x^4}=\frac{1}{1+x^2}\to1.$$
++ **Conclusione.** Due limiti diversi: il limite non esiste [[lim-restr]]. Lungo $x=y^2$ la funzione vale addirittura $\frac{1}{2y}$ e non è limitata.
+A: F
+= **Falso**: il limite non esiste.
+! Pensare che il termine $y^4$ «trascurabile» renda il limite uguale a quello di $\frac{xy}{x^2}$: le stime vanno fatte su tutti i punti vicini, non lungo una sola direzione.
+
+@ex p250625b02
+ch: 1
+sec: 1.5
+k: vf
+t: Limite che non esiste (stesso grado)
+src: 25 giugno 2025, fila B, n. 2
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{xy}{x^4+y^2}$ non esiste.
+> Basta trovare due curve con limiti diversi: un asse e la bisettrice.
++ **Su** $y=0$: $f=0$, limite 0.
++ **Su** $y=x$: $$f(x,x)=\frac{x^2}{x^4+x^2}=\frac1{x^2+1}\to1.$$
++ **Conclusione.** Limiti diversi lungo due restrizioni: il limite non esiste [[lim-restr]].
+A: V
+= **Vero**: il limite non esiste.
+! Leggere male il verso dell'affermazione: qui si chiede se il limite **non** esiste, e la risposta giusta è Vero.
+
+@ex p250709a01
+ch: 1
+sec: 1.4
+k: vf
+t: Teorema di restrizione
+src: 9 luglio 2025, fila A, n. 1
+Q: Se $\displaystyle\lim_{(x,y)\to(x_0,y_0)}f(x,y)=l$, allora per ogni sottoinsieme $C$ del dominio di $f$, con $P_0$ punto di accumulazione di $C$, vale $\displaystyle\lim_{(x,y)\to(x_0,y_0),\,(x,y)\in C}f(x,y)=l$.
+> È l'enunciato del teorema di restrizione, con tutte le ipotesi.
++ **Confronta con l'enunciato.** Il teorema di restrizione dice proprio questo: se il limite vale $l$, vale $l$ anche ristretto a ogni sottoinsieme che ha $P_0$ come punto di accumulazione [[lim-restr]].
++ **Perché è vero.** Dalla definizione [[lim-def]]: per ogni $\varepsilon$ c'è $\delta$ con $|f-l|<\varepsilon$ in tutti i punti del dominio a distanza minore di $\delta$ da $P_0$; in particolare nei punti di $C$. L'ipotesi di accumulazione serve perché il limite su $C$ abbia senso.
+A: V
+= **Vero**.
+! Confonderlo con il viceversa, che è falso: restrizioni con lo stesso limite non garantiscono l'esistenza del limite.
+
+@ex p250709b04
+ch: 1
+sec: 1.4
+k: vf
+t: Teorema di restrizione
+src: 9 luglio 2025, fila B, n. 4
+Q: Se $\displaystyle\lim_{(x,y)\to(x_0,y_0)}f(x,y)=l$, allora per ogni sottoinsieme $C$ del dominio di $f$ vale $\displaystyle\lim_{(x,y)\to(x_0,y_0),\,(x,y)\in C}f(x,y)=l$.
+> Si confronta con l'enunciato del teorema di restrizione e si cerca l'ipotesi mancante.
++ **Confronta con l'enunciato.** Il teorema richiede che $P_0$ sia **punto di accumulazione** di $C$ [[lim-restr]]. Qui l'ipotesi è sparita: l'affermazione vale «per ogni sottoinsieme».
++ **Controesempio.** Sia $C=\{(x,y):x^2+y^2\ge1\}$ e $P_0=(0,0)$. Vicino a $P_0$ non ci sono punti di $C$, quindi il limite ristretto a $C$ non è nemmeno definito [[lim-def]]: non può valere $l$.
+A: F
+= **Falso**: senza l'ipotesi di accumulazione l'enunciato non vale.
+! Rispondere Vero perché «è il teorema di restrizione»: il quesito controlla proprio l'ipotesi che manca.
+
+@ex p260128x05
+ch: 1
+sec: 1.6
+k: vf
+t: Limitata per infinitesima
+src: esempio gennaio 2026, n. 5
+Q: $\displaystyle\lim_{(x,y)\to(1,3)}\frac{|y-3|^3(\cos(2\pi y)-1)}{(x-1)^2+|y-3|^3}=0$.
+> Il quoziente $\frac{|y-3|^3}{(x-1)^2+|y-3|^3}$ sta tra 0 e 1; il fattore $\cos(2\pi y)-1$ tende a 0.
++ **Separa i fattori.** $f=\dfrac{|y-3|^3}{(x-1)^2+|y-3|^3}\cdot(\cos(2\pi y)-1)$. Il primo fattore è compreso tra 0 e 1, perché il numeratore è uno degli addendi (non negativi) del denominatore.
++ **Il secondo fattore tende a 0.** Per $y\to3$: $\cos(2\pi y)-1\to\cos(6\pi)-1=0$.
++ **Confronto.** $|f|\le|\cos(2\pi y)-1|\to0$ [[confronto]].
+A: V
+= **Vero**.
+! Trattarlo come un limite «di grado 3 su grado 2» in $(x-1,y-3)$: i gradi sono diversi nelle due variabili, ed è più semplice la stima «limitata per infinitesima».
+
+@ex p260715x02
+ch: 1
+sec: 1.4
+k: vf
+t: Limiti direzionali
+src: 15 luglio 2026, n. 2
+Q: Se per ogni versore $v$ vale $\lim_{t\to0}f(P_0+tv)=l$, con $l$ indipendente da $v$, allora $\lim_{P\to P_0}f(P)=l$.
+> L'ipotesi riguarda solo le rette per $P_0$. I limiti lungo le rette non bastano: serve un controesempio.
++ **Che cosa dice l'ipotesi.** $t\mapsto f(P_0+tv)$ è la restrizione di $f$ alla retta per $P_0$ di direzione $v$. Sapere che tutti questi limiti valgono $l$ non dice nulla sulle curve che non sono rette [[lim-dir]].
++ **Controesempio.** $f(x,y)=\dfrac{x^2y}{x^4+y^2}$, $f(0,0)=0$, $P_0=(0,0)$. Lungo $y=mx$: $f=\dfrac{mx}{x^2+m^2}\to0$; lungo $x=0$: $f=0$. Quindi tutti i limiti direzionali valgono 0.
++ **Ma il limite non esiste.** Lungo la parabola $y=x^2$: $f=\dfrac{x^4}{2x^4}=\dfrac12\ne0$ [[lim-restr]].
+A: F
+= **Falso**: i limiti lungo le rette possono coincidere anche se il limite non esiste.
+! Confondere la condizione necessaria (se il limite esiste, tutti i direzionali valgono $l$) con una condizione sufficiente.

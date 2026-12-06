@@ -1,0 +1,425 @@
+# Capitolo 2: quesiti delle prove reali, svolti.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p250122a03
+ch: 2
+sec: 2.7
+k: vf
+t: Schwarz e simmetria dell'Hessiana
+src: 22 gennaio 2025, fila A, n. 3
+Q: Se $f\in C^2(\mathbb R^2)$, l'Hessiana di $f$ è simmetrica in ogni punto.
+A: V
+> È l'enunciato del teorema di Schwarz: basta controllare che l'ipotesi $C^2$ basti a soddisfarlo.
++ **Che cosa serve.** L'Hessiana è simmetrica in $P_0$ se $f_{xy}(P_0)=f_{yx}(P_0)$. Il teorema di Schwarz lo garantisce se le derivate miste esistono vicino a $P_0$ e sono continue in $P_0$ [[schwarz]].
++ **L'ipotesi basta.** $f\in C^2(\mathbb R^2)$ vuol dire che tutte le derivate seconde esistono e sono continue **ovunque**: l'ipotesi di Schwarz vale in ogni punto.
+= **Vero**: con $f\in C^2$ le derivate miste coincidono ovunque.
+
+@ex p250122b03
+ch: 2
+sec: 2.7
+k: vf
+t: Schwarz e simmetria dell'Hessiana
+src: 22 gennaio 2025, fila B, n. 3
+Q: Se $f$ è derivabile due volte in un punto, allora l'Hessiana in quel punto è simmetrica.
+A: F
+> L'affermazione toglie a Schwarz l'ipotesi di continuità delle derivate seconde. Quando un teorema perde un'ipotesi, di solito la tesi cade: si cerca il controesempio classico.
++ **Che cosa manca.** Schwarz chiede derivate miste **continue** in $P_0$ [[schwarz]]. Qui si sa solo che le derivate seconde esistono nel punto.
++ **Controesempio.** $f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}$, $f(0,0)=0$. Fuori dall'origine $f_x(0,y)=-y$ e $f_y(x,0)=x$, e nell'origine le parziali prime valgono 0. Allora $$f_{xy}(0,0)=\frac{d}{dy}f_x(0,y)\Big|_{0}=-1,\qquad f_{yx}(0,0)=\frac{d}{dx}f_y(x,0)\Big|_{0}=1.$$
++ **Conclusione.** Le derivate seconde esistono ma le miste sono diverse: l'Hessiana non è simmetrica. Le derivate miste di questo $f$ non sono continue nell'origine, ed è per questo che Schwarz non si applica.
+= **Falso**: senza continuità delle derivate seconde le miste possono differire.
+! Ricordare Schwarz come «le derivate miste sono sempre uguali». L'ipotesi di continuità fa parte del teorema.
+
+@ex p250205a01
+ch: 2
+sec: 2.2
+k: vf
+t: Derivata direzionale e restrizione
+src: 5 febbraio 2025, fila A, n. 1
+Q: Se esiste $\frac{\partial f}{\partial v}(P_0)$, allora $g(t)=f(P_0+tv)$ è continua in $t=0$.
+A: V
+> La derivata direzionale è la derivata di una funzione di una variabile, $g$. In una variabile derivabile implica continua.
++ **Traduci.** Per definizione $\frac{\partial f}{\partial v}(P_0)=\lim_{t\to0}\frac{g(t)-g(0)}{t}=g'(0)$ [[direz]]. Dire che la derivata direzionale esiste equivale a dire che $g$ è derivabile in $t=0$.
++ **Una variabile.** Se $g'(0)$ esiste, allora $$g(t)-g(0)=\frac{g(t)-g(0)}{t}\cdot t\to g'(0)\cdot0=0,$$ cioè $g$ è continua in 0.
+= **Vero**: $g$ è derivabile in 0, quindi continua in 0.
+! Confondere questa affermazione con «$f$ è continua in $P_0$», che invece è falsa: la continuità di $g$ riguarda solo la retta per $P_0$ di direzione $v$.
+
+@ex p250205a03
+ch: 2
+sec: 2.7
+k: vf
+t: Derivata di una funzione composta
+src: 5 febbraio 2025, fila A, n. 3
+Q: Sia $f\in C^1(\mathbb R^2)$, $\gamma(t)=(2t+1,t^2)$ e $g(t)=f(\gamma(t))$. Allora $g'(0)=2\,\partial_xf(1,0)$.
+A: V
+> Regola della catena: serve il punto $\gamma(0)$ e il vettore velocità $\gamma'(0)$.
++ **La formula.** $f\in C^1$ è differenziabile, quindi $g'(t)=f_x(\gamma(t))\,x'(t)+f_y(\gamma(t))\,y'(t)$ [[catena]].
++ **Punto e velocità.** $\gamma(0)=(1,0)$, $\gamma'(t)=(2,2t)$, quindi $\gamma'(0)=(2,0)$.
++ **Sostituisci.** $g'(0)=2\,f_x(1,0)+0\cdot f_y(1,0)=2\,f_x(1,0)$.
+= **Vero**.
+
+@ex p250205a09
+ch: 2
+sec: 2.6
+k: mc
+t: Differenziabilità di una funzione a tratti
+src: 5 febbraio 2025, fila A, n. 9
+Q: Sia $f(x,y)=\dfrac{x^2y^3-\sin(x^5)}{(2x^2+3y^2)^2}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ non è continua in $(0,0)$
+O: $f$ è continua e derivabile ma non differenziabile in $(0,0)$
+O: $f$ è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 2
+> Si sale la scala delle proprietà: continuità, derivate parziali con la definizione, poi il limite del resto. Numeratore di grado 5 e denominatore di grado 4: la funzione «si comporta» come una omogenea di grado 1, quindi probabilmente continua ma non differenziabile.
++ **Continuità.** Con $r=\sqrt{x^2+y^2}$: $|x^2y^3|\le r^5$, $|\sin(x^5)|\le|x|^5\le r^5$, e $2x^2+3y^2\ge2r^2$, quindi il denominatore è almeno $4r^4$. Allora $$|f(x,y)|\le\frac{2r^5}{4r^4}=\frac r2\to0=f(0,0),$$ e $f$ è continua [[confronto]].
++ **Derivate parziali, con la definizione** [[parziali]]. $$f_x(0,0)=\lim_{t\to0}\frac{f(t,0)}{t}=\lim_{t\to0}\frac{-\sin(t^5)}{4t^5}=-\frac14,\qquad f_y(0,0)=\lim_{t\to0}\frac{f(0,t)}{t}=0.$$ $f$ è derivabile con $\nabla f(0,0)=(-\frac14,0)$.
++ **Il resto.** $f$ è differenziabile se $R(h,k)=\dfrac{f(h,k)+\frac h4}{\sqrt{h^2+k^2}}\to0$ [[diff-def]]. Lungo $h=k=t$: $f(t,t)=\dfrac{t^5-\sin(t^5)}{25t^4}=O(t^{11})$, quindi $$R(t,t)=\frac{\frac t4+O(t^{11})}{\sqrt2\,|t|}\to\pm\frac{1}{4\sqrt2}\ne0.$$
++ **Conclusione.** Il resto non tende a 0: $f$ non è differenziabile. È continua e derivabile.
+= Risposta **2**: continua e derivabile, ma non differenziabile.
+! Fermarsi alle derivate parziali e scegliere la 3. Derivabile non basta: serve il limite del resto [[diff-impl]].
+
+@ex p250205b05
+ch: 2
+sec: 2.7
+k: vf
+t: Derivata di una funzione composta
+src: 5 febbraio 2025, fila B, n. 5
+Q: Sia $f\in C^1(\mathbb R^2)$, $\gamma(t)=((t-1)^2,3t-1)$ e $g(t)=f(\gamma(t))$. Allora $g'(1)=2\,\partial_xf(0,2)+3\,\partial_yf(0,2)$.
+A: F
+> Regola della catena: si calcola $\gamma'(1)$ e si confronta con i coefficienti proposti.
++ **La formula.** $g'(t)=f_x(\gamma(t))\,x'(t)+f_y(\gamma(t))\,y'(t)$ [[catena]].
++ **Punto e velocità.** $\gamma(1)=(0,2)$; $\gamma'(t)=(2(t-1),3)$, quindi $\gamma'(1)=(0,3)$.
++ **Sostituisci.** $g'(1)=0\cdot f_x(0,2)+3\,f_y(0,2)=3\,f_y(0,2)$. Il termine $2\,f_x(0,2)$ non c'è, e in generale $f_x(0,2)\ne0$.
+= **Falso**: $g'(1)=3\,\partial_yf(0,2)$.
+! Derivare $(t-1)^2$ come $2(t-1)$ e poi dimenticare di valutarlo in $t=1$, dove vale 0.
+
+@ex p250205b06
+ch: 2
+sec: 2.2
+k: vf
+t: Derivata direzionale e restrizione
+src: 5 febbraio 2025, fila B, n. 6
+Q: Se la funzione $g(t)=f(p+t\nu)$ è continua in $t=0$, allora esiste $\partial_\nu f(p)$.
+A: F
+> $\partial_\nu f(p)$ è $g'(0)$ [[direz]]. L'affermazione dice «continua implica derivabile» in una variabile: falso, come per $|t|$.
++ **Traduci.** Esiste $\partial_\nu f(p)$ se e solo se $g$ è derivabile in 0.
++ **Controesempio.** $f(x,y)=\sqrt{x^2+y^2}$, $p=(0,0)$, $\nu$ qualunque versore: $g(t)=\|t\nu\|=|t|$, continua in 0 ma non derivabile.
+= **Falso**: continuità della restrizione non dà la derivata direzionale.
+
+@ex p250205b13
+ch: 2
+sec: 2.6
+k: mc
+t: Differenziabilità di una funzione a tratti
+src: 5 febbraio 2025, fila B, n. 13
+Q: Sia $f(x,y)=\dfrac{x^3y^3-\ln(1+x^6)}{(4x^2+y^2)^2}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ non è continua in $(0,0)$
+O: $f$ è continua e derivabile ma non differenziabile in $(0,0)$
+O: $f$ è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 3
+> Numeratore di grado 6, denominatore di grado 4: $f$ è un infinitesimo di grado 2, più veloce di $r$. Ci si aspetta differenziabilità con gradiente nullo.
++ **Stima.** $|x^3y^3|\le r^6$ e $0\le\ln(1+x^6)\le x^6\le r^6$; il denominatore soddisfa $(4x^2+y^2)^2\ge(x^2+y^2)^2=r^4$. Quindi $$|f(x,y)|\le\frac{2r^6}{r^4}=2r^2.$$
++ **Derivate parziali.** Da $|f|\le2r^2$: $\left|\frac{f(t,0)}{t}\right|\le2|t|\to0$, e lo stesso per $f(0,t)$. Quindi $\nabla f(0,0)=(0,0)$ [[parziali]].
++ **Resto.** Con gradiente nullo il resto è $R=\frac{f(h,k)}{\sqrt{h^2+k^2}}$ e $|R|\le\frac{2r^2}{r}=2r\to0$ [[diff-def]].
+= Risposta **3**: $f$ è differenziabile in $(0,0)$, con gradiente nullo.
+! Vedere un logaritmo e un denominatore complicato e rispondere «non continua» senza fare la stima.
+
+@ex p250611a01
+ch: 2
+sec: 2.2
+k: vf
+t: Derivata direzionale e restrizione
+src: 11 giugno 2025, fila A, n. 1
+Q: Sia $f\in C^1(\mathbb R^2)$, $v=(v_1,v_2)$ un versore e $g(t)=f(3+tv_1,5+tv_2)$. Allora $\frac{\partial f}{\partial v}(3,5)=g'(0)$.
+A: V
+> Si riconosce la definizione di derivata direzionale.
++ **Riconosci la restrizione.** $(3+tv_1,5+tv_2)=(3,5)+t\,v$: $g$ è $f$ ristretta alla retta per $(3,5)$ di direzione $v$.
++ **Definizione.** $\frac{\partial f}{\partial v}(3,5)=\lim_{t\to0}\frac{g(t)-g(0)}{t}=g'(0)$ [[direz]]. L'ipotesi $C^1$ garantisce anche che il limite esista.
+= **Vero**: è la definizione.
+
+@ex p250611a02
+ch: 2
+sec: 2.4
+k: vf
+t: Implicazioni tra le proprietà
+src: 11 giugno 2025, fila A, n. 2
+Q: Se $f$ è continua in $(x_0,y_0)$, allora è derivabile in $(x_0,y_0)$.
+A: F
+> Già in una variabile $|x|$ è continua e non derivabile in 0: lo stesso fenomeno in due variabili.
++ **Controesempio.** $f(x,y)=\sqrt{x^2+y^2}$ in $(0,0)$. È continua.
++ **Niente derivate parziali.** $f(t,0)=|t|$, quindi $\frac{f(t,0)-f(0,0)}{t}=\frac{|t|}{t}$ non ha limite: $f_x(0,0)$ non esiste [[parziali]]. È uno degli esempi delle implicazioni che non valgono [[diff-impl]].
+= **Falso**.
+
+@ex p250611a10
+ch: 2
+sec: 2.6
+k: mc
+t: Funzione omogenea di grado 1
+src: 11 giugno 2025, fila A, n. 10
+Q: Sia $f(x,y)=\dfrac{x^5}{(x^2+3y^2)^2}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ è differenziabile in $(0,0)$
+O: $f$ è continua ma non differenziabile in $(0,0)$
+O: $f$ è continua e $\nabla f(0,0)=(0,0)$
+O: Nessuna delle precedenti
+A: 2
+> $f(tx,ty)=t\,f(x,y)$: è omogenea di grado 1. Allora è continua, ha le derivate direzionali, ed è differenziabile solo se è lineare [[omog]]. Non è lineare, quindi non è differenziabile; resta da calcolare il gradiente per escludere la 3.
++ **Continuità.** $|x^5|\le r^5$ e $(x^2+3y^2)^2\ge r^4$, quindi $|f|\le r\to0$.
++ **Gradiente.** $$f_x(0,0)=\lim_{t\to0}\frac{t^5/t^4}{t}=1,\qquad f_y(0,0)=\lim_{t\to0}\frac{0}{t}=0,$$ quindi $\nabla f(0,0)=(1,0)$ e l'opzione 3 è falsa [[parziali]].
++ **Il resto.** Il candidato piano tangente è $z=h$. Lungo $h=k=t$: $f(t,t)=\frac{t^5}{16t^4}=\frac t{16}$, e $$R(t,t)=\frac{\frac t{16}-t}{\sqrt2\,|t|}=-\frac{15}{16\sqrt2}\,\frac{t}{|t|}\not\to0$$ [[diff-def]].
+= Risposta **2**: continua, ma non differenziabile.
+! Scegliere la 3 perché «di solito il gradiente nell'origine è nullo». Va calcolato: qui $f(t,0)=t$.
+
+@ex p250611b03
+ch: 2
+sec: 2.4
+k: vf
+t: Implicazioni tra le proprietà
+src: 11 giugno 2025, fila B, n. 3
+Q: Se $f$ è derivabile in $P_0$, allora $f$ è continua in $P_0$.
+A: F
+> Le derivate parziali guardano solo i due assi. Una funzione può essere costante sugli assi e discontinua lungo una diagonale.
++ **Controesempio.** $f(x,y)=\dfrac{xy}{x^2+y^2}$, $f(0,0)=0$.
++ **È derivabile.** Sugli assi $f=0$: $f(t,0)=f(0,t)=0$, quindi $f_x(0,0)=f_y(0,0)=0$ [[parziali]].
++ **Non è continua.** Sulla retta $y=x$, $f(t,t)=\frac12\ne0$: il limite in $(0,0)$ non esiste [[lim-restr]].
+= **Falso**: in più variabili derivabile non implica continua [[diff-impl]].
+! Portare in due variabili la regola di una variabile «derivabile ⇒ continua». In più variabili vale «differenziabile ⇒ continua».
+
+@ex p250611b13
+ch: 2
+sec: 2.6
+k: mc
+t: Funzione omogenea di grado 1
+src: 11 giugno 2025, fila B, n. 13
+Q: Sia $f(x,y)=\dfrac{y^5}{(2x^2+y^2)^2}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ è differenziabile in $(0,0)$
+O: $f$ è continua ma non differenziabile in $(0,0)$
+O: $f$ è derivabile ma non continua in $(0,0)$
+O: Nessuna delle precedenti
+A: 2
+> Omogenea di grado 1 e non lineare: continua ma non differenziabile [[omog]]. Si verifica con il resto lungo una diagonale.
++ **Continuità.** $|y|^5\le r^5$ e $(2x^2+y^2)^2\ge r^4$: $|f|\le r\to0$. L'opzione 3 è esclusa.
++ **Gradiente.** $f(t,0)=0$ dà $f_x(0,0)=0$; $f(0,t)=t$ dà $f_y(0,0)=1$ [[parziali]].
++ **Il resto.** Il candidato piano è $z=k$. Lungo $h=k=t$: $f(t,t)=\frac{t^5}{9t^4}=\frac t9$, quindi $$R(t,t)=\frac{\frac t9-t}{\sqrt2\,|t|}=-\frac{8}{9\sqrt2}\,\frac{t}{|t|}\not\to0$$ [[diff-def]].
+= Risposta **2**: continua, ma non differenziabile.
+
+@ex p250625a05
+ch: 2
+sec: 2.4
+k: vf
+t: Implicazioni tra le proprietà
+src: 25 giugno 2025, fila A, n. 5
+Q: Se $f$ è continua, derivabile e dotata di tutte le derivate direzionali in $(x_0,y_0)$, allora è differenziabile in $(x_0,y_0)$.
+A: F
+> Anche tutte insieme, queste proprietà non danno la differenziabilità. Il controesempio standard è una omogenea di grado 1 non lineare [[omog]].
++ **Controesempio.** $f(x,y)=\dfrac{x^2y}{x^2+y^2}$, $f(0,0)=0$. È omogenea di grado 1: $|f|\le|y|\le r$, quindi è continua.
++ **Ha tutte le direzionali.** Per un versore $v=(a,b)$: $\frac{f(ta,tb)}{t}=\frac{a^2b\,t}{t}=a^2b$, quindi $\partial_vf(0,0)=a^2b$ [[direz]]. In particolare $f_x=f_y=0$.
++ **Non è differenziabile.** Se lo fosse varrebbe $\partial_vf=\nabla f\cdot v=0$ per ogni $v$ [[grad-formula]], ma per $v=\frac{(1,1)}{\sqrt2}$ si ha $a^2b=\frac{1}{2\sqrt2}\ne0$.
+= **Falso** [[diff-impl]].
+! Credere che «tutte le direzioni» basti, come per i limiti si crede che bastino le rette. Il test decisivo è il resto, o la formula del gradiente.
+
+@ex p250625a08
+ch: 2
+sec: 2.4
+k: mc
+t: Differenziabilità di un valore assoluto
+src: 25 giugno 2025, fila A, n. 8
+Q: Sia $f(x,y)=|x(y+1)|$. Quale affermazione è vera?
+O: $f$ è derivabile in $(0,0)$
+O: $f$ è differenziabile in $(0,-1)$
+O: $f$ è derivabile ma non differenziabile in $(0,-1)$
+O: Nessuna delle precedenti
+A: 2
+> $f=|g|$ con $g=x(y+1)$. Si decide punto per punto guardando $g$ e $\nabla g$ [[abs-diff]].
++ **Il gradiente di $g$.** $\nabla g=(y+1,\,x)$.
++ **In $(0,0)$.** $g(0,0)=0$ e $\nabla g(0,0)=(1,0)\ne0$: lungo l'asse $x$ c'è uno spigolo. Infatti $f(t,0)=|t|$ e $f_x(0,0)$ non esiste, quindi $f$ non è derivabile: opzione 1 falsa.
++ **In $(0,-1)$.** $g(0,-1)=0$ e $\nabla g(0,-1)=(0,0)$: $|g|$ è differenziabile con gradiente nullo. Direttamente, con $h=x$, $k=y+1$: $|f|=|h|\,|k|\le\frac{h^2+k^2}{2}$, quindi $$\left|\frac{f}{\sqrt{h^2+k^2}}\right|\le\frac{\sqrt{h^2+k^2}}{2}\to0$$ [[diff-def]]. Opzione 2 vera, opzione 3 falsa.
+= Risposta **2**: $f$ è differenziabile in $(0,-1)$.
+! Pensare che un valore assoluto non sia mai differenziabile dove si annulla. Se anche il gradiente di $g$ è nullo, lo spigolo sparisce.
+
+@ex p250625a11
+ch: 2
+sec: 2.5
+k: mc
+t: Piano tangente
+src: 25 giugno 2025, fila A, n. 11
+Q: Il piano tangente al grafico di $f(x,y)=y^3\sin(x^2+y^2)+x$ nel punto $(0,\sqrt\pi,f(0,\sqrt\pi))$ ha equazione
+O: $z=x+2\pi^2(y-\sqrt\pi)$
+O: $z=x-\pi^{3/2}(y-\sqrt\pi)$
+O: $z=x-2\pi^2(y-\sqrt\pi)$
+O: Nessuna delle precedenti
+A: 3
+> $f$ è $C^1$, quindi differenziabile: si calcolano valore e gradiente nel punto e si scrive il piano [[piano-tg]].
++ **Valore.** $f(0,\sqrt\pi)=\pi^{3/2}\sin\pi+0=0$.
++ **Derivata in $x$.** $f_x=2xy^3\cos(x^2+y^2)+1$, che in $x=0$ vale $1$.
++ **Derivata in $y$.** $f_y=3y^2\sin(x^2+y^2)+2y^4\cos(x^2+y^2)$. In $(0,\sqrt\pi)$: $\sin\pi=0$ e $\cos\pi=-1$, quindi $f_y=-2\pi^2$.
++ **Piano.** $z=0+1\cdot(x-0)-2\pi^2(y-\sqrt\pi)$.
+= Risposta **3**: $z=x-2\pi^2(y-\sqrt\pi)$.
+! Dimenticare che $\cos\pi=-1$ e ottenere il segno sbagliato, cioè l'opzione 1.
+
+@ex p250625b06
+ch: 2
+sec: 2.4
+k: vf
+t: Implicazioni tra le proprietà
+src: 25 giugno 2025, fila B, n. 6
+Q: Se $f$ è differenziabile in $(x_0,y_0)$, esistono tutte le derivate direzionali in $(x_0,y_0)$.
+A: V
+> È una delle implicazioni che valgono, con in più la formula del gradiente.
++ **Perché.** Dalla definizione $f(P_0+tv)=f(P_0)+t\,\nabla f(P_0)\cdot v+o(t)$, quindi $\frac{f(P_0+tv)-f(P_0)}{t}\to\nabla f(P_0)\cdot v$ [[grad-formula]].
+= **Vero**: esistono e valgono $\nabla f(x_0,y_0)\cdot v$ [[diff-impl]].
+
+@ex p250625b08
+ch: 2
+sec: 2.5
+k: mc
+t: Piano tangente
+src: 25 giugno 2025, fila B, n. 8
+Q: Il piano tangente al grafico di $f(x,y)=x^2\cos(x^2+y^2)+y$ nel punto $(\sqrt\pi,0,f(\sqrt\pi,0))$ ha equazione
+O: $z=-\pi-2\sqrt\pi(x-\sqrt\pi)+y$
+O: $z=-\pi+2\pi(x-\sqrt\pi)+y$
+O: $z=-\pi+2\sqrt\pi(x-\sqrt\pi)+y$
+O: Nessuna delle precedenti
+A: 1
+> $f\in C^1$: valore e gradiente nel punto, poi la formula del piano [[piano-tg]].
++ **Valore.** $f(\sqrt\pi,0)=\pi\cos\pi=-\pi$.
++ **Derivata in $x$.** $f_x=2x\cos(x^2+y^2)-2x^3\sin(x^2+y^2)$. In $(\sqrt\pi,0)$: $2\sqrt\pi\cdot(-1)-0=-2\sqrt\pi$.
++ **Derivata in $y$.** $f_y=-2x^2y\sin(x^2+y^2)+1$, che con $y=0$ vale $1$.
++ **Piano.** $z=-\pi-2\sqrt\pi(x-\sqrt\pi)+1\cdot(y-0)$.
+= Risposta **1**.
+
+@ex p250625b12
+ch: 2
+sec: 2.4
+k: mc
+t: Differenziabilità di un valore assoluto
+src: 25 giugno 2025, fila B, n. 12
+Q: Sia $f(x,y)=|(x-1)y|$. Quale affermazione è vera?
+O: $f$ è derivabile in $(0,0)$
+O: $f$ è differenziabile in $(1,0)$
+O: $f$ è derivabile ma non differenziabile in $(1,0)$
+O: Nessuna delle precedenti
+A: 2
+> $f=|g|$ con $g=(x-1)y$, $\nabla g=(y,\,x-1)$. Si guarda dove $g$ si annulla e se lì il gradiente è nullo [[abs-diff]].
++ **In $(0,0)$.** $g=0$ e $\nabla g(0,0)=(0,-1)\ne0$: spigolo lungo l'asse $y$. Infatti $f(0,t)=|t|$ e $f_y(0,0)$ non esiste: opzione 1 falsa.
++ **In $(1,0)$.** $g=0$ e $\nabla g(1,0)=(0,0)$. Con $h=x-1$, $k=y$: $|f|=|h|\,|k|\le\frac{h^2+k^2}{2}$, quindi il resto $\frac{f}{\sqrt{h^2+k^2}}$ tende a 0 e $f$ è differenziabile con gradiente nullo [[diff-def]].
+= Risposta **2**.
+
+@ex p250709a12
+ch: 2
+sec: 2.6
+k: mc
+t: Continuità e derivabilità di una funzione a tratti
+src: 9 luglio 2025, fila A, n. 12
+Q: Sia $f(x,y)=\dfrac{(x+y)^2}{x^2+y^2}$ per $(x,y)\ne(0,0)$, $f(0,0)=1$. Allora
+O: $f$ è continua in $(0,0)$
+O: non esistono le derivate parziali di $f$ in $(0,0)$
+O: $f$ non è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 3
+> $f$ è omogenea di grado 0 e non costante, quindi non è continua [[omog]]. Senza continuità niente differenziabilità; resta da vedere se le parziali esistono.
++ **Continuità.** Sulla retta $y=-x$, $f=0$; sull'asse $x$, $f=\frac{x^2}{x^2}=1$. Limiti diversi lungo due restrizioni: il limite non esiste e $f$ non è continua [[lim-restr]]. Opzione 1 falsa.
++ **Differenziabilità.** Differenziabile implica continua, quindi $f$ non è differenziabile [[diff-impl]]. Opzione 3 vera.
++ **Controllo della 2.** $f(t,0)=1=f(0,0)$ per ogni $t$, quindi $f_x(0,0)=\lim\frac{1-1}{t}=0$; allo stesso modo $f_y(0,0)=0$. Le parziali esistono: opzione 2 falsa.
+= Risposta **3**: $f$ non è differenziabile in $(0,0)$.
+
+@ex p250709b10
+ch: 2
+sec: 2.6
+k: mc
+t: Continuità e derivabilità di una funzione a tratti
+src: 9 luglio 2025, fila B, n. 10
+Q: $f=\dfrac{\sin^2(x+y)}{x^2+y^2}$, $f(0,0)=1$. Allora $f$
+O: è continua in $(0,0)$
+O: non ha derivate parziali in $(0,0)$
+O: non è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 3
+> Vicino all'origine $\sin^2(x+y)\approx(x+y)^2$: è lo stesso quesito di $\frac{(x+y)^2}{x^2+y^2}$. Sulla retta $y=-x$ il numeratore è nullo.
++ **Continuità.** Su $y=-x$: $f=\frac{\sin^20}{2x^2}=0$, che non tende a $f(0,0)=1$. $f$ non è continua [[lim-restr]].
++ **Differenziabilità.** Non continua, quindi non differenziabile [[diff-impl]].
++ **Le parziali esistono.** $$\frac{f(t,0)-1}{t}=\frac{\sin^2t-t^2}{t^3}.$$ Poiché $\sin^2t=t^2-\frac{t^4}{3}+o(t^4)$, il rapporto vale $-\frac t3+o(t)\to0$: $f_x(0,0)=0$, e per simmetria $f_y(0,0)=0$ [[parziali]].
+= Risposta **3**.
+! Concludere dall'assenza di continuità che non esistono nemmeno le parziali. Derivabile e continua sono indipendenti in due variabili.
+
+@ex p260128x01
+ch: 2
+sec: 2.2
+k: vf
+t: Derivata direzionale con il gradiente
+src: esempio gennaio 2026, n. 1
+Q: $f(x,y)=x-y$, $v=\frac{(1,1)}{\sqrt2}$. Allora $\frac{\partial f}{\partial v}(0,0)=\sqrt2$.
+A: F
+> $f$ è lineare, quindi differenziabile: si usa la formula del gradiente.
++ **Gradiente.** $\nabla f=(1,-1)$ ovunque.
++ **Formula.** $\frac{\partial f}{\partial v}(0,0)=\nabla f\cdot v=\frac{1-1}{\sqrt2}=0$ [[grad-formula]].
+= **Falso**: vale 0. La direzione $(1,1)$ è tangente alle linee di livello $x-y=\text{cost}$.
+
+@ex p260128x09
+ch: 2
+sec: 2.6
+k: mc
+t: Differenziabilità di una funzione a tratti
+src: esempio gennaio 2026, n. 9
+Q: Sia $f(x,y)=\dfrac{\sin(x^2)\,y+x^3}{\sqrt{3x^2+y^2}}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ non è continua in $(0,0)$
+O: $\nabla f(0,0)=(\frac{1}{\sqrt3},0)$
+O: $f$ è continua ma non differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 4
+> Numeratore di grado 3, denominatore di grado 1: $f$ è un infinitesimo di grado 2. Gradiente nullo e differenziabile; tutte e tre le opzioni sono false.
++ **Stima.** $|\sin(x^2)\,y|\le x^2|y|\le r^3$ e $|x^3|\le r^3$; $\sqrt{3x^2+y^2}\ge r$. Quindi $|f|\le\frac{2r^3}{r}=2r^2$. $f$ è continua: opzione 1 falsa.
++ **Gradiente.** $\left|\frac{f(t,0)}{t}\right|\le2|t|\to0$ e lo stesso per $f(0,t)$: $\nabla f(0,0)=(0,0)$. Opzione 2 falsa [[parziali]].
++ **Resto.** $|R|=\frac{|f|}{r}\le2r\to0$: $f$ è differenziabile e l'opzione 3 è falsa [[diff-def]].
+= Risposta **4**: $f$ è differenziabile con gradiente nullo, e nessuna delle tre opzioni lo dice.
+! Semplificare $f(t,0)=\frac{t^3}{\sqrt3\,|t|}$ in $\frac{t^2}{\sqrt3}$ e poi dividere male. Vale $f(t,0)=\frac{t\,|t|}{\sqrt3}$, quindi $\frac{f(t,0)}{t}=\frac{|t|}{\sqrt3}\to0$: la derivata è 0, non $\frac1{\sqrt3}$.
+
+@ex p260701x04
+ch: 2
+sec: 2.4
+k: vf
+t: Differenziabilità di un valore assoluto
+src: 1 luglio 2026, n. 4
+Q: $f=|\sin(x)\,y|$ è differenziabile in $(0,0)$.
+A: V
+> $f=|g|$ con $g=y\sin x$: $g(0,0)=0$ e bisogna guardare $\nabla g(0,0)$ [[abs-diff]].
++ **Gradiente di $g$.** $\nabla g=(y\cos x,\,\sin x)$, che in $(0,0)$ vale $(0,0)$: lo spigolo non c'è.
++ **Verifica diretta.** $|f|\le|x|\,|y|\le\frac{x^2+y^2}{2}$, quindi $\nabla f(0,0)=(0,0)$ e $|R|=\frac{|f|}{r}\le\frac r2\to0$ [[diff-def]].
+= **Vero**.
+
+@ex p260701x07
+ch: 2
+sec: 2.2
+k: mc
+t: Derivata direzionale con il gradiente
+src: 1 luglio 2026, n. 7
+Q: Sia $f(x,y)=xe^{xy}-ye^x$ e $w=(\frac35,\frac45)$. Allora $\frac{\partial f}{\partial w}(-1,1)$ vale
+O: $\frac{1}{5e}$
+O: $-\frac{1}{5e}$
+O: $-\frac{12}{5e}$
+O: Nessuna delle precedenti
+A: 4
+> $f\in C^1$ e $w$ è già un versore ($\frac9{25}+\frac{16}{25}=1$): basta il prodotto scalare con il gradiente [[grad-formula]].
++ **Derivata in $x$.** $f_x=e^{xy}+xy\,e^{xy}-ye^x$. In $(-1,1)$: $e^{-1}-e^{-1}-e^{-1}=-\frac1e$.
++ **Derivata in $y$.** $f_y=x^2e^{xy}-e^x$. In $(-1,1)$: $e^{-1}-e^{-1}=0$.
++ **Prodotto scalare.** $$\frac{\partial f}{\partial w}(-1,1)=-\frac1e\cdot\frac35+0\cdot\frac45=-\frac{3}{5e}.$$
+= Risposta **4**: il valore è $-\frac{3}{5e}$, che non compare.
+! Usare la componente sbagliata del versore: $-\frac1e\cdot\frac45$ porta a un valore che sembra plausibile ma non c'è.
+
+@ex p260715x10
+ch: 2
+sec: 2.6
+k: mc
+t: Derivabilità di una funzione a tratti
+src: 15 luglio 2026, n. 10
+Q: Sia $f(x,y)=\dfrac{\cos(x^2+y^2)-1}{(4x^2+y^2)^{3/2}}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ non è continua in $(0,0)$
+O: $\nabla f(0,0)=(0,0)$
+O: $f$ è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 4
+> Il numeratore vale circa $-\frac{r^4}{2}$, il denominatore è di grado 3: $f$ ha grado 1 ed è **pari**, $f(-x,-y)=f(x,y)$. Sulle rette si comporta come $|t|$: continua, ma senza derivate parziali.
++ **Continuità.** $|\cos u-1|\le\frac{u^2}{2}$, quindi il numeratore è al più $\frac{r^4}{2}$ in modulo; il denominatore è almeno $r^3$. Allora $|f|\le\frac r2\to0$ e $f$ è continua: opzione 1 falsa.
++ **Derivata in $x$, con la definizione.** $f(t,0)=\dfrac{\cos(t^2)-1}{8|t|^3}=\dfrac{-\frac{t^4}{2}+o(t^4)}{8|t|^3}=-\frac{|t|}{16}+o(t)$. Quindi $$\frac{f(t,0)}{t}\to\begin{cases}-\frac1{16}&t\to0^+\\[2pt]+\frac1{16}&t\to0^-\end{cases}$$ e $f_x(0,0)$ non esiste [[parziali]].
++ **Conseguenze.** Senza $f_x$ il gradiente non esiste (opzione 2 falsa) e $f$ non è differenziabile (opzione 3 falsa) [[diff-impl]].
+= Risposta **4**: $f$ è continua ma non derivabile.
+! Scegliere la 2 guardando solo il grado alto del numeratore. Il denominatore $(\cdot)^{3/2}$ abbassa il grado a 1, e il modulo $|t|^3$ rompe la simmetria tra destra e sinistra.

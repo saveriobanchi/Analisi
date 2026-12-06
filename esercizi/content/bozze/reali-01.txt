@@ -1,0 +1,177 @@
+# Capitolo 1: quesiti delle prove reali
+
+@ex p250122a07
+ch: 1
+sec: ?
+k: mc
+src: 22 gennaio 2025, fila A, n. 7
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{e^{x-y}-x-1+y}{2|x|+|y|}$ vale
+O: non esiste
+O: 0
+O: $\frac12$
+O: Nessuna delle precedenti
+A: 2
+# W: Con $u=x-y$: $|e^u-1-u|\le u^2$ vicino a 0, quindi $|f|\le\frac{(|x|+|y|)^2}{|x|+|y|}=|x|+|y|\to0$.
+
+@ex p250122a08
+ch: 1
+sec: ?
+k: mc
+src: 22 gennaio 2025, fila A, n. 8
+Q: Sia $f(x,y)=\dfrac{3y\sqrt{|xy|}}{|y|^3+2|x|}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ non è continua in $(0,0)$
+O: $f$ è continua e derivabile ma non differenziabile in $(0,0)$
+O: $f$ è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 1
+# W: Su $x=y^3$ vale $\pm1$: il limite non è 0. Non continua.
+
+@ex p250122b08
+ch: 1
+sec: ?
+k: mc
+src: 22 gennaio 2025, fila B, n. 8
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{e^{y-x}-y-1+x}{|x|+3|y|}$ vale
+O: 0
+O: non esiste
+O: $\frac13$
+O: Nessuna delle precedenti
+A: 1
+# W: Con $u=y-x$: $|f|\le\frac{u^2}{|x|+3|y|}\le\frac{(|x|+|y|)^2}{|x|+|y|}=|x|+|y|\to0$.
+
+@ex p250122b11
+ch: 1
+sec: ?
+k: mc
+src: 22 gennaio 2025, fila B, n. 11
+Q: Sia $f(x,y)=\dfrac{2x\sqrt{|xy|}}{|x|^3+3|y|}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
+O: $f$ è differenziabile in $(0,0)$
+O: $f$ è continua e derivabile ma non differenziabile in $(0,0)$
+O: $f$ non è continua in $(0,0)$
+O: Nessuna delle precedenti
+A: 3
+# W: Pesi invertiti: prova $y=x^3$. Numeratore $2x\sqrt{x^4}=2x^3$, denominatore $|x|^3+3|x|^3=4|x|^3$: $f=\pm\frac12\ne0$.
+
+@ex p250205a07
+ch: 1
+sec: ?
+k: mc
+src: 5 febbraio 2025, fila A, n. 7
+Q: $\displaystyle\lim_{(x,y)\to(1,0)}\frac{y^2\ln x+\sin\big((x-1)^2+y^2\big)}{(x-1)^2+y^2}$ vale
+O: non esiste
+O: 0
+O: 1
+O: Nessuna delle precedenti
+A: 3
+# W: Primo pezzo $\le|\ln x|\to0$, secondo $\frac{\sin\rho^2}{\rho^2}\to1$: totale 1.
+
+@ex p250205b08
+ch: 1
+sec: ?
+k: mc
+src: 5 febbraio 2025, fila B, n. 8
+Q: $\displaystyle\lim_{(x,y)\to(0,2)}\frac{x^2\log(y-1)+2\log\big(1+x^2+(y-2)^2\big)}{x^2+(y-2)^2}$ vale
+O: non esiste
+O: 0
+O: 2
+O: Nessuna delle precedenti
+A: 3
+# W: Con $v=y-2$, $\rho^2=x^2+v^2$: $\frac{x^2}{\rho^2}\log(1+v)\to0$ (limitata per infinitesima) e $\frac{2\log(1+\rho^2)}{\rho^2}\to2$. Totale 2. Nel foglio originale c'è un refuso, $\log(y-2)$, con cui il limite non esisterebbe: la chiave ufficiale (2) corrisponde a $\log(y-1)$, come nella fila A con $\log x$.
+
+@ex p250611a03
+ch: 1
+sec: ?
+k: vf
+src: 11 giugno 2025, fila A, n. 3
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{y^2\ln(1+2|x|)}{x^2+y^2}$ esiste e vale 0.
+A: V
+# W: $\frac{y^2}{x^2+y^2}\le1$ e $\ln(1+2|x|)\ge0$: $0\le f\le\ln(1+2|x|)\to0$.
+
+@ex p250611a07
+ch: 1
+sec: ?
+k: mc
+src: 11 giugno 2025, fila A, n. 7
+Q: Sia $f(x,y)=\dfrac{x^2\sin y}{x^4+y^2}$. Il limite di $f$ per $(x,y)\to(0,0)$ vale
+O: 0
+O: $\frac12$
+O: $-1$
+O: Nessuna delle precedenti
+A: 4
+# W: Su $y=0$ vale 0, su $y=x^2$ tende a $\frac12$: non esiste.
+
+@ex p250611b01
+ch: 1
+sec: ?
+k: vf
+src: 11 giugno 2025, fila B, n. 1
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2\ln(1+3|y|)}{x^2+y^2}$ esiste e vale 0.
+A: V
+# W: $0\le f\le\ln(1+3|y|)\to0$.
+
+@ex p250611b10
+ch: 1
+sec: ?
+k: mc
+src: 11 giugno 2025, fila B, n. 10
+Q: Sia $f(x,y)=\dfrac{y^2(1-\cos x)}{x^4+y^4}$. Il limite di $f$ per $(x,y)\to(0,0)$ vale
+O: 1
+O: 2
+O: 0
+O: Nessuna delle precedenti
+A: 4
+# W: $1-\cos x\sim\frac{x^2}{2}$: gradi 4 contro 4. Su $y=x$: $\frac{x^2(1-\cos x)}{2x^4}\to\frac14$; su $y=0$: 0. Non esiste.
+
+@ex p250625a04
+ch: 1
+sec: ?
+k: vf
+src: 25 giugno 2025, fila A, n. 4
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{xy}{x^2+y^4}$ esiste finito.
+A: F
+# W: Su $y=x$: $\frac{x^2}{x^2+x^4}\to1$; su $x=0$: 0. Non esiste.
+
+@ex p250625b02
+ch: 1
+sec: ?
+k: vf
+src: 25 giugno 2025, fila B, n. 2
+Q: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{xy}{x^4+y^2}$ non esiste.
+A: V
+# W: Su $y=x$: $\frac{x^2}{x^4+x^2}\to1$; su $y=0$: 0.
+
+@ex p250709a01
+ch: 1
+sec: ?
+k: vf
+src: 9 luglio 2025, fila A, n. 1
+Q: Se $\displaystyle\lim_{(x,y)\to(x_0,y_0)}f(x,y)=l$, allora per ogni sottoinsieme $C$ del dominio di $f$, con $P_0$ punto di accumulazione di $C$, vale $\displaystyle\lim_{(x,y)\to(x_0,y_0),\,(x,y)\in C}f(x,y)=l$.
+A: V
+# W: È esattamente il teorema di restrizione.
+
+@ex p250709b04
+ch: 1
+sec: ?
+k: vf
+src: 9 luglio 2025, fila B, n. 4
+Q: Se $\displaystyle\lim_{(x,y)\to(x_0,y_0)}f(x,y)=l$, allora per ogni sottoinsieme $C$ del dominio di $f$ vale $\displaystyle\lim_{(x,y)\to(x_0,y_0),\,(x,y)\in C}f(x,y)=l$.
+A: F
+# W: Manca l'ipotesi che $P_0$ sia di accumulazione per $C$: se $C$ è lontano da $P_0$, il limite ristretto non ha neppure senso. Il dettaglio dell'ipotesi è tutto il quesito.
+
+@ex p260128x05
+ch: 1
+sec: ?
+k: vf
+src: esempio gennaio 2026, n. 5
+Q: $\displaystyle\lim_{(x,y)\to(1,3)}\frac{|y-3|^3(\cos(2\pi y)-1)}{(x-1)^2+|y-3|^3}=0$.
+A: V
+# W: $\frac{|y-3|^3}{(x-1)^2+|y-3|^3}\in[0,1]$ è limitata; $\cos(2\pi y)-1\to\cos6\pi-1=0$ è infinitesima. Limitata per infinitesima.
+
+@ex p260715x02
+ch: 1
+sec: ?
+k: vf
+src: 15 luglio 2026, n. 2
+Q: Se per ogni versore $v$ vale $\lim_{t\to0}f(P_0+tv)=l$, con $l$ indipendente da $v$, allora $\lim_{P\to P_0}f(P)=l$.
+A: F
+# W: Limiti direzionali tutti uguali non bastano. Controesempio: $\frac{x^2y}{x^4+y^2}$.
