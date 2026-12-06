@@ -112,3 +112,23 @@ def poly_tex(coeffs, var="x"):
     """TeX of a polynomial from (coeff, exponent) pairs, highest first, skipping zeros."""
     v = sp.Symbol(var)
     return tex(sp.Add(*[c * v ** e for c, e in coeffs]))
+
+
+KEEP = lambda s: s  # noqa: E731  (fmt for options that are already formatted strings)
+
+
+def pt(*c):
+    """TeX of a point, e.g. (1,-\\frac{1}{2})."""
+    return "(" + ",".join(tex(sp.nsimplify(v)) for v in c) + ")"
+
+
+def mc_fixed(id, ch, sec, t, Q, opts3, a, idea, steps, res, trap=None):
+    """Multiple choice whose three options keep a fixed order (a = 1..4)."""
+    return {"id": id, "ch": ch, "sec": sec, "k": "mc", "t": t, "Q": Q, "opts": list(opts3) + [NONE_OPT],
+            "A": str(a), "idea": idea, "steps": steps, "res": f"Risposta **{a}**: {res}.", "trap": trap, "src": ""}
+
+
+def matrix_tex(M):
+    """TeX of a SymPy matrix as pmatrix."""
+    rows = [" & ".join(tex(M[i, j]) for j in range(M.cols)) for i in range(M.rows)]
+    return r"\begin{pmatrix}" + r"\\".join(rows) + r"\end{pmatrix}"
