@@ -352,6 +352,12 @@ def paper_of(src):
     return pid, label[0].upper() + label[1:], int(m.group(6))
 
 
+def big_opt(o):
+    """Fractions, integrals and sums in an answer option read better at display size."""
+    return re.sub(r"(?<!\$)\$(?!\$)([^$]*?\\(?:frac|int|iint|iiint|oint|sum)[^$]*)\$",
+                  lambda m: "$" + ("" if "\\displaystyle" in m.group(1) else "\\displaystyle ") + m.group(1) + "$", o)
+
+
 # ---------------------------------------------------------------- one exercise -> data
 def compile_ex(e, lib):
     where = f"{e.get('where', '?')} [{e['id']}]"
@@ -369,7 +375,7 @@ def compile_ex(e, lib):
     if kind == "mc":
         if len(e["opts"]) != 4 or e["opts"][3].strip() != NONE_OPT:
             sys.exit(f"{where}: a multiple choice needs 3 options + '{NONE_OPT}'")
-        d["o"] = [inline(" ".join(o.split("\n")), cites) for o in e["opts"]]
+        d["o"] = [inline(big_opt(" ".join(o.split("\n"))), cites) for o in e["opts"]]
         a = str(e["A"]).strip()
         if a not in "1234" or len(a) != 1:
             sys.exit(f"{where}: answer must be 1-4")

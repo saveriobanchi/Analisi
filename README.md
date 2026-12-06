@@ -101,3 +101,22 @@ guida/build.py          genera guida/dist/ (usa tools/math.js: serve `npm instal
 ```
 
 Dopo una modifica: `python3 guida/build.py` dalla radice del repository.
+
+## Il portale degli esercizi
+
+`esercizi/` è il terzo documento: 695 esercizi nel formato dello scritto (Vero/Falso +2/−1, risposta multipla +3/−1,
+domande di teoria aperte), cioè i 168 quesiti delle 13 prove reali 2025–2026 e 527 esercizi nuovi dello stesso tipo.
+Ognuno ha la correzione passo per passo e cita gli enunciati che usa. Si studia per capitolo, si simula uno scritto
+con timer e punteggio, si rifanno le prove passate e si ripassano gli errori.
+
+```
+esercizi/content/teoria.txt     enunciati citabili ([[chiave]] negli svolgimenti)
+esercizi/content/reali-NN.txt   quesiti delle prove reali, con la soluzione confrontata con le chiavi ufficiali
+esercizi/content/aperte.txt     domande di teoria aperte con risposta modello e punti di controllo
+esercizi/gen/gNN_*.py           generatori degli esercizi nuovi: risposte calcolate e controllate con SymPy
+esercizi/page.html, app.js, style.css   l'applicazione
+esercizi/build.py               genera esercizi/dist/ (formule già disegnate in SVG con tools/math.js)
+```
+
+Dopo una modifica: `python3 esercizi/build.py` dalla radice del repository, poi servi `esercizi/dist/`
+(ad esempio `python3 -m http.server` in quella cartella): i testi sono in `dist/data/*.json`, caricati per capitolo.

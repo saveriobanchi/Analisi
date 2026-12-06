@@ -509,7 +509,7 @@
     const c3 = l => [l.filter(r => r.ok).length, l.filter(r => !r.ok && !r.skip).length, l.filter(r => r.skip).length];
     const vf = c3(by('vf')), mc = c3(by('mc'));
     let h = '<div class="score-head"><div class="score">' + EXAM.score + '<small>/' + EXAM.max + '</small></div><div><h1 style="font-size:1.7rem" class="' + (pass ? 'pass' : 'fail') + '">' + (pass ? 'Superato: sei sopra la soglia di 16' : 'Sotto la soglia di 16') + '</h1>'
-      + '<p class="muted" style="margin-top:.4rem">' + esc(EXAM.paper ? PAPER[EXAM.paper].l : 'Scritto simulato') + ' · ' + Math.max(1, Math.round((EXAM.t1 - EXAM.t0) / 60000)) + ' minuti</p></div></div>'
+      + '<p class="muted" style="margin-top:.4rem">' + esc(EXAM.paper ? PAPER[EXAM.paper].l : 'Scritto simulato') + ' · ' + (mins => mins + (mins === 1 ? ' minuto' : ' minuti'))(Math.max(1, Math.round((EXAM.t1 - EXAM.t0) / 60000))) + '</p></div></div>'
       + '<div class="breakdown"><div><b>' + vf[0] + '/' + (vf[0] + vf[1] + vf[2]) + '</b><span>Vero/Falso giusti · ' + vf[1] + ' sbagliati, ' + vf[2] + ' in bianco</span></div>'
       + '<div><b>' + mc[0] + '/' + (mc[0] + mc[1] + mc[2]) + '</b><span>multiple giuste · ' + mc[1] + ' sbagliate, ' + mc[2] + ' in bianco</span></div>'
       + '<div><b>' + (vf[1] + mc[1]) + '</b><span>errori, ' + -(vf[1] + mc[1]) + ' punti</span></div>'

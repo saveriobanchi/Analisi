@@ -364,6 +364,8 @@ details.rq[open] > summary { border-bottom: 1px dashed var(--rule); }
   .q { font-size: 1.12rem; }
   ol.steps > li { padding-left: 2.25rem; font-size: 1.03rem; }
   .opt { padding: .6rem .7rem; gap: .65rem; font-size: 1.04rem; }
+  details.rq > summary { grid-template-columns: 2rem minmax(0, 1fr); row-gap: .25rem; }
+  details.rq > summary .rv { grid-column: 2; white-space: normal; }
 }
 
 .loading { padding: 2rem 0; color: var(--ink2); display: grid; gap: .8rem; }
