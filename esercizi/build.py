@@ -341,7 +341,7 @@ MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio"
 
 def paper_of(src):
     """'11 giugno 2025, fila A, n. 7' -> ('2025-06-11-a', '11 giugno 2025, fila A', 7)."""
-    m = re.match(r"(esempio )?(\d+ )?(\w+) (\d{4})(?:, fila ([AB]))?, n\. (\d+)", src or "")
+    m = re.match(r"(esempio )?(\d+ )?(\w+) (\d{4})(?:, fila ([A-Z0-9]))?, n\. (\d+)", src or "")
     if not m:
         return None
     day = int(m.group(2) or 28)
@@ -373,12 +373,12 @@ def compile_ex(e, lib):
     d = {"id": e["id"], "ch": ch, "sec": sec, "k": kind, "t": e["t"].strip(), "src": (e.get("src") or "").strip()}
     d["q"] = paras(e["Q"], cites)
     if kind == "mc":
-        if len(e["opts"]) != 4 or e["opts"][3].strip() != NONE_OPT:
-            sys.exit(f"{where}: a multiple choice needs 3 options + '{NONE_OPT}'")
+        if len(e["opts"]) not in (4, 5) or e["opts"][-1].strip() != NONE_OPT:
+            sys.exit(f"{where}: a multiple choice needs 3 or 4 options + '{NONE_OPT}'")
         d["o"] = [inline(big_opt(" ".join(o.split("\n"))), cites) for o in e["opts"]]
         a = str(e["A"]).strip()
-        if a not in "1234" or len(a) != 1:
-            sys.exit(f"{where}: answer must be 1-4")
+        if len(a) != 1 or not "1" <= a <= str(len(e["opts"])):
+            sys.exit(f"{where}: answer must be 1-{len(e['opts'])}")
         d["a"] = int(a)
     elif kind == "vf":
         a = str(e["A"]).strip()
@@ -484,7 +484,19 @@ def main():
     papers = OrderedDict()
     for d in sorted(exs, key=lambda d: (d.get("p", ""), d.get("n", 0))):
         if d.get("p"):
-            papers.setdefault(d["p"], {"id": d["p"], "l": d["pl"], "q": []})["q"].append(d["id"])
+            papers.setdefault(d["p"], {"id": d["p"], "l": d["pl"], "q": [], "nn": []})
+            papers[d["p"]]["q"].append(d["id"])
+            papers[d["p"]]["nn"].append(d["n"])
+    rules = json.loads((HERE / "content" / "prove.json").read_text(encoding="utf-8"))
+    for pid, p in papers.items():
+        if p.pop("nn") != list(range(1, len(p["q"]) + 1)):
+            sys.exit(f"paper {pid}: questions are not numbered 1..{len(p['q'])}")
+        key = rules["date"].get(pid) or rules["date"].get(pid[:10])
+        if not key:
+            sys.exit(f"paper {pid}: no rules in prove.json")
+        p["r"] = rules["regole"][key]
+        if rules["svolg"].get(pid) or rules["svolg"].get(pid[:10]):
+            p["sv"] = rules["svolg"].get(pid) or rules["svolg"][pid[:10]]
     sections = sorted({(d["ch"], d["sec"]) for d in exs})
     used = defaultdict(int)
     for d in exs:

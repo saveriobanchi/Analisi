@@ -79,7 +79,7 @@ ch: 8
 sec: 8.2
 k: mc
 t: Integrale su un cilindro
-src: 15 luglio 2026, n. 8
+src: 15 luglio 2026, fila A, n. 8
 Q: Calcolare l'integrale di superficie $I=\displaystyle\iint_\Sigma2|x|\,y\,e^y\,d\sigma$, dove $\Sigma=\{x^2+z^2=9,\ 0\le y\le2\}$ (cilindro di asse $y$).
 O: $I=36(e^2-1)$
 O: $I=72(e^2+1)$

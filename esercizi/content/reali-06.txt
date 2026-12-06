@@ -106,7 +106,7 @@ ch: 6
 sec: 6.2
 k: vf
 t: Lunghezza di un grafico
-src: 15 luglio 2026, n. 1
+src: 15 luglio 2026, fila A, n. 1
 Q: Sia $f\in C^1([a,b])$ e $\gamma(t)=(t,f(t))$. Allora la lunghezza della curva è $\ell_\gamma=\displaystyle\int_a^b\sqrt{t^2+(f'(t))^2}\,dt$.
 A: F
 > Si deriva $\gamma$ componente per componente.

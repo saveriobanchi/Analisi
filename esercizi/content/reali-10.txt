@@ -328,7 +328,7 @@ ch: 10
 sec: 10.4
 k: vf
 t: Convergenza in un punto e raggio
-src: 15 luglio 2026, n. 4
+src: 15 luglio 2026, fila A, n. 4
 Q: Si consideri una serie di potenze $\sum a_n(x-3)^n$ che converge nel punto $x=-5$. Allora converge assolutamente nel punto $x=8$.
 A: V
 > Si misurano le distanze dal centro 3.
@@ -341,7 +341,7 @@ ch: 10
 sec: 10.4
 k: mc
 t: Insieme di convergenza assoluta
-src: 15 luglio 2026, n. 9
+src: 15 luglio 2026, fila A, n. 9
 Q: Si consideri la serie $\displaystyle\sum_{n\ge1}\frac{(x-4)^n}{\sqrt n\,(n+1)}$. Allora
 O: Il più ampio insieme di convergenza assoluta è $[3,5]$
 O: Il più ampio insieme di convergenza assoluta è $(3,5]$

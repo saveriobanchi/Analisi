@@ -342,7 +342,7 @@ ch: 9
 sec: 9.5
 k: mc
 t: Cauchy con risonanza
-src: 15 luglio 2026, n. 12
+src: 15 luglio 2026, fila A, n. 12
 Q: Il problema di Cauchy $y''-5y'+6y=e^{2t}$, $y(0)=0$, $y'(0)=0$ ha come soluzione
 O: $y=2e^{3t}-2e^{2t}$
 O: $y=0$ per ogni $t$

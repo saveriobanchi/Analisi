@@ -266,7 +266,7 @@ ch: 1
 sec: 1.4
 k: vf
 t: Limiti direzionali
-src: 15 luglio 2026, n. 2
+src: 15 luglio 2026, fila A, n. 2
 Q: Se per ogni versore $v$ vale $\lim_{t\to0}f(P_0+tv)=l$, con $l$ indipendente da $v$, allora $\lim_{P\to P_0}f(P)=l$.
 > L'ipotesi riguarda solo le rette per $P_0$. I limiti lungo le rette non bastano: serve un controesempio.
 + **Che cosa dice l'ipotesi.** $t\mapsto f(P_0+tv)$ è la restrizione di $f$ alla retta per $P_0$ di direzione $v$. Sapere che tutti questi limiti valgono $l$ non dice nulla sulle curve che non sono rette [[lim-dir]].

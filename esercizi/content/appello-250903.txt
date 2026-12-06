@@ -1,0 +1,406 @@
+# Appello del 3 settembre 2025, file A e B: quesiti svolti nell'ordine del foglio.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p250903a01
+ch: 7
+sec: 7.3
+k: vf
+t: Lavoro non nullo e irrotazionalità
+src: 3 settembre 2025, fila A, n. 1
+Q: Sia $A$ un insieme aperto e connesso e $\mathbf F:A\subset\mathbb R^2\to\mathbb R^2$ di classe $C^1$. Se $\gamma:[a,b]\to A$ è una curva chiusa, semplice e regolare e $\oint_\gamma\mathbf F\cdot d\gamma\neq0$, allora $\mathbf F$ non è irrotazionale su $A$.
+A: F
+> Lavoro non nullo su una curva chiusa dice «non conservativo», non «non irrotazionale»: su un dominio con un buco le due cose sono diverse.
++ **Che cosa si deduce.** Un lavoro non nullo su una curva chiusa esclude che $\mathbf F$ sia conservativo [[conservativo]].
++ **Controesempio.** Il campo vortice $\mathbf F=\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2}\right)$ su $A=\mathbb R^2\setminus\{(0,0)\}$ (aperto e connesso) è irrotazionale, ma lungo la circonferenza unitaria il lavoro vale $2\pi\neq0$ [[vortice]].
+= **Falso**.
+! Confondere irrotazionale con conservativo: coincidono solo su domini semplicemente connessi [[sempl-conn]].
+
+@ex p250903a02
+ch: 9
+sec: 9.1
+k: vf
+t: Esistenza e unicità locale
+src: 3 settembre 2025, fila A, n. 2
+Q: L'equazione $y'(x)=y^\alpha(x)$, $\alpha>1$, con la condizione iniziale $y(0)=3$ ammette un'unica soluzione locale di classe $C^1$ in un intorno di $x=0$.
+A: V
+> Si controllano le ipotesi del teorema di Cauchy vicino al dato iniziale $y=3$.
++ **Ipotesi.** $f(x,y)=y^\alpha$ è continua per $y>0$ e $\partial_yf=\alpha y^{\alpha-1}$ è continua per $y>0$, in particolare vicino a $(0,3)$ [[cauchy]].
++ **Conclusione.** Esiste un'unica soluzione definita in un intorno di $x=0$; è $C^1$ perché $y'=y^\alpha$ è continua.
+= **Vero**.
+
+@ex p250903a03
+ch: 2
+sec: 2.7
+k: vf
+t: Schwarz per le derivate terze
+src: 3 settembre 2025, fila A, n. 3
+Q: Sia $f\in C^3(\mathbb R^2)$. Allora $f_{xyx}(x,y)=f_{xxy}(x,y)$ per ogni $(x,y)\in\mathbb R^2$.
+A: V
+> Per una funzione $C^3$ l'ordine di derivazione non conta, fino al terzo ordine.
++ **Schwarz su $f_x$.** $f_x\in C^2$, quindi $(f_x)_{yx}=(f_x)_{xy}$, cioè $f_{xyx}=f_{xxy}$ [[schwarz]].
+= **Vero**.
+
+@ex p250903a04
+ch: 10
+sec: 10.1
+k: vf
+t: Condizione necessaria usata al contrario
+src: 3 settembre 2025, fila A, n. 4
+Q: Sia $\{a_n\}_{n\in\mathbb N}$ una successione reale. Se $\lim_{n\to\infty}a_n\neq0$, allora $\sum_{n=1}^\infty a_n$ non converge.
+A: V
+> È la condizione necessaria letta in senso contrario.
++ **Condizione necessaria.** Se $\sum a_n$ converge, allora $a_n\to0$ [[serie-cond]].
++ **Contronominale.** Se $a_n$ non tende a 0 (perché ha un altro limite o perché non ha limite), la serie non converge.
+= **Vero**.
+
+@ex p250903a05
+ch: 3
+sec: 3.3
+k: vf
+t: Hessiana in un minimo
+src: 3 settembre 2025, fila A, n. 5
+Q: Sia $f:A\subset\mathbb R^2\to\mathbb R$ e $f\in C^2(A)$. Se $(x_0,y_0)\in A$ è un punto di minimo locale, allora la matrice Hessiana $H_f(x_0,y_0)$ è semidefinita negativa.
+A: F
+> In un minimo l'Hessiana è semidefinita **positiva**.
++ **Condizione necessaria.** In un minimo locale interno di una $C^2$ si ha $\nabla f=0$ e $H_f$ semidefinita positiva [[hessiana]].
++ **Controesempio.** $f=x^2+y^2$ ha un minimo in $(0,0)$ e $H=\begin{pmatrix}2&0\\0&2\end{pmatrix}$, definita positiva: non è semidefinita negativa [[forme-quad]].
+= **Falso**.
+
+@ex p250903a06
+ch: 2
+sec: 2.7
+k: vf
+t: Derivata lungo una curva
+src: 3 settembre 2025, fila A, n. 6
+Q: Siano $f\in C^1(\mathbb R^2)$ e $g\in C^1(\mathbb R)$ tale che $g(0)=0$. Allora $\dfrac d{dt}f(3t,g(t))\Big|_{t=0}=\nabla f(0,0)\cdot(3,g'(0))$.
+A: V
+> Regola della catena lungo la curva $\gamma(t)=(3t,g(t))$.
++ **Formula.** $\frac d{dt}f(\gamma(t))=\nabla f(\gamma(t))\cdot\gamma'(t)$ [[catena]].
++ **In $t=0$.** $\gamma(0)=(0,g(0))=(0,0)$ e $\gamma'(0)=(3,g'(0))$.
+= **Vero**.
+
+@ex p250903a07
+ch: 3
+sec: 3.2
+k: mc
+t: Forma quadratica con parametro
+src: 3 settembre 2025, fila A, n. 7
+Q: Sia $f(x,y)=\frac12(x^2+y^2)+\alpha xy$. Per $|\alpha|>1$ il punto critico $(0,0)$ è
+O: una sella
+O: un massimo relativo
+O: un minimo relativo
+O: Nessuna delle precedenti
+A: 1
+> Forma quadratica: decide il determinante.
++ **Hessiana.** $H=\begin{pmatrix}1&\alpha\\\alpha&1\end{pmatrix}$, $\det H=1-\alpha^2$ [[hessiana]].
++ **Segno.** Per $|\alpha|>1$ il determinante è negativo: forma indefinita, sella [[forme-quad]]. Ad esempio su $y=-\operatorname{sgn}(\alpha)\,x$ si ha $f=(1-|\alpha|)x^2<0$.
+= Risposta **1**.
+
+@ex p250903a08
+ch: 10
+sec: 10.4
+k: mc
+t: Raggio con termini dominanti
+src: 3 settembre 2025, fila A, n. 8
+Q: Il raggio di convergenza della serie di potenze $\displaystyle\sum_{n=1}^\infty(-1)^n\frac{\sqrt n\,2^n+3^n}{n^34^n+7^n}x^n$ è
+O: $\frac43$
+O: $\frac73$
+O: $\frac72$
+O: Nessuna delle precedenti
+A: 2
+> In numeratore e denominatore vince l'esponenziale di base più grande: $|a_n|\sim\left(\frac37\right)^n$.
++ **Termini dominanti.** $\sqrt n\,2^n+3^n\sim3^n$ e $n^34^n+7^n\sim7^n$, perché $\frac{\sqrt n\,2^n}{3^n}\to0$ e $\frac{n^34^n}{7^n}\to0$.
++ **Radice.** $\sqrt[n]{|a_n|}\to\frac37$ [[rapporto-radice]], quindi $R=\frac73$ [[raggio]].
+= Risposta **2**.
+! Prendere il rapporto tra le basi «più piccole» ($\frac42=2$): conta l'esponenziale che cresce più in fretta.
+
+@ex p250903a09
+ch: 5
+sec: 5.2
+k: mc
+t: Quarto di cerchio normale rispetto a x
+src: 3 settembre 2025, fila A, n. 9
+Q: L'integrale $I=\displaystyle\iint_Dye^x\,dx\,dy$, dove $D$ è la parte di cerchio unitario centrato in $(0,0)$ e contenuto nel secondo quadrante, cioè l'insieme $\{(x,y)\in\mathbb R^2:x<0,\ y>0\}$, vale
+O: $\frac12$
+O: $1-\frac2e$
+O: $\frac2e-\frac12$
+O: Nessuna delle precedenti
+A: 3
+> In polari comparirebbe $e^{\rho\cos\theta}$, scomodo: meglio integrare prima in $y$, che compare solo come $y$.
++ **Dominio normale.** $-1\le x\le0$, $0\le y\le\sqrt{1-x^2}$ [[normali]].
++ **Interno.** $\int_0^{\sqrt{1-x^2}}y\,dy=\frac{1-x^2}2$.
++ **Esterno.** Una primitiva di $e^x(1-x^2)$ è $-e^x(x-1)^2$ (si verifica derivando). Quindi $I=\frac12\big[-e^x(x-1)^2\big]_{-1}^0=\frac12\left(-1+\frac4e\right)=\frac2e-\frac12$.
+= Risposta **3**.
+
+@ex p250903a10
+ch: 9
+sec: 9.5
+k: mc
+t: Risonanza e condizione all'infinito
+src: 3 settembre 2025, fila A, n. 10
+Q: La soluzione del problema $\begin{cases}y''-2y'-3y=e^{-x}\\ y(0)=1\\ \lim_{x\to+\infty}y(x)=0\end{cases}$ è
+O: $y(x)=e^{-x}+\frac12xe^{-x}$
+O: $y(x)=e^{-x}-\frac14xe^{-x}$
+O: $y(x)=e^{-x}+\frac14e^{-x}$
+O: Nessuna delle precedenti
+A: 2
+> Al posto di $y'(0)$ c'è una condizione all'infinito: elimina l'esponenziale che cresce.
++ **Omogenea.** $\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)$: $y_O=c_1e^{3x}+c_2e^{-x}$ [[car]].
++ **Particolare.** $-1$ è radice semplice: risonanza, $y_p=Axe^{-x}$ [[somiglianza]]. Con $y_p'=A(1-x)e^{-x}$ e $y_p''=A(x-2)e^{-x}$: $y_p''-2y_p'-3y_p=Ae^{-x}\big[(x-2)-2(1-x)-3x\big]=-4Ae^{-x}$, quindi $A=-\frac14$.
++ **Condizioni.** $y=c_1e^{3x}+c_2e^{-x}-\frac14xe^{-x}$ [[struttura]]. Il limite nullo impone $c_1=0$; $y(0)=c_2=1$.
+= $y=e^{-x}-\frac14xe^{-x}$: risposta **2**.
+
+@ex p250903a11
+ch: 2
+sec: 2.6
+k: mc
+t: Seno del cubo su un quadrato
+src: 3 settembre 2025, fila A, n. 11
+Q: La funzione $f(x,y)=\begin{cases}\dfrac{\sin(x^3)}{x^2+y^2}, & (x,y)\neq(0,0)\\ 0, & (x,y)=(0,0)\end{cases}$
+O: non è continua in $(0,0)$, ma ammette entrambe le derivate parziali in $(0,0)$
+O: è differenziabile in $(0,0)$
+O: è continua in $(0,0)$, ma non ammette entrambe le derivate parziali in $(0,0)$
+O: Nessuna delle precedenti
+A: 4
+> $\sin(x^3)\sim x^3$: $f$ si comporta come $\frac{x^3}{x^2+y^2}$, omogenea di grado 1. Continua, con entrambe le parziali, non differenziabile: nessuna opzione lo dice.
++ **Continuità.** $|\sin(x^3)|\le|x|^3$, quindi $|f|\le\frac{|x|^3}{x^2+y^2}\le|x|\to0$ [[confronto]].
++ **Parziali.** $f_x(0,0)=\lim_{t\to0}\frac{\sin t^3}{t^3}=1$; $f(0,y)=0$, quindi $f_y(0,0)=0$. Esistono entrambe [[parziali]].
++ **Differenziabilità.** Va confrontato $f(x,y)-x$ con $\rho$. Sulla retta $y=x$: $\frac{\sin x^3}{2x^2}-x=-\frac x2+o(x)$, e diviso $\rho=\sqrt2|x|$ non tende a 0. Non è differenziabile [[diff-def]].
++ **Opzioni.** La 1 nega la continuità, la 2 afferma la differenziabilità, la 3 nega l'esistenza delle parziali: tutte false.
+= Risposta **4**.
+
+@ex p250903a12
+ch: 7
+sec: 7.2
+k: mc
+t: Parametri per un campo conservativo
+src: 3 settembre 2025, fila A, n. 12
+Q: Sia $\mathbf F(x,y)=(\alpha x^2y+y^3+1,\ 2x^3+\beta xy^2+2)$, $\alpha,\beta\in\mathbb R$. Determinare i valori dei parametri $\alpha,\beta$ per cui il campo è conservativo. Per tali valori il lavoro di $\mathbf F$ lungo la curva $\gamma:[0,\pi]\to\mathbb R^2$ definita da $\gamma(t)=(e^t\cos t,\ e^t\sin t)$ vale
+O: $-e^\pi+1$
+O: $-e^\pi-1$
+O: $e^\pi-1$
+O: Nessuna delle precedenti
+A: 2
+> Su $\mathbb R^2$ conservativo equivale a irrotazionale: si impone $\partial_yF_1=\partial_xF_2$, poi si usa il potenziale.
++ **Parametri.** $\partial_yF_1=\alpha x^2+3y^2$, $\partial_xF_2=6x^2+\beta y^2$: uguali per ogni $(x,y)$ se e solo se $\alpha=6$, $\beta=3$. $\mathbb R^2$ è semplicemente connesso [[irrot]] [[sempl-conn]].
++ **Potenziale.** $U=2x^3y+xy^3+x+2y$: $U_x=6x^2y+y^3+1$, $U_y=2x^3+3xy^2+2$ [[potenziale-metodo]].
++ **Estremi.** $\gamma(0)=(1,0)$, $\gamma(\pi)=(-e^\pi,0)$.
++ **Lavoro.** $U(-e^\pi,0)-U(1,0)=-e^\pi-1$ [[lavoro-potenziale]].
+= Risposta **2**.
+
+@ex p250903a13
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale sul grafico di 1/ρ
+src: 3 settembre 2025, fila A, n. 13
+Q: Si consideri $I=\displaystyle\iint_\Sigma\frac1{z^4}\,d\sigma$, dove $\Sigma$ è la superficie data dal grafico della funzione $f:D\subseteq\mathbb R^2\to\mathbb R$, definita da $f(x,y)=1/\sqrt{x^2+y^2}$ sul dominio $D=\{(x,y)\in\mathbb R^2:1\le x^2+y^2\le4\}$. Allora $I$ vale
+O: $\frac\pi3\big(17\sqrt{17}-2\sqrt2\big)$
+O: $\frac{2\pi}3\big(\sqrt{17}-\sqrt2\big)$
+O: $\frac\pi6\big(\sqrt{17}-2\sqrt2\big)$
+O: Nessuna delle precedenti
+A: 1
+> Grafico di una funzione radiale $z=\frac1\rho$: elemento d'area in polari e un integrale per sostituzione.
++ **Elemento d'area.** $f=\rho^{-1}$, $|\nabla f|=|f'(\rho)|=\rho^{-2}$, quindi $d\sigma=\sqrt{1+\rho^{-4}}\,dx\,dy$ [[int-sup]].
++ **Integranda.** $\frac1{z^4}=\rho^4$, e $\rho^4\sqrt{1+\rho^{-4}}=\rho^2\sqrt{\rho^4+1}$.
++ **Polari.** $I=2\pi\int_1^2\rho^3\sqrt{\rho^4+1}\,d\rho=2\pi\left[\frac{(\rho^4+1)^{3/2}}6\right]_1^2=\frac\pi3\big(17^{3/2}-2^{3/2}\big)$ [[polari-int]].
+= $I=\frac\pi3\big(17\sqrt{17}-2\sqrt2\big)$: risposta **1**.
+
+@ex p250903b01
+ch: 3
+sec: 3.3
+k: vf
+t: Hessiana in un massimo
+src: 3 settembre 2025, fila B, n. 1
+Q: Sia $f:A\subset\mathbb R^2\to\mathbb R$ e $f\in C^2(A)$. Se $(x_0,y_0)\in A$ è un punto di massimo locale, allora la matrice Hessiana $H_f(x_0,y_0)$ è semidefinita positiva.
+A: F
+> In un massimo l'Hessiana è semidefinita **negativa**.
++ **Condizione necessaria.** In un massimo locale interno $H_f$ è semidefinita negativa [[hessiana]].
++ **Controesempio.** $f=-x^2-y^2$: massimo in $(0,0)$, $H=-2I$, che non è semidefinita positiva [[forme-quad]].
+= **Falso**.
+
+@ex p250903b02
+ch: 9
+sec: 9.1
+k: vf
+t: Esistenza e unicità locale
+src: 3 settembre 2025, fila B, n. 2
+Q: L'equazione $y'(x)=y^\beta(x)$, $\beta>1$, con la condizione iniziale $y(0)=2$ ammette un'unica soluzione locale di classe $C^1$ in un intorno di $x=0$.
+A: V
+> Ipotesi del teorema di Cauchy vicino a $y=2$.
++ **Ipotesi.** $f(y)=y^\beta$ e $\partial_yf=\beta y^{\beta-1}$ sono continue per $y>0$, quindi vicino a $(0,2)$ [[cauchy]].
+= **Vero**: esiste un'unica soluzione locale, ed è $C^1$.
+
+@ex p250903b03
+ch: 2
+sec: 2.7
+k: vf
+t: Derivata lungo una curva
+src: 3 settembre 2025, fila B, n. 3
+Q: Siano $f\in C^1(\mathbb R^2)$ e $g\in C^1(\mathbb R)$ tale che $g(0)=0$. Allora $\dfrac d{dt}f(3t,g(t))\Big|_{t=0}=\big(f_x(0,0)+f_y(0,0)\big)g'(0)$.
+A: F
+> La regola della catena moltiplica ogni derivata parziale per la componente corrispondente della velocità.
++ **Formula corretta.** $\frac d{dt}f(3t,g(t))\Big|_{t=0}=\nabla f(0,0)\cdot(3,g'(0))=3f_x(0,0)+f_y(0,0)\,g'(0)$ [[catena]].
++ **Controesempio.** $f=x$, $g(t)=0$: la derivata vale 3, la formula proposta dà $(1+0)\cdot0=0$.
+= **Falso**.
+
+@ex p250903b04
+ch: 10
+sec: 10.3
+k: vf
+t: Leibniz senza monotonia
+src: 3 settembre 2025, fila B, n. 4
+Q: Sia $\{a_n\}_{n\in\mathbb N}$ una successione reale a termini positivi. Se $\lim_{n\to\infty}a_n=0$, allora $\sum_{n=1}^\infty(-1)^na_n$ converge.
+A: F
+> Il criterio di Leibniz chiede anche che $a_n$ sia decrescente: senza, la serie può divergere.
++ **Ipotesi di Leibniz.** Servono $a_n\ge0$ **decrescente** e infinitesima [[leibniz]].
++ **Controesempio.** $a_n=\frac1n$ per $n$ pari e $a_n=\frac1{n^2}$ per $n$ dispari: positiva e infinitesima, non monotona. La serie è $\sum_{n\text{ pari}}\frac1n-\sum_{n\text{ dispari}}\frac1{n^2}$: la prima somma diverge (è metà dell'armonica), la seconda converge, quindi la serie diverge [[serie-note]].
+= **Falso**.
+
+@ex p250903b05
+ch: 7
+sec: 7.2
+k: vf
+t: Lavoro non nullo e conservatività
+src: 3 settembre 2025, fila B, n. 5
+Q: Sia $A$ un insieme aperto e connesso e $\mathbf F:A\subset\mathbb R^2\to\mathbb R^2$ di classe $C^1$. Se $\gamma:[a,b]\to A$ è una curva chiusa, semplice e regolare e $\oint_\gamma\mathbf F\cdot d\gamma\neq0$, allora $\mathbf F$ non è conservativo su $A$.
+A: V
+> Un campo conservativo ha lavoro nullo su ogni curva chiusa.
++ **Contronominale.** Se $\mathbf F=\nabla U$, il lavoro lungo una curva chiusa è $U(\gamma(b))-U(\gamma(a))=0$ [[lavoro-potenziale]]. Un lavoro non nullo esclude quindi che $\mathbf F$ sia conservativo [[conservativo]].
+= **Vero**.
+
+@ex p250903b06
+ch: 2
+sec: 2.7
+k: vf
+t: Schwarz per le derivate terze
+src: 3 settembre 2025, fila B, n. 6
+Q: Sia $f\in C^3(\mathbb R^2)$. Allora $f_{xyy}(x,y)=f_{yxy}(x,y)$ per ogni $(x,y)\in\mathbb R^2$.
+A: V
+> Le due derivate differiscono solo per l'ordine delle prime due derivazioni.
++ **Schwarz.** $f\in C^2$ dà $f_{xy}=f_{yx}$; derivando entrambe rispetto a $y$ (lecito perché $f\in C^3$) si ottiene $f_{xyy}=f_{yxy}$ [[schwarz]].
+= **Vero**.
+
+@ex p250903b07
+ch: 10
+sec: 10.4
+k: mc
+t: Raggio con termini dominanti
+src: 3 settembre 2025, fila B, n. 7
+Q: Il raggio di convergenza della serie di potenze $\displaystyle\sum_{n=1}^\infty(-1)^n\frac{\sqrt n\,2^n+5^n}{n^24^n+9^n}x^n$ è
+O: $\frac92$
+O: $\frac54$
+O: $\frac95$
+O: Nessuna delle precedenti
+A: 3
+> Vincono gli esponenziali di base più grande: $|a_n|\sim\left(\frac59\right)^n$.
++ **Termini dominanti.** $\sqrt n\,2^n+5^n\sim5^n$ e $n^24^n+9^n\sim9^n$.
++ **Radice.** $\sqrt[n]{|a_n|}\to\frac59$ [[rapporto-radice]], quindi $R=\frac95$ [[raggio]].
+= Risposta **3**.
+
+@ex p250903b08
+ch: 3
+sec: 3.2
+k: mc
+t: Forma quadratica con parametro
+src: 3 settembre 2025, fila B, n. 8
+Q: Sia $f(x,y)=\frac12(x^2+y^2)+\alpha xy$. Per $\alpha\in(-1,1)$ il punto critico $(0,0)$ è
+O: un minimo locale
+O: una sella
+O: un massimo locale
+O: Nessuna delle precedenti
+A: 1
+> Forma quadratica: determinante e segno di $f_{xx}$.
++ **Hessiana.** $H=\begin{pmatrix}1&\alpha\\\alpha&1\end{pmatrix}$, $\det H=1-\alpha^2>0$ per $|\alpha|<1$, e $f_{xx}=1>0$ [[hessiana]].
++ **Conclusione.** Forma definita positiva: minimo (anzi minimo assoluto, $f>0$ fuori dall'origine) [[forme-quad]].
+= Risposta **1**.
+
+@ex p250903b09
+ch: 7
+sec: 7.2
+k: mc
+t: Parametri per un campo conservativo
+src: 3 settembre 2025, fila B, n. 9
+Q: Sia $\mathbf F(x,y)=(\alpha x^2y+2y^3+3,\ 2x^3+\beta xy^2+1)$, $\alpha,\beta\in\mathbb R$. Determinare i valori dei parametri $\alpha,\beta$ per cui il campo è conservativo. Per tali valori il lavoro di $\mathbf F$ lungo la curva $\gamma:[0,\pi]\to\mathbb R^2$ definita da $\gamma(t)=(e^t\cos t,\ e^t\sin t)$ vale
+O: $-3(e^\pi+1)$
+O: $e^\pi-3$
+O: $-3e^\pi+1$
+O: Nessuna delle precedenti
+A: 1
+> Irrotazionale su $\mathbb R^2$, poi potenziale ed estremi.
++ **Parametri.** $\partial_yF_1=\alpha x^2+6y^2$, $\partial_xF_2=6x^2+\beta y^2$: $\alpha=6$, $\beta=6$ [[irrot]] [[sempl-conn]].
++ **Potenziale.** $U=2x^3y+2xy^3+3x+y$ [[potenziale-metodo]].
++ **Lavoro.** $\gamma(0)=(1,0)$, $\gamma(\pi)=(-e^\pi,0)$: $U(-e^\pi,0)-U(1,0)=-3e^\pi-3$ [[lavoro-potenziale]].
+= Risposta **1**: $-3(e^\pi+1)$.
+
+@ex p250903b10
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale sul grafico di 1/ρ
+src: 3 settembre 2025, fila B, n. 10
+Q: Si consideri $I=\displaystyle\iint_\Sigma\frac1{2z^4}\,d\sigma$, dove $\Sigma$ è la superficie data dal grafico della funzione $f:D\subseteq\mathbb R^2\to\mathbb R$, definita da $f(x,y)=1/\sqrt{x^2+y^2}$ sul dominio $D=\{(x,y)\in\mathbb R^2:1\le x^2+y^2\le2\}$. Allora $I$ vale
+O: $\frac{2\pi}3\big(\sqrt5-\sqrt2\big)$
+O: $\frac\pi6\big(\sqrt5-2\big)$
+O: $\frac\pi6\big(5\sqrt5-2\sqrt2\big)$
+O: Nessuna delle precedenti
+A: 3
+> Come per ogni grafico radiale: elemento d'area in polari.
++ **Elemento d'area.** $|\nabla f|=\rho^{-2}$, $d\sigma=\sqrt{1+\rho^{-4}}\,dx\,dy$ [[int-sup]].
++ **Integranda.** $\frac1{2z^4}\sqrt{1+\rho^{-4}}=\frac12\rho^2\sqrt{\rho^4+1}$.
++ **Polari.** $I=\pi\int_1^{\sqrt2}\rho^3\sqrt{\rho^4+1}\,d\rho=\pi\left[\frac{(\rho^4+1)^{3/2}}6\right]_1^{\sqrt2}=\frac\pi6\big(5^{3/2}-2^{3/2}\big)$ [[polari-int]].
+= Risposta **3**.
+
+@ex p250903b11
+ch: 2
+sec: 2.6
+k: mc
+t: Arcotangente del cubo su un quadrato
+src: 3 settembre 2025, fila B, n. 11
+Q: La funzione $f(x,y)=\begin{cases}\dfrac{\arctan(x^3)}{x^2+y^2}, & (x,y)\neq(0,0)\\ 0, & (x,y)=(0,0)\end{cases}$
+O: non è continua in $(0,0)$, ma ammette entrambe le derivate parziali in $(0,0)$
+O: è differenziabile in $(0,0)$
+O: è continua in $(0,0)$, ma non ammette entrambe le derivate parziali in $(0,0)$
+O: Nessuna delle precedenti
+A: 4
+> $\arctan(x^3)\sim x^3$: come $\frac{x^3}{x^2+y^2}$, continua con parziali ma non differenziabile.
++ **Continuità.** $|\arctan(x^3)|\le|x|^3$, quindi $|f|\le|x|\to0$ [[confronto]].
++ **Parziali.** $f_x(0,0)=\lim\frac{\arctan t^3}{t^3}=1$, $f_y(0,0)=0$ [[parziali]].
++ **Non differenziabile.** Su $y=x$: $\frac{f(x,x)-x}{\sqrt2|x|}=\frac{-\frac x2+o(x)}{\sqrt2|x|}\not\to0$ [[diff-def]].
+= Risposta **4**: nessuna delle tre opzioni descrive questa situazione.
+
+@ex p250903b12
+ch: 5
+sec: 5.2
+k: mc
+t: Quarto di cerchio normale rispetto a y
+src: 3 settembre 2025, fila B, n. 12
+Q: L'integrale $I=\displaystyle\iint_Dxe^y\,dx\,dy$, dove $D$ è la parte di cerchio unitario centrato in $(0,0)$ e contenuto nel primo quadrante, cioè l'insieme $\{(x,y)\in\mathbb R^2:x>0,\ y>0\}$, vale
+O: $\frac2e$
+O: $\frac12$
+O: $\frac12-\frac1e$
+O: Nessuna delle precedenti
+A: 2
+> Si integra prima in $x$, che compare solo come fattore $x$.
++ **Dominio normale.** $0\le y\le1$, $0\le x\le\sqrt{1-y^2}$ [[normali]].
++ **Interno.** $\int_0^{\sqrt{1-y^2}}x\,dx=\frac{1-y^2}2$.
++ **Esterno.** $\frac12\int_0^1e^y(1-y^2)\,dy=\frac12\big[-e^y(y-1)^2\big]_0^1=\frac12(0+1)=\frac12$.
+= Risposta **2**.
+
+@ex p250903b13
+ch: 9
+sec: 9.5
+k: mc
+t: Risonanza e condizione all'infinito
+src: 3 settembre 2025, fila B, n. 13
+Q: La soluzione del problema $\begin{cases}y''-y'-2y=e^{-x}\\ y(0)=-1\\ \lim_{x\to+\infty}y(x)=0\end{cases}$ è
+O: $y(x)=-e^{-x}-\frac13xe^{-x}$
+O: $y(x)=-e^{-x}+\frac16xe^{-x}$
+O: $y(x)=-e^{-x}-3e^{-x}$
+O: Nessuna delle precedenti
+A: 1
+> Radici $2$ e $-1$: c'è risonanza con $e^{-x}$, e la condizione all'infinito elimina $e^{2x}$.
++ **Omogenea.** $\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)$: $y_O=c_1e^{2x}+c_2e^{-x}$ [[car]].
++ **Particolare.** $y_p=Axe^{-x}$ [[somiglianza]]: $y_p''-y_p'-2y_p=Ae^{-x}\big[(x-2)-(1-x)-2x\big]=-3Ae^{-x}$, quindi $A=-\frac13$.
++ **Condizioni.** $c_1=0$ per il limite, $c_2=-1$ da $y(0)=-1$ [[struttura]].
+= $y=-e^{-x}-\frac13xe^{-x}$: risposta **1**.

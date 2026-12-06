@@ -381,7 +381,7 @@ ch: 3
 sec: 3.3
 k: vf
 t: Riconoscere una sella
-src: 15 luglio 2026, n. 6
+src: 15 luglio 2026, fila A, n. 6
 Q: $(1,0)$ è un punto di sella per $f=x^2\big[(x-1)^2-y^2\big]$.
 A: V
 > Due strade: l'Hessiana, oppure il segno di $f$ vicino al punto. Il segno è più rapido.
@@ -394,7 +394,7 @@ ch: 3
 sec: 3.5
 k: mc
 t: Estremi assoluti su un triangolo
-src: 15 luglio 2026, n. 13
+src: 15 luglio 2026, fila A, n. 13
 Q: Sia $f(x,y)=x^2-y^2+xy-x$ sul triangolo $T=\{x\ge0,\ y\ge0,\ x+y\le2\}$. Allora
 O: $f$ non assume massimo sulla frontiera di $T$
 O: $\min_T f=-\frac15$ e $\max_T f=2$

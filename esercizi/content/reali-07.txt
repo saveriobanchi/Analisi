@@ -285,7 +285,7 @@ ch: 7
 sec: 7.3
 k: vf
 t: Potenziale di un campo radiale
-src: 15 luglio 2026, n. 5
+src: 15 luglio 2026, fila A, n. 5
 Q: Sia $F(x,y)=\left(\frac{x}{(x^2+y^2)^{3/2}},\ \frac{y}{(x^2+y^2)^{3/2}}\right)$ su $\mathbb R^2\setminus\{(0,0)\}$. Allora $F$ ammette potenziale su $\{x>0\}$.
 A: V
 > Campo radiale: $F=\frac{(x,y)}{r^3}$. Un potenziale si scrive direttamente come funzione di $r$.
@@ -298,7 +298,7 @@ ch: 7
 sec: 7.4
 k: mc
 t: Lavoro su una curva chiusa con Green
-src: 15 luglio 2026, n. 11
+src: 15 luglio 2026, fila A, n. 11
 Q: Sia $F(x,y)=(1+ye^{xy},\ x+xe^{xy})$ e $\gamma(t)=(\cos t,\ 2\sin t)$, $t\in[-\pi,\pi]$. Allora il lavoro $\int_\gamma\langle F,T\rangle\,ds$ vale
 O: 0
 O: $2\pi$

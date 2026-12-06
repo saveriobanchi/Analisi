@@ -293,7 +293,7 @@
   }
 
   /* ---------------------------------------------------------------- esercizio */
-  const OPTN = ['1', '2', '3', '4'];
+  const OPTN = ['1', '2', '3', '4', '5'];
   function answersHTML(e, name) {
     if (e.k === 'vf') return '<div class="answers vf" role="group" aria-label="Risposta">' + [['V', 'Vero'], ['F', 'Falso']].map(([v, l]) => '<button type="button" class="opt" data-ans="' + v + '" data-q="' + name + '"><span class="on">' + v + '</span><span>' + l + '</span></button>').join('') + '</div>';
     if (e.k === 'mc') return '<div class="answers" role="group" aria-label="Risposta">' + e.o.map((o, i) => '<button type="button" class="opt" data-ans="' + (i + 1) + '" data-q="' + name + '"><span class="on">' + OPTN[i] + '</span><span>' + o + '</span></button>').join('') + '</div>';

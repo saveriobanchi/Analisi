@@ -1,0 +1,411 @@
+# Appello del 17 dicembre 2025, file A e B: quesiti svolti nell'ordine del foglio.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p251217a01
+ch: 2
+sec: 2.4
+k: vf
+t: Derivate parziali e continuità
+src: 17 dicembre 2025, fila A, n. 1
+Q: Sia $A\subseteq\mathbb R^2$ un insieme aperto e $f:A\to\mathbb R$. Dato $(x_0,y_0)\in A$, se esistono le derivate parziali $\partial_xf(x_0,y_0)$ e $\partial_yf(x_0,y_0)$ allora $f$ è continua in $(x_0,y_0)$.
+A: F
+> Le derivate parziali guardano $f$ solo lungo i due assi: non controllano le altre direzioni.
++ **Controesempio.** $f(x,y)=\frac{xy}{x^2+y^2}$, $f(0,0)=0$. Sugli assi $f\equiv0$, quindi $f_x(0,0)=f_y(0,0)=0$ [[parziali]].
++ **Non è continua.** Sulla retta $y=x$ vale $\frac12$, sugli assi 0: il limite in $(0,0)$ non esiste [[lim-restr]].
++ **La regola.** Derivabilità (esistenza delle parziali) non implica continuità; la implica la differenziabilità [[diff-impl]].
+= **Falso**.
+
+@ex p251217a02
+ch: 7
+sec: 7.2
+k: vf
+t: Una sola curva chiusa non basta
+src: 17 dicembre 2025, fila A, n. 2
+Q: Si consideri il campo vettoriale $\mathbf F:A\subseteq\mathbb R^2\to\mathbb R^2$, con $A$ aperto e $\mathbf F\in C^1(A)$. Se esiste una curva chiusa $\gamma$, regolare a tratti, tutta contenuta in $A$ e tale che $\int_\gamma\mathbf F\cdot d\mathbf r=0$, allora $\mathbf F$ è conservativo su $A$.
+A: F
+> La caratterizzazione richiede lavoro nullo su **ogni** curva chiusa, non su una.
++ **Il teorema.** $\mathbf F$ è conservativo se e solo se il lavoro è nullo lungo tutte le curve chiuse regolari a tratti in $A$ [[conservativo]].
++ **Controesempio.** $\mathbf F=(-y,x)$ su $\mathbb R^2$ non è conservativo ($\partial_xF_2-\partial_yF_1=2\neq0$) [[irrot]], ma lungo la curva chiusa che va da $(0,0)$ a $(1,0)$ e torna indietro sullo stesso segmento il lavoro è 0 (e anche lungo qualunque curva costante).
+= **Falso**.
+
+@ex p251217a03
+ch: 10
+sec: 10.4
+k: vf
+t: Convergenza in un punto e bordo
+src: 17 dicembre 2025, fila A, n. 3
+Q: Se $\sum_{n=1}^\infty a_nx^n$ converge in $x_1\neq0$, allora $\sum_{n=1}^\infty a_nx^n$ converge puntualmente per ogni $x\in[-|x_1|,|x_1|]$.
+A: F
+> La convergenza in $x_1$ si propaga ai punti **più vicini** al centro, non al punto simmetrico $-x_1$, che sta alla stessa distanza.
++ **Che cosa si sa.** Il raggio è $R\ge|x_1|$ e la serie converge (assolutamente) per $|x|<|x_1|$ [[abel]].
++ **Controesempio sul bordo.** $\sum\frac{x^n}n$ converge in $x_1=-1$ (Leibniz) [[leibniz]], ma in $x=1=|x_1|$ diventa l'armonica, che diverge [[serie-note]].
+= **Falso**: non si può includere l'intero intervallo chiuso.
+
+@ex p251217a04
+ch: 1
+sec: 1.7
+k: vf
+t: Weierstrass su un chiuso limitato
+src: 17 dicembre 2025, fila A, n. 4
+Q: Sia $D\subseteq\mathbb R^2$ un insieme chiuso tale che $D\subseteq B_r((0,0))$, con $r>0$. Sia $f:D\to\mathbb R$ una funzione continua. Allora $f$ ammette massimo e minimo assoluti su $D$.
+A: V
+> Chiuso e contenuto in una palla vuol dire chiuso e limitato, cioè compatto.
++ **Compattezza.** $D$ è chiuso per ipotesi e limitato perché sta in $B_r$: in $\mathbb R^2$ è compatto [[topologia]].
++ **Weierstrass.** Una funzione continua su un compatto (non vuoto) ammette massimo e minimo assoluti [[weierstrass]].
+= **Vero**.
+
+@ex p251217a05
+ch: 6
+sec: 6.1
+k: vf
+t: Stesso sostegno, estremi diversi
+src: 17 dicembre 2025, fila A, n. 5
+Q: Se $\gamma:[a,b]\to\mathbb R^2$ e $\delta:[c,d]\to\mathbb R^2$ sono due curve parametriche con lo stesso sostegno, allora vale che $\gamma(b)=\delta(d)$.
+A: F
+> Il sostegno è il disegno; la curva dice anche in che verso e da dove si parte.
++ **Controesempio.** $\gamma(t)=(t,0)$ e $\delta(t)=(1-t,0)$, $t\in[0,1]$, hanno lo stesso sostegno (il segmento da $(0,0)$ a $(1,0)$), ma $\gamma(1)=(1,0)$ e $\delta(1)=(0,0)$: sono percorse in versi opposti [[curve]].
+= **Falso**.
+
+@ex p251217a06
+ch: 9
+sec: 9.4
+k: vf
+t: Radice doppia negativa
+src: 17 dicembre 2025, fila A, n. 6
+Q: Il problema di Cauchy $y''+2y'+y=0$, $y(0)=1$, $y'(0)=-1$ ammette un'unica soluzione $\bar y=\bar y(x)$ tale che $\lim_{x\to+\infty}\bar y(x)=0$.
+A: V
+> Lineare a coefficienti costanti: soluzione unica e definita su $\mathbb R$; si calcola e se ne guarda il limite.
++ **Caratteristica.** $\lambda^2+2\lambda+1=(\lambda+1)^2=0$: radice doppia $-1$, integrale generale $y=(c_1+c_2x)e^{-x}$ [[car]].
++ **Condizioni.** $y(0)=c_1=1$; $y'=(c_2-c_1-c_2x)e^{-x}$, $y'(0)=c_2-1=-1$, quindi $c_2=0$ e $\bar y=e^{-x}$.
++ **Limite.** $e^{-x}\to0$. Esistenza e unicità valgono per le lineari [[globale]].
+= **Vero**. Anzi, tutte le soluzioni tendono a 0, perché la radice è negativa.
+
+@ex p251217a07
+ch: 3
+sec: 3.3
+k: mc
+t: Punti critici di un prodotto con l'esponenziale
+src: 17 dicembre 2025, fila A, n. 7
+Q: La funzione $f(x,y)=e^{-2y}(2x^2-3xy+y^2)$
+O: ammette un punto di sella in $(0,0)$ e un punto di minimo locale in $\left(\frac34,1\right)$
+O: ammette un punto di sella in $(0,0)$ e un punto di massimo locale in $\left(\frac34,1\right)$
+O: ammette due punti di sella
+O: Nessuna delle precedenti
+A: 1
+> $f=e^{-2y}q$ con $q=2x^2-3xy+y^2$. Il fattore esponenziale non si annulla mai: i punti critici si trovano da $q_x=0$ e $q_y-2q=0$.
++ **Gradiente.** $f_x=e^{-2y}(4x-3y)$, $f_y=e^{-2y}\big(-3x+2y-2q\big)$ [[fermat]].
++ **Punti critici.** Da $f_x=0$: $y=\frac43x$. Sostituendo in $f_y=0$: $-3x+\frac83x-2\left(2x^2-4x^2+\frac{16}9x^2\right)=-\frac x3+\frac49x^2=0$, cioè $x=0$ o $x=\frac34$. Punti: $(0,0)$ e $\left(\frac34,1\right)$.
++ **In $(0,0)$.** Vicino all'origine $f\approx q$, forma quadratica con matrice $\begin{pmatrix}4&-3\\-3&2\end{pmatrix}$, determinante $8-9<0$: sella [[hessiana]].
++ **In $\left(\frac34,1\right)$.** Nei punti critici $f_{xx}=4e^{-2y}$, $f_{xy}=-3e^{-2y}$, $f_{yy}=e^{-2y}(2-4q)$. Qui $q=-\frac18$, quindi $H=e^{-2}\begin{pmatrix}4&-3\\-3&\frac52\end{pmatrix}$, $\det H=e^{-4}(10-9)>0$ e $f_{xx}>0$: minimo locale.
+= Risposta **1**.
+! Sbagliare la derivata in $y$ dimenticando il termine $-2e^{-2y}q$ che viene dal fattore esponenziale [[parziali]].
+
+@ex p251217a08
+ch: 10
+sec: 10.1
+k: mc
+t: Serie geometrica con ragione variabile
+src: 17 dicembre 2025, fila A, n. 8
+Q: La serie $\displaystyle\sum_{n=0}^\infty\left(\frac{4x}{2+x^2}\right)^n$ ha come più grande insieme di convergenza puntuale
+O: $(-\infty,-2-\sqrt2)\cup(-2+\sqrt2,\ 2+\sqrt2)$
+O: $(-\infty,2-\sqrt2)\cup(2+\sqrt2,+\infty)$
+O: $(-\infty,-2-\sqrt2)\cup[-2+\sqrt2,\ 2-\sqrt2]\cup(2+\sqrt2,+\infty)$
+O: Nessuna delle precedenti
+A: 4
+> È una geometrica di ragione $q(x)=\frac{4x}{2+x^2}$: converge se e solo se $|q|<1$, strettamente.
++ **Geometrica.** $\sum q^n$ converge se e solo se $|q|<1$; per $|q|=1$ il termine non tende a 0 [[serie-note]] [[serie-cond]].
++ **Disequazione.** $\frac{4|x|}{2+x^2}<1\iff x^2-4|x|+2>0\iff|x|<2-\sqrt2$ oppure $|x|>2+\sqrt2$.
++ **Insieme.** $(-\infty,-2-\sqrt2)\cup(-2+\sqrt2,\ 2-\sqrt2)\cup(2+\sqrt2,+\infty)$, con l'intervallo centrale **aperto**.
++ **Confronto.** La 3 include gli estremi $\pm(2-\sqrt2)$, dove $|q|=1$ e la serie non converge; la 1 e la 2 sbagliano gli intervalli.
+= Risposta **4**.
+! Includere i punti con $|q|=1$: la geometrica non converge mai sul bordo.
+
+@ex p251217a09
+ch: 5
+sec: 5.2
+k: mc
+t: Dominio normale rispetto a y
+src: 17 dicembre 2025, fila A, n. 9
+Q: L'integrale doppio $I=\displaystyle\iint_D4x\sin y\,dx\,dy$, dove $D=\left\{(x,y)\in\mathbb R^2:\frac\pi4\le y\le\frac{3\pi}4,\ \sin y\le x\le1\right\}$, vale
+O: $I=3\sqrt2$
+O: $I=\frac{\sqrt2}3$
+O: $I=\frac3{\sqrt2}$
+O: Nessuna delle precedenti
+A: 2
+> Il dominio è già scritto come normale rispetto a $y$: prima si integra in $x$.
++ **Integrale interno.** $\int_{\sin y}^14x\,dx=2(1-\sin^2y)=2\cos^2y$ [[normali]].
++ **Integrale esterno.** $I=\int_{\pi/4}^{3\pi/4}2\cos^2y\sin y\,dy=\left[-\frac23\cos^3y\right]_{\pi/4}^{3\pi/4}=-\frac23\left(-\frac{\sqrt2^3}8-\frac{\sqrt2^3}8\right)=\frac23\cdot\frac{\sqrt2}2=\frac{\sqrt2}3$.
+= Risposta **2**.
+
+@ex p251217a10
+ch: 9
+sec: 9.3
+k: mc
+t: Lineare del primo ordine
+src: 17 dicembre 2025, fila A, n. 10
+Q: La soluzione del problema $\begin{cases}y'+\dfrac{y}{x+1}=x\\ y(0)=2\end{cases}$ è tale che
+O: $y(1)=\frac{13}6$
+O: $y(1)=\frac{15}{12}$
+O: $y(1)=\frac{17}{12}$
+O: Nessuna delle precedenti
+A: 3
+> Lineare con $a(x)=\frac1{x+1}$: il fattore integrante è $e^{\ln(x+1)}=x+1$.
++ **Fattore integrante.** Su $x>-1$ (l'intervallo che contiene 0), moltiplicando per $x+1$: $\big((x+1)y\big)'=x(x+1)$ [[lineari1]].
++ **Integra.** $(x+1)y=\frac{x^3}3+\frac{x^2}2+C$; con $y(0)=2$ si ha $C=2$.
++ **Valuta.** $y(1)=\frac12\left(\frac13+\frac12+2\right)=\frac12\cdot\frac{17}6=\frac{17}{12}$.
+= Risposta **3**.
+
+@ex p251217a11
+ch: 2
+sec: 2.4
+k: mc
+t: Differenziabilità con una radice
+src: 17 dicembre 2025, fila A, n. 11
+Q: La funzione $f:C=\{(x,y)\in\mathbb R^2:y\ge0\}\to\mathbb R$, definita come $f(x,y)=\dfrac{x\sqrt y}{2+x^2+y^2}$, è tale che
+O: è differenziabile in $(0,0)$
+O: non è continua in $(0,0)$, ma ammette entrambe le derivate parziali in $(0,0)$
+O: è continua in $(1,0)$, e ammette entrambe le derivate parziali in $(1,0)$
+O: Nessuna delle precedenti
+A: 1
+> Vicino a $(0,0)$ il numeratore $x\sqrt y$ ha grado $\frac32>1$: ci si aspetta la differenziabilità con gradiente nullo. In $(1,0)$ invece la radice di $y$ non è derivabile.
++ **Parziali in $(0,0)$.** $f(x,0)=0$ e $f(0,y)=0$: $f_x(0,0)=f_y(0,0)=0$ [[parziali]].
++ **Differenziabilità in $(0,0)$.** Serve $\frac{f}{\rho}\to0$: $\left|\frac f\rho\right|\le\frac{|x|\sqrt y}{2\rho}\le\frac{\sqrt y}2\le\frac{\sqrt\rho}2\to0$ [[diff-def]] [[stime]]. Quindi $f$ è differenziabile (e dunque continua).
++ **In $(1,0)$.** $f(1,y)=\frac{\sqrt y}{3+y^2}$ e $\frac{f(1,y)-f(1,0)}y=\frac1{\sqrt y(3+y^2)}\to+\infty$: $\partial_yf(1,0)$ non esiste, la 3 è falsa.
+= Risposta **1**.
+
+@ex p251217a12
+ch: 7
+sec: 7.2
+k: mc
+t: Potenziale con parametri
+src: 17 dicembre 2025, fila A, n. 12
+Q: Si consideri il campo vettoriale $\mathbf F_{\alpha,\beta}(x,y)=\left(\dfrac{\alpha y^2}{(x-y)^2},\ \dfrac{\beta x^2}{(x-y)^2}\right)$, in $A=\{(x,y)\in\mathbb R^2:y>x\}$. Per quali valori dei parametri $\alpha,\beta\in\mathbb R$ il campo è conservativo ed esiste un potenziale $U_{\alpha,\beta}:A\to\mathbb R$ per $\mathbf F_{\alpha,\beta}$?
+O: Se $(\alpha,\beta)=(1,1)$, allora $U_{1,1}=\frac{y^2}{y-x}-2y+3$
+O: Se $(\alpha,\beta)=(1,-1)$, allora $U_{1,-1}=\frac{x^2}{y-x}+x+1$
+O: Se $(\alpha,\beta)=(-2,-2)$, allora $U_{-2,-2}=\frac{2y^2}{x-y}+2y+1$
+O: Nessuna delle precedenti
+A: 2
+> Le opzioni propongono già un potenziale: basta derivarlo e confrontare con il campo.
++ **Opzione 2.** $\partial_x\left(\frac{x^2}{y-x}+x+1\right)=\frac{2x(y-x)+x^2}{(y-x)^2}+1=\frac{2xy-x^2+(y-x)^2}{(y-x)^2}=\frac{y^2}{(x-y)^2}$, e $\partial_y\left(\frac{x^2}{y-x}\right)=-\frac{x^2}{(x-y)^2}$. È il campo con $\alpha=1$, $\beta=-1$ [[conservativo]].
++ **Opzione 1.** $\partial_yU_{1,1}=\frac{2y(y-x)-y^2}{(y-x)^2}-2=\frac{-y^2+2xy-2x^2}{(x-y)^2}\neq\frac{x^2}{(x-y)^2}$.
++ **Opzione 3.** $\partial_yU=\frac{4y(x-y)+2y^2}{(x-y)^2}+2=\frac{2x^2}{(x-y)^2}$: corrisponde a $\beta=2$, non a $-2$.
++ **Controllo con il rotore.** $\partial_yF_1=\frac{2\alpha xy}{(x-y)^3}$, $\partial_xF_2=-\frac{2\beta xy}{(x-y)^3}$: coincidono se e solo se $\beta=-\alpha$; $A$ è un semipiano, semplicemente connesso, quindi per $\beta=-\alpha$ il campo è conservativo [[irrot]] [[sempl-conn]].
+= Risposta **2**.
+
+@ex p251217a13
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale su un paraboloide
+src: 17 dicembre 2025, fila A, n. 13
+Q: Si consideri l'integrale di superficie $I=\displaystyle\iint_\Sigma\frac1{\sqrt{1+2z}}\,d\sigma$, dove $\Sigma=\{(x,y,z)\in\mathbb R^3:2z=x^2+y^2,\ y>0,\ 1\le x^2+y^2\le9\}$. Allora vale che
+O: $I=6\pi$
+O: $I=2\pi$
+O: $I=4\pi$
+O: Nessuna delle precedenti
+A: 3
+> Per il grafico $z=\frac{x^2+y^2}2$ l'elemento d'area è esattamente $\sqrt{1+2z}$: l'integrale è un'area piana.
++ **Elemento d'area.** $g=\frac{x^2+y^2}2$, $|\nabla g|^2=x^2+y^2=2z$, quindi $d\sigma=\sqrt{1+2z}\,dx\,dy$ [[int-sup]].
++ **Si semplifica.** $I=\iint_{D}dx\,dy$, con $D$ la mezza corona $1\le x^2+y^2\le9$, $y>0$.
++ **Area.** $\frac12\pi(9-1)=4\pi$.
+= Risposta **3**.
+
+@ex p251217b01
+ch: 6
+sec: 6.1
+k: vf
+t: Stesso sostegno, estremi diversi
+src: 17 dicembre 2025, fila B, n. 1
+Q: Se $\gamma:[a,b]\to\mathbb R^2$ e $\delta:[c,d]\to\mathbb R^2$ sono due curve parametriche con lo stesso sostegno, allora vale che $\gamma(a)=\delta(c)$.
+A: F
+> Lo stesso disegno può essere percorso partendo da estremi diversi.
++ **Controesempio.** $\gamma(t)=(t,0)$ e $\delta(t)=(1-t,0)$, $t\in[0,1]$: stesso sostegno, ma $\gamma(0)=(0,0)$ e $\delta(0)=(1,0)$ [[curve]].
+= **Falso**.
+
+@ex p251217b02
+ch: 9
+sec: 9.4
+k: vf
+t: Radice doppia positiva
+src: 17 dicembre 2025, fila B, n. 2
+Q: Il problema di Cauchy $y''-2y'+y=0$, $y(0)=1$, $y'(0)=1$ ammette un'unica soluzione $\bar y=\bar y(x)$ tale che $\lim_{x\to+\infty}\bar y(x)=+\infty$.
+A: V
+> Si calcola la soluzione e se ne guarda il limite.
++ **Caratteristica.** $(\lambda-1)^2=0$: radice doppia 1, $y=(c_1+c_2x)e^x$ [[car]].
++ **Condizioni.** $y(0)=c_1=1$; $y'(0)=c_1+c_2=1$, quindi $c_2=0$ e $\bar y=e^x$.
++ **Limite.** $e^x\to+\infty$; la soluzione è unica e definita su $\mathbb R$ [[globale]].
+= **Vero**.
+
+@ex p251217b03
+ch: 2
+sec: 2.3
+k: vf
+t: Teorema del differenziale totale
+src: 17 dicembre 2025, fila B, n. 3
+Q: Sia $A\subseteq\mathbb R^2$ un insieme aperto e $f:A\to\mathbb R$. Dato $(x_0,y_0)\in A$, se le derivate parziali $\partial_xf(x,y)$ e $\partial_yf(x,y)$ sono continue in un intorno $B_r((x_0,y_0))\subset A$, $r>0$, allora $f$ è differenziabile in $(x_0,y_0)$.
+A: V
+> È l'enunciato del teorema del differenziale totale (anzi, basterebbe meno).
++ **Il teorema.** Se le derivate parziali esistono in un intorno di $(x_0,y_0)$ e sono continue in $(x_0,y_0)$, allora $f$ è differenziabile in $(x_0,y_0)$ [[diff-totale]]. Qui sono continue in tutto un intorno: le ipotesi sono soddisfatte.
+= **Vero**.
+
+@ex p251217b04
+ch: 10
+sec: 10.4
+k: vf
+t: Non convergenza in un punto e raggio
+src: 17 dicembre 2025, fila B, n. 4
+Q: Se $\sum_{n=1}^\infty a_nx^n$ non converge in $x_1\neq0$, allora $\sum_{n=1}^\infty a_nx^n$ non converge puntualmente per $x>|x_1|$.
+A: V
+> Se la serie non converge in $x_1$, il raggio è al più $|x_1|$: fuori da quella distanza non può convergere.
++ **Raggio.** Se convergesse in un punto $\bar x$ con $|\bar x|>|x_1|$, convergerebbe assolutamente in tutti i punti più vicini al centro, $x_1$ compreso: assurdo. Quindi $R\le|x_1|$ [[abel]].
++ **Conclusione.** Per $x>|x_1|\ge R$ la serie non converge [[raggio]].
+= **Vero**.
+
+@ex p251217b05
+ch: 1
+sec: 1.7
+k: vf
+t: Chiuso ma non limitato
+src: 17 dicembre 2025, fila B, n. 5
+Q: Sia $D\subseteq\mathbb R^2$ un insieme chiuso e $f:D\to\mathbb R$ una funzione continua e limitata. Allora $f$ ammette massimo e minimo assoluti su $D$.
+A: F
+> Weierstrass richiede un compatto: chiuso **e limitato**. Che $f$ sia limitata non basta.
++ **Controesempio.** $D=\mathbb R^2$ (chiuso, non limitato), $f(x,y)=\arctan x$: continua e limitata, ma $\sup f=\frac\pi2$ non è assunto [[weierstrass]] [[topologia]].
+= **Falso**.
+
+@ex p251217b06
+ch: 7
+sec: 7.3
+k: vf
+t: Lavoro nullo su ogni curva chiusa
+src: 17 dicembre 2025, fila B, n. 6
+Q: Si consideri il campo vettoriale $\mathbf F:A\subseteq\mathbb R^2\to\mathbb R^2$, con $A$ aperto e $\mathbf F\in C^1(A)$. Se per ogni curva chiusa $\gamma$, regolare a tratti e contenuta in $A$, si ha che $\int_\gamma\mathbf F\cdot d\mathbf r=0$, allora $\mathbf F$ è irrotazionale su $A$.
+A: V
+> Lavoro nullo su ogni curva chiusa vuol dire conservativo; e i campi conservativi $C^1$ sono irrotazionali.
++ **Conservativo.** Il lavoro è nullo su ogni curva chiusa se e solo se $\mathbf F$ è conservativo [[conservativo]].
++ **Irrotazionale.** Se $\mathbf F=\nabla U$ con $\mathbf F\in C^1$, allora $U\in C^2$ e per Schwarz $\partial_yF_1=\partial_xF_2$ [[irrot]] [[schwarz]].
+= **Vero**.
+
+@ex p251217b07
+ch: 10
+sec: 10.1
+k: mc
+t: Serie geometrica con ragione variabile
+src: 17 dicembre 2025, fila B, n. 7
+Q: La serie $\displaystyle\sum_{n=0}^\infty\left(\frac{8x}{4+x^2}\right)^n$ ha come più grande insieme di convergenza puntuale
+O: $(-\infty,-4-2\sqrt3)\cup(-4+2\sqrt3,\ 4+2\sqrt3)$
+O: $(-\infty,4-2\sqrt3)\cup(4+2\sqrt3,+\infty)$
+O: $(-\infty,-4-2\sqrt3)\cup[-4+2\sqrt3,\ 4-2\sqrt3]\cup(4+2\sqrt3,+\infty)$
+O: Nessuna delle precedenti
+A: 4
+> Geometrica di ragione $q=\frac{8x}{4+x^2}$: converge se e solo se $|q|<1$.
++ **Disequazione.** $8|x|<4+x^2\iff x^2-8|x|+4>0\iff|x|<4-2\sqrt3$ oppure $|x|>4+2\sqrt3$ [[serie-note]].
++ **Insieme.** $(-\infty,-4-2\sqrt3)\cup(-4+2\sqrt3,\ 4-2\sqrt3)\cup(4+2\sqrt3,+\infty)$, con l'intervallo centrale aperto: per $|q|=1$ il termine non tende a 0 [[serie-cond]].
+= Risposta **4**: la 3 include gli estremi in cui $|q|=1$.
+
+@ex p251217b08
+ch: 3
+sec: 3.3
+k: mc
+t: Punti critici di un prodotto con l'esponenziale
+src: 17 dicembre 2025, fila B, n. 8
+Q: La funzione $f(x,y)=e^{-2y}(x^2-3xy+y^2)$
+O: ammette un punto di sella in $(0,0)$ e un punto di massimo locale in $\left(\frac32,1\right)$
+O: ammette un punto di sella in $(0,0)$ e un punto di minimo locale in $\left(\frac32,1\right)$
+O: ammette due punti di sella
+O: Nessuna delle precedenti
+A: 2
+> $f=e^{-2y}q$ con $q=x^2-3xy+y^2$: punti critici da $q_x=0$ e $q_y=2q$.
++ **Gradiente.** $f_x=e^{-2y}(2x-3y)$, $f_y=e^{-2y}(-3x+2y-2q)$ [[fermat]].
++ **Punti critici.** $x=\frac32y$; sostituendo, $-\frac52y-2\left(\frac94-\frac92+1\right)y^2=-\frac52y+\frac52y^2=0$: $y=0$ o $y=1$. Punti $(0,0)$ e $\left(\frac32,1\right)$.
++ **In $(0,0)$.** $f\approx q$, matrice $\begin{pmatrix}2&-3\\-3&2\end{pmatrix}$, determinante $4-9<0$: sella [[hessiana]].
++ **In $\left(\frac32,1\right)$.** $f_{xx}=2e^{-2y}$, $f_{xy}=-3e^{-2y}$, $f_{yy}=e^{-2y}(2-4q)$ con $q=-\frac54$: $H=e^{-2}\begin{pmatrix}2&-3\\-3&7\end{pmatrix}$, $\det H=5e^{-4}>0$, $f_{xx}>0$: minimo locale.
+= Risposta **2**. (Sul foglio questa opzione e la successiva erano stampate entrambe con il numero 2: qui sono rinumerate 2 e 3.)
+
+@ex p251217b09
+ch: 7
+sec: 7.2
+k: mc
+t: Potenziale con parametri
+src: 17 dicembre 2025, fila B, n. 9
+Q: Si consideri $\mathbf F_{\alpha,\beta}(x,y)=\left(\dfrac{\alpha y^2}{(x+y)^2},\ \dfrac{-\beta x^2}{2(x+y)^2}\right)$ definito su $A=\{(x,y)\in\mathbb R^2:y>-x\}$, dove $\alpha,\beta\in\mathbb R$. Determinare se per una delle seguenti coppie $(\alpha,\beta)$ il campo è conservativo e $U_{\alpha,\beta}:A\to\mathbb R$ ne è un potenziale:
+O: Se $(\alpha,\beta)=(2,1)$, allora $U_{2,1}=\frac{2x^2}{x+y}+x+3$
+O: Se $(\alpha,\beta)=(1,2)$, allora $U_{1,2}=-\frac{x^2}{x+y}+2x+1$
+O: Se $(\alpha,\beta)=(1,-2)$, allora $U_{1,-2}=-\frac{y^2}{x+y}+y+3$
+O: Nessuna delle precedenti
+A: 3
+> Si deriva il potenziale proposto e lo si confronta con il campo con quei parametri.
++ **Opzione 3.** Con $(\alpha,\beta)=(1,-2)$ il campo è $\left(\frac{y^2}{(x+y)^2},\frac{x^2}{(x+y)^2}\right)$. $\partial_x\left(-\frac{y^2}{x+y}\right)=\frac{y^2}{(x+y)^2}$ e $\partial_y\left(-\frac{y^2}{x+y}+y\right)=\frac{-2y(x+y)+y^2}{(x+y)^2}+1=\frac{x^2}{(x+y)^2}$: è un potenziale [[conservativo]].
++ **Opzione 1.** Con $(2,1)$ serve $U_x=\frac{2y^2}{(x+y)^2}$, ma $\partial_x\left(\frac{2x^2}{x+y}+x\right)=\frac{2x^2+4xy}{(x+y)^2}+1=\frac{3x^2+6xy+y^2}{(x+y)^2}$: no.
++ **Opzione 2.** Con $(1,2)$ serve $U_x=\frac{y^2}{(x+y)^2}$, ma $\partial_x\left(-\frac{x^2}{x+y}+2x\right)=\frac{-x^2-2xy+2(x+y)^2}{(x+y)^2}=\frac{x^2+2xy+2y^2}{(x+y)^2}$: no.
+= Risposta **3**.
+
+@ex p251217b10
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale su un paraboloide
+src: 17 dicembre 2025, fila B, n. 10
+Q: Si consideri l'integrale di superficie $I=\displaystyle\iint_\Sigma\frac1{\sqrt{1+4z}}\,d\sigma$, dove $\Sigma=\{(x,y,z)\in\mathbb R^3:z=x^2+y^2,\ x>0,\ 1\le x^2+y^2\le4\}$. Allora vale che
+O: $I=\frac{2\pi}3$
+O: $I=\frac{3\pi}2$
+O: $I=\frac{4\pi}3$
+O: Nessuna delle precedenti
+A: 2
+> Per $z=x^2+y^2$ l'elemento d'area è $\sqrt{1+4z}$: resta un'area piana.
++ **Elemento d'area.** $|\nabla g|^2=4(x^2+y^2)=4z$, quindi $d\sigma=\sqrt{1+4z}\,dx\,dy$ [[int-sup]].
++ **Area.** $I$ è l'area della mezza corona $1\le x^2+y^2\le4$, $x>0$: $\frac12\pi(4-1)=\frac{3\pi}2$.
+= Risposta **2**.
+
+@ex p251217b11
+ch: 2
+sec: 2.4
+k: mc
+t: Differenziabilità con una radice
+src: 17 dicembre 2025, fila B, n. 11
+Q: La funzione $f:C=\{(x,y)\in\mathbb R^2:x\ge0\}\to\mathbb R$, definita come $f(x,y)=\dfrac{y\sqrt x}{3+x^2+y^2}$, è tale che
+O: è continua in $(0,2)$, e ammette entrambe le derivate parziali in $(0,2)$
+O: è differenziabile in $(0,0)$
+O: è continua in $(0,0)$, ma non ammette entrambe le derivate parziali in $(0,0)$
+O: Nessuna delle precedenti
+A: 2
+> In $(0,0)$ il numeratore ha grado $\frac32$: differenziabile con gradiente nullo. In $(0,2)$ manca la derivata in $x$.
++ **Parziali in $(0,0)$.** $f(x,0)=f(0,y)=0$: entrambe le parziali esistono e sono nulle (la 3 è falsa) [[parziali]].
++ **Differenziabilità.** $\left|\frac f\rho\right|\le\frac{|y|\sqrt x}{3\rho}\le\frac{\sqrt x}3\le\frac{\sqrt\rho}3\to0$ [[diff-def]].
++ **In $(0,2)$.** $f(x,2)=\frac{2\sqrt x}{7+x^2}$ e $\frac{f(x,2)}x=\frac2{\sqrt x(7+x^2)}\to+\infty$: $\partial_xf(0,2)$ non esiste, la 1 è falsa.
+= Risposta **2**.
+
+@ex p251217b12
+ch: 5
+sec: 5.2
+k: mc
+t: Dominio normale rispetto a y
+src: 17 dicembre 2025, fila B, n. 12
+Q: L'integrale doppio $I=\displaystyle\iint_D2x\cos y\,dx\,dy$, dove $D=\left\{(x,y)\in\mathbb R^2:|y|\le\frac\pi4,\ \cos y\le x\le1\right\}$, vale
+O: $I=\frac3{\sqrt2}$
+O: $I=\frac1{2\sqrt3}$
+O: $I=\frac1{3\sqrt2}$
+O: Nessuna delle precedenti
+A: 3
+> Dominio normale rispetto a $y$: prima $x$, poi $y$.
++ **Interno.** $\int_{\cos y}^12x\,dx=1-\cos^2y=\sin^2y$ [[normali]].
++ **Esterno.** $\int_{-\pi/4}^{\pi/4}\sin^2y\cos y\,dy=\left[\frac{\sin^3y}3\right]_{-\pi/4}^{\pi/4}=\frac23\left(\frac{\sqrt2}2\right)^3=\frac{\sqrt2}6=\frac1{3\sqrt2}$.
+= Risposta **3**.
+
+@ex p251217b13
+ch: 9
+sec: 9.3
+k: mc
+t: Lineare del primo ordine
+src: 17 dicembre 2025, fila B, n. 13
+Q: La soluzione del problema $\begin{cases}y'+\dfrac{y}{x+2}=x\\ y(0)=1\end{cases}$ è tale che
+O: $y(-1)=\frac43$
+O: $y(-1)=\frac83$
+O: $y(-1)=\frac56$
+O: Nessuna delle precedenti
+A: 2
+> Fattore integrante $x+2$, positivo sull'intervallo $x>-2$ che contiene 0 e $-1$.
++ **Fattore integrante.** $\big((x+2)y\big)'=x(x+2)$ [[lineari1]].
++ **Integra.** $(x+2)y=\frac{x^3}3+x^2+C$, con $y(0)=1$: $2=C$.
++ **Valuta.** In $x=-1$: $1\cdot y(-1)=-\frac13+1+2=\frac83$.
+= Risposta **2**.

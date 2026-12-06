@@ -137,6 +137,19 @@ A: V
 + **Definizione.** $\frac{\partial f}{\partial v}(3,5)=\lim_{t\to0}\frac{g(t)-g(0)}{t}=g'(0)$ [[direz]]. L'ipotesi $C^1$ garantisce anche che il limite esista.
 = **Vero**: è la definizione.
 
+@ex p250611b06
+ch: 2
+sec: 2.2
+k: vf
+t: Derivata direzionale e restrizione
+src: 11 giugno 2025, fila B, n. 6
+Q: Siano assegnate $f\in C^1(\mathbb R^2)$ e $v=(v_1,v_2)$ un versore di $\mathbb R^2$. Se $g(t)=f(2+tv_1,3+tv_2)$, allora vale $\frac{\partial f}{\partial v}(2,3)=g'(0)$.
+A: V
+> Si riconosce la definizione di derivata direzionale.
++ **Riconosci la restrizione.** $(2+tv_1,3+tv_2)=(2,3)+t\,v$: $g$ è $f$ ristretta alla retta per $(2,3)$ di direzione $v$.
++ **Definizione.** $\frac{\partial f}{\partial v}(2,3)=\lim_{t\to0}\frac{f((2,3)+tv)-f(2,3)}{t}=\lim_{t\to0}\frac{g(t)-g(0)}{t}=g'(0)$ [[direz]]. Con $f\in C^1$ il limite esiste e vale anche $\nabla f(2,3)\cdot v$ [[grad-formula]].
+= **Vero**: è la definizione.
+
 @ex p250611a02
 ch: 2
 sec: 2.4
@@ -410,7 +423,7 @@ ch: 2
 sec: 2.6
 k: mc
 t: Derivabilità di una funzione a tratti
-src: 15 luglio 2026, n. 10
+src: 15 luglio 2026, fila A, n. 10
 Q: Sia $f(x,y)=\dfrac{\cos(x^2+y^2)-1}{(4x^2+y^2)^{3/2}}$ per $(x,y)\ne(0,0)$, $f(0,0)=0$. Allora
 O: $f$ non è continua in $(0,0)$
 O: $\nabla f(0,0)=(0,0)$

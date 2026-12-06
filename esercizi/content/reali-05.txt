@@ -297,7 +297,7 @@ ch: 5
 sec: 5.4
 k: vf
 t: Integrale triplo per fili
-src: 15 luglio 2026, n. 3
+src: 15 luglio 2026, fila A, n. 3
 Q: Sia $E=\{(x,y,z)\in\mathbb R^3:\sqrt{x^2+z^2}\le y\le2\}$ e $f$ continua su $E$. Allora $\displaystyle\iiint_Ef\,dx\,dy\,dz=\iint_{x^2+z^2\le4}\left(\int_{\sqrt{x^2+z^2}}^2f\,dy\right)dx\,dz$.
 A: V
 > $E$ è un cono con l'asse lungo $y$. Si integra per fili paralleli all'asse $y$: serve l'ombra di $E$ sul piano $xz$.
@@ -310,7 +310,7 @@ ch: 5
 sec: 5.3
 k: mc
 t: Integrale in polari su un settore
-src: 15 luglio 2026, n. 7
+src: 15 luglio 2026, fila A, n. 7
 Q: Calcolare $I=\displaystyle\iint_D\ln(x^2+y^2)\,dx\,dy$, dove $D=\{(x,y):e^2\le x^2+y^2\le e^4,\ \frac{x}{\sqrt3}\le y\le x,\ x>0,\ y>0\}$.
 O: $I=\frac{\pi e^2}{12}(e^2+1)$
 O: $I=\frac{\pi e^2}{4}(e^2-1)$

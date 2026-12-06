@@ -1,0 +1,42 @@
+{
+  "_": "Regole stampate sui fogli d'esame. 'date' associa ogni data (o prova) a un insieme di regole; 'svolg' riporta la richiesta di svolgimento scritta sul foglio.",
+  "regole": {
+    "r23": {
+      "righe": ["Domande Vero/Falso: 1 punto per risposta corretta, –1 per ogni errore.",
+                "Risposta multipla: 4 punti per risposta corretta, –1 per ogni errore."],
+      "modi": [{"vf": [1, -1], "mc": [4, -1], "soglia": null}]
+    },
+    "r24": {
+      "righe": ["Domande Vero/Falso: 2 punti per risposta corretta, –1 per ogni errore.",
+                "Risposta multipla: 3 punti per risposta corretta, –1 per ogni errore."],
+      "modi": [{"vf": [2, -1], "mc": [3, -1], "soglia": null}]
+    },
+    "r25": {
+      "righe": ["Soglia di successo 16/33",
+                "Vero/Falso: 2 punti per ogni risposta corretta, −1 per ogni errore.",
+                "Risposta multipla: 3 punti per ogni risposta corretta, −1 per ogni errore."],
+      "modi": [{"vf": [2, -1], "mc": [3, -1], "soglia": 16}]
+    },
+    "r26": {
+      "righe": ["Soglia di successo 16/27 per la vecchia modalità (per la nuova modalità è la soglia a partire dalla quale si controllano esercizi a risposta aperta)",
+                "Vero/Falso: 2 punti per ogni risposta corretta, −1 per ogni errore per la vecchia modalità (per la nuova modalità 1 punto per ogni risposta corretta, −1 per ogni errore).",
+                "Risposta multipla: 3 punti per ogni risposta corretta, −1 per ogni errore."],
+      "modi": [{"nome": "Vecchia modalità", "vf": [2, -1], "mc": [3, -1], "soglia": 16},
+               {"nome": "Nuova modalità", "vf": [1, -1], "mc": [3, -1], "soglia": 16,
+                "nota": "Nella nuova modalità 16 è la soglia oltre la quale vengono corretti gli svolgimenti richiesti."}]
+    }
+  },
+  "date": {
+    "2023-06-14": "r23", "2023-06-28": "r23", "2023-07-12": "r23", "2023-09-06": "r23",
+    "2024-01-10": "r23", "2024-01-24": "r23", "2024-02-07": "r23",
+    "2024-06-12": "r24",
+    "2025-01-22": "r25", "2025-02-05": "r25", "2025-06-11": "r25", "2025-06-25": "r25", "2025-07-09": "r25",
+    "2025-09-03": "r25", "2025-12-17": "r25", "2026-01-14": "r25", "2026-01-28": "r25",
+    "2026-07-01": "r26", "2026-07-15": "r26"
+  },
+  "svolg": {
+    "2026-01-28": "Consegnare solo questo foglio e lo svolgimento delle domande 6, 8 e 10.",
+    "2026-07-15-a": "Fornire gli svolgimenti delle domande 1 e 13 (per la nuova modalità).",
+    "2026-07-15-b": "Fornire gli svolgimenti delle domande 4 e 12 (per la nuova modalità)."
+  }
+}

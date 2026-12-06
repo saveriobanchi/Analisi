@@ -1,0 +1,422 @@
+# Appello del 14 gennaio 2026, file A e B: quesiti svolti nell'ordine del foglio.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p260114a01
+ch: 3
+sec: 3.3
+k: vf
+t: Forma quadratica con termine misto grande
+src: 14 gennaio 2026, fila A, n. 1
+Q: $(0,0)$ è un punto di minimo locale per $f(x,y)=x^2+2y^2+4xy$.
+A: F
+> È una forma quadratica: l'origine è critica e il segno della forma si legge dal determinante della sua matrice.
++ **Punto critico.** $\nabla f=(2x+4y,\ 4y+4x)$ si annulla in $(0,0)$ [[fermat]].
++ **Hessiana.** $H=\begin{pmatrix}2&4\\4&4\end{pmatrix}$, con $\det H=8-16=-8<0$ [[hessiana]].
++ **Conclusione.** Determinante negativo: forma indefinita, $(0,0)$ è un punto di sella. Lo si vede anche sulla retta $y=-x$: $f(x,-x)=x^2+2x^2-4x^2=-x^2<0=f(0,0)$ [[forme-quad]].
+= **Falso**: è un punto di sella.
+! Guardare solo i coefficienti di $x^2$ e $y^2$, entrambi positivi: il termine misto $4xy$ è abbastanza grande da rendere la forma indefinita.
+
+@ex p260114a02
+ch: 9
+sec: 9.2
+k: vf
+t: Riconoscere un'equazione separabile
+src: 14 gennaio 2026, fila A, n. 2
+Q: L'equazione differenziale $y'(x)-x^2y^2(x)=5x^2y(x)$ può essere scritta a variabili separabili.
+A: V
+> Un'equazione è separabile se il secondo membro si scrive come (funzione di $x$)·(funzione di $y$).
++ **Porta in forma normale.** $y'=x^2y^2+5x^2y$.
++ **Raccogli.** $y'=x^2\,(y^2+5y)$: è della forma $a(x)\,b(y)$ con $a(x)=x^2$ e $b(y)=y^2+5y$ [[separabili]].
+= **Vero**.
+
+@ex p260114a03
+ch: 2
+sec: 2.4
+k: vf
+t: C² implica continua
+src: 14 gennaio 2026, fila A, n. 3
+Q: Sia $f:B\subseteq\mathbb R^2\to\mathbb R$, $B$ insieme aperto, tale che $f\in C^2(B)$. Allora $f\in C^0(B)$.
+A: V
+> Le classi $C^k$ sono una dentro l'altra: $C^2\subset C^1\subset C^0$.
++ **Da $C^2$ a $C^1$.** Se $f\in C^2(B)$, in particolare le derivate prime esistono e sono continue: $f\in C^1(B)$.
++ **Da $C^1$ a $C^0$.** Per il teorema del differenziale totale una funzione $C^1$ è differenziabile, e una funzione differenziabile è continua [[diff-totale]] [[diff-impl]].
+= **Vero**.
+
+@ex p260114a04
+ch: 2
+sec: 2.2
+k: vf
+t: Derivata direzionale lungo un asse
+src: 14 gennaio 2026, fila A, n. 4
+Q: Se $f(x,y)=2x^2+y$ e $v=(1,0)$, allora $\dfrac{\partial f}{\partial v}(1,1)=4$.
+A: V
+> Lungo $v=(1,0)$ la derivata direzionale è la derivata parziale rispetto a $x$.
++ **Formula.** $f$ è un polinomio, quindi differenziabile, e $\frac{\partial f}{\partial v}=\nabla f\cdot v$ [[grad-formula]].
++ **Calcolo.** $\nabla f=(4x,1)$, $\nabla f(1,1)=(4,1)$, e $(4,1)\cdot(1,0)=4$.
+= **Vero**.
+
+@ex p260114a05
+ch: 6
+sec: 6.2
+k: vf
+t: Lunghezza di un segmento parametrizzato
+src: 14 gennaio 2026, fila A, n. 5
+Q: Se $\gamma(t)=(2t,t)$ con $t\in[0,2]$, allora la lunghezza di $\gamma$ è $2\sqrt3$.
+A: F
+> Velocità costante: la lunghezza è velocità per durata.
++ **Velocità.** $\gamma'(t)=(2,1)$, $\|\gamma'(t)\|=\sqrt{4+1}=\sqrt5$.
++ **Lunghezza.** $\ell=\int_0^2\sqrt5\,dt=2\sqrt5$ [[lunghezza]]. Controllo: è il segmento da $(0,0)$ a $(4,2)$, lungo $\sqrt{16+4}=2\sqrt5$.
+= **Falso**: la lunghezza è $2\sqrt5$.
+
+@ex p260114a06
+ch: 5
+sec: 5.6
+k: vf
+t: Simmetria del disco
+src: 14 gennaio 2026, fila A, n. 6
+Q: $\displaystyle\iint_Dx^2\,dx\,dy=\iint_Dy^2\,dx\,dy$, dove $D=\{(x,y)\in\mathbb R^2:x^2+y^2\le1\}$.
+A: V
+> Il disco è simmetrico rispetto alla bisettrice $y=x$: scambiare $x$ e $y$ non lo cambia.
++ **Scambio delle variabili.** Il cambio $(x,y)\mapsto(y,x)$ manda $D$ in sé e ha jacobiano di modulo 1 [[cambio-var]], quindi $\iint_Dx^2=\iint_Dy^2$ [[simmetria]].
++ **Verifica in polari.** $\iint_Dx^2=\int_0^{2\pi}\cos^2\theta\,d\theta\int_0^1\rho^3\,d\rho=\pi\cdot\frac14$, e lo stesso con $\sin^2\theta$ [[polari-int]].
+= **Vero**: entrambi valgono $\frac\pi4$.
+
+@ex p260114a07
+ch: 3
+sec: 3.4
+k: mc
+t: Un quadrato nascosto
+src: 14 gennaio 2026, fila A, n. 7
+Q: La funzione $f(x,y)=x^2+y^4+2xy^2$
+O: ha minimo pari a 0, assunto in tutti i punti $(x,y)$ tali che $x^2+y=0$
+O: può assumere valori negativi
+O: ha minimo pari a 0, assunto in tutti i punti $(x,y)$ tali che $x+y^2=0$
+O: Nessuna delle precedenti
+A: 3
+> Prima di calcolare l'Hessiana conviene guardare la forma: $x^2+2xy^2+y^4$ è un quadrato.
++ **Riconosci il quadrato.** $f(x,y)=x^2+2x\,y^2+(y^2)^2=(x+y^2)^2$.
++ **Segno.** Un quadrato è $\ge0$, quindi $f$ non assume valori negativi e il suo minimo, se è assunto, vale 0 [[estremi-def]].
++ **Dove vale 0.** $f=0$ se e solo se $x+y^2=0$, cioè sulla parabola $x=-y^2$: lì il minimo assoluto 0 è assunto. I punti con $x^2+y=0$ invece non annullano $f$ in generale (ad esempio $(1,-1)$ dà $f=4$).
+= Risposta **3**.
+! Usare il test dell'Hessiana: in ogni punto della parabola il determinante è 0 e il test non decide [[caso-dubbio]].
+
+@ex p260114a08
+ch: 2
+sec: 2.6
+k: mc
+t: Funzione omogenea di grado 1
+src: 14 gennaio 2026, fila A, n. 8
+Q: La funzione $f(x,y)=\begin{cases}\dfrac{x^3y+5x^2y^2}{(x^2+y^2)^{3/2}}, & (x,y)\neq(0,0)\\[1ex] 0, & (x,y)=(0,0)\end{cases}$
+O: è tale che $\lim_{(x,y)\to(0,0)}f(x,y)\neq0$
+O: è differenziabile in $(0,0)$
+O: è continua ma non differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 3
+> Numeratore di grado 4, denominatore di grado 3: $f$ è omogenea di grado 1. Continua sì; differenziabile solo se $f$ è lineare, e non lo è.
++ **Continuità.** In polari $f=\rho\,(\cos^3\theta\sin\theta+5\cos^2\theta\sin^2\theta)$, e $|f|\le6\rho\to0$: $f$ è continua in $(0,0)$ [[polari]] [[omog]].
++ **Derivate parziali.** $f(x,0)=0$ e $f(0,y)=0$, quindi $f_x(0,0)=f_y(0,0)=0$ [[parziali]].
++ **Differenziabilità.** Con gradiente nullo serve $\frac{f(x,y)}{\sqrt{x^2+y^2}}\to0$. Ma $\frac{f}{\rho}=\cos^3\theta\sin\theta+5\cos^2\theta\sin^2\theta$ dipende solo da $\theta$: sulla bisettrice ($\theta=\frac\pi4$) vale $\frac14+\frac54=\frac32\neq0$. Non tende a 0 [[diff-def]].
+= Risposta **3**: continua ma non differenziabile.
+! Concludere «differenziabile» perché le derivate parziali esistono: per una funzione omogenea di grado 1 esistono quasi sempre, ma la differenziabilità richiede la linearità.
+
+@ex p260114a09
+ch: 7
+sec: 7.2
+k: mc
+t: Lavoro con il potenziale
+src: 14 gennaio 2026, fila A, n. 9
+Q: Sia $\mathbf F:\mathbb R^2\to\mathbb R^2$, $\mathbf F(x,y)=\left(\dfrac{10xy^4}{1+x^2y^4}+4x,\ \dfrac{20x^2y^3}{1+x^2y^4}+3\right)$, e sia $\gamma:[0,3]\to\mathbb R^2$, $\gamma(t)=\big(t^7-3t^6+t\cos(3-t),\ t^4-3t^3+(3-t)e^{5t^2}\big)$. Allora il lavoro di $\mathbf F$ lungo $\gamma$ vale
+O: $\int_\gamma\mathbf F\cdot d\gamma=9$
+O: $\int_\gamma\mathbf F\cdot d\gamma=18$
+O: $\int_\gamma\mathbf F\cdot d\gamma=27$
+O: Nessuna delle precedenti
+A: 1
+> Curva impossibile da usare direttamente: il campo deve essere conservativo, e allora contano solo gli estremi.
++ **Potenziale.** Il primo termine è la derivata in $x$ di $5\ln(1+x^2y^4)$, che derivata in $y$ dà proprio $\frac{20x^2y^3}{1+x^2y^4}$. Quindi $U(x,y)=5\ln(1+x^2y^4)+2x^2+3y$ verifica $\nabla U=\mathbf F$ su tutto $\mathbb R^2$ [[potenziale-metodo]].
++ **Estremi della curva.** $\gamma(0)=(0,\ 0+3e^0)=(0,3)$; $\gamma(3)=(3^7-3\cdot3^6+3\cos0,\ 3^4-3\cdot3^3+0)=(3,0)$.
++ **Lavoro.** $L=U(3,0)-U(0,3)=(0+18+0)-(0+0+9)=9$ [[lavoro-potenziale]].
+= Risposta **1**: il lavoro vale 9.
+! Sbagliare gli estremi: in $\gamma(0)$ il termine $(3-t)e^{5t^2}$ vale 3, non 0.
+
+@ex p260114a10
+ch: 5
+sec: 5.3
+k: mc
+t: Integrale in polari su un settore di corona
+src: 14 gennaio 2026, fila A, n. 10
+Q: L'integrale doppio $I=\displaystyle\iint_A\frac{|xy|}{\sqrt{1+x^2+y^2}}\,dx\,dy$, dove $A=\{(x,y)\in\mathbb R^2:1\le x^2+y^2\le4,\ y\ge|x|\}$, vale
+O: $I=\frac16\big(2\sqrt5+\sqrt2\big)$
+O: $I=\frac13\big(\sqrt5+\sqrt2\big)$
+O: $I=\frac16\big(\sqrt5+2\sqrt2\big)$
+O: Nessuna delle precedenti
+A: 1
+> Corona circolare e funzione di $x^2+y^2$: polari. Il dominio $y\ge|x|$ è il settore tra $\frac\pi4$ e $\frac{3\pi}4$.
++ **Dominio in polari.** $1\le\rho\le2$, $\frac\pi4\le\theta\le\frac{3\pi}4$; $|xy|=\rho^2|\cos\theta\sin\theta|$, $dx\,dy=\rho\,d\rho\,d\theta$ [[polari-int]].
++ **Si separa.** $I=\int_{\pi/4}^{3\pi/4}|\cos\theta\sin\theta|\,d\theta\cdot\int_1^2\frac{\rho^3}{\sqrt{1+\rho^2}}\,d\rho$.
++ **Parte angolare.** Per simmetria è il doppio dell'integrale su $[\frac\pi4,\frac\pi2]$: $2\left[\frac{\sin^2\theta}2\right]_{\pi/4}^{\pi/2}=2\left(\frac12-\frac14\right)=\frac12$.
++ **Parte radiale.** Con $u=1+\rho^2$: $\int_2^5\frac{u-1}{2\sqrt u}\,du=\frac12\left[\frac23u^{3/2}-2u^{1/2}\right]_2^5=\frac12\left(\frac{4\sqrt5}3+\frac{2\sqrt2}3\right)=\frac{2\sqrt5+\sqrt2}3$.
+= $I=\frac12\cdot\frac{2\sqrt5+\sqrt2}3=\frac16(2\sqrt5+\sqrt2)$: risposta **1**.
+! Dimenticare il valore assoluto: $\cos\theta\sin\theta$ è negativo per $\theta>\frac\pi2$ e l'integrale angolare senza modulo darebbe 0.
+
+@ex p260114a11
+ch: 10
+sec: 10.4
+k: mc
+t: Serie di potenze in una variabile composta
+src: 14 gennaio 2026, fila A, n. 11
+Q: La serie $\displaystyle\sum_{n=1}^{+\infty}\left(\frac{x-1}{x+2}\right)^n\frac{\ln n}{n\sqrt[3]n}$ è tale che:
+O: converge totalmente in tutti gli $[a,b]\subset(-2,+\infty)$
+O: converge puntualmente per $x\in\left[-\frac12,+\infty\right)$
+O: converge puntualmente per $x\in(-\infty,-2)\cup\left(-2,-\frac12\right)$
+O: Nessuna delle precedenti
+A: 2
+> Con $t=\frac{x-1}{x+2}$ è una serie di potenze in $t$: si trova per quali $t$ converge e poi si torna a $x$.
++ **Raggio in $t$.** I coefficienti sono $c_n=\frac{\ln n}{n^{4/3}}$ e $\frac{c_{n+1}}{c_n}\to1$: raggio $R=1$ [[raggio]].
++ **Bordo $|t|=1$.** $\sum\frac{\ln n}{n^{4/3}}$ converge: $\ln n\le n^{1/6}$ per $n$ grande, quindi il termine è $\le\frac1{n^{7/6}}$ [[confronto-serie]] [[serie-note]]. La serie converge assolutamente per $|t|\le1$ e non converge per $|t|>1$ [[estremi-serie]].
++ **Torna a $x$.** $\left|\frac{x-1}{x+2}\right|\le1\iff(x-1)^2\le(x+2)^2\iff-2x+1\le4x+4\iff x\ge-\frac12$.
++ **Le altre opzioni.** Per $-2<x<-\frac12$ si ha $|t|>1$ e il termine non tende a 0: niente convergenza, tanto meno totale, su intervalli come $[-1,0]$; la 3 indica proprio la zona in cui la serie non converge.
+= Risposta **2**: converge per $x\ge-\frac12$.
+! Dimenticare che il bordo $|t|=1$ va studiato: qui converge, quindi $x=-\frac12$ è incluso.
+
+@ex p260114a12
+ch: 9
+sec: 9.2
+k: mc
+t: Problema di Cauchy separabile
+src: 14 gennaio 2026, fila A, n. 12
+Q: Si consideri il problema di Cauchy $\begin{cases}y'+4y=y^2\\ y(0)=a\end{cases}$ dove $a\in\mathbb R$. Allora vale che:
+O: Se $a=2$, la soluzione è $y(x)=\dfrac6{2e^{4x}+1}$
+O: Se $a=1$, la soluzione è $y(x)=\dfrac4{3e^{4x}+1}$
+O: Se $a=1$, la soluzione è $y(x)=\dfrac2{e^{4x}+1}$
+O: Nessuna delle precedenti
+A: 2
+> Si può risolvere, ma è più veloce controllare le opzioni: dato iniziale ed equazione.
++ **Dato iniziale.** Opzione 1: $y(0)=\frac63=2$, ok. Opzione 2: $y(0)=\frac44=1$, ok. Opzione 3: $y(0)=\frac22=1$, ok. Il dato non basta a scegliere.
++ **Equazione per l'opzione 2.** Con $y=4(3e^{4x}+1)^{-1}$: $y'=-\frac{48e^{4x}}{(3e^{4x}+1)^2}$ e $y'+4y=\frac{-48e^{4x}+16(3e^{4x}+1)}{(3e^{4x}+1)^2}=\frac{16}{(3e^{4x}+1)^2}=y^2$. È soluzione, e per unicità è quella [[cauchy]].
++ **Soluzione generale, per controllo.** $y'=y(y-4)$ è separabile: $\int\frac{dy}{y(y-4)}=\frac14\ln\left|\frac{y-4}y\right|=x+c$, da cui $y=\frac4{1-Ke^{4x}}$ con $K=1-\frac4a$ [[separabili]]. Per $a=1$: $K=-3$ (opzione 2); per $a=2$: $K=-1$ e $y=\frac4{e^{4x}+1}$, non l'opzione 1.
+= Risposta **2**.
+! Controllare solo il dato iniziale: tutte e tre le opzioni lo rispettano.
+
+@ex p260114a13
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale su un iperboloide
+src: 14 gennaio 2026, fila A, n. 13
+Q: Si consideri $I=\displaystyle\iint_\Sigma2z\,d\sigma$, dove $\Sigma=\{(x,y,z)\in\mathbb R^3:z^2=1+x^2+y^2,\ 1\le z\le\sqrt3\}$. Allora vale che
+O: $I=\frac{24\pi}3$
+O: $I=\frac\pi3\big(2\sqrt5-1\big)$
+O: $I=\frac{2\pi}3\big(5\sqrt5-1\big)$
+O: Nessuna delle precedenti
+A: 3
+> $\Sigma$ è il grafico di $z=\sqrt{1+x^2+y^2}$ sopra il disco $x^2+y^2\le2$; il fattore $z$ si semplifica con l'elemento d'area.
++ **Elemento d'area.** Per un grafico $z=g(x,y)$: $d\sigma=\sqrt{1+|\nabla g|^2}\,dx\,dy$ [[int-sup]]. Qui $|\nabla g|^2=\frac{x^2+y^2}{1+x^2+y^2}$, quindi $d\sigma=\sqrt{\frac{1+2\rho^2}{1+\rho^2}}\,dx\,dy$.
++ **Dominio.** $1\le z\le\sqrt3$ equivale a $0\le\rho^2\le2$.
++ **Integranda.** $2z\,d\sigma=2\sqrt{1+\rho^2}\sqrt{\frac{1+2\rho^2}{1+\rho^2}}\,dx\,dy=2\sqrt{1+2\rho^2}\,dx\,dy$.
++ **Polari.** $I=\int_0^{2\pi}\!\!\int_0^{\sqrt2}2\sqrt{1+2\rho^2}\,\rho\,d\rho\,d\theta=4\pi\left[\frac{(1+2\rho^2)^{3/2}}6\right]_0^{\sqrt2}=\frac{2\pi}3\big(5\sqrt5-1\big)$ [[polari-int]].
+= Risposta **3**.
+! Dimenticare il fattore $\sqrt{1+|\nabla g|^2}$, cioè integrare $2z$ come se $\Sigma$ fosse piana.
+
+@ex p260114b01
+ch: 9
+sec: 9.2
+k: vf
+t: Un'equazione che non si separa
+src: 14 gennaio 2026, fila B, n. 1
+Q: L'equazione differenziale $y'(x)=xy^2(x)+5$ è a variabili separabili.
+A: F
+> Separabile vuol dire secondo membro $=a(x)\,b(y)$. Qui c'è una somma che non si fattorizza.
++ **Prova a fattorizzare.** Se fosse $xy^2+5=a(x)b(y)$, ponendo $x=0$ si avrebbe $a(0)b(y)=5$ per ogni $y$, quindi $b$ costante; ma allora $xy^2+5$ non dipenderebbe da $y$, assurdo [[separabili]].
++ **Che equazione è.** Non è nemmeno lineare, per il termine $y^2$: non rientra nei tipi risolubili del corso.
+= **Falso**.
+
+@ex p260114b02
+ch: 5
+sec: 5.6
+k: vf
+t: Simmetria del disco con i moduli
+src: 14 gennaio 2026, fila B, n. 2
+Q: $\displaystyle\iint_D|y|\,dx\,dy=\iint_D|x|\,dx\,dy$, dove $D=\{(x,y)\in\mathbb R^2:x^2+y^2\le1\}$.
+A: V
+> Il disco non cambia scambiando $x$ con $y$.
++ **Scambio delle variabili.** $(x,y)\mapsto(y,x)$ manda $D$ in sé con jacobiano di modulo 1, e trasforma $|y|$ in $|x|$ [[simmetria]] [[cambio-var]].
++ **Verifica in polari.** $\iint_D|x|=\int_0^{2\pi}|\cos\theta|\,d\theta\int_0^1\rho^2\,d\rho=4\cdot\frac13$, e lo stesso con $|\sin\theta|$ [[polari-int]].
+= **Vero**: entrambi valgono $\frac43$.
+
+@ex p260114b03
+ch: 3
+sec: 3.3
+k: vf
+t: Forma quadratica con termine misto grande
+src: 14 gennaio 2026, fila B, n. 3
+Q: $(0,0)$ è un punto di minimo locale per $f(x,y)=3x^2+y^2+6xy$.
+A: F
+> Forma quadratica: decide il determinante dell'Hessiana.
++ **Punto critico.** $\nabla f=(6x+6y,\ 2y+6x)$ si annulla in $(0,0)$ [[fermat]].
++ **Hessiana.** $H=\begin{pmatrix}6&6\\6&2\end{pmatrix}$, $\det H=12-36=-24<0$: sella [[hessiana]].
++ **Controllo diretto.** Su $y=-x$: $f=3x^2+x^2-6x^2=-2x^2<0$ [[forme-quad]].
+= **Falso**: è un punto di sella.
+
+@ex p260114b04
+ch: 2
+sec: 2.4
+k: vf
+t: C² implica C¹
+src: 14 gennaio 2026, fila B, n. 4
+Q: Sia $f:B\subseteq\mathbb R^2\to\mathbb R$, $B$ insieme aperto, tale che $f\in C^2(B)$. Allora $f\in C^1(B)$.
+A: V
+> $C^2$ significa: derivate fino al secondo ordine esistenti e continue. In particolare quelle del primo.
++ **Definizione.** $f\in C^2(B)$ richiede che $f$, le derivate prime e le derivate seconde siano continue su $B$; quindi le derivate prime sono continue e $f\in C^1(B)$ [[parziali]] [[diff-impl]].
+= **Vero**.
+
+@ex p260114b05
+ch: 6
+sec: 6.2
+k: vf
+t: Lunghezza di un segmento parametrizzato
+src: 14 gennaio 2026, fila B, n. 5
+Q: Se $\gamma(t)=(t,2t)$ con $t\in[0,3]$, allora la lunghezza di $\gamma$ è $3\sqrt5$.
+A: V
+> Velocità costante: lunghezza uguale a velocità per durata.
++ **Velocità.** $\gamma'(t)=(1,2)$, $\|\gamma'\|=\sqrt5$.
++ **Lunghezza.** $\ell=\int_0^3\sqrt5\,dt=3\sqrt5$ [[lunghezza]]. È il segmento da $(0,0)$ a $(3,6)$, lungo $\sqrt{9+36}=3\sqrt5$.
+= **Vero**.
+
+@ex p260114b06
+ch: 2
+sec: 2.2
+k: vf
+t: Derivata direzionale lungo un asse
+src: 14 gennaio 2026, fila B, n. 6
+Q: Se $f(x,y)=x+2y^2$ e $v=(1,0)$, allora $\dfrac{\partial f}{\partial v}(1,1)=4$.
+A: F
+> Lungo $v=(1,0)$ si deriva rispetto a $x$, e $f$ in $x$ è lineare.
++ **Formula.** $\frac{\partial f}{\partial v}=\nabla f\cdot v$, perché $f$ è un polinomio [[grad-formula]].
++ **Calcolo.** $\nabla f=(1,4y)$, $\nabla f(1,1)=(1,4)$, e $(1,4)\cdot(1,0)=1$.
+= **Falso**: vale 1. Il valore 4 è la derivata lungo $(0,1)$.
+
+@ex p260114b07
+ch: 9
+sec: 9.2
+k: mc
+t: Problema di Cauchy separabile
+src: 14 gennaio 2026, fila B, n. 7
+Q: Si consideri il problema di Cauchy $\begin{cases}y'+3y=y^2\\ y(0)=b\end{cases}$ dove $b\in\mathbb R$. Allora vale che:
+O: Se $b=1$, la soluzione è $y(x)=\dfrac3{e^{3x}+2}$
+O: Se $b=2$, la soluzione è $y(x)=\dfrac4{e^{3x}+1}$
+O: Se $b=2$, la soluzione è $y(x)=\dfrac6{e^{3x}+2}$
+O: Nessuna delle precedenti
+A: 3
+> Si controllano dato iniziale ed equazione per ogni opzione, oppure si risolve l'equazione separabile.
++ **Dato iniziale.** Opzione 1: $y(0)=1$; opzione 2: $y(0)=2$; opzione 3: $y(0)=2$. Tutte compatibili.
++ **Soluzione generale.** $y'=y(y-3)$ è separabile: $\int\frac{dy}{y(y-3)}=\frac13\ln\left|\frac{y-3}y\right|=x+c$, da cui $y=\frac3{1-Ke^{3x}}$ con $K=1-\frac3b$ [[separabili]].
++ **Confronto.** Per $b=2$: $K=-\frac12$ e $y=\frac3{1+\frac12e^{3x}}=\frac6{e^{3x}+2}$: è l'opzione 3. Per $b=1$: $K=-2$ e $y=\frac3{1+2e^{3x}}$, non l'opzione 1. L'opzione 2 ha il dato giusto ma non è della forma $\frac3{1-Ke^{3x}}$: non risolve l'equazione.
+= Risposta **3**, unica per il teorema di esistenza e unicità [[cauchy]].
+
+@ex p260114b08
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale su un iperboloide
+src: 14 gennaio 2026, fila B, n. 8
+Q: Si consideri $I=\displaystyle\iint_\Sigma z\,d\sigma$, dove $\Sigma=\{(x,y,z)\in\mathbb R^3:z^2=1+x^2+y^2,\ 1\le z\le\sqrt5\}$. Allora vale che
+O: $I=\frac\pi3\big(2\sqrt3-1\big)$
+O: $I=\frac{2\pi}3\big(3\sqrt2-1\big)$
+O: $I=\frac{26\pi}3$
+O: Nessuna delle precedenti
+A: 3
+> $\Sigma$ è il grafico di $z=\sqrt{1+x^2+y^2}$ sopra il disco $x^2+y^2\le4$; $z$ si semplifica con l'elemento d'area.
++ **Elemento d'area.** $d\sigma=\sqrt{1+|\nabla g|^2}\,dx\,dy=\sqrt{\frac{1+2\rho^2}{1+\rho^2}}\,dx\,dy$ [[int-sup]].
++ **Integranda.** $z\,d\sigma=\sqrt{1+2\rho^2}\,dx\,dy$; il dominio è $\rho^2\le4$, cioè $\rho\le2$.
++ **Polari.** $I=2\pi\int_0^2\sqrt{1+2\rho^2}\,\rho\,d\rho=2\pi\left[\frac{(1+2\rho^2)^{3/2}}6\right]_0^2=\frac{2\pi}6(27-1)=\frac{26\pi}3$ [[polari-int]].
+= Risposta **3**.
+
+@ex p260114b09
+ch: 2
+sec: 2.6
+k: mc
+t: Funzione omogenea di grado 1
+src: 14 gennaio 2026, fila B, n. 9
+Q: La funzione $f(x,y)=\begin{cases}\dfrac{xy^3+4x^2y^2}{(x^2+y^2)^{3/2}}, & (x,y)\neq(0,0)\\[1ex] 0, & (x,y)=(0,0)\end{cases}$
+O: è differenziabile in $(0,0)$
+O: è continua ma non differenziabile in $(0,0)$
+O: non è continua in $(0,0)$
+O: Nessuna delle precedenti
+A: 2
+> Grado $4-3=1$: continua, con derivate parziali nulle, ma non lineare, quindi non differenziabile.
++ **Continuità.** In polari $f=\rho\,(\cos\theta\sin^3\theta+4\cos^2\theta\sin^2\theta)$, $|f|\le5\rho\to0$ [[polari]] [[omog]].
++ **Parziali.** $f(x,0)=f(0,y)=0$, quindi $\nabla f(0,0)=(0,0)$ [[parziali]].
++ **Differenziabilità.** $\frac f\rho=\cos\theta\sin^3\theta+4\cos^2\theta\sin^2\theta$ vale $\frac14+1=\frac54$ per $\theta=\frac\pi4$: non tende a 0, quindi $f$ non è differenziabile [[diff-def]].
+= Risposta **2**.
+
+@ex p260114b10
+ch: 5
+sec: 5.3
+k: mc
+t: Integrale in polari su un settore di corona
+src: 14 gennaio 2026, fila B, n. 10
+Q: L'integrale doppio $I=\displaystyle\iint_B\frac{2|yx|}{\sqrt{x^2+y^2+1}}\,dx\,dy$, dove $B=\{(x,y)\in\mathbb R^2:1\le x^2+y^2\le4,\ x\ge|y|\}$, vale
+O: $I=\frac13\big(\sqrt5-\sqrt2\big)$
+O: $I=\frac13\big(2\sqrt5+\sqrt2\big)$
+O: $I=\frac16\big(\sqrt5+\sqrt2\big)$
+O: Nessuna delle precedenti
+A: 2
+> Settore di corona tra $-\frac\pi4$ e $\frac\pi4$: polari, e l'integrale si separa.
++ **Dominio.** $1\le\rho\le2$, $-\frac\pi4\le\theta\le\frac\pi4$; integranda $\frac{2\rho^2|\cos\theta\sin\theta|}{\sqrt{1+\rho^2}}\rho$ [[polari-int]].
++ **Parte angolare.** $2\int_{-\pi/4}^{\pi/4}|\cos\theta\sin\theta|\,d\theta=4\int_0^{\pi/4}\cos\theta\sin\theta\,d\theta=4\cdot\frac14=1$.
++ **Parte radiale.** Con $u=1+\rho^2$: $\int_1^2\frac{\rho^3}{\sqrt{1+\rho^2}}d\rho=\frac12\left[\frac23u^{3/2}-2u^{1/2}\right]_2^5=\frac{2\sqrt5+\sqrt2}3$.
+= $I=\frac{2\sqrt5+\sqrt2}3$: risposta **2**.
+
+@ex p260114b11
+ch: 3
+sec: 3.4
+k: mc
+t: Un quadrato nascosto
+src: 14 gennaio 2026, fila B, n. 11
+Q: La funzione $f(x,y)=x^4+y^2+2x^2y$
+O: ha minimo pari a 0, assunto in tutti i punti $(x,y)$ tali che $x^2+y=0$
+O: può assumere valori negativi
+O: ha minimo pari a 0, assunto in tutti i punti $(x,y)$ tali che $x+y^2=0$
+O: Nessuna delle precedenti
+A: 1
+> $x^4+2x^2y+y^2$ è un quadrato.
++ **Riconosci il quadrato.** $f=(x^2)^2+2x^2y+y^2=(x^2+y)^2\ge0$ [[estremi-def]].
++ **Dove vale 0.** $f=0$ se e solo se $y=-x^2$: il minimo assoluto 0 è assunto su tutta la parabola $x^2+y=0$.
+= Risposta **1**.
+! Cercare i punti critici con l'Hessiana: sulla parabola il determinante è nullo e il test non decide [[caso-dubbio]].
+
+@ex p260114b12
+ch: 10
+sec: 10.4
+k: mc
+t: Serie di potenze in una variabile composta
+src: 14 gennaio 2026, fila B, n. 12
+Q: La serie $\displaystyle\sum_{n=1}^{+\infty}\left(\frac{x+1}{x+2}\right)^n\frac{\ln n}{n\sqrt[5]n}$ è tale che:
+O: converge puntualmente per $x\in\left[-\frac32,+\infty\right)$
+O: converge totalmente in tutti gli $[a,b]\subset(-2,+\infty)$
+O: converge puntualmente per $x\in(-\infty,-2)\cup\left(-2,-\frac32\right)$
+O: Nessuna delle precedenti
+A: 1
+> Con $t=\frac{x+1}{x+2}$ è una serie di potenze in $t$.
++ **Raggio in $t$.** $c_n=\frac{\ln n}{n^{6/5}}$, $\frac{c_{n+1}}{c_n}\to1$: $R=1$ [[raggio]].
++ **Bordo.** $\sum\frac{\ln n}{n^{6/5}}$ converge ($\ln n\le n^{1/10}$ per $n$ grande, termine $\le\frac1{n^{11/10}}$) [[confronto-serie]]: convergenza assoluta per $|t|\le1$, termine che non tende a 0 per $|t|>1$ [[estremi-serie]].
++ **Torna a $x$.** $|x+1|\le|x+2|\iff2x+1\le4x+4\iff x\ge-\frac32$.
+= Risposta **1**. L'opzione 2 è falsa perché per $-2<x<-\frac32$ la serie non converge.
+
+@ex p260114b13
+ch: 7
+sec: 7.2
+k: mc
+t: Lavoro con il potenziale
+src: 14 gennaio 2026, fila B, n. 13
+Q: Sia $\mathbf F:\mathbb R^2\to\mathbb R^2$, $\mathbf F(x,y)=\left(\dfrac{10xy^4}{1+x^2y^4}+6x,\ \dfrac{20x^2y^3}{1+x^2y^4}+3\right)$, e sia $\gamma:[0,3]\to\mathbb R^2$, $\gamma(t)=\big(t^7-3t^6+t\cos(t-3),\ t^5-3t^4+(3-t)e^{5t^2}\big)$. Allora il lavoro di $\mathbf F$ lungo $\gamma$ vale
+O: $\int_\gamma\mathbf F\cdot d\gamma=27$
+O: $\int_\gamma\mathbf F\cdot d\gamma=18$
+O: $\int_\gamma\mathbf F\cdot d\gamma=9$
+O: Nessuna delle precedenti
+A: 2
+> Campo conservativo su tutto il piano: bastano gli estremi.
++ **Potenziale.** $U(x,y)=5\ln(1+x^2y^4)+3x^2+3y$: $U_x=\frac{10xy^4}{1+x^2y^4}+6x$, $U_y=\frac{20x^2y^3}{1+x^2y^4}+3$ [[potenziale-metodo]].
++ **Estremi.** $\gamma(0)=(0,3)$; $\gamma(3)=(3^7-3^7+3\cos0,\ 3^5-3^5+0)=(3,0)$.
++ **Lavoro.** $U(3,0)-U(0,3)=27-9=18$ [[lavoro-potenziale]].
+= Risposta **2**.
