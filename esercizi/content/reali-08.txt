@@ -1,0 +1,95 @@
+# Capitolo 8: quesiti delle prove reali, svolti.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p250122a11
+ch: 8
+sec: 8.2
+k: mc
+t: Area di una porzione di sfera
+src: 22 gennaio 2025, fila A, n. 11
+Q: Calcolare l'area $A$ della porzione di superficie sferica $\Sigma=\{x^2+y^2+z^2=1,\ x\ge0,\ y\ge0,\ z\ge0\}$ che si proietta ortogonalmente su $D=\{x^2+y^2\le1,\ x\ge y\}$.
+O: $A=\frac{3\pi}2$
+O: $A=\frac\pi4$
+O: $A=4\pi$
+O: Nessuna delle precedenti
+A: 2
+> Coordinate sferiche: l'elemento d'area della sfera unitaria è $\sin\varphi\,d\varphi\,d\theta$. Le condizioni fissano gli intervalli di $\varphi$ e $\theta$.
++ **Intervalli.** $z\ge0$ dà $\varphi\in[0,\frac\pi2]$. $x,y\ge0$ con $x\ge y$ è il settore $\theta\in[0,\frac\pi4]$.
++ **Elemento d'area.** Sulla sfera di raggio 1: $d\sigma=\sin\varphi\,d\varphi\,d\theta$ [[superfici]].
++ **Area.** $$A=\int_0^{\pi/4}d\theta\int_0^{\pi/2}\sin\varphi\,d\varphi=\frac\pi4\cdot1=\frac\pi4$$ [[int-sup]].
+= Risposta **2**.
+! Calcolare l'area di $D$, cioè della proiezione, al posto di quella della superficie.
+
+@ex p250122b10
+ch: 8
+sec: 8.2
+k: mc
+t: Area di una porzione di sfera
+src: 22 gennaio 2025, fila B, n. 10
+Q: Calcolare l'area $A$ della porzione di superficie sferica $\Sigma=\{x^2+y^2+z^2=1,\ x\ge0,\ y\ge0,\ z\ge0\}$ che si proietta ortogonalmente su $D=\{x^2+y^2\le1,\ y\ge-x\}$.
+O: $A=\pi$
+O: $A=\frac\pi3$
+O: $A=\frac\pi2$
+O: Nessuna delle precedenti
+A: 3
+> Nel primo quadrante la condizione $y\ge-x$ è sempre vera: $\Sigma$ è un ottavo di sfera.
++ **Intervalli.** $\varphi\in[0,\frac\pi2]$ e, dato che $x,y\ge0$ implica $y\ge-x$, $\theta\in[0,\frac\pi2]$.
++ **Area.** $\int_0^{\pi/2}d\theta\int_0^{\pi/2}\sin\varphi\,d\varphi=\frac\pi2$ [[int-sup]]. Controllo: un ottavo di $4\pi$.
+= Risposta **3**.
+
+@ex p260128x11
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale su una porzione di piano
+src: esempio gennaio 2026, n. 11
+Q: L'integrale di superficie $J=\displaystyle\iint_\Sigma x\,d\sigma$, dove $\Sigma=\{(x,y,z):x^2+y^2-2y\le0,\ x\ge0,\ z=2(x+y)\}$, vale
+O: $J=\frac23$
+O: $J=3$
+O: $J=2$
+O: Nessuna delle precedenti
+A: 3
+> $\Sigma$ è il grafico di $z=2x+2y$ sopra un mezzo disco: $d\sigma$ è una costante per $dx\,dy$, e resta un integrale doppio.
++ **Elemento d'area.** Per $g=2x+2y$: $\sqrt{1+g_x^2+g_y^2}=\sqrt{1+4+4}=3$, quindi $d\sigma=3\,dx\,dy$ [[int-sup]].
++ **Il dominio.** $x^2+y^2-2y\le0$ è $x^2+(y-1)^2\le1$: disco di centro $(0,1)$ e raggio 1. Con $x\ge0$ resta la metà destra.
++ **Integrale doppio.** Con $x=\rho\cos\theta$, $y=1+\rho\sin\theta$, $\theta\in[-\frac\pi2,\frac\pi2]$: $$\iint_Dx=\int_{-\pi/2}^{\pi/2}\cos\theta\,d\theta\int_0^1\rho^2d\rho=2\cdot\frac13=\frac23$$ [[polari-int]].
++ **Risultato.** $J=3\cdot\frac23=2$.
+= Risposta **3**.
+! Dimenticare il fattore 3 e scegliere $\frac23$.
+
+@ex p260701x11
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale su una porzione di sfera
+src: 1 luglio 2026, n. 11
+Q: Calcolare l'integrale di superficie $I=\displaystyle\iint_S2z^{3/2}\,d\sigma$, dove $S=\{x^2+y^2+z^2=1,\ z\ge0,\ x^2+y^2\le1,\ y\ge-x\}$.
+O: $I=\frac{3\pi}{10}$
+O: $I=\frac{2\pi}5$
+O: $I=\frac{4\pi}5$
+O: Nessuna delle precedenti
+A: 3
+> Sferiche. $y\ge-x$ è un semipiano per l'origine: taglia la semisfera a metà, $\theta$ varia in un intervallo di ampiezza $\pi$. La funzione dipende solo da $z=\cos\varphi$.
++ **Intervalli.** $\varphi\in[0,\frac\pi2]$; $\theta\in[-\frac\pi4,\frac{3\pi}4]$, ampiezza $\pi$.
++ **Integrale.** $d\sigma=\sin\varphi\,d\varphi\,d\theta$ [[superfici]], quindi $$I=\pi\int_0^{\pi/2}2\cos^{3/2}\varphi\,\sin\varphi\,d\varphi=\pi\cdot2\Big[-\frac25\cos^{5/2}\varphi\Big]_0^{\pi/2}=\frac{4\pi}5$$ [[int-sup]].
+= Risposta **3**.
+
+@ex p260715x08
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale su un cilindro
+src: 15 luglio 2026, n. 8
+Q: Calcolare l'integrale di superficie $I=\displaystyle\iint_\Sigma2|x|\,y\,e^y\,d\sigma$, dove $\Sigma=\{x^2+z^2=9,\ 0\le y\le2\}$ (cilindro di asse $y$).
+O: $I=36(e^2-1)$
+O: $I=72(e^2+1)$
+O: $I=48(e^2+3)$
+O: Nessuna delle precedenti
+A: 2
+> Cilindro di asse $y$ e raggio 3: $x=3\cos\theta$, $z=3\sin\theta$, $y=y$, con $d\sigma=3\,d\theta\,dy$. L'integrando si separa.
++ **Parametrizzazione.** $\|r_\theta\times r_y\|=3$ [[superfici]].
++ **Fattore in $\theta$.** $\int_0^{2\pi}2\cdot3|\cos\theta|\cdot3\,d\theta=18\cdot4=72$, perché $\int_0^{2\pi}|\cos\theta|\,d\theta=4$.
++ **Fattore in $y$.** $\int_0^2ye^y\,dy=\big[(y-1)e^y\big]_0^2=e^2+1$.
++ **Prodotto.** $I=72(e^2+1)$ [[int-sup]].
+= Risposta **2**.
+! Integrare $\cos\theta$ invece di $|\cos\theta|$ e ottenere 0: il modulo raddoppia i contributi invece di cancellarli.

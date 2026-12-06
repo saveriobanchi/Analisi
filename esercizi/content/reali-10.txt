@@ -1,0 +1,355 @@
+# Capitolo 10: quesiti delle prove reali, svolti.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p250122a02
+ch: 10
+sec: 10.4
+k: vf
+t: Convergenza in un punto e raggio
+src: 22 gennaio 2025, fila A, n. 2
+Q: Se la serie di potenze $\sum_{n\ge0}b_nx^n$ converge per $x=x_1\ne0$, allora converge puntualmente per ogni $x\in(-|x_1|,|x_1|)$.
+A: V
+> Convergere in un punto dà una stima dal basso del raggio.
++ **Raggio.** Se la serie converge in $x_1$, allora $R\ge|x_1|$ [[abel]].
++ **Dentro il raggio.** Per $|x|<|x_1|\le R$ la serie converge, e anzi assolutamente [[raggio]].
+= **Vero**: l'intervallo è aperto, quindi non tocca il bordo.
+
+@ex p250122a12
+ch: 10
+sec: 10.4
+k: mc
+t: Centro, raggio e insieme di convergenza
+src: 22 gennaio 2025, fila A, n. 12
+Q: Si consideri la serie di potenze $\displaystyle\sum_{n\ge0}\frac{n^5+3^n}{4^n+n}\left(\frac{x-2}{3}\right)^n$.
+O: Il raggio di convergenza è $R=3$
+O: converge puntualmente per ogni $x\in(-2,6]$
+O: Il centro della serie è $x_0=\frac23$
+O: Nessuna delle precedenti
+A: 4
+> Prima si porta la serie nella forma $\sum a_n(x-x_0)^n$: il $\frac13$ va dentro il coefficiente. Poi raggio con il confronto asintotico, poi gli estremi.
++ **Centro e coefficiente.** $\left(\frac{x-2}3\right)^n=\frac{(x-2)^n}{3^n}$: centro $x_0=2$ e $a_n=\dfrac{n^5+3^n}{(4^n+n)\,3^n}$. L'opzione 3 è falsa.
++ **Raggio.** Al numeratore domina $3^n$, al denominatore $4^n$: $a_n\sim\frac{3^n}{4^n\,3^n}=\frac1{4^n}$, quindi $\sqrt[n]{a_n}\to\frac14$ e $R=4$ [[raggio]]. Opzione 1 falsa.
++ **Estremi.** L'intervallo aperto è $(-2,6)$. In $x=6$ il termine è $a_n4^n=\frac{(n^5+3^n)4^n}{(4^n+n)3^n}\to1$: non tende a 0, la serie non converge [[serie-cond]]. Lo stesso in $x=-2$, dove i termini hanno segno alterno ma modulo che tende a 1. Opzione 2 falsa.
+= Risposta **4**: l'insieme di convergenza è $(-2,6)$.
+! Leggere il raggio dal $\frac{x-2}3$ e rispondere $R=3$: il 3 al denominatore si combina con il coefficiente.
+
+@ex p250122b06
+ch: 10
+sec: 10.4
+k: vf
+t: Convergenza in un punto e raggio
+src: 22 gennaio 2025, fila B, n. 6
+Q: Se la serie di potenze $\sum_{n\ge0}b_nx^n$ converge per $x=x_1\ne0$, allora converge puntualmente per ogni $x\in[-|x_1|,|x_1|]$.
+A: F
+> Rispetto alla fila A l'intervallo è chiuso: include il punto $-x_1$, sul bordo, dove non si sa nulla [[abel]].
++ **Controesempio.** $\sum_{n\ge1}\frac{x^n}{n}$ converge in $x_1=-1$ (Leibniz) [[leibniz]].
++ **L'altro estremo.** In $x=1$ diventa $\sum\frac1n$, che diverge [[serie-note]].
+= **Falso**.
+
+@ex p250122b07
+ch: 10
+sec: 10.4
+k: mc
+t: Centro, raggio e insieme di convergenza
+src: 22 gennaio 2025, fila B, n. 7
+Q: Si consideri la serie di potenze $\displaystyle\sum_{n\ge0}\frac{n^3+2^n}{3^n+n}\left(\frac{x-1}{2}\right)^n$.
+O: Il centro della serie è $x_0=\frac12$
+O: converge puntualmente per ogni $x\in[-2,4)$
+O: Il raggio di convergenza è $R=2$
+O: Nessuna delle precedenti
+A: 4
+> Si porta il $\frac12$ nel coefficiente, poi raggio ed estremi.
++ **Centro e coefficiente.** Centro $x_0=1$; $a_n=\dfrac{n^3+2^n}{(3^n+n)2^n}\sim\dfrac1{3^n}$.
++ **Raggio.** $R=3$, intervallo aperto $(-2,4)$ [[raggio]].
++ **Estremi.** In $x=-2$ e in $x=4$ il modulo del termine è $a_n3^n\to1$: non tende a 0, niente convergenza né in $-2$ né in $4$ [[serie-cond]].
+= Risposta **4**: l'insieme è $(-2,4)$.
+
+@ex p250205a05
+ch: 10
+sec: 10.3
+k: vf
+t: Serie a segni alterni con parametro
+src: 5 febbraio 2025, fila A, n. 5
+Q: Sia $\alpha\in\mathbb R$. La serie $\displaystyle\sum_{n\ge1}\frac{(-1)^n}{n^{\alpha-1}}$ converge se e solo se $\alpha>1$.
+A: V
+> Due casi, a seconda che $\frac1{n^{\alpha-1}}$ tenda a 0 oppure no.
++ **Se $\alpha>1$.** $b_n=\frac1{n^{\alpha-1}}$ è decrescente e tende a 0: converge per Leibniz [[leibniz]].
++ **Se $\alpha\le1$.** $b_n=n^{1-\alpha}\ge1$ non tende a 0: la serie non converge [[serie-cond]].
+= **Vero**.
+
+@ex p250205a12
+ch: 10
+sec: 10.1
+k: mc
+t: Serie geometrica con parametro
+src: 5 febbraio 2025, fila A, n. 12
+Q: Si consideri la serie $\displaystyle\sum_{n\ge1}\frac{1}{2^n}\left|\frac{x}{x-1}\right|^n$, definita per $x\ne1$. Questa converge se e solo se
+O: $x\in(-\infty,\frac23)\cup(2,+\infty)$
+O: $x\in(-2,\frac23)\cup(2,+\infty)$
+O: $x>2$
+O: Nessuna delle precedenti
+A: 1
+> È una geometrica: si impone che la ragione stia in $[0,1)$ [[serie-note]].
++ **Ragione.** $q=\frac12\left|\frac{x}{x-1}\right|\ge0$; la serie converge se e solo se $q<1$, cioè $|x|<2|x-1|$.
++ **Risolvi.** Elevando al quadrato: $x^2<4(x-1)^2$, cioè $3x^2-8x+4>0$, cioè $(3x-2)(x-2)>0$: $x<\frac23$ oppure $x>2$.
++ **Bordo.** In $x=\frac23$ e $x=2$ la ragione vale 1 e i termini valgono 1: niente convergenza, come previsto dalle disuguaglianze strette.
+= Risposta **1**.
+
+@ex p250205b02
+ch: 10
+sec: 10.3
+k: vf
+t: Serie a segni alterni con parametro
+src: 5 febbraio 2025, fila B, n. 2
+Q: Sia $\alpha\in\mathbb R$. Se $\alpha\in(-3,2)$, la serie $\displaystyle\sum_{n\ge1}\frac{(-1)^n}{n^{2-\alpha}}$ converge.
+A: V
+> Leibniz quando l'esponente è positivo.
++ **Esponente.** Per $\alpha<2$ si ha $2-\alpha>0$, quindi $b_n=\frac1{n^{2-\alpha}}$ è decrescente e tende a 0 [[leibniz]].
++ **Conclusione.** Ogni $\alpha\in(-3,2)$ soddisfa $\alpha<2$: la serie converge. (Per $\alpha\ge2$ non convergerebbe, ma l'affermazione non lo chiede.)
+= **Vero**.
+
+@ex p250205b12
+ch: 10
+sec: 10.1
+k: mc
+t: Serie geometrica con parametro
+src: 5 febbraio 2025, fila B, n. 12
+Q: Si consideri la serie $\displaystyle\sum_{n\ge1}\frac{1}{3^n}\left|\frac{3x}{x-2}\right|^n$, definita per $x\ne2$. Questa converge se e solo se
+O: $x\le0$
+O: $x<1$
+O: $x\in[-1,1)$
+O: Nessuna delle precedenti
+A: 2
+> Geometrica: il 3 si semplifica e la ragione è $\left|\frac{x}{x-2}\right|$ [[serie-note]].
++ **Ragione.** $\frac1{3^n}\left|\frac{3x}{x-2}\right|^n=\left|\frac{x}{x-2}\right|^n$: converge se e solo se $|x|<|x-2|$.
++ **Risolvi.** $|x|<|x-2|$ vuol dire che $x$ è più vicino a 0 che a 2: $x<1$.
+= Risposta **2**.
+
+@ex p250625a02
+ch: 10
+sec: 10.4
+k: vf
+t: Convergenza assoluta agli estremi
+src: 25 giugno 2025, fila A, n. 2
+Q: La serie di potenze $\displaystyle\sum_{n\ge1}\frac{(x-2)^n}{\sqrt n\,(n+2)}$ converge assolutamente per ogni $x\in[1,3]$.
+A: V
+> Su $[1,3]$ vale $|x-2|\le1$: si maggiora il modulo con la serie in cui $|x-2|=1$.
++ **Stima.** $\left|\frac{(x-2)^n}{\sqrt n(n+2)}\right|\le\frac1{\sqrt n(n+2)}\sim\frac1{n^{3/2}}$.
++ **Confronto.** $\sum\frac1{n^{3/2}}$ converge, perché $\frac32>1$ [[confronto-serie]] [[serie-note]].
+= **Vero**: anche negli estremi 1 e 3 [[estremi-serie]].
+
+@ex p250625a07
+ch: 10
+sec: 10.3
+k: mc
+t: Convergenza semplice ma non assoluta
+src: 25 giugno 2025, fila A, n. 7
+Q: La serie $\displaystyle\sum_{n\ge1}(-1)^n\frac{1}{\log(n^2-5n+10)}$
+O: non converge
+O: converge, ma non converge assolutamente
+O: converge assolutamente
+O: Nessuna delle precedenti
+A: 2
+> Segni alterni: Leibniz per la convergenza, confronto per l'assoluta.
++ **Il termine è definito.** $n^2-5n+10$ ha discriminante negativo, quindi è sempre positivo; vale 4 per $n=2,3$ e cresce da lì in poi. Il logaritmo è positivo.
++ **Leibniz.** $b_n=\frac1{\log(n^2-5n+10)}$ tende a 0 ed è decrescente per $n\ge3$: la serie converge [[leibniz]].
++ **Assoluta.** $b_n\sim\frac1{2\log n}$ e $\log n<n$, quindi $b_n\ge\frac1{2n}$ definitivamente: $\sum b_n$ diverge come l'armonica [[confronto-serie]].
+= Risposta **2**.
+! Concludere che converge assolutamente perché «il logaritmo cresce». Cresce troppo lentamente: $\frac1{\log n}$ è più grande di $\frac1n$.
+
+@ex p250625b05
+ch: 10
+sec: 10.4
+k: vf
+t: Comportamento agli estremi
+src: 25 giugno 2025, fila B, n. 5
+Q: La serie di potenze $\displaystyle\sum_{n\ge1}\frac{(x-3)^n}{\sqrt{n^2+2}}$ converge per ogni $x\in[2,4]$.
+A: F
+> Centro 3, raggio 1: il punto delicato sono gli estremi 2 e 4 [[estremi-serie]].
++ **In $x=4$.** La serie diventa $\sum\frac1{\sqrt{n^2+2}}$, con $\frac1{\sqrt{n^2+2}}\sim\frac1n$: diverge [[confronto-serie]].
++ **In $x=2$.** $\sum\frac{(-1)^n}{\sqrt{n^2+2}}$ converge per Leibniz, ma basta un estremo che non va per rendere falsa l'affermazione.
+= **Falso**: non converge in $x=4$.
+
+@ex p250625b11
+ch: 10
+sec: 10.3
+k: mc
+t: Convergenza assoluta
+src: 25 giugno 2025, fila B, n. 11
+Q: La serie $\displaystyle\sum_{n\ge1}(-1)^n\frac{1}{n\log(n^{n-1}+5)}$
+O: non converge
+O: converge, ma non converge assolutamente
+O: converge assolutamente
+O: Nessuna delle precedenti
+A: 3
+> Prima si prova l'assoluta: se converge, si è finito.
++ **Ordine del logaritmo.** $\log(n^{n-1}+5)\sim\log(n^{n-1})=(n-1)\log n$.
++ **Modulo.** $\frac1{n\log(n^{n-1}+5)}\sim\frac1{n(n-1)\log n}\le\frac{2}{n^2}$ definitivamente: $\sum|a_n|$ converge per confronto con $\sum\frac1{n^2}$ [[confronto-serie]].
+= Risposta **3**: converge assolutamente, e quindi converge [[assoluta]].
+
+@ex p250709a04
+ch: 10
+sec: 10.2
+k: vf
+t: Confronto con o piccolo
+src: 9 luglio 2025, fila A, n. 4
+Q: Siano $a_n,b_n\ge0$. Se $a_n=o(b_n)$ per $n\to+\infty$ e $\sum b_n<\infty$, allora $\sum a_n<\infty$.
+A: V
+> $a_n=o(b_n)$ vuol dire $\frac{a_n}{b_n}\to0$.
++ **Definitivamente minore.** Da $\frac{a_n}{b_n}\to0$, da un certo $n$ in poi $a_n\le b_n$.
++ **Confronto.** Termini non negativi, $\sum b_n$ converge: converge anche $\sum a_n$ [[confronto-serie]].
+= **Vero**.
+
+@ex p250709a05
+ch: 10
+sec: 10.4
+k: vf
+t: Convergenza in un punto e raggio
+src: 9 luglio 2025, fila A, n. 5
+Q: Sia $\sum_{k\ge1}a_k(x-1)^k$ una serie di potenze che converge per $x=0$. Allora la serie $\sum_{k\ge1}a_k$ converge.
+A: F
+> $\sum a_k$ è la serie calcolata in $x=2$. Si confrontano le distanze dal centro 1.
++ **Che cosa si sa.** $x=0$ dista 1 dal centro: $R\ge1$ [[abel]].
++ **Il punto 2.** Anche $x=2$ dista 1 dal centro: è sul bordo dell'intervallo garantito, dove non si può dire nulla.
++ **Controesempio.** $a_k=\frac1k$. In $x=0$: $\sum\frac{(-1)^k}{k}$ converge per Leibniz [[leibniz]]. Ma $\sum a_k=\sum\frac1k$ diverge.
+= **Falso**.
+! Prendere $a_k=\frac{(-1)^k}{k}$ come controesempio: in $x=0$ darebbe $\sum\frac1k$, che non converge, quindi non soddisfa l'ipotesi.
+
+@ex p250709a13
+ch: 10
+sec: 10.1
+k: mc
+t: Serie geometrica di funzioni
+src: 9 luglio 2025, fila A, n. 13
+Q: L'insieme di convergenza della serie di funzioni $\displaystyle\sum_{k\ge1}\frac{3^k}{x^k}$ è
+O: $(-3,3)$
+O: $(3,+\infty)$
+O: $(-\frac13,\frac13)$
+O: Nessuna delle precedenti
+A: 4
+> Geometrica di ragione $\frac3x$ [[serie-note]].
++ **Condizione.** Converge se e solo se $\left|\frac3x\right|<1$, cioè $|x|>3$.
++ **Insieme.** $(-\infty,-3)\cup(3,+\infty)$. L'opzione 2 dimentica la semiretta negativa.
+= Risposta **4**.
+! Pensarla come una serie di potenze in $x$ e cercare un intervallo centrato in 0: qui $x$ sta al denominatore.
+
+@ex p250709b02
+ch: 10
+sec: 10.4
+k: vf
+t: Convergenza in un punto e raggio
+src: 9 luglio 2025, fila B, n. 2
+Q: Sia $\sum_{k\ge1}a_k(x-1)^k$ una serie di potenze che converge per $x=0$. Allora la serie $\sum_{k\ge1}\frac{a_k}{2^k}$ converge.
+A: V
+> $\sum\frac{a_k}{2^k}$ è la serie in $x$ con $x-1=\frac12$.
++ **Raggio.** Converge in $x=0$, a distanza 1 dal centro: $R\ge1$ [[abel]].
++ **Il punto $\frac32$.** Dista $\frac12<1\le R$: è interno, la serie converge (assolutamente) [[raggio]].
+= **Vero**.
+
+@ex p250709b06
+ch: 10
+sec: 10.2
+k: vf
+t: Confronto con o piccolo
+src: 9 luglio 2025, fila B, n. 6
+Q: Siano $a_n,b_n\ge0$. Se $a_n=o(b_n)$ per $n\to+\infty$ e $\sum b_n$ diverge, allora $\sum a_n$ diverge.
+A: F
+> $a_n=o(b_n)$ dice solo che $a_n$ è più piccolo: un termine più piccolo di uno divergente può convergere.
++ **Controesempio.** $a_n=\frac1{n^2}$, $b_n=\frac1n$: $\frac{a_n}{b_n}=\frac1n\to0$, $\sum b_n$ diverge e $\sum a_n$ converge [[serie-note]].
+= **Falso**: il confronto funziona solo nel verso «maggiorante convergente» [[confronto-serie]].
+
+@ex p250709b08
+ch: 10
+sec: 10.1
+k: mc
+t: Serie geometrica di funzioni
+src: 9 luglio 2025, fila B, n. 8
+Q: L'insieme di convergenza della serie di funzioni $\displaystyle\sum_{k\ge1}\frac{2^k}{x^k}$ è
+O: $(-2,2)$
+O: $(2,+\infty)$
+O: $(-\frac12,\frac12)$
+O: Nessuna delle precedenti
+A: 4
+> Geometrica di ragione $\frac2x$ [[serie-note]].
++ **Condizione.** $\left|\frac2x\right|<1\iff|x|>2$: insieme $(-\infty,-2)\cup(2,+\infty)$.
+= Risposta **4**.
+
+@ex p260128x12
+ch: 10
+sec: 10.4
+k: mc
+t: Raggio con il criterio della radice
+src: esempio gennaio 2026, n. 12
+Q: Sia $x\in\mathbb R$. La serie $\displaystyle\sum_{n\ge1}\frac{(3x)^n}{n^4\left(\frac{n+4}{n}\right)^{n^2}}$ è tale che
+O: converge puntualmente per ogni $x\in[\frac{e^2}3,+\infty)$
+O: converge puntualmente per ogni $x\in(-\infty,-\frac{e^4}3)$
+O: il più grande insieme di convergenza puntuale assoluta è $(-\frac{e^4}3,\frac{e^4}3]$
+O: Nessuna delle precedenti
+A: 4
+> L'esponente $n^2$ chiede il criterio della radice. Agli estremi serve uno sviluppo più fine di $\left(1+\frac4n\right)^{n^2}$.
++ **Radice.** $$\sqrt[n]{|a_n|}=\frac{3|x|}{n^{4/n}\left(1+\frac4n\right)^n}\to\frac{3|x|}{e^4},$$ quindi $R=\frac{e^4}3$ [[raggio]] [[rapporto-radice]].
++ **Opzioni 1 e 2.** Contengono punti con $|x|>R$, dove la serie non converge: false.
++ **Estremi.** Con $3|x|=e^4$: $\left(1+\frac4n\right)^{n^2}=e^{n^2\ln(1+4/n)}=e^{4n-8+o(1)}$, quindi $$|a_n|=\frac{e^{4n}}{n^4\,e^{4n-8+o(1)}}\sim\frac{e^8}{n^4},$$ sommabile [[estremi-serie]].
++ **Conclusione.** L'insieme di convergenza assoluta è $\left[-\frac{e^4}3,\frac{e^4}3\right]$, chiuso da entrambe le parti: l'opzione 3 esclude a torto $-\frac{e^4}3$.
+= Risposta **4**.
+! Scegliere la 3 per analogia con le serie che convergono in un solo estremo. Qui il modulo del termine è lo stesso nei due estremi, quindi si comportano allo stesso modo.
+
+@ex p260701x02
+ch: 10
+sec: 10.4
+k: vf
+t: Comportamento agli estremi
+src: 1 luglio 2026, n. 2
+Q: Se la serie di potenze $\sum a_nx^n$ ha raggio di convergenza finito $R>0$, allora converge per $x=R$ e per $x=-R$.
+A: F
+> Il raggio non dice nulla sugli estremi [[estremi-serie]].
++ **Controesempio.** $\sum x^n$ ha $R=1$; in $x=1$ e in $x=-1$ i termini non tendono a 0 e la serie non converge [[serie-cond]].
+= **Falso**.
+
+@ex p260701x09
+ch: 10
+sec: 10.4
+k: mc
+t: Raggio ed estremi
+src: 1 luglio 2026, n. 9
+Q: Si consideri la serie di potenze $\displaystyle\sum_{n\ge1}\ln\!\left(1+\frac1{n^2}\right)\frac{x^n}{2^n}$. Allora
+O: Il più ampio insieme di convergenza puntuale è $(-2,2)$
+O: La serie converge puntualmente in $(-2,2]$ ma diverge per $x=-2$
+O: La serie converge puntualmente assolutamente in $[-2,2]$
+O: Nessuna delle precedenti
+A: 3
+> Il logaritmo si comporta come $\frac1{n^2}$: non cambia il raggio, ma rende sommabili gli estremi.
++ **Raggio.** $a_n=\frac{\ln(1+1/n^2)}{2^n}$ e $\sqrt[n]{a_n}\to\frac12$, perché $\sqrt[n]{\ln(1+1/n^2)}\to1$: $R=2$ [[raggio]].
++ **Estremi.** In $x=\pm2$ il modulo del termine è $\ln\left(1+\frac1{n^2}\right)\sim\frac1{n^2}$: convergenza assoluta in entrambi [[estremi-serie]].
+= Risposta **3**: converge assolutamente su $[-2,2]$.
+
+@ex p260715x04
+ch: 10
+sec: 10.4
+k: vf
+t: Convergenza in un punto e raggio
+src: 15 luglio 2026, n. 4
+Q: Si consideri una serie di potenze $\sum a_n(x-3)^n$ che converge nel punto $x=-5$. Allora converge assolutamente nel punto $x=8$.
+A: V
+> Si misurano le distanze dal centro 3.
++ **Raggio.** $x=-5$ dista 8 dal centro: $R\ge8$ [[abel]].
++ **Il punto 8.** Dista 5 dal centro, e $5<8\le R$: è interno, la convergenza è assoluta [[raggio]].
+= **Vero**.
+
+@ex p260715x09
+ch: 10
+sec: 10.4
+k: mc
+t: Insieme di convergenza assoluta
+src: 15 luglio 2026, n. 9
+Q: Si consideri la serie $\displaystyle\sum_{n\ge1}\frac{(x-4)^n}{\sqrt n\,(n+1)}$. Allora
+O: Il più ampio insieme di convergenza assoluta è $[3,5]$
+O: Il più ampio insieme di convergenza assoluta è $(3,5]$
+O: Il più ampio insieme di convergenza puntuale è $(3,5)$
+O: Nessuna delle precedenti
+A: 1
+> Centro 4, raggio dal rapporto, poi gli estremi.
++ **Raggio.** $\left|\frac{a_{n+1}}{a_n}\right|=\sqrt{\frac{n}{n+1}}\cdot\frac{n+1}{n+2}\to1$: $R=1$, intervallo $(3,5)$ [[raggio]].
++ **Estremi.** In $x=3$ e $x=5$ il modulo del termine è $\frac1{\sqrt n(n+1)}\sim\frac1{n^{3/2}}$: convergenza assoluta [[estremi-serie]].
++ **Fuori.** Per $|x-4|>1$ la serie non converge, quindi $[3,5]$ è il più ampio insieme.
+= Risposta **1**.

@@ -1,0 +1,357 @@
+# Capitolo 9: quesiti delle prove reali, svolti.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p250122a06
+ch: 9
+sec: 9.1
+k: vf
+t: Monotonia senza risolvere
+src: 22 gennaio 2025, fila A, n. 6
+Q: Si consideri il problema di Cauchy $y'=-y^4-1$ con dato iniziale $y(0)=1$. La soluzione $y$ è monotona crescente.
+A: F
+> Non serve risolvere: il segno di $y'$ si legge dall'equazione.
++ **Segno della derivata.** $y'=-(y^4+1)\le-1<0$ per ogni valore di $y$ [[autonome]].
++ **Conclusione.** La derivata è sempre negativa: la soluzione è strettamente **decrescente** su tutto il suo intervallo di definizione.
+= **Falso**.
+
+@ex p250122b05
+ch: 9
+sec: 9.1
+k: vf
+t: Monotonia senza risolvere
+src: 22 gennaio 2025, fila B, n. 5
+Q: Si consideri il problema di Cauchy $y'=y^4+4$ con dato iniziale $y(0)=3$. La soluzione $y$ è monotona crescente.
+A: V
+> Segno di $y'$ dall'equazione.
++ **Segno della derivata.** $y'=y^4+4\ge4>0$ [[autonome]].
++ **Conclusione.** La soluzione è strettamente crescente sul suo intervallo di definizione, che è limitato: cresce così in fretta da esplodere in tempo finito, ma questo non cambia la monotonia.
+= **Vero**.
+
+@ex p250205a04
+ch: 9
+sec: 9.3
+k: vf
+t: Linearità e prodotti
+src: 5 febbraio 2025, fila A, n. 4
+Q: Siano $f,g$ continue da $\mathbb R$ in $\mathbb R$, $y_f$ una soluzione di $y'+y=f$ e $y_g$ una soluzione di $y'+y=g$. Allora il prodotto $y_fy_g$ è soluzione di $y'+y=fg$.
+A: F
+> La linearità funziona con somme e multipli, non con i prodotti [[struttura]]. Si cerca il controesempio più semplice.
++ **Calcolo generale.** $(y_fy_g)'+y_fy_g=y_f'y_g+y_fy_g'+y_fy_g$, che non ha motivo di valere $fg$.
++ **Controesempio.** $f=g=0$, $y_f=y_g=e^{-t}$. Il prodotto è $e^{-2t}$ e $(e^{-2t})'+e^{-2t}=-e^{-2t}\ne0=fg$.
+= **Falso**.
+
+@ex p250205a06
+ch: 9
+sec: 9.1
+k: vf
+t: Soluzioni intrappolate tra costanti
+src: 5 febbraio 2025, fila A, n. 6
+Q: Si consideri il problema di Cauchy $y'=(y+4)(y+2)(y-2)(y-4)$, $y(0)=3$. La soluzione $y$ è positiva sul suo intero intervallo di definizione.
+A: V
+> Equazione autonoma: gli zeri del secondo membro sono soluzioni costanti, e per unicità le altre soluzioni non le attraversano.
++ **Soluzioni costanti.** $y\equiv-4,\ -2,\ 2,\ 4$ [[autonome]].
++ **Unicità.** Il secondo membro è un polinomio: esistenza e unicità valgono ovunque [[cauchy]]. Due soluzioni distinte non si toccano.
++ **Intrappolata.** $y(0)=3$ sta tra le costanti 2 e 4, quindi $2<y(t)<4$ per ogni $t$ del dominio: in particolare $y>0$.
+= **Vero**.
+! Cercare di risolvere l'equazione separando le variabili: si arriva a un integrale lungo e inutile. Basta lo studio qualitativo.
+
+@ex p250205b01
+ch: 9
+sec: 9.1
+k: vf
+t: Soluzioni intrappolate tra costanti
+src: 5 febbraio 2025, fila B, n. 1
+Q: Si consideri il problema di Cauchy $y'=(y+4)(y+2)(y-2)(y-4)$, $y(0)=-3$. La soluzione $y$ non è mai positiva sul suo intero intervallo di definizione.
+A: V
+> Stesse costanti della fila A: $-4,-2,2,4$.
++ **Intrappolata.** $y(0)=-3$ sta tra $-4$ e $-2$; per unicità la soluzione non attraversa le costanti, quindi $-4<y(t)<-2$ per ogni $t$ [[autonome]].
+= **Vero**: è sempre negativa.
+
+@ex p250205b04
+ch: 9
+sec: 9.3
+k: vf
+t: Linearità con coefficienti diversi
+src: 5 febbraio 2025, fila B, n. 4
+Q: Siano $f,g$ continue, $y_f$ soluzione di $y'+3y=f$ e $y_g$ soluzione di $y'+2y=g$. Allora $y_f-y_g$ è soluzione di $y'-y=f-g$.
+A: F
+> La sovrapposizione vale per **la stessa** equazione lineare [[struttura]]. Qui i coefficienti sono diversi.
++ **Calcolo.** Con $w=y_f-y_g$: $w'-w=(f-3y_f)-(g-2y_g)-y_f+y_g=f-g-4y_f+3y_g$.
++ **Controesempio.** $f=g=0$, $y_f=e^{-3t}$, $y_g=0$: $w=e^{-3t}$ e $w'-w=-4e^{-3t}\ne0$.
+= **Falso**.
+
+@ex p250611a06
+ch: 9
+sec: 9.5
+k: vf
+t: Struttura delle soluzioni
+src: 11 giugno 2025, fila A, n. 6
+Q: Si consideri $y''+ay'+by=f(x)$, con $f$ continua. Siano $y_O$ una soluzione dell'omogenea associata e $y_P$ una soluzione particolare. Dati $\alpha,\beta\in\mathbb R$, $\alpha y_O+\beta y_P$ è soluzione dell'equazione assegnata se e solo se $\beta=1$.
+A: V
+> Si applica l'operatore $L(y)=y''+ay'+by$, che è lineare.
++ **Linearità.** $L(\alpha y_O+\beta y_P)=\alpha L(y_O)+\beta L(y_P)=\alpha\cdot0+\beta f=\beta f$ [[struttura]].
++ **Confronto.** $\beta f=f$ se e solo se $\beta=1$ (con $f$ non identicamente nulla, come si sottintende).
+= **Vero**.
+
+@ex p250611a11
+ch: 9
+sec: 9.2
+k: mc
+t: Cauchy a variabili separabili
+src: 11 giugno 2025, fila A, n. 11
+Q: La soluzione del problema di Cauchy $y'=(2+8y^2)(xe^{2x}-2x^2)$, $y(0)=0$ è
+O: $y=\frac12\tan\big(2xe^{2x}-e^{2x}-\frac83x^3+1\big)$
+O: $y=\frac12\tan\big(2xe^{2x}-e^{2x}+1\big)$
+O: $y=\frac12\tan\big(2xe^{2x}+e^{2x}-\frac83x^3+1\big)$
+O: Nessuna delle precedenti
+A: 1
+> Separabile: $b(y)=2+8y^2$ non si annulla mai. Si integrano i due lati e si impone $y(0)=0$ [[separabili]].
++ **Lato in $y$.** $$\int\frac{dy}{2+8y^2}=\frac12\int\frac{dy}{1+(2y)^2}=\frac14\arctan(2y).$$
++ **Lato in $x$.** Per parti $\int xe^{2x}dx=\frac{(2x-1)e^{2x}}{4}$; quindi $\int(xe^{2x}-2x^2)dx=\frac{(2x-1)e^{2x}}4-\frac23x^3+C$.
++ **Dato iniziale.** In $x=0$: $0=-\frac14+C$, quindi $C=\frac14$.
++ **Ricava $y$.** Moltiplicando per 4: $\arctan(2y)=(2x-1)e^{2x}-\frac83x^3+1$, cioè $$y=\frac12\tan\Big(2xe^{2x}-e^{2x}-\frac83x^3+1\Big).$$
+= Risposta **1**.
+! Dimenticare la costante: senza il $+1$ la soluzione non vale 0 in $x=0$. Un controllo veloce di $y(0)$ elimina subito le opzioni sbagliate.
+
+@ex p250611b02
+ch: 9
+sec: 9.5
+k: vf
+t: Struttura delle soluzioni
+src: 11 giugno 2025, fila B, n. 2
+Q: Si consideri $y''+ay'+by=f(x)$, con $f$ continua. Siano $y_O$ una soluzione dell'omogenea associata e $y_P$ una soluzione particolare. La soluzione generale dell'equazione assegnata è della forma $\alpha y_O+\beta y_P$, con $\alpha,\beta\in\mathbb R$.
+A: F
+> Due errori rispetto al teorema di struttura.
++ **Primo errore.** Le soluzioni dell'omogenea di ordine 2 formano uno spazio di dimensione 2: servono **due** soluzioni indipendenti, $c_1y_1+c_2y_2$ [[car]].
++ **Secondo errore.** Il coefficiente di $y_P$ deve essere 1: con $\beta\ne1$ non si risolve l'equazione assegnata [[struttura]].
+= **Falso**: la soluzione generale è $c_1y_1+c_2y_2+y_P$.
+
+@ex p250611b07
+ch: 9
+sec: 9.2
+k: mc
+t: Cauchy a variabili separabili
+src: 11 giugno 2025, fila B, n. 7
+Q: La soluzione del problema di Cauchy $y'=(3+27y^2)(xe^{2x}+4x^3)$, $y(0)=0$ è
+O: $y=\frac13\tan\big(\frac34(4x^4-e^{2x}(2x-1)-1)\big)$
+O: $y=\frac13\tan\big(\frac94(4x^4+e^{2x}(2x-1)+1)\big)$
+O: $y=\frac13\tan\big(\frac94(2x^4+e^{2x}(x-1)+1)\big)$
+O: Nessuna delle precedenti
+A: 2
+> Separabile con $b(y)=3+27y^2>0$ [[separabili]].
++ **Lato in $y$.** $\int\frac{dy}{3+27y^2}=\frac13\int\frac{dy}{1+(3y)^2}=\frac19\arctan(3y)$.
++ **Lato in $x$.** $\int(xe^{2x}+4x^3)dx=\frac{(2x-1)e^{2x}}4+x^4+C$; con $y(0)=0$: $C=\frac14$.
++ **Ricava $y$.** $\arctan(3y)=9\Big(x^4+\frac{(2x-1)e^{2x}}4+\frac14\Big)=\frac94\big(4x^4+e^{2x}(2x-1)+1\big)$.
+= Risposta **2**.
+
+@ex p250625a03
+ch: 9
+sec: 9.3
+k: vf
+t: Esistenza globale per le lineari
+src: 25 giugno 2025, fila A, n. 3
+Q: L'equazione differenziale $y'+e^{-x^2}y=1$ ha almeno una soluzione definita per ogni $x\in\mathbb R$.
+A: V
+> Equazione lineare: il teorema di esistenza globale risponde senza calcoli.
++ **Coefficienti.** $a(x)=e^{-x^2}$ e $b(x)=1$ sono continui su tutto $\mathbb R$.
++ **Esistenza globale.** Per una lineare con coefficienti continui su $I$ ogni soluzione è definita su tutto $I$ [[globale]]. Qui $I=\mathbb R$: non solo una, ma tutte le soluzioni sono globali.
+= **Vero**.
+
+@ex p250625a12
+ch: 9
+sec: 9.5
+k: mc
+t: Soluzione particolare per somiglianza
+src: 25 giugno 2025, fila A, n. 12
+Q: Una soluzione particolare $y_P$ dell'equazione $y''+y=e^x(x^2-1)$ è
+O: $y_P=\left(\frac12x^2+x\right)e^x$
+O: $y_P=\frac12(x^2-x)e^x$
+O: $y_P=\left(\frac12x^2-2x\right)e^x$
+O: Nessuna delle precedenti
+A: 4
+> Somiglianza: $\mu=1$ non è radice di $\lambda^2+1=0$, quindi $y_P=(ax^2+bx+c)e^x$ [[somiglianza]]. Si calcola e si confronta.
++ **Derivate.** Con $p=ax^2+bx+c$: $y_P''=(p''+2p'+p)e^x$. Quindi $y_P''+y_P=(p''+2p'+2p)e^x$.
++ **Polinomio.** $p''+2p'+2p=2ax^2+(4a+2b)x+(2a+2b+2c)$, da uguagliare a $x^2-1$.
++ **Coefficienti.** $2a=1$ dà $a=\frac12$; $4a+2b=0$ dà $b=-1$; $2a+2b+2c=-1$ dà $c=0$. Quindi $y_P=\left(\frac12x^2-x\right)e^x$.
++ **Confronto.** Nessuna opzione coincide: la 3 ha $-2x$ invece di $-x$. Sostituendo la 3 si ottiene $e^x(x^2-1)-2(x+1)e^x$, non il termine noto.
+= Risposta **4**: $y_P=\left(\frac12x^2-x\right)e^x$.
+! Scegliere l'opzione «quasi giusta» senza sostituire. Con le soluzioni particolari un controllo diretto costa poco.
+
+@ex p250625b04
+ch: 9
+sec: 9.3
+k: vf
+t: Esistenza globale per le lineari
+src: 25 giugno 2025, fila B, n. 4
+Q: L'equazione differenziale $y'+e^{x^2}y=1$ ha almeno una soluzione definita per ogni $x\in\mathbb R$.
+A: V
+> Lineare con coefficienti continui su $\mathbb R$.
++ **Esistenza globale.** $a(x)=e^{x^2}$ cresce molto, ma è continua: tanto basta perché ogni soluzione sia definita su tutto $\mathbb R$ [[globale]].
+= **Vero**.
+! Pensare che un coefficiente che cresce velocemente faccia esplodere le soluzioni. L'esplosione in tempo finito riguarda le equazioni non lineari.
+
+@ex p250625b07
+ch: 9
+sec: 9.5
+k: mc
+t: Soluzione particolare per somiglianza
+src: 25 giugno 2025, fila B, n. 7
+Q: Una soluzione particolare $y_P$ dell'equazione $y''+y'=e^x(x^2-1)$ è
+O: $y_P=e^x(x^2+x-1)$
+O: $y_P=\frac14e^x(x^2-x-1)$
+O: $y_P=\frac14e^x(x^2+x+1)$
+O: Nessuna delle precedenti
+A: 4
+> Caratteristica $\lambda^2+\lambda=0$, radici 0 e $-1$: $\mu=1$ non è radice, quindi $y_P=p(x)e^x$ con $p$ di grado 2 [[somiglianza]].
++ **Equazione per $p$.** $y_P'=(p'+p)e^x$, $y_P''=(p''+2p'+p)e^x$, quindi $y_P''+y_P'=(p''+3p'+2p)e^x$.
++ **Coefficienti.** Con $p=ax^2+bx+c$: $2a=1$, $6a+2b=0$, $2a+3b+2c=-1$. Quindi $a=\frac12$, $b=-\frac32$, $c=\frac54$.
++ **Risultato.** $y_P=\frac14e^x(2x^2-6x+5)$, che non compare tra le opzioni.
+= Risposta **4**.
+
+@ex p250709a06
+ch: 9
+sec: 9.1
+k: vf
+t: Unicità che manca
+src: 9 luglio 2025, fila A, n. 6
+Q: Il problema di Cauchy $y'=2y^{1/2}$, $y(0)=0$ ha una soluzione unica definita su tutto $\mathbb R$.
+A: F
+> $f(y)=2\sqrt y$ ha derivata $\frac1{\sqrt y}$, che esplode in $y=0$: l'ipotesi di unicità manca proprio nel dato iniziale [[cauchy]].
++ **Prima soluzione.** $y\equiv0$.
++ **Seconda soluzione.** $y(t)=t^2$ per $t\ge0$ e $y(t)=0$ per $t<0$. Per $t\ge0$: $y'=2t=2\sqrt{t^2}$; per $t<0$ entrambi i lati valgono 0; la funzione è $C^1$ anche in 0.
+= **Falso**: le soluzioni sono infinite (si può anche ritardare la partenza: $(t-c)^2$ per $t\ge c$).
+
+@ex p250709a11
+ch: 9
+sec: 9.2
+k: mc
+t: Cauchy a variabili separabili
+src: 9 luglio 2025, fila A, n. 11
+Q: La soluzione del problema di Cauchy $y'(x)\,y(x)\,(e^x+1)=3e^x$, $y(0)=-2$ è
+O: $y=-\sqrt2\sqrt{4\ln(e^x+1)+2-4\ln2}$
+O: $y=-\sqrt2\sqrt{3\ln(e^x+1)+2-3\ln2}$
+O: $y=-\sqrt{3\ln(e^x+1)+4-3\ln2}$
+O: Nessuna delle precedenti
+A: 2
+> Si porta in forma separata: $y\,y'=\frac{3e^x}{e^x+1}$ [[separabili]]. Il segno della radice si sceglie con il dato iniziale.
++ **Integra.** $\int y\,dy=\frac{y^2}2$ e $\int\frac{3e^x}{e^x+1}dx=3\ln(e^x+1)$. Quindi $\frac{y^2}2=3\ln(e^x+1)+C$.
++ **Dato iniziale.** $\frac{4}{2}=3\ln2+C$, cioè $C=2-3\ln2$.
++ **Ricava $y$.** $y^2=6\ln(e^x+1)+4-6\ln2=2\big(3\ln(e^x+1)+2-3\ln2\big)$. Poiché $y(0)=-2<0$ si prende la radice negativa.
+= Risposta **2**: $y=-\sqrt2\sqrt{3\ln(e^x+1)+2-3\ln2}$.
+! Prendere la radice positiva: non rispetta $y(0)=-2$.
+
+@ex p250709b03
+ch: 9
+sec: 9.1
+k: vf
+t: Unicità che manca
+src: 9 luglio 2025, fila B, n. 3
+Q: Il problema di Cauchy $y'=y^{1/2}$, $y(0)=0$ ha una soluzione unica definita su tutto $\mathbb R$.
+A: F
+> In $y=0$ la funzione $\sqrt y$ non ha derivata limitata: l'unicità non è garantita [[cauchy]].
++ **Due soluzioni.** $y\equiv0$, e $y=\frac{t^2}4$ per $t\ge0$, $y=0$ per $t<0$: infatti $\left(\frac{t^2}4\right)'=\frac t2=\sqrt{\frac{t^2}4}$ per $t\ge0$.
+= **Falso**.
+
+@ex p250709b13
+ch: 9
+sec: 9.2
+k: mc
+t: Cauchy a variabili separabili
+src: 9 luglio 2025, fila B, n. 13
+Q: La soluzione del problema di Cauchy $y'(x)\,y(x)\,(e^x+2)=4e^x$, $y(0)=-2$ è
+O: $y=-2\sqrt{\ln(e^x+2)+1-\ln3}$
+O: $y=-\sqrt2\sqrt{\ln9+2-2\ln(e^x+2)}$
+O: $y=-2\sqrt{2\ln(e^x+2)+1-\ln9}$
+O: Nessuna delle precedenti
+A: 3
+> Separabile: $y\,y'=\frac{4e^x}{e^x+2}$ [[separabili]].
++ **Integra.** $\frac{y^2}2=4\ln(e^x+2)+C$; con $y(0)=-2$: $2=4\ln3+C$, quindi $C=2-4\ln3$.
++ **Ricava $y$.** $y^2=8\ln(e^x+2)+4-8\ln3=4\big(2\ln(e^x+2)+1-2\ln3\big)$, e $2\ln3=\ln9$.
++ **Segno.** $y(0)<0$: radice negativa, $y=-2\sqrt{2\ln(e^x+2)+1-\ln9}$.
+= Risposta **3**.
+
+@ex p260128x03
+ch: 9
+sec: 9.2
+k: vf
+t: Verificare una soluzione
+src: esempio gennaio 2026, n. 3
+Q: Il problema di Cauchy $y'(t)=2ty^2$, $y(1)=2$, ammette la soluzione $y(t)=\frac{2}{3-2t^2}$.
+A: V
+> Per verificare basta sostituire; in alternativa si risolve separando le variabili.
++ **Dato iniziale.** $y(1)=\frac2{3-2}=2$.
++ **Equazione.** $y'=\frac{2\cdot4t}{(3-2t^2)^2}=\frac{8t}{(3-2t^2)^2}$, e $2ty^2=2t\cdot\frac{4}{(3-2t^2)^2}$: coincidono.
++ **Da dove viene.** Separando: $-\frac1y=t^2+C$; $y(1)=2$ dà $C=-\frac32$, quindi $y=\frac{1}{\frac32-t^2}$ [[separabili]].
+= **Vero** (sull'intervallo $|t|<\sqrt{3/2}$ che contiene $t=1$).
+
+@ex p260128x08
+ch: 9
+sec: 9.5
+k: mc
+t: Comportamento all'infinito di una soluzione
+src: esempio gennaio 2026, n. 8
+Q: Sia $\alpha\in\mathbb R$ e si consideri il problema $y''-3y'+2y=t^2$, $y(0)=\alpha$, $y'(0)=0$. Si ha $\lim_{t\to+\infty}y(t)=-\infty$ quando
+O: $\alpha\ge\frac14$
+O: $\alpha\le\frac14$
+O: $\alpha>4$
+O: Nessuna delle precedenti
+A: 1
+> Si scrive la soluzione con le costanti in funzione di $\alpha$; all'infinito comanda il coefficiente di $e^{2t}$, e se è nullo quello di $e^t$.
++ **Omogenea.** $\lambda^2-3\lambda+2=0$, radici 1 e 2: $c_1e^t+c_2e^{2t}$ [[car]].
++ **Particolare.** $\mu=0$ non è radice: $y_P=at^2+bt+c$. Sostituendo: $2a-3(2at+b)+2(at^2+bt+c)=t^2$, quindi $a=\frac12$, $b=\frac32$, $c=\frac74$ [[somiglianza]].
++ **Costanti.** $y(0)=c_1+c_2+\frac74=\alpha$ e $y'(0)=c_1+2c_2+\frac32=0$. Risolvendo: $c_2=\frac14-\alpha$, $c_1=2\alpha-2$.
++ **All'infinito.** Se $\alpha>\frac14$ domina $\left(\frac14-\alpha\right)e^{2t}$, con coefficiente negativo: $y\to-\infty$. Se $\alpha=\frac14$ resta $-\frac32e^t$, e ancora $y\to-\infty$. Se $\alpha<\frac14$, $y\to+\infty$.
+= Risposta **1**: $\alpha\ge\frac14$.
+! Dimenticare il caso $\alpha=\frac14$, in cui sparisce $e^{2t}$ ma resta $e^t$ con segno negativo.
+
+@ex p260701x05
+ch: 9
+sec: 9.5
+k: vf
+t: Sovrapposizione
+src: 1 luglio 2026, n. 5
+Q: Sia $u$ una soluzione di $y''+4y'+9y=0$ e $v$ una soluzione di $y''+4y'+9y=e^t\cos t$. Allora $w=u-2v$ è soluzione di $y''+4y'+9y=e^t\cos t$.
+A: F
+> Si applica l'operatore lineare $L$ a $w$ [[struttura]].
++ **Linearità.** $L(w)=L(u)-2L(v)=0-2e^t\cos t=-2e^t\cos t$.
++ **Confronto.** Serve $e^t\cos t$: il coefficiente di $v$ dovrebbe essere 1, cioè $w=u+v$.
+= **Falso**.
+
+@ex p260701x10
+ch: 9
+sec: 9.5
+k: mc
+t: Soluzione limitata con risonanza
+src: 1 luglio 2026, n. 10
+Q: Quale tra le seguenti funzioni è una soluzione di $y''-y=e^x+\sin(2x)$ limitata su $(-\infty,0)$?
+O: $y=-\frac12e^x+\frac12xe^x+\frac15\sin(2x)$
+O: $y=-e^{-x}+\frac12xe^x+\frac25\sin(2x)$
+O: $y=-e^x+\frac12xe^x-\frac15\sin(2x)$
+O: Nessuna delle precedenti
+A: 3
+> Integrale generale = omogenea + particolare; poi si sceglie la costante in modo che la soluzione resti limitata per $x\to-\infty$.
++ **Omogenea.** $\lambda^2-1=0$, radici $\pm1$: $c_1e^x+c_2e^{-x}$ [[car]].
++ **Particolare per $e^x$.** $\mu=1$ è radice semplice: risonanza, $y_1=Axe^x$ [[somiglianza]]. Sostituendo $y_1''-y_1=2Ae^x$, quindi $A=\frac12$.
++ **Particolare per $\sin2x$.** $y_2=B\sin2x$ (servirebbe anche il coseno, ma qui non compare $y'$): $-4B-B=1$, $B=-\frac15$.
++ **Limitatezza.** $y=c_1e^x+c_2e^{-x}+\frac x2e^x-\frac15\sin2x$. Per $x\to-\infty$, $e^{-x}\to+\infty$: serve $c_2=0$. Gli altri termini sono limitati, quindi va bene qualunque $c_1$. L'opzione 3 ha $c_1=-1$, $c_2=0$ e il seno giusto.
+= Risposta **3**.
+! Scegliere la 1, che ha la forma giusta ma il segno sbagliato davanti al seno: sostituendo non risolve l'equazione.
+
+@ex p260715x12
+ch: 9
+sec: 9.5
+k: mc
+t: Cauchy con risonanza
+src: 15 luglio 2026, n. 12
+Q: Il problema di Cauchy $y''-5y'+6y=e^{2t}$, $y(0)=0$, $y'(0)=0$ ha come soluzione
+O: $y=2e^{3t}-2e^{2t}$
+O: $y=0$ per ogni $t$
+O: $y=e^{3t}-e^{2t}-te^{2t}$
+O: Nessuna delle precedenti
+A: 3
+> $2$ è radice della caratteristica: risonanza, la particolare ha un $t$ davanti [[somiglianza]].
++ **Omogenea.** $\lambda^2-5\lambda+6=0$, radici 2 e 3: $c_1e^{2t}+c_2e^{3t}$ [[car]].
++ **Particolare.** $y_P=Ate^{2t}$: $y_P'=A(1+2t)e^{2t}$, $y_P''=A(4+4t)e^{2t}$. Sostituendo: $A(4+4t)-5A(1+2t)+6At=-A$, quindi $A=-1$.
++ **Dati iniziali.** $y=c_1e^{2t}+c_2e^{3t}-te^{2t}$; $y(0)=c_1+c_2=0$; $y'(0)=2c_1+3c_2-1=0$. Quindi $c_2=1$, $c_1=-1$.
+= Risposta **3**: $y=e^{3t}-e^{2t}-te^{2t}$.
+! Scegliere $y\equiv0$ perché i dati iniziali sono nulli: l'equazione non è omogenea, quindi 0 non la risolve.

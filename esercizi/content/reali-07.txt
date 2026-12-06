@@ -1,0 +1,313 @@
+# Capitolo 7: quesiti delle prove reali, svolti.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p250205a11
+ch: 7
+sec: 7.2
+k: mc
+t: Valore di un potenziale
+src: 5 febbraio 2025, fila A, n. 11
+Q: Sia $U:\mathbb R^3\to\mathbb R$ un potenziale del campo $F(x,y,z)=\big(2xy-e^{yz},\ x^2-xze^{yz},\ -xye^{yz}\big)$ tale che $U(0,0,0)=1$. Quanto vale $U(1,2,0)$?
+O: 1
+O: 2
+O: 3
+O: Nessuna delle precedenti
+A: 2
+> Si costruisce il potenziale integrando una componente alla volta, poi si fissa la costante con $U(0,0,0)=1$ [[potenziale-metodo]].
++ **Integra in $x$.** $U=\int(2xy-e^{yz})\,dx=x^2y-xe^{yz}+\varphi(y,z)$.
++ **Imponi $U_y=Q$.** $U_y=x^2-xze^{yz}+\varphi_y$, che deve valere $x^2-xze^{yz}$: $\varphi_y=0$.
++ **Imponi $U_z=R$.** $U_z=-xye^{yz}+\varphi_z=-xye^{yz}$: $\varphi_z=0$, quindi $\varphi$ è una costante $c$.
++ **Costante e valore.** $U(0,0,0)=c=1$, quindi $U=x^2y-xe^{yz}+1$ e $U(1,2,0)=2-1+1=2$.
+= Risposta **2**.
+! Dimenticare la costante e rispondere 1.
+
+@ex p250205b09
+ch: 7
+sec: 7.2
+k: mc
+t: Valore di un potenziale
+src: 5 febbraio 2025, fila B, n. 9
+Q: Sia $U:\mathbb R^3\to\mathbb R$ un potenziale del campo $F(x,y,z)=\big(2xz-yze^{xz},\ -e^{xz},\ x^2-xye^{xz}\big)$ tale che $U(0,0,0)=2$. Quanto vale $U(2,0,1)$?
+O: 2
+O: 4
+O: 6
+O: Nessuna delle precedenti
+A: 3
+> Conviene partire dalla componente più semplice, $Q=-e^{xz}$, integrandola in $y$ [[potenziale-metodo]].
++ **Integra in $y$.** $U=\int-e^{xz}\,dy=-ye^{xz}+\varphi(x,z)$.
++ **Imponi $U_x=P$.** $U_x=-yze^{xz}+\varphi_x=2xz-yze^{xz}$: $\varphi_x=2xz$, quindi $\varphi=x^2z+\psi(z)$.
++ **Imponi $U_z=R$.** $U_z=-xye^{xz}+x^2+\psi'(z)=x^2-xye^{xz}$: $\psi'=0$.
++ **Costante e valore.** $U=x^2z-ye^{xz}+2$; $U(2,0,1)=4-0+2=6$.
+= Risposta **3**.
+
+@ex p250611a04
+ch: 7
+sec: 7.2
+k: vf
+t: Lavoro nullo su una curva chiusa
+src: 11 giugno 2025, fila A, n. 4
+Q: Sia $F:\mathbb R^2\to\mathbb R^2$ un campo di classe $C^1$ e sia $\gamma:[0,1]\to\mathbb R^2$ una curva regolare chiusa. Se $\int_\gamma F\cdot d\gamma=0$, allora il campo è conservativo.
+A: F
+> La caratterizzazione richiede lavoro nullo su **ogni** curva chiusa [[conservativo]]. Una sola curva non basta: si cerca un campo non conservativo e una curva chiusa su cui il suo lavoro si annulla.
++ **Il campo.** $F=(-y,x)$: $Q_x-P_y=2\ne0$, quindi non è conservativo [[irrot]]. Sulla circonferenza unitaria antioraria il lavoro è $2\pi$.
++ **La curva.** L'«otto» $\gamma(t)=(\sin t,\ \sin t\cos t)$, $t\in[0,2\pi]$, è chiusa e regolare: $\gamma'=(\cos t,\cos2t)$ non si annulla mai.
++ **Il lavoro.** $$\int_0^{2\pi}\big(-\sin t\cos t\cdot\cos t+\sin t\cdot\cos2t\big)dt=0,$$ perché entrambi gli integrandi hanno media nulla sul periodo. Geometricamente i due lobi sono percorsi in versi opposti e i loro contributi si cancellano.
+= **Falso**.
+! Leggere «lavoro nullo su una curva chiusa» come «lavoro nullo su ogni curva chiusa».
+
+@ex p250611a12
+ch: 7
+sec: 7.2
+k: mc
+t: Riconoscere un potenziale
+src: 11 giugno 2025, fila A, n. 12
+Q: Sia $F(x,y)=\left(\frac23xy,\ \frac{x^2}{3}\right)$. Allora $F$ è conservativo
+O: su $\mathbb R^2$ e un potenziale è $U(x,y)=\frac{x^2y}{6}$
+O: su $\mathbb R^2\setminus\{(0,0)\}$ ma non su $\mathbb R^2$
+O: su $\mathbb R^2$ e un potenziale è $U(x,y)=\frac{x^2y}{3}$
+O: Nessuna delle precedenti
+A: 3
+> Per verificare un potenziale proposto basta derivarlo e confrontare con $F$.
++ **Prova la 3.** $U=\frac{x^2y}{3}$: $U_x=\frac{2xy}3$, $U_y=\frac{x^2}3$. Coincide con $F$ in ogni punto del piano [[conservativo]].
++ **Escludi le altre.** $\frac{x^2y}6$ ha gradiente $\frac12F$. Il campo è polinomiale, definito e $C^1$ su tutto $\mathbb R^2$: nessun problema nell'origine, quindi la 2 è falsa.
+= Risposta **3**.
+
+@ex p250611b04
+ch: 7
+sec: 7.3
+k: vf
+t: Irrotazionale sul piano
+src: 11 giugno 2025, fila B, n. 4
+Q: Sia $F:\mathbb R^2\to\mathbb R^2$ di classe $C^1$ e irrotazionale su tutto $\mathbb R^2$. Allora per ogni curva $\gamma$ regolare, semplice e chiusa si ha $\int_\gamma F\cdot d\gamma=0$.
+A: V
+> $\mathbb R^2$ non ha buchi: lì irrotazionale basta per essere conservativo.
++ **Semplicemente connesso.** $\mathbb R^2$ è semplicemente connesso; un campo $C^1$ e irrotazionale su un tale insieme è conservativo [[sempl-conn]].
++ **Lavoro su curve chiuse.** Il lavoro di un campo conservativo lungo una curva chiusa è $U(P)-U(P)=0$ [[lavoro-potenziale]].
+= **Vero**. In alternativa: per Green il lavoro è $\iint_D(Q_x-P_y)=0$ [[green]].
+
+@ex p250611b12
+ch: 7
+sec: 7.2
+k: mc
+t: Riconoscere un potenziale
+src: 11 giugno 2025, fila B, n. 12
+Q: Sia $F(x,y)=\left(\frac{y^2}{3},\ \frac{2xy}{3}+1\right)$. Allora $F$
+O: è conservativo su $\mathbb R^2$ e un potenziale è $U=\frac{xy^2}{3}+x$
+O: non è conservativo su $\mathbb R^2$
+O: è conservativo su $\mathbb R^2$ e un potenziale è $U=\frac{xy^2}{3}+y$
+O: Nessuna delle precedenti
+A: 3
+> Si derivano i potenziali proposti.
++ **Prova la 3.** $U=\frac{xy^2}3+y$: $U_x=\frac{y^2}3$, $U_y=\frac{2xy}3+1$. È $F$.
++ **Perché non la 1.** Il $+1$ sta nella seconda componente, quella derivata in $y$: nel potenziale serve $+y$. Con $+x$ si otterrebbe $U_x=\frac{y^2}3+1$ [[potenziale-metodo]].
+= Risposta **3**.
+
+@ex p250625a01
+ch: 7
+sec: 7.3
+k: vf
+t: Irrotazionale e conservativo
+src: 25 giugno 2025, fila A, n. 1
+Q: Un campo vettoriale $F$ è irrotazionale in un insieme $D\subseteq\mathbb R^3$ se e solo se è conservativo in $D$.
+A: F
+> Una direzione vale sempre, l'altra solo su domini semplicemente connessi.
++ **Conservativo ⇒ irrotazionale.** Vale per ogni $F\in C^1$ [[irrot]].
++ **Irrotazionale ⇒ conservativo.** Serve che $D$ sia semplicemente connesso [[sempl-conn]]. Controesempio: il vortice $\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2},0\right)$ su $\mathbb R^3$ privato dell'asse $z$ è irrotazionale ma ha circuitazione $2\pi$ attorno all'asse [[vortice]].
+= **Falso**.
+
+@ex p250625a10
+ch: 7
+sec: 7.1
+k: mc
+t: Lavoro: gradiente più resto
+src: 25 giugno 2025, fila A, n. 10
+Q: Il lavoro compiuto dal campo $F(x,y,z)=\big(e^{xz}(xz+yz+\alpha),\ e^{xz},\ e^{xz}(x^2+xy)\big)$, al variare di $\alpha\in\mathbb R$, lungo la curva $\gamma=\{y=x^2,\ xz=1,\ 1\le x\le2\}$ percorsa nel verso delle $x$ crescenti vale
+O: $e(\alpha+1)$
+O: $e(\alpha+2)$
+O: $e(\alpha+3)$
+O: Nessuna delle precedenti
+A: 3
+> Il campo è un gradiente più un pezzo semplice. Il gradiente si integra con gli estremi, il resto direttamente sulla curva, dove $e^{xz}=e$ è costante.
++ **Trova il gradiente.** $U=e^{xz}(x+y)$ ha $U_x=e^{xz}(xz+yz+1)$, $U_y=e^{xz}$, $U_z=e^{xz}(x^2+xy)$. Quindi $$F=\nabla U+\big((\alpha-1)e^{xz},\,0,\,0\big).$$
++ **Lavoro del gradiente.** Gli estremi sono $(1,1,1)$ e $(2,4,\frac12)$: $U(2,4,\frac12)-U(1,1,1)=6e-2e=4e$ [[lavoro-potenziale]].
++ **Lavoro del resto.** Sulla curva $xz=1$, quindi $e^{xz}=e$; parametrizzando con $x$: $\int_1^2(\alpha-1)e\,dx=(\alpha-1)e$ [[lavoro]].
++ **Somma.** $4e+(\alpha-1)e=e(\alpha+3)$.
+= Risposta **3**.
+! Calcolare tutto con la parametrizzazione: si arriva, ma con molti più conti. Quando un parametro guasta l'irrotazionalità, si separa il pezzo che la guasta.
+
+@ex p250625b03
+ch: 7
+sec: 7.2
+k: vf
+t: Caratterizzazione dei campi conservativi
+src: 25 giugno 2025, fila B, n. 3
+Q: Un campo vettoriale $F$ è conservativo in $D\subseteq\mathbb R^3$ se e solo se per ogni coppia di punti $p,q\in D$ esiste una curva regolare $\gamma$ da $p$ a $q$ con $\int_\gamma F\cdot d\ell=0$.
+A: F
+> La caratterizzazione vera è l'indipendenza dal cammino, non l'esistenza di un cammino a lavoro nullo [[conservativo]].
++ **Che cosa direbbe un campo conservativo.** Il lavoro da $p$ a $q$ vale $U(q)-U(p)$ per **ogni** curva. Se $U(q)\ne U(p)$ nessuna curva ha lavoro nullo: un campo conservativo come $F=(1,0,0)$, con $U=x$, non soddisfa la condizione.
++ **Conclusione.** La condizione proposta non è né necessaria né la caratterizzazione giusta.
+= **Falso**.
+
+@ex p250625b09
+ch: 7
+sec: 7.1
+k: mc
+t: Lavoro: gradiente più resto
+src: 25 giugno 2025, fila B, n. 9
+Q: Il lavoro compiuto dal campo $F(x,y,z)=\big(e^{xy}(yz+y^3),\ e^{xy}(xz+3z+\alpha),\ e^{xy}\big)$, al variare di $\alpha\in\mathbb R$, lungo la curva $\gamma=\{z=y^2,\ xy=2,\ 1\le y\le3\}$ percorsa nel verso delle $y$ crescenti vale
+O: $2e^2(\alpha+12)$
+O: $2e^2(\alpha+13)$
+O: $2e^2(\alpha+14)$
+O: Nessuna delle precedenti
+A: 2
+> Si separa un gradiente; sulla curva $xy=2$, quindi $e^{xy}=e^2$ è costante e il resto si integra facilmente.
++ **Gradiente.** $U=ze^{xy}$ ha $\nabla U=e^{xy}(yz,\ xz,\ 1)$. Resta $e^{xy}\,(y^3,\ 3z+\alpha,\ 0)$.
++ **Lavoro del gradiente.** Estremi $(2,1,1)$ e $(\frac23,3,9)$: $9e^2-e^2=8e^2$ [[lavoro-potenziale]].
++ **Lavoro del resto.** Parametrizzo con $y$: $x=\frac2y$, $dx=-\frac2{y^2}dy$, $z=y^2$. $$e^2\int_1^3\Big(y^3\cdot\big(-\tfrac{2}{y^2}\big)+3y^2+\alpha\Big)dy=e^2\Big[-y^2+y^3+\alpha y\Big]_1^3=e^2(18+2\alpha)$$ [[lavoro]].
++ **Somma.** $8e^2+e^2(18+2\alpha)=2e^2(\alpha+13)$.
+= Risposta **2**.
+
+@ex p250709a02
+ch: 7
+sec: 7.4
+k: vf
+t: Formula di Green
+src: 9 luglio 2025, fila A, n. 2
+Q: Se $\gamma=\partial^+D$ è regolare (a tratti), con $D\subseteq\mathbb R^2$ normale rispetto a entrambi gli assi, e $F:\mathbb R^2\to\mathbb R^2$ è di classe $C^1$, allora $\int_\gamma F\cdot d\gamma=\iint_D\operatorname{rot}(F)\cdot e_3\,dx\,dy$, con $e_3=(0,0,1)$.
+A: V
+> È la formula di Green scritta con il rotore.
++ **Il rotore nel piano.** Pensando $F=(P,Q,0)$: $\operatorname{rot}F=(0,0,Q_x-P_y)$, quindi $\operatorname{rot}F\cdot e_3=Q_x-P_y$ [[operatori]].
++ **Green.** $\oint_{\partial^+D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)$ [[green]].
+= **Vero**.
+
+@ex p250709a10
+ch: 7
+sec: 7.2
+k: mc
+t: Lavoro di un campo conservativo
+src: 9 luglio 2025, fila A, n. 10
+Q: Il lavoro del campo $F(x,y)=(12x^3y^3+6x^2y^2+5y^7,\ 9x^4y^2+4x^3y+35xy^6+3)$ lungo la curva $\gamma(t)=\big(t^4-t^2\cos(2\pi t)+2te^{t-1},\ t^6-t^5+t+e^t\sin(\pi t)\big)$, $t\in[0,1]$, vale
+O: 64
+O: 73
+O: 77
+O: Nessuna delle precedenti
+A: 3
+> Una parametrizzazione così brutta è un segnale: il campo è conservativo e contano solo gli estremi.
++ **Irrotazionale.** $P_y=36x^3y^2+12x^2y+35y^6=Q_x$. Su $\mathbb R^2$, semplicemente connesso, il campo è conservativo [[sempl-conn]].
++ **Potenziale.** $U=\int P\,dx=3x^4y^3+2x^3y^2+5xy^7+\varphi(y)$; da $U_y=Q$ segue $\varphi'=3$, quindi $U=3x^4y^3+2x^3y^2+5xy^7+3y$ [[potenziale-metodo]].
++ **Estremi.** $\gamma(0)=(0,0)$; $\gamma(1)=(1-\cos2\pi+2,\ 1-1+1+e\sin\pi)=(2,1)$.
++ **Lavoro.** $U(2,1)-U(0,0)=48+16+10+3=77$ [[lavoro-potenziale]].
+= Risposta **3**.
+
+@ex p250709b05
+ch: 7
+sec: 7.4
+k: vf
+t: Formula di Green
+src: 9 luglio 2025, fila B, n. 5
+Q: Se $\gamma=\partial^+D$ è regolare (a tratti), con $D\subseteq\mathbb R^2$ normale rispetto a entrambi gli assi, e $F:\mathbb R^2\to\mathbb R^2$ è di classe $C^1$, allora $\int_\gamma F\cdot d\gamma=\iint_D\operatorname{div}(F)\,dx\,dy$.
+A: F
+> La circuitazione si lega al rotore, non alla divergenza.
++ **Green.** $\oint F\cdot dr=\iint_D(Q_x-P_y)$ [[green]]. La divergenza $P_x+Q_y$ dà invece il **flusso** uscente attraverso il bordo.
++ **Controesempio.** $F=(x,0)$ sul disco unitario: il lavoro è $\oint x\,dx=0$ (è un gradiente), ma $\iint_D\operatorname{div}F=\iint_D1=\pi$.
+= **Falso**.
+
+@ex p250709b09
+ch: 7
+sec: 7.2
+k: mc
+t: Lavoro di un campo conservativo
+src: 9 luglio 2025, fila B, n. 9
+Q: Il lavoro del campo $F(x,y)=(16x^3y^3+6x^2y^2+5y^7,\ 12x^4y^2+4x^3y+35xy^6+2)$ lungo la curva $\gamma(t)=\big(t^3-t^2\cos(2\pi t)+2te^{t-1},\ t^6-t^5+t+2e^t\sin(\pi t)\big)$, $t\in[0,1]$, vale
+O: 84
+O: 86
+O: 92
+O: Nessuna delle precedenti
+A: 3
+> Campo irrotazionale su $\mathbb R^2$: conservativo, contano gli estremi.
++ **Irrotazionale.** $P_y=48x^3y^2+12x^2y+35y^6=Q_x$ [[sempl-conn]].
++ **Potenziale.** $U=4x^4y^3+2x^3y^2+5xy^7+2y$ [[potenziale-metodo]].
++ **Estremi e lavoro.** $\gamma(0)=(0,0)$, $\gamma(1)=(2,1)$: $U(2,1)=64+16+10+2=92$ [[lavoro-potenziale]].
+= Risposta **3**.
+
+@ex p260128x13
+ch: 7
+sec: 7.2
+k: mc
+t: Campo conservativo con parametri
+src: esempio gennaio 2026, n. 13
+Q: Si consideri $F_{a,b}(x,y)=\left(\frac{ax}{x^2+y^2},\ \frac{by}{x^2+y^2}-y^{1/2}\right)$ in $D=\{(x,y):y>0\}$. Per quali $(a,b)$ il campo è conservativo con potenziale $U_{a,b}$?
+O: Se $(a,b)=(3,3)$, allora $U_{3,3}=\frac32\ln(x^2+y^2)+y^{3/2}$
+O: Se $(a,b)=(2,2)$, allora $U_{2,2}=\ln(x^2+y^2)-\frac23y^{3/2}$
+O: Se $(a,b)=(2,-2)$, allora $U_{2,-2}=\frac12\ln(x^2+y^2)-\frac23y^{3/2}$
+O: Nessuna delle precedenti
+A: 2
+> Condizione di irrotazionalità per trovare il legame tra $a$ e $b$, poi il potenziale generale da confrontare con le opzioni.
++ **Irrotazionale.** $P_y=-\frac{2axy}{(x^2+y^2)^2}$ e $Q_x=-\frac{2bxy}{(x^2+y^2)^2}$: servono $a=b$ [[irrot]]. Il semipiano $y>0$ è semplicemente connesso, quindi con $a=b$ il campo è conservativo [[sempl-conn]].
++ **Potenziale.** $\int\frac{ax}{x^2+y^2}dx=\frac a2\ln(x^2+y^2)$; per la parte $-y^{1/2}$ serve $-\frac23y^{3/2}$. Quindi $U_{a,a}=\frac a2\ln(x^2+y^2)-\frac23y^{3/2}$ [[potenziale-metodo]].
++ **Confronto.** Con $a=2$ si ottiene esattamente l'opzione 2. L'opzione 1 ha il segno di $y^{3/2}$ sbagliato; la 3 ha $a\ne b$.
+= Risposta **2**.
+
+@ex p260701x03
+ch: 7
+sec: 7.3
+k: vf
+t: Potenziale su un semipiano
+src: 1 luglio 2026, n. 3
+Q: Il campo $F(x,y)=\left(\frac{y}{x^2+4y^2},\ \frac{-x}{x^2+4y^2}\right)$ ammette un potenziale su $A=\{(x,y):x>0\}$.
+A: V
+> È un parente del vortice: irrotazionale fuori dall'origine. Sul semipiano, senza buchi, basta l'irrotazionalità.
++ **Irrotazionale.** $$P_y=\frac{(x^2+4y^2)-8y^2}{(x^2+4y^2)^2}=\frac{x^2-4y^2}{(x^2+4y^2)^2},\qquad Q_x=\frac{-(x^2+4y^2)+2x^2}{(x^2+4y^2)^2}=\frac{x^2-4y^2}{(x^2+4y^2)^2}.$$
++ **Dominio.** Il semipiano $x>0$ è semplicemente connesso e $F\in C^1(A)$: $F$ è conservativo su $A$ [[sempl-conn]].
+= **Vero**.
+! Pensare al vortice e rispondere «no». Il vortice non è conservativo sul piano bucato; su un semipiano lo è [[vortice]].
+
+@ex p260701x13
+ch: 7
+sec: 7.3
+k: mc
+t: Campo conservativo con parametri
+src: 1 luglio 2026, n. 13
+Q: Si consideri $F(x,y)=\left(\alpha-\beta\frac{y^3}{x^2},\ \gamma y-\delta\frac{y^2}{x}\right)$ su $D=\{x<0\}$. Per quali parametri $F$ è conservativo su $D$?
+O: Se $\alpha=1$, $\beta=1$, $\gamma=0$, $\delta=-1$, un potenziale è $U=x+\frac{y^3}{x}+1$
+O: Se $\alpha=1$, $\beta=-1$, $\gamma=1$, $\delta=3$, un potenziale è $U=x-\frac{y^3}{x}+\frac{y^2}{2}+2$
+O: Se $\alpha=0$, $\beta=-\frac13$, $\gamma=1$, $\delta=-1$, un potenziale è $U=-\frac{y^3}{3x}-2$
+O: Nessuna delle precedenti
+A: 2
+> Il semipiano $x<0$ è semplicemente connesso: conservativo equivale a irrotazionale. La condizione $P_y=Q_x$ lega $\beta$ e $\delta$; poi si verifica il potenziale proposto.
++ **Irrotazionalità.** $P_y=-\frac{3\beta y^2}{x^2}$ e $Q_x=\frac{\delta y^2}{x^2}$: serve $\delta=-3\beta$ [[irrot]].
++ **Filtra le opzioni.** Opzione 1: $\beta=1$, $\delta=-1\ne-3$. Opzione 3: $\beta=-\frac13$, $\delta=-1\ne1$. Opzione 2: $\beta=-1$, $\delta=3$: va bene.
++ **Verifica il potenziale della 2.** $U=x-\frac{y^3}x+\frac{y^2}2+2$: $U_x=1+\frac{y^3}{x^2}=\alpha-\beta\frac{y^3}{x^2}$ con $\alpha=1$, $\beta=-1$; $U_y=-\frac{3y^2}{x}+y=\gamma y-\delta\frac{y^2}x$ con $\gamma=1$, $\delta=3$ [[conservativo]].
+= Risposta **2**.
+
+@ex p260715x05
+ch: 7
+sec: 7.3
+k: vf
+t: Potenziale di un campo radiale
+src: 15 luglio 2026, n. 5
+Q: Sia $F(x,y)=\left(\frac{x}{(x^2+y^2)^{3/2}},\ \frac{y}{(x^2+y^2)^{3/2}}\right)$ su $\mathbb R^2\setminus\{(0,0)\}$. Allora $F$ ammette potenziale su $\{x>0\}$.
+A: V
+> Campo radiale: $F=\frac{(x,y)}{r^3}$. Un potenziale si scrive direttamente come funzione di $r$.
++ **Potenziale esplicito.** $U=-\frac{1}{\sqrt{x^2+y^2}}$ ha $U_x=\frac{x}{(x^2+y^2)^{3/2}}$ e $U_y=\frac{y}{(x^2+y^2)^{3/2}}$ [[conservativo]].
++ **Conclusione.** $U$ è un potenziale su tutto il piano bucato, quindi anche sul semipiano $x>0$. In alternativa: $F$ è irrotazionale e il semipiano è semplicemente connesso [[sempl-conn]].
+= **Vero**.
+
+@ex p260715x11
+ch: 7
+sec: 7.4
+k: mc
+t: Lavoro su una curva chiusa con Green
+src: 15 luglio 2026, n. 11
+Q: Sia $F(x,y)=(1+ye^{xy},\ x+xe^{xy})$ e $\gamma(t)=(\cos t,\ 2\sin t)$, $t\in[-\pi,\pi]$. Allora il lavoro $\int_\gamma\langle F,T\rangle\,ds$ vale
+O: 0
+O: $2\pi$
+O: $-2$
+O: Nessuna delle precedenti
+A: 2
+> La curva è un'ellisse chiusa percorsa in senso antiorario. Green trasforma il lavoro nell'integrale di $Q_x-P_y$ sull'interno.
++ **Rotore.** $P_y=e^{xy}+xye^{xy}$ e $Q_x=1+e^{xy}+xye^{xy}$: $Q_x-P_y=1$.
++ **Green.** Il lavoro è $\iint_E1\,dx\,dy$, cioè l'area dell'ellisse di semiassi 1 e 2: $\pi\cdot1\cdot2=2\pi$ [[green]].
++ **Verso.** Per $t$ crescente $(\cos t,2\sin t)$ gira in senso antiorario, quello positivo: il segno resta $+$.
+= Risposta **2**: il lavoro vale $2\pi$.
+! Notare il pezzo $\nabla(x+e^{xy})$ e concludere che il lavoro su una curva chiusa è 0: resta il termine $(0,x)$, che non è un gradiente.

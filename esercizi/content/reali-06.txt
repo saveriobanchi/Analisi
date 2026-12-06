@@ -1,0 +1,115 @@
+# Capitolo 6: quesiti delle prove reali, svolti.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p250122a13
+ch: 6
+sec: 6.3
+k: mc
+t: Integrale di prima specie su una spirale
+src: 22 gennaio 2025, fila A, n. 13
+Q: Calcolare l'integrale curvilineo $I=\displaystyle\int_\gamma\sqrt{x^2+y^2}\,ds$, dove $\gamma(t)=(2t\cos t,\ 2t\sin t)$, $t\in[0,2\pi]$.
+O: $I=\frac23\big[(1+\pi^2)^{3/2}-1\big]$
+O: $I=\frac13\big[(1+4\pi^2)^{3/2}+1\big]$
+O: $I=\frac43\big[(1+4\pi^2)^{3/2}-1\big]$
+O: Nessuna delle precedenti
+A: 3
+> Formula della prima specie: funzione sulla curva per la norma della velocità [[prima-specie]]. Sulla spirale la distanza dall'origine è semplicemente $2t$.
++ **La funzione sulla curva.** $\sqrt{x^2+y^2}=\sqrt{4t^2}=2t$, perché $t\ge0$.
++ **La velocità.** $\gamma'(t)=(2\cos t-2t\sin t,\ 2\sin t+2t\cos t)$. Sommando i quadrati i termini misti si cancellano: $\|\gamma'\|^2=4(1+t^2)$, quindi $\|\gamma'\|=2\sqrt{1+t^2}$.
++ **L'integrale.** $$I=\int_0^{2\pi}2t\cdot2\sqrt{1+t^2}\,dt=\frac43\Big[(1+t^2)^{3/2}\Big]_0^{2\pi}=\frac43\Big[(1+4\pi^2)^{3/2}-1\Big].$$
+= Risposta **3**.
+! Dimenticare $\|\gamma'\|$ e integrare solo $2t$: è l'errore più comune negli integrali su curve.
+
+@ex p250122b13
+ch: 6
+sec: 6.3
+k: mc
+t: Integrale di prima specie su una spirale
+src: 22 gennaio 2025, fila B, n. 13
+Q: Calcolare l'integrale curvilineo $I=\displaystyle\int_\gamma3\sqrt{x^2+y^2}\,ds$, dove $\gamma(t)=(2t\sin t,\ 2t\cos t)$, $t\in[0,\pi]$.
+O: $I=(1+4\pi^2)^{3/2}-1$
+O: $I=4\big[(1+\pi^2)^{3/2}-1\big]$
+O: $I=3\big[(1+\pi^2)^{3/2}+1\big]$
+O: Nessuna delle precedenti
+A: 2
+> Come nella fila A: la funzione vale $6t$ e la velocità ha norma $2\sqrt{1+t^2}$ [[prima-specie]].
++ **Funzione e velocità.** $3\sqrt{x^2+y^2}=6t$; $\gamma'=(2\sin t+2t\cos t,\ 2\cos t-2t\sin t)$, $\|\gamma'\|=2\sqrt{1+t^2}$.
++ **Integrale.** $$I=\int_0^\pi12t\sqrt{1+t^2}\,dt=4\Big[(1+t^2)^{3/2}\Big]_0^\pi=4\Big[(1+\pi^2)^{3/2}-1\Big].$$
+= Risposta **2**.
+
+@ex p250205a13
+ch: 6
+sec: 6.3
+k: mc
+t: Baricentro di un filo
+src: 5 febbraio 2025, fila A, n. 13
+Q: Si consideri l'insieme $\Gamma=\{(x,y):x^2+y^2=1,\ y\ge0\}$ con densità costante uguale a 2. Indicato con $G_\Gamma=(x_\Gamma,y_\Gamma)$ il suo baricentro, vale
+O: $y_\Gamma=\frac{1}{2\pi}$
+O: $y_\Gamma=\frac{2}{\pi}$
+O: $y_\Gamma=\frac{4}{\pi}$
+O: Nessuna delle precedenti
+A: 2
+> $\Gamma$ è una semicirconferenza, un **filo**, non una lamina: si usano integrali di prima specie. La densità costante si semplifica [[prima-specie]].
++ **Parametrizza.** $\gamma(t)=(\cos t,\sin t)$, $t\in[0,\pi]$, $\|\gamma'\|=1$.
++ **Lunghezza e momento.** $L=\pi$; $\int_\Gamma y\,ds=\int_0^\pi\sin t\,dt=2$.
++ **Rapporto.** $y_\Gamma=\frac{2\cdot2}{2\cdot\pi}=\frac2\pi$.
+= Risposta **2**.
+! Usare la formula del semidisco, $\frac{4R}{3\pi}$: quella vale per la lamina. Per la semicirconferenza è $\frac{2R}{\pi}$.
+
+@ex p250205b10
+ch: 6
+sec: 6.3
+k: mc
+t: Baricentro di un filo
+src: 5 febbraio 2025, fila B, n. 10
+Q: Si consideri l'insieme $\Gamma=\{(x,y):x^2+y^2=4,\ x\ge0\}$ con densità costante uguale a 2. Indicato con $G_\Gamma=(x_\Gamma,y_\Gamma)$ il suo baricentro, vale
+O: $x_\Gamma=\frac{1}{2\pi}$
+O: $x_\Gamma=\frac{2}{\pi}$
+O: $x_\Gamma=\frac{4}{\pi}$
+O: Nessuna delle precedenti
+A: 3
+> Semicirconferenza di raggio 2 a destra dell'asse $y$: filo, prima specie [[prima-specie]].
++ **Parametrizza.** $\gamma(t)=(2\cos t,2\sin t)$, $t\in[-\frac\pi2,\frac\pi2]$, $\|\gamma'\|=2$.
++ **Lunghezza e momento.** $L=2\pi$; $\int_\Gamma x\,ds=\int_{-\pi/2}^{\pi/2}2\cos t\cdot2\,dt=8$.
++ **Rapporto.** $x_\Gamma=\frac8{2\pi}=\frac4\pi$, cioè $\frac{2R}\pi$ con $R=2$.
+= Risposta **3**.
+
+@ex p260128x04
+ch: 6
+sec: 6.2
+k: vf
+t: Lunghezza di un grafico
+src: esempio gennaio 2026, n. 4
+Q: Sia $f:(1,2)\to\mathbb R$ con $f\in C^1((1,2))$. Definita la curva $\gamma(t)=(t,f(t))$, $t\in(1,2)$, la lunghezza di $\gamma$ è $\ell_\gamma=\displaystyle\int_1^2\sqrt{1+(f'(t))^2}\,dt$.
+A: V
+> È la formula per la lunghezza di un grafico.
++ **Velocità.** $\gamma'(t)=(1,f'(t))$, quindi $\|\gamma'(t)\|=\sqrt{1+f'(t)^2}$.
++ **Lunghezza.** $\ell=\int\|\gamma'\|\,dt=\int_1^2\sqrt{1+f'(t)^2}\,dt$ [[lunghezza]].
+= **Vero** (l'integrale può anche valere $+\infty$, se $f'$ esplode agli estremi dell'intervallo aperto).
+
+@ex p260701x01
+ch: 6
+sec: 6.3
+k: vf
+t: Prima specie e verso di percorrenza
+src: 1 luglio 2026, n. 1
+Q: Sia $\vec\gamma$ una curva equivalente ma non equiorientata (discorde) a $\vec\psi$, e sia $\displaystyle\int_{\vec\gamma}x\,ds=3$. Allora $\displaystyle\int_{\vec\psi}x\,ds=-3$.
+A: F
+> $ds$ indica un integrale di **prima** specie: non dipende dal verso.
++ **Prima specie.** $\int f\,ds$ pesa la lunghezza, che è sempre positiva: cambiare il verso non cambia il valore [[prima-specie]].
++ **Confronto con la seconda specie.** È il lavoro $\int F\cdot dr$ che cambia segno quando si inverte il verso [[lavoro]].
+= **Falso**: anche su $\vec\psi$ l'integrale vale 3.
+! Confondere $\int f\,ds$ con $\int F\cdot dr$.
+
+@ex p260715x01
+ch: 6
+sec: 6.2
+k: vf
+t: Lunghezza di un grafico
+src: 15 luglio 2026, n. 1
+Q: Sia $f\in C^1([a,b])$ e $\gamma(t)=(t,f(t))$. Allora la lunghezza della curva è $\ell_\gamma=\displaystyle\int_a^b\sqrt{t^2+(f'(t))^2}\,dt$.
+A: F
+> Si deriva $\gamma$ componente per componente.
++ **Velocità.** $\gamma'(t)=(1,f'(t))$: la derivata di $t$ è 1, non $t$.
++ **Formula corretta.** $\ell=\int_a^b\sqrt{1+f'(t)^2}\,dt$ [[lunghezza]].
+= **Falso**.

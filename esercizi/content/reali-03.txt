@@ -1,0 +1,411 @@
+# Capitolo 3: quesiti delle prove reali, svolti.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p250122a01
+ch: 3
+sec: 3.1
+k: vf
+t: Punto critico ed estremo assoluto
+src: 22 gennaio 2025, fila A, n. 1
+Q: Sia $f\in C^1(\mathbb R^2)$ e $D$ il quadrato chiuso $[-1,1]\times[-1,1]$. Se $(0,0)$ è un punto critico di $f|_D$, allora $(0,0)$ è di massimo o di minimo assoluto per $f|_D$.
+A: F
+> «Critico» vuol dire solo gradiente nullo. Fermat va in una direzione sola: un estremo interno è critico, non il contrario.
++ **Che cosa dice Fermat.** Se un punto interno è di estremo, il gradiente è nullo [[fermat]]. Il viceversa non vale: un punto critico può essere una sella, o un estremo solo relativo.
++ **Controesempio.** $f(x,y)=x^2-y^2$: $\nabla f(0,0)=(0,0)$, ma $f(t,0)=t^2>0$ e $f(0,t)=-t^2<0$. Vicino all'origine $f$ prende valori sopra e sotto $f(0,0)=0$: è una sella, né massimo né minimo.
+= **Falso**.
+! Leggere «critico» come sinonimo di «estremo». Sul compatto gli estremi assoluti esistono, ma vanno cercati confrontando i valori [[max-assoluti]].
+
+@ex p250122a10
+ch: 3
+sec: 3.4
+k: mc
+t: Retta di punti critici
+src: 22 gennaio 2025, fila A, n. 10
+Q: Sia $f(x,y)=x^2y(x+y+2)$. Allora
+O: $(-2,0)$ è di minimo relativo
+O: sulla retta $x=0$ non ci sono punti di sella
+O: esiste $y_0$ tale che $\det H_f(0,y_0)\ne0$
+O: Nessuna delle precedenti
+A: 4
+> Il fattore $x^2$ rende critica tutta la retta $x=0$ e lì l'Hessiana è degenere. In quei punti il test non decide: si studia il segno di $f$.
++ **Gradiente.** $f_x=xy(3x+2y+4)$ e $f_y=x^2(x+2y+2)$. Entrambe si annullano per $x=0$: **ogni** punto $(0,y_0)$ è critico. Fuori dalla retta: $(-2,0)$ e $(-1,-\frac12)$.
++ **Opzione 1.** $H_f(-2,0)=\begin{pmatrix}0&4\\4&8\end{pmatrix}$, $\det=-16<0$: sella, non minimo [[hessiana]].
++ **Opzione 3.** Sulla retta $x=0$: $H_f(0,y)=\begin{pmatrix}2y(y+2)&0\\0&0\end{pmatrix}$, con determinante sempre 0. Falsa [[forme-quad]].
++ **Opzione 2, con il segno.** $f(0,y_0)=0$ e $f=x^2\cdot y(x+y+2)$, con $x^2\ge0$. Vicino a $(0,0)$ il segno di $f$ è quello di $y$, che cambia: $(0,0)$ è una sella. Lo stesso in $(0,-2)$, dove il segno è quello di $-(x+y+2)$ [[caso-dubbio]]. Ci sono selle sulla retta: falsa.
+= Risposta **4**.
+! Applicare il test dell'Hessiana ai punti di $x=0$ e concludere qualcosa. Con $\det H=0$ il test tace e bisogna guardare il segno di $f-f(P_0)$.
+
+@ex p250122b04
+ch: 3
+sec: 3.1
+k: vf
+t: Punto critico ed estremo assoluto
+src: 22 gennaio 2025, fila B, n. 4
+Q: Sia $f\in C^1(\mathbb R^2)$ e $D$ il disco chiuso di centro $(0,0)$ e raggio 1. Se $(0,0)$ è un punto critico di $f|_D$, allora $(0,0)$ è di massimo o di minimo assoluto per $f|_D$.
+A: F
+> Come per il quadrato: critico non vuol dire estremo [[fermat]].
++ **Controesempio.** $f(x,y)=x^2-y^2$ ha $\nabla f(0,0)=(0,0)$. Sul disco, lungo l'asse $x$ vale $t^2>0$ e lungo l'asse $y$ vale $-t^2<0$: l'origine è una sella.
++ **Dove sono gli estremi.** Sul disco $f$ ha massimo 1 in $(\pm1,0)$ e minimo $-1$ in $(0,\pm1)$, sulla frontiera [[max-assoluti]].
+= **Falso**.
+
+@ex p250122b12
+ch: 3
+sec: 3.4
+k: mc
+t: Retta di punti critici
+src: 22 gennaio 2025, fila B, n. 12
+Q: Si consideri la funzione $f(x,y)=x^2y(x-y+1)$ su $\mathbb R^2$. Allora
+O: $(-1,0)$ è un punto di massimo relativo
+O: $\exists\,y_0\in\mathbb R$ tale che $\det H_f(0,y_0)\ne0$
+O: sulla retta $x=0$ non ci sono punti di sella
+O: Nessuna delle precedenti
+A: 4
+> Stessa struttura del quesito della fila A: retta $x=0$ di punti critici con Hessiana degenere, da studiare con il segno.
++ **Gradiente.** $f_x=xy(3x-2y+2)$, $f_y=x^2(x-2y+1)$: tutta la retta $x=0$ è critica; fuori ci sono $(-1,0)$ e $(-\frac12,\frac14)$.
++ **Opzione 1.** $H_f(-1,0)=\begin{pmatrix}0&1\\1&-2\end{pmatrix}$, $\det=-1<0$: sella [[hessiana]].
++ **Opzione 2.** $H_f(0,y)=\begin{pmatrix}2y(1-y)&0\\0&0\end{pmatrix}$: determinante sempre nullo.
++ **Opzione 3.** $f=x^2\cdot y(x-y+1)$. Vicino a $(0,0)$ il segno è quello di $y$, che cambia: sella. Vicino a $(0,1)$ è quello di $x-y+1$, che cambia: sella [[caso-dubbio]].
+= Risposta **4**.
+
+@ex p250205a02
+ch: 3
+sec: 3.2
+k: vf
+t: Matrice definita positiva
+src: 5 febbraio 2025, fila A, n. 2
+Q: Sia $A$ simmetrica $2\times2$ con $a_{11}=4$, $a_{22}=9$ e $\det A\ne0$. $A$ è definita positiva se e solo se $a_{12}<6$.
+A: F
+> Con $a_{11}>0$, definita positiva equivale a $\det A>0$. Si scrive il determinante e si confronta con la condizione proposta.
++ **Criterio.** $A=\begin{pmatrix}4&b\\b&9\end{pmatrix}$ con $b=a_{12}$. Poiché $a_{11}=4>0$, $A$ è definita positiva se e solo se $\det A=36-b^2>0$ [[forme-quad]].
++ **La condizione giusta.** $36-b^2>0\iff|b|<6$, cioè $-6<b<6$.
++ **Controesempio.** $b=-7$ soddisfa $b<6$, ma $\det A=36-49<0$: $A$ è indefinita.
+= **Falso**: la condizione è $|a_{12}|<6$.
+! Dimenticare che $a_{12}$ compare al quadrato nel determinante: conta il suo modulo.
+
+@ex p250205a08
+ch: 3
+sec: 3.4
+k: mc
+t: Punti critici con un valore assoluto
+src: 5 febbraio 2025, fila A, n. 8
+Q: Si consideri la funzione $f(x,y)=|xy|(x+y-2)$. La funzione ha esattamente
+O: 1 punto critico
+O: 2 punti critici
+O: 4 punti critici
+O: Nessuna delle precedenti
+A: 3
+> Fuori dagli assi il modulo si scioglie con un segno fisso e si risolve il sistema. Sugli assi $f$ può non essere derivabile: si controlla punto per punto se le parziali esistono e sono nulle [[abs-val]].
++ **Fuori dagli assi.** Dove $xy>0$, $f=xy(x+y-2)$; dove $xy<0$, $f=-xy(x+y-2)$. In entrambi i casi il sistema è $y(2x+y-2)=0$, $x(x+2y-2)=0$, che con $x,y\ne0$ dà $2x+y=2$, $x+2y=2$, cioè $(\frac23,\frac23)$. Sta nel primo quadrante, dove $xy>0$: è accettabile.
++ **Sull'asse $x$, punto $(a,0)$.** $f(x,0)=0$, quindi $f_x(a,0)=0$. Per $f_y$: $f(a,t)=|a|\,|t|\,(a+t-2)$, e il rapporto $\frac{f(a,t)}{t}$ ha limite solo se $|a|(a-2)=0$. Restano $(0,0)$ e $(2,0)$, entrambi con gradiente nullo [[parziali]].
++ **Sull'asse $y$.** Per simmetria tra $x$ e $y$: $(0,0)$ e $(0,2)$.
++ **Conta.** $(0,0)$, $(2,0)$, $(0,2)$, $(\frac23,\frac23)$.
+= Risposta **3**: 4 punti critici.
+! Studiare solo il caso $xy>0$ e trovare 1 punto. I punti sugli assi vanno controllati con la definizione.
+
+@ex p250205b03
+ch: 3
+sec: 3.2
+k: vf
+t: Matrice indefinita
+src: 5 febbraio 2025, fila B, n. 3
+Q: Sia $A$ simmetrica $2\times2$ con $a_{11}=-25$, $a_{22}=-4$. $A$ è indefinita solo se $a_{12}>10$.
+A: F
+> Indefinita equivale a determinante negativo. «Solo se» vuol dire: indefinita $\Rightarrow a_{12}>10$. Basta un caso indefinito con $a_{12}\le10$.
++ **Criterio.** $\det A=100-a_{12}^2$; $A$ è indefinita se e solo se $\det A<0$, cioè $|a_{12}|>10$ [[forme-quad]].
++ **Controesempio.** $a_{12}=-11$: $\det A=100-121<0$, $A$ è indefinita, ma $a_{12}>10$ è falso.
+= **Falso**: la condizione è $|a_{12}|>10$.
+
+@ex p250205b11
+ch: 3
+sec: 3.4
+k: mc
+t: Punti critici con un valore assoluto
+src: 5 febbraio 2025, fila B, n. 11
+Q: Si consideri la funzione $f(x,y)=|xy|(y-2)$. La funzione ha esattamente
+O: 1 punto critico
+O: 2 punti critici
+O: 4 punti critici
+O: Nessuna delle precedenti
+A: 2
+> Si separano i punti fuori dagli assi, dove $f=\pm xy(y-2)$, dai punti sugli assi, dove si usa la definizione [[abs-val]].
++ **Fuori dagli assi.** $f=\pm xy(y-2)$: il sistema è $y(y-2)=0$ e $x(2y-2)=0$. Con $x,y\ne0$ servirebbe $y=2$ e $y=1$ insieme: nessuna soluzione.
++ **Sull'asse $x$, punto $(a,0)$.** $f(x,0)=0$ dà $f_x=0$. $f(a,t)=|a|\,|t|\,(t-2)$: $\frac{f(a,t)}{t}$ ha limite solo se $-2|a|=0$, cioè $a=0$ [[parziali]].
++ **Sull'asse $y$, punto $(0,b)$.** $f(0,y)=0$ dà $f_y=0$. $f(t,b)=|t|\,|b|\,(b-2)$: serve $|b|(b-2)=0$, cioè $b=0$ o $b=2$.
++ **Conta.** $(0,0)$ e $(0,2)$.
+= Risposta **2**: 2 punti critici.
+
+@ex p250611a05
+ch: 3
+sec: 3.1
+k: vf
+t: Definizione di massimo relativo
+src: 11 giugno 2025, fila A, n. 5
+Q: $P_0=(x_0,y_0)$ è di massimo relativo per $f$ se e solo se esiste $r>0$ tale che $f(x,y)>f(x_0,y_0)$ per ogni $(x,y)\in B_r(P_0)\cap\Omega$.
+A: F
+> Si confronta con la definizione: verso della disuguaglianza e stretta o debole.
++ **La definizione.** $P_0$ è di massimo relativo se $f(P)\le f(P_0)$ per ogni $P$ vicino a $P_0$ [[estremi-def]].
++ **Due errori.** Il verso $>$ è quello sbagliato, e una disuguaglianza stretta per **ogni** punto della palla è impossibile: in $P=P_0$ darebbe $f(P_0)>f(P_0)$.
+= **Falso**.
+
+@ex p250611a08
+ch: 3
+sec: 3.3
+k: mc
+t: Test dell'Hessiana
+src: 11 giugno 2025, fila A, n. 8
+Q: Il punto $(0,0)$ per la funzione $f(x,y)=x^2+xy+y^2-3x^2y^2$ è di
+O: massimo locale
+O: minimo locale
+O: sella
+O: Nessuna delle precedenti
+A: 2
+> Il termine $-3x^2y^2$ ha grado 4 e non entra nell'Hessiana nell'origine: decide la parte di grado 2.
++ **È critico.** $f_x=2x+y-6xy^2$, $f_y=x+2y-6x^2y$: entrambe nulle in $(0,0)$.
++ **Hessiana.** $H_f(0,0)=\begin{pmatrix}2&1\\1&2\end{pmatrix}$: $\det=3>0$ e $f_{xx}=2>0$, definita positiva [[forme-quad]].
++ **Test.** Hessiana definita positiva: minimo relativo stretto [[hessiana]].
+= Risposta **2**: minimo locale.
+
+@ex p250611b05
+ch: 3
+sec: 3.1
+k: vf
+t: Definizione di minimo relativo
+src: 11 giugno 2025, fila B, n. 5
+Q: $P_0=(x_0,y_0)$ è di minimo relativo per $f$ se e solo se esiste $r>0$ tale che $f(x,y)<f(x_0,y_0)$ per ogni $(x,y)\in B_r(P_0)\cap\Omega$.
+A: F
+> Si confronta con la definizione.
++ **La definizione.** Minimo relativo: $f(P)\ge f(P_0)$ vicino a $P_0$ [[estremi-def]].
++ **Due errori.** Il verso è invertito e la disuguaglianza stretta non può valere in $P_0$ stesso.
+= **Falso**.
+
+@ex p250611b09
+ch: 3
+sec: 3.3
+k: mc
+t: Test dell'Hessiana
+src: 11 giugno 2025, fila B, n. 9
+Q: Il punto $(0,0)$ per la funzione $f=4x^2y^2-xy-x^2-y^2$ è di
+O: sella
+O: massimo locale
+O: minimo locale
+O: Nessuna delle precedenti
+A: 2
+> Nell'origine conta la parte di grado 2, $-x^2-xy-y^2$.
++ **È critico.** Il gradiente $(8xy^2-y-2x,\ 8x^2y-x-2y)$ è nullo in $(0,0)$.
++ **Hessiana.** $H_f(0,0)=\begin{pmatrix}-2&-1\\-1&-2\end{pmatrix}$: $\det=3>0$, $f_{xx}=-2<0$, definita negativa [[forme-quad]].
++ **Test.** Massimo relativo stretto [[hessiana]].
+= Risposta **2**: massimo locale.
+
+@ex p250625a06
+ch: 3
+sec: 3.1
+k: vf
+t: Fermat
+src: 25 giugno 2025, fila A, n. 6
+Q: $(0,0)$ non è né di massimo né di minimo locale per $f(x,y)=\sin(x+y)$.
+A: V
+> Un estremo interno deve avere gradiente nullo. Se il gradiente non è nullo, non è un estremo.
++ **Gradiente.** $\nabla f=(\cos(x+y),\cos(x+y))$, che in $(0,0)$ vale $(1,1)\ne0$.
++ **Fermat.** $(0,0)$ è interno al dominio $\mathbb R^2$ e $f$ è derivabile: se fosse un estremo il gradiente sarebbe nullo [[fermat]].
+= **Vero**.
+
+@ex p250625a13
+ch: 3
+sec: 3.4
+k: mc
+t: Estremi con valori assoluti
+src: 25 giugno 2025, fila A, n. 13
+Q: Sia $f(x,y)=(|x|-1)^2+(|y|-1)^2+(|x-y|-2)^2$. Allora
+O: $f$ ha un minimo assoluto in $(-1,1)$ e un minimo locale in $(-\frac53,-\frac13)$
+O: $f$ ha un minimo assoluto in $(-1,1)$ e un massimo locale in $(-\frac53,-\frac13)$
+O: $(-\frac53,-\frac13)$ non è un punto critico di $f$
+O: Nessuna delle precedenti
+A: 1
+> $f$ è somma di quadrati: $f\ge0$, e dove vale 0 c'è un minimo assoluto. Per il punto $(-\frac53,-\frac13)$ si scioglie ogni modulo con il segno che ha lì e si usa l'Hessiana.
++ **Minimo assoluto.** In $(-1,1)$: $(1-1)^2+(1-1)^2+(2-2)^2=0$. Poiché $f\ge0$ ovunque, è un minimo assoluto.
++ **Sciogli i moduli in $(-\frac53,-\frac13)$.** Lì $x<0$, $y<0$ e $x-y=-\frac43<0$, quindi vicino al punto $$f=(x+1)^2+(y+1)^2+(y-x-2)^2$$ [[abs-val]].
++ **È critico.** $f_x=2(x+1)-2(y-x-2)$, $f_y=2(y+1)+2(y-x-2)$. Il sistema $2x-y=-3$, $2y-x=1$ dà proprio $x=-\frac53$, $y=-\frac13$. Opzione 3 falsa.
++ **Natura.** $H=\begin{pmatrix}4&-2\\-2&4\end{pmatrix}$, $\det=12>0$, $f_{xx}>0$: minimo relativo [[hessiana]]. Opzione 2 falsa.
+= Risposta **1**.
+! Derivare con i moduli senza fissare il segno degli argomenti nel punto: il sistema viene sbagliato e il punto sembra non critico.
+
+@ex p250625b01
+ch: 3
+sec: 3.1
+k: vf
+t: Fermat
+src: 25 giugno 2025, fila B, n. 1
+Q: $(0,0)$ non è né di massimo né di minimo per $f(x,y)=\cos(x+y+\frac\pi2)$.
+A: V
+> Gradiente nell'origine e teorema di Fermat.
++ **Gradiente.** $\nabla f=-\sin(x+y+\frac\pi2)\,(1,1)$, che in $(0,0)$ vale $(-1,-1)\ne0$.
++ **Fermat.** Punto interno con gradiente non nullo: non è un estremo [[fermat]].
+= **Vero**.
+
+@ex p250625b10
+ch: 3
+sec: 3.4
+k: mc
+t: Estremi con valori assoluti
+src: 25 giugno 2025, fila B, n. 10
+Q: Sia $f(x,y)=(|x|-1)^2+(|y|-1)^2+(|x+y|-2)^2$. Allora
+O: $f$ ha minimo assoluto in $(1,1)$ e un minimo locale in $(-\frac53,\frac13)$
+O: $f$ ha minimo assoluto in $(-1,-1)$ e un massimo locale in $(-\frac53,\frac13)$
+O: $(-\frac53,\frac13)$ non è un punto critico per $f$
+O: Nessuna delle precedenti
+A: 1
+> Somma di quadrati, quindi $f\ge0$; i suoi zeri sono minimi assoluti. Nel punto proposto si fissano i segni e si usa l'Hessiana.
++ **Minimo assoluto.** $f(1,1)=0+0+(2-2)^2=0$, e $f\ge0$.
++ **Sciogli i moduli.** In $(-\frac53,\frac13)$: $x<0<y$ e $x+y=-\frac43<0$, quindi vicino al punto $$f=(x+1)^2+(y-1)^2+(x+y+2)^2$$ [[abs-val]].
++ **È critico.** $f_x=2(x+1)+2(x+y+2)=0$ e $f_y=2(y-1)+2(x+y+2)=0$, cioè $2x+y=-3$, $x+2y=-1$: soluzione $(-\frac53,\frac13)$.
++ **Natura.** $H=\begin{pmatrix}4&2\\2&4\end{pmatrix}$, definita positiva: minimo relativo [[hessiana]].
+= Risposta **1**.
+
+@ex p250709a03
+ch: 3
+sec: 3.2
+k: vf
+t: Segno di una matrice simmetrica
+src: 9 luglio 2025, fila A, n. 3
+Q: La matrice $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$ è definita negativa.
+A: F
+> Determinante e primo elemento.
++ **Calcolo.** $\det=1\cdot2-(-1)^2=1>0$ e $a_{11}=1>0$ [[forme-quad]].
++ **Classificazione.** Determinante positivo e $a_{11}>0$: definita **positiva**.
+= **Falso**: è definita positiva.
+! Guardare i segni meno fuori diagonale. I termini fuori diagonale entrano al quadrato.
+
+@ex p250709a08
+ch: 3
+sec: 3.1
+k: mc
+t: Punti critici di un prodotto con l'esponenziale
+src: 9 luglio 2025, fila A, n. 8
+Q: I punti stazionari (critici) della funzione $f(x,y)=e^{2x-2y}(x^2+y^2-3)$ sono
+O: $(-1,1)$ e $(-\frac32,\frac32)$
+O: $(1,-1)$ e $(-\frac12,\frac12)$
+O: $(1,-1)$ e $(-\frac32,\frac32)$
+O: Nessuna delle precedenti
+A: 3
+> L'esponenziale non si annulla mai: si raccoglie e si semplifica. Sommando le due equazioni sparisce il termine quadratico.
++ **Gradiente.** $f_x=e^{2x-2y}\big(2(x^2+y^2-3)+2x\big)$ e $f_y=e^{2x-2y}\big(-2(x^2+y^2-3)+2y\big)$ [[fermat]].
++ **Semplifica.** Dividendo per $2e^{2x-2y}>0$: $$x^2+y^2-3+x=0,\qquad -(x^2+y^2-3)+y=0.$$
++ **Somma.** $x+y=0$, cioè $y=-x$. Nella prima: $2x^2+x-3=0$, con radici $x=1$ e $x=-\frac32$.
++ **Punti.** $(1,-1)$ e $(-\frac32,\frac32)$.
+= Risposta **3**.
+! Sbagliare il segno della derivata dell'esponente in $y$: con $-2y$ esce un $-2$ davanti.
+
+@ex p250709b01
+ch: 3
+sec: 3.2
+k: vf
+t: Segno di una matrice simmetrica
+src: 9 luglio 2025, fila B, n. 1
+Q: La matrice $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$ è definita negativa.
+A: F
+> Determinante e primo elemento.
++ **Calcolo.** $\det=2-1=1>0$, $a_{11}=2>0$: definita positiva [[forme-quad]].
+= **Falso**.
+
+@ex p250709b11
+ch: 3
+sec: 3.1
+k: mc
+t: Punti critici di un prodotto con l'esponenziale
+src: 9 luglio 2025, fila B, n. 11
+Q: I punti critici di $f=e^{2x+2y}(x^2+y^2-1)$ sono
+O: $(-1,-1)$ e $(\frac12,\frac12)$
+O: $(-1,-1)$ e $(-\frac12,-\frac12)$
+O: $(1,1)$ e $(-\frac32,-\frac32)$
+O: Nessuna delle precedenti
+A: 1
+> Si raccoglie l'esponenziale; sottraendo le equazioni si ottiene una relazione lineare.
++ **Gradiente semplificato.** Dividendo per $2e^{2x+2y}$: $$x^2+y^2-1+x=0,\qquad x^2+y^2-1+y=0$$ [[fermat]].
++ **Sottrai.** $x-y=0$, cioè $y=x$. Nella prima: $2x^2+x-1=0$, quindi $x=\frac12$ o $x=-1$.
++ **Punti.** $(\frac12,\frac12)$ e $(-1,-1)$.
+= Risposta **1**.
+
+@ex p260128x06
+ch: 3
+sec: 3.4
+k: vf
+t: Hessiana degenere
+src: esempio gennaio 2026, n. 6
+Q: $g\in C^2$, $(0,0)$ è critico e in $(0,0)$ valgono $g_{xx}=0$, $g_{xy}=0$, $g_{yy}=3$. Allora $(0,0)$ non è di massimo relativo.
+A: V
+> $\det H=0$: il test non classifica. Ma per escludere un massimo basta una direzione in cui la funzione cresce.
++ **Il test non decide.** $H=\begin{pmatrix}0&0\\0&3\end{pmatrix}$ ha determinante 0 [[caso-dubbio]].
++ **Restrizione all'asse $y$.** $\varphi(t)=g(0,t)$ ha $\varphi'(0)=g_y(0,0)=0$ e $\varphi''(0)=g_{yy}(0,0)=3>0$: in una variabile, $t=0$ è un minimo stretto di $\varphi$.
++ **Conclusione.** Per $t\ne0$ piccolo $g(0,t)>g(0,0)$: in ogni palla attorno all'origine ci sono valori maggiori di $g(0,0)$, quindi non è un massimo [[estremi-def]].
+= **Vero**: potrebbe essere un minimo o una sella, ma non un massimo.
+
+@ex p260128x07
+ch: 3
+sec: 3.3
+k: mc
+t: Punti critici e assenza di estremi assoluti
+src: esempio gennaio 2026, n. 7
+Q: Sia $f(x,y)=y^3+x^2-6xy+3x+6y-10$. Allora
+O: $f$ ha un massimo in $(\frac{27}{2},5)$ e una sella in $(\frac32,1)$
+O: $f$ ammette minimo assoluto
+O: $f$ ha un minimo in $(\frac{27}{2},5)$ e una sella in $(\frac32,1)$
+O: Nessuna delle precedenti
+A: 3
+> Punti critici dal sistema, natura con l'Hessiana, e per il minimo assoluto si guarda una restrizione: con $y^3$ la funzione va a $-\infty$.
++ **Punti critici.** $f_x=2x-6y+3=0$ dà $x=3y-\frac32$. In $f_y=3y^2-6x+6=0$: $3y^2-18y+15=0$, cioè $y=1$ o $y=5$. Punti: $(\frac32,1)$ e $(\frac{27}2,5)$.
++ **Hessiana.** $H=\begin{pmatrix}2&-6\\-6&6y\end{pmatrix}$, $\det H=12y-36$.
++ **Natura.** In $y=1$: $\det=-24<0$, sella. In $y=5$: $\det=24>0$ e $f_{xx}=2>0$, minimo relativo [[hessiana]].
++ **Niente minimo assoluto.** $f(0,y)=y^3+6y-10\to-\infty$ per $y\to-\infty$: $f$ non è limitata inferiormente. Opzione 2 falsa.
+= Risposta **3**.
+
+@ex p260701x12
+ch: 3
+sec: 3.3
+k: mc
+t: Punti critici e limitatezza
+src: 1 luglio 2026, n. 12
+Q: La funzione $f(x,y)=x^2+2y^2-xy^2$
+O: ha un massimo e due selle
+O: è illimitata superiormente
+O: è limitata inferiormente
+O: Nessuna delle precedenti
+A: 2
+> Per le opzioni 2 e 3 basta guardare restrizioni a rette. Per la 1 servono punti critici e Hessiane.
++ **Punti critici.** $f_x=2x-y^2=0$ e $f_y=2y(2-x)=0$. Con $y=0$: $x=0$. Con $x=2$: $y=\pm2$. Punti $(0,0)$, $(2,2)$, $(2,-2)$.
++ **Natura.** $H=\begin{pmatrix}2&-2y\\-2y&4-2x\end{pmatrix}$. In $(0,0)$: $\begin{pmatrix}2&0\\0&4\end{pmatrix}$, minimo. In $(2,\pm2)$: $\det=0-16<0$, selle [[hessiana]]. Un minimo e due selle: opzione 1 falsa.
++ **Restrizioni.** $f(x,0)=x^2\to+\infty$: illimitata superiormente. $f(3,y)=9-y^2\to-\infty$: illimitata inferiormente, quindi l'opzione 3 è falsa.
+= Risposta **2**.
+
+@ex p260715x06
+ch: 3
+sec: 3.3
+k: vf
+t: Riconoscere una sella
+src: 15 luglio 2026, n. 6
+Q: $(1,0)$ è un punto di sella per $f=x^2\big[(x-1)^2-y^2\big]$.
+A: V
+> Due strade: l'Hessiana, oppure il segno di $f$ vicino al punto. Il segno è più rapido.
++ **Segno.** $f(1,0)=0$. Vicino a $(1,0)$ il fattore $x^2$ è circa 1, mentre $(x-1)^2-y^2$ è positivo sulla retta $y=0$ e negativo sulla retta $x=1$. $f-f(1,0)$ cambia segno: sella [[caso-dubbio]].
++ **Conferma con l'Hessiana.** Il punto è critico ($f_x=f_y=0$) e $H_f(1,0)=\begin{pmatrix}2&0\\0&-2\end{pmatrix}$, con $\det=-4<0$ [[hessiana]].
+= **Vero**.
+
+@ex p260715x13
+ch: 3
+sec: 3.5
+k: mc
+t: Estremi assoluti su un triangolo
+src: 15 luglio 2026, n. 13
+Q: Sia $f(x,y)=x^2-y^2+xy-x$ sul triangolo $T=\{x\ge0,\ y\ge0,\ x+y\le2\}$. Allora
+O: $f$ non assume massimo sulla frontiera di $T$
+O: $\min_T f=-\frac15$ e $\max_T f=2$
+O: $\min_T f=-2$ e $\max_T f=4$
+O: Nessuna delle precedenti
+A: 4
+> Metodo standard su un compatto: punti critici interni, poi ogni lato parametrizzato, poi si confrontano i valori [[max-assoluti]].
++ **Interno.** $f_x=2x+y-1=0$ e $f_y=-2y+x=0$: $x=2y$, $5y=1$, quindi $(\frac25,\frac15)$, interno, con $f=-\frac15$.
++ **Lato $y=0$, $0\le x\le2$.** $f=x^2-x$: minimo $-\frac14$ in $x=\frac12$; agli estremi $f(0,0)=0$ e $f(2,0)=2$.
++ **Lato $x=0$, $0\le y\le2$.** $f=-y^2$: va da 0 a $-4$, valore assunto in $(0,2)$.
++ **Lato $y=2-x$, $0\le x\le2$.** $f=-x^2+5x-4$, crescente su $[0,2]$ (vertice in $x=\frac52$): da $-4$ a $2$.
++ **Confronto.** Valori candidati: $-\frac15$, $-\frac14$, $0$, $2$, $-4$. Massimo $2$ in $(2,0)$, minimo $-4$ in $(0,2)$.
+= Risposta **4**: $\min_Tf=-4$ e $\max_Tf=2$.
+! Fermarsi al punto critico interno e prenderlo per il minimo. Su un compatto i valori di frontiera vanno sempre confrontati.
