@@ -52,8 +52,8 @@ def directional():
               f"**Nel punto.** $\\nabla f{pvec(*P)}={pvec(gx, gy)}$."]
         if not (unit and n != 1):
             st.append(f"**Versore.** ${pvec(d[0], d[1])}$ ha norma ${tex(n)}$: il versore è $v={pvec(v[0], v[1])}$.")
-        st.append(f"**Formula del gradiente.** $\\dfrac{{\\partial f}}{{\\partial v}}=\\nabla f\\cdot v={tex(gx)}\\cdot{tex(v[0])}+"
-                  f"({tex(gy)})\\cdot{tex(v[1])}={tex(val)}$ [[grad-formula]].")
+        st.append(f"**Formula del gradiente.** $\\dfrac{{\\partial f}}{{\\partial v}}=\\nabla f\\cdot v={tex(gx)}\\cdot {tex(v[0])}+"
+                  f"({tex(gy)})\\cdot {tex(v[1])}={tex(val)}$ [[grad-formula]].")
         trap = (f"Usare il vettore ${pvec(d[0], d[1])}$ senza normalizzarlo: si ottiene ${tex(raw)}$." if n != 1 and not unit
                 else "Scambiare le componenti del versore nel prodotto scalare.")
         out.append(mc(rng, f"g02d{i:02d}", 2, "2.2", "Derivata direzionale con il gradiente", Q, val, wrong, idea, st,
@@ -213,7 +213,7 @@ def piecewise():
             idea = "Il numeratore ha un grado in più: $f$ si comporta come una omogenea di grado 1. Continua e derivabile, ma differenziabile solo se lineare [[omog]]."
             st = [f"**Continuità.** In polari $|f|\\le C\\,r$, con ${rtxt}$: $f\\to0=f(0,0)$ [[polari]].",
                   f"**Gradiente, con la definizione.** $f_x(0,0)=\\lim\\frac{{f(t,0)}}{{t}}={tex(gx)}$, $f_y(0,0)=\\lim\\frac{{f(0,t)}}{{t}}={tex(gy)}$ [[parziali]].",
-                  f"**Il resto lungo $({tex(a*t)},{tex(b*t)})$.** $\\frac{{f({tex(a*t)},{tex(b*t)})}}{{t}}\\to{tex(fv)}$ per $t\\to0^+$, mentre il piano tangente darebbe "
+                  f"**Il resto lungo $({tex(a*t)},{tex(b*t)})$.** $\\frac{{f({tex(a*t)},{tex(b*t)})}}{{t}}\\to {tex(fv)}$ per $t\\to0^+$, mentre il piano tangente darebbe "
                   f"${tex(gx * a + gy * b)}$. Il resto non tende a 0 [[diff-def]].",
                   "**Conclusione.** Continua e derivabile, non differenziabile."]
             res = "continua e derivabile, ma non differenziabile"

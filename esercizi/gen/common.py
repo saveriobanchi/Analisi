@@ -17,10 +17,12 @@ x, y, z, t, r, th = sp.symbols("x y z t r theta", real=True)
 
 def tex(e):
     """LaTeX for a SymPy expression, in the conventions used in the course."""
-    s = latex(e, ln_notation=True)
+    e = sp.sympify(e)
+    # constants read better with the number last: e - 1 rather than -1 + e
+    s = latex(e, ln_notation=True, order="rev-lex" if not e.free_symbols else None)
     s = s.replace(r"\left(", "(").replace(r"\right)", ")")
     s = s.replace(r"\operatorname{asin}", r"\arcsin").replace(r"\operatorname{atan}", r"\arctan")
-    s = re.sub(r"\\(ln|arcsin|arctan|sin|cos|tan|log)\{\((.*?)\s*\)\}", r"\\\1(\2)", s)
+    s = re.sub(r"\\(ln|arcsin|arctan|sinh|cosh|tanh|sin|cos|tan|log)(\^\{\d+\})?\{\((.*?)\s*\)\}", r"\\\1\2(\3)", s)
     return s
 
 
@@ -48,11 +50,19 @@ def same(a, b):
         return False
 
 
+UGLY = (sp.erf, sp.erfi, sp.erfc, sp.uppergamma, sp.lowergamma, sp.Integral, sp.Si, sp.Ci, sp.li, sp.polylog, sp.zeta)
+
+
+def ugly(c):
+    """True for values no student would write: non-elementary functions or complex numbers."""
+    return isinstance(c, sp.Basic) and (c.has(*UGLY) or c.has(sp.I))
+
+
 def pick_distinct(right, cands, n=3):
-    """First n candidates that differ from right and from each other."""
+    """First n candidates that differ from right and from each other (non-elementary ones are skipped)."""
     out = []
     for c in cands:
-        if same(c, right) or any(same(c, o) for o in out):
+        if ugly(c) or same(c, right) or any(same(c, o) for o in out):
             continue
         out.append(c)
         if len(out) == n:

@@ -244,10 +244,10 @@ def edges_of(dom):
                 ((0, 0), (0, L), f"x=0,\\ 0\\le y\\le{L}", "y", lambda s: (0, s)),
                 ((L, 0), (0, L), f"y={L}-x,\\ 0\\le x\\le{L}", "x", lambda s: (s, L - s))]
     a1, b1, a2, b2 = dom[1:]
-    return [((a1, a2), (b1, a2), f"y={tex(a2)},\\ {tex(a1)}\\le x\\le{tex(b1)}", "x", lambda s: (s, a2)),
-            ((a1, b2), (b1, b2), f"y={tex(b2)},\\ {tex(a1)}\\le x\\le{tex(b1)}", "x", lambda s: (s, b2)),
-            ((a1, a2), (a1, b2), f"x={tex(a1)},\\ {tex(a2)}\\le y\\le{tex(b2)}", "y", lambda s: (a1, s)),
-            ((b1, a2), (b1, b2), f"x={tex(b1)},\\ {tex(a2)}\\le y\\le{tex(b2)}", "y", lambda s: (b1, s))]
+    return [((a1, a2), (b1, a2), f"y={tex(a2)},\\ {tex(a1)}\\le x\\le {tex(b1)}", "x", lambda s: (s, a2)),
+            ((a1, b2), (b1, b2), f"y={tex(b2)},\\ {tex(a1)}\\le x\\le {tex(b1)}", "x", lambda s: (s, b2)),
+            ((a1, a2), (a1, b2), f"x={tex(a1)},\\ {tex(a2)}\\le y\\le {tex(b2)}", "y", lambda s: (a1, s)),
+            ((b1, a2), (b1, b2), f"x={tex(b1)},\\ {tex(a2)}\\le y\\le {tex(b2)}", "y", lambda s: (b1, s))]
 
 
 def inside(dom, P):
