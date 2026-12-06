@@ -181,6 +181,11 @@ Sia $D$ un dominio regolare del piano con bordo $\partial^+D$ orientato positiva
 $$\oint_{\partial^+D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dx\,dy.$$
 In particolare $\text{Area}(D)=\oint x\,dy=-\oint y\,dx=\frac12\oint(x\,dy-y\,dx)$.
 
+@div-piano | Teorema della divergenza nel piano | 7.4
+Con le stesse ipotesi e $n$ il versore normale **uscente** dal bordo, il flusso di $F=(P,Q)$ uscente da $D$ è
+$$\oint_{\partial D}F\cdot n\,ds=\iint_D\operatorname{div}F\,dx\,dy=\iint_D(P_x+Q_y)\,dx\,dy.$$
+È la formula di Gauss–Green applicata al campo $(-Q,P)$. Quando la divergenza ha una parte dispari e il dominio è simmetrico, quella parte non contribuisce e resta (costante)$\times$Area.
+
 # ---------------------------------------------------------------- 8. Superfici
 @superfici | Superfici parametriche e normale | 8.1
 Per $r(u,v)$ regolare la normale è $N=r_u\times r_v\ne0$. Per un grafico $z=g(x,y)$: $N=(-g_x,-g_y,1)$ e $\|N\|=\sqrt{1+g_x^2+g_y^2}$. Per la sfera di raggio $R$ in coordinate sferiche $\|N\|=R^2\sin\varphi$; per il cilindro $x=R\cos\theta$, $y=R\sin\theta$, $z=z$: $\|N\|=R$.

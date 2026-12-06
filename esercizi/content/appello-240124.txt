@@ -1,0 +1,394 @@
+# Appello del 24 gennaio 2024, file A e B: quesiti svolti nell'ordine del foglio.
+# Il foglio non riporta le risposte: sono state ricavate e verificate con SymPy.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p240124a01
+ch: 9
+sec: 9.4
+k: vf
+t: Una soluzione con y' = y + e^t
+src: 24 gennaio 2024, fila A, n. 1
+Q: Si consideri l'equazione $y''(t)-2y'(t)+y(t)=0$. Esiste una soluzione $\bar y(t)$ t.c. $\bar y'(t)=\bar y(t)+e^t$.
+A: V
+> Si scrive l'integrale generale e si calcola $y'-y$.
++ **Integrale generale.** $\lambda^2-2\lambda+1=(\lambda-1)^2$, radice doppia 1: $y=(c_1+c_2t)e^t$ [[car]].
++ **Derivata.** $y'=(c_1+c_2+c_2t)e^t=y+c_2e^t$.
++ **Scelta.** Con $c_2=1$ (e $c_1$ qualunque), per esempio $\bar y=te^t$, si ha $\bar y'=\bar y+e^t$.
+= **Vero**.
+
+@ex p240124a02
+ch: 7
+sec: 7.2
+k: vf
+t: Un solo lavoro nullo non basta
+src: 24 gennaio 2024, fila A, n. 2
+Q: Sia $F:\mathbb R^3\to\mathbb R^3$ un campo vettoriale e $\gamma:[0,1]\to\mathbb R^3$ la parametrizzazione di una curva regolare chiusa. Se il lavoro di $F$ lungo $\gamma$ è nullo, allora $F$ è un campo conservativo.
+A: F
+> La caratterizzazione richiede lavoro nullo lungo **ogni** curva chiusa, non lungo una sola.
++ **Enunciato.** $F$ è conservativo se e solo se il lavoro è nullo su tutte le curve chiuse [[conservativo]].
++ **Controesempio.** $F=(-y,x,0)$ ha rotore $(0,0,2)\ne0$, quindi non è conservativo [[irrot]]; lungo la curva chiusa $\gamma(t)=(\cos2\pi t,0,\sin2\pi t)$ $F(\gamma(t))=(0,\cos2\pi t,0)$ e $\gamma'(t)=2\pi(-\sin2\pi t,0,\cos2\pi t)$ sono ortogonali, quindi il lavoro è nullo.
+= **Falso**.
+
+@ex p240124a03
+ch: 5
+sec: 5.5
+k: vf
+t: Integrale di r² sulla palla unitaria
+src: 24 gennaio 2024, fila A, n. 3
+Q: Siano $A:=\{(x,y,z)\in\mathbb R^3:x^2+y^2+z^2\le1\}$ e $f:\mathbb R^3\to\mathbb R$, $f(x,y,z):=x^2+y^2+z^2$. Allora $\displaystyle\int_Af(x,y,z)\,dx\,dy\,dz=\frac\pi2$.
+A: F
+> In coordinate sferiche l'integranda è $\rho^2$ e lo jacobiano $\rho^2\sin\varphi$.
++ **Sferiche.** $\int_0^{2\pi}\!\int_0^\pi\!\int_0^1\rho^2\cdot\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=2\pi\cdot2\cdot\frac15=\frac{4\pi}5$ [[cil-sfer-int]].
+= $\frac{4\pi}5\ne\frac\pi2$: **Falso**. ($\frac\pi2$ è il valore di $\int(x^2+y^2)$ sul cilindro unitario di altezza 1, la domanda 3 della fila B.)
+
+@ex p240124a04
+ch: 3
+sec: 3.1
+k: vf
+t: Minimo senza gradiente
+src: 24 gennaio 2024, fila A, n. 4
+Q: Siano $f:\mathbb R^2\to\mathbb R$ e $x_0$ un punto di minimo relativo per $f$. Allora $\nabla f(x_0)$ esiste ed è nullo.
+A: F
+> Il teorema di Fermat dice «se $f$ è derivabile in $x_0$, allora il gradiente è nullo». La derivabilità è un'ipotesi, non una conseguenza.
++ **Controesempio.** $f(x,y)=|x|+|y|$ ha minimo assoluto in $(0,0)$, ma $f(t,0)=|t|$ non è derivabile in 0: $\nabla f(0,0)$ non esiste [[fermat]].
+= **Falso**.
+
+@ex p240124a05
+ch: 1
+sec: 1.7
+k: vf
+t: Massimo assoluto senza compattezza
+src: 24 gennaio 2024, fila A, n. 5
+Q: Sia $E\subset\mathbb R^2$ e sia $f:E\to\mathbb R$ una funzione. Se $f$ è continua e ammette massimo assoluto su $E$ allora $E$ è chiuso o $E$ è limitato.
+A: F
+> È il viceversa (sbagliato) di Weierstrass: il teorema dà una condizione sufficiente per il massimo, non necessaria.
++ **Controesempio.** $E=\{(x,y):x>0\}$ è aperto e illimitato, quindi né chiuso né limitato. La funzione costante $f\equiv1$ è continua e ha massimo assoluto 1 [[weierstrass]].
+= **Falso**.
+
+@ex p240124a06
+ch: 5
+sec: 5.3
+k: mc
+t: Semicorona in coordinate polari
+src: 24 gennaio 2024, fila A, n. 6
+Q: Calcolare l'integrale doppio $I=\displaystyle\int_D\frac{y^2-2x^2}{x^2+y^2}\,dx\,dy$ dove $D=\{(x,y)\in\mathbb R^2:1\le x^2+y^2\le4,\ y\ge0\}$.
+O: $I=\pi/4$
+O: $I=-3\pi/2$
+O: $I=-3\pi/4$
+O: $I=3\pi/2$
+O: Nessuna delle precedenti
+A: 3
+> Semicorona e integranda omogenea di grado 0: in polari gli integrali si separano.
++ **Polari.** $D$: $1\le\rho\le2$, $0\le\theta\le\pi$; l'integranda diventa $\sin^2\theta-2\cos^2\theta$ [[polari-int]].
++ **Separazione.** $I=\int_1^2\rho\,d\rho\cdot\int_0^\pi(\sin^2\theta-2\cos^2\theta)\,d\theta=\frac32\left(\frac\pi2-\pi\right)=-\frac{3\pi}4$.
+= Risposta **3**.
+! Dimenticare lo jacobiano $\rho$: si otterrebbe $1\cdot\left(-\frac\pi2\right)$.
+
+@ex p240124a07
+ch: 2
+sec: 2.3
+k: mc
+t: Funzione radiale con parametro
+src: 24 gennaio 2024, fila A, n. 7
+Q: Sia $f:\mathbb R^2\to\mathbb R$ la funzione data da $f(x,y)=\begin{cases}\dfrac{\left(1-\cos\left(\sqrt{x^2+y^2}\right)\right)\sin(x^2+y^2)}{(x^2+y^2)^{\alpha/2}}, & (x,y)\ne(0,0)\\ 0, & \text{altrimenti.}\end{cases}$ La funzione $f$ è differenziabile nel punto $(0,0)$ se e solo se
+O: $\alpha>4$
+O: $\alpha=4$
+O: $\alpha=3$
+O: $\alpha<3$
+O: Nessuna delle precedenti
+A: 4
+> $f$ dipende solo da $\rho$: con gli equivalenti si trova la potenza di $\rho$, e si confronta con $\rho^1$.
++ **Equivalenti.** $1-\cos\rho\sim\frac{\rho^2}2$, $\sin\rho^2\sim\rho^2$: $f\sim\frac12\rho^{4-\alpha}$ per $\rho\to0$ [[equiv]].
++ **Se $\alpha<3$.** $|f|\le C\rho^{4-\alpha}=o(\rho)$: $f$ è continua, $f_x(0,0)=f_y(0,0)=0$ e il resto $f-0$ è $o(\rho)$, quindi differenziabile [[diff-def]].
++ **Se $\alpha\ge3$.** $f(t,0)\sim\frac12|t|^{4-\alpha}$ con $4-\alpha\le1$: per $\alpha=3$ il rapporto $\frac{f(t,0)}t\sim\frac{|t|}{2t}$ non ha limite, per $\alpha>3$ diverge. Manca $f_x(0,0)$ e quindi la differenziabilità [[diff-impl]].
+= Risposta **4**.
+
+@ex p240124a08
+ch: 7
+sec: 7.3
+k: mc
+t: Fattore incognito che rende conservativo il campo
+src: 24 gennaio 2024, fila A, n. 8
+Q: Sia $g:\mathbb R\to\mathbb R$ l'unica funzione di classe $C^1(\mathbb R)$ con $g(1)=1$ tale che il campo $\big((x^2+y^2+x)\,g(x),\ xy\,g(x)\big)$ definito su $\mathbb R^2$ sia conservativo. Quanto vale $g(2)$?
+O: $1/2$
+O: $2$
+O: $3$
+O: $4$
+O: Nessuna delle precedenti
+A: 2
+> $\mathbb R^2$ è semplicemente connesso: conservativo equivale a irrotazionale. La condizione diventa un'equazione differenziale per $g$.
++ **Rotore nullo.** $P_y=2y\,g(x)$, $Q_x=y\,g(x)+xy\,g'(x)$. Uguagliando: $y\big(g(x)-xg'(x)\big)=0$ per ogni $y$, cioè $xg'=g$ [[irrot]] [[sempl-conn]].
++ **Soluzione.** È a variabili separabili: $g=Cx$ su $x>0$ (e su $x<0$); la richiesta $C^1(\mathbb R)$ impone la stessa costante dai due lati. Con $g(1)=1$: $g(x)=x$ [[separabili]].
+= $g(2)=2$: risposta **2**.
+
+@ex p240124a09
+ch: 7
+sec: 7.4
+k: mc
+t: Flusso uscente e parametro nella divergenza
+src: 24 gennaio 2024, fila A, n. 9
+Q: Sia $A=\{(x,y)\in\mathbb R^2:|x|+y^2\le1\}$, e sia $F(x,y)=(x^2y,\ xy^2+\beta y)$ con $\beta\in\mathbb R$. Per quale valore di $\beta$ il flusso di $F$ uscente da $A$ vale 16?
+O: $1$
+O: $2$
+O: $3$
+O: $6$
+O: Nessuna delle precedenti
+A: 4
+> Il flusso uscente da un dominio piano è l'integrale della divergenza. $A$ è simmetrico rispetto a entrambi gli assi.
++ **Divergenza.** $\operatorname{div}F=2xy+2xy+\beta=4xy+\beta$ [[div-piano]].
++ **Simmetria.** $4xy$ è dispari in $x$ e $A$ è simmetrico rispetto all'asse $y$: il suo integrale è 0 [[simmetria]].
++ **Area.** $A$: $-1\le y\le1$, $|x|\le1-y^2$. Area $=\int_{-1}^12(1-y^2)\,dy=\frac83$.
++ **Condizione.** $\frac83\beta=16$, quindi $\beta=6$.
+= Risposta **4**.
+
+@ex p240124a10
+ch: 3
+sec: 3.1
+k: mc
+t: Punti critici di una radice sesta
+src: 24 gennaio 2024, fila A, n. 10
+Q: Quanti punti critici ha la funzione $f(x,y)=1+\sqrt[6]{x^2y^4}$?
+O: $1$
+O: $2$
+O: $3$
+O: $0$
+O: Nessuna delle precedenti
+A: 1
+> Punto critico vuol dire gradiente esistente e nullo. $f=1+|x|^{1/3}|y|^{2/3}$: si guarda fuori dagli assi, sugli assi e nell'origine.
++ **Fuori dagli assi.** $f_x=\frac13\operatorname{sgn}(x)|x|^{-2/3}|y|^{2/3}\ne0$: nessun punto critico [[fermat]].
++ **Sugli assi, origine esclusa.** In $(x_0,0)$ con $x_0\ne0$: $f(x_0,y)=1+|x_0|^{1/3}|y|^{2/3}$ ha una cuspide in $y=0$, quindi $f_y$ non esiste. In $(0,y_0)$, $y_0\ne0$, allo stesso modo manca $f_x$. Non sono punti critici.
++ **Origine.** $f(x,0)=f(0,y)=1$: $f_x(0,0)=f_y(0,0)=0$. È l'unico punto critico (ed è di minimo assoluto, perché $f\ge1$).
+= Risposta **1**.
+! Contare come critici i punti degli assi: lì $f$ ha minimo, ma il gradiente non esiste.
+
+@ex p240124a11
+ch: 6
+sec: 6.3
+k: mc
+t: Baricentro di una semicirconferenza
+src: 24 gennaio 2024, fila A, n. 11
+Q: Sia $C^+$ la semicirconferenza di raggio $R$ centrata nell'origine e contenuta nel piano $\{y>0\}$ con densità costante uguale a $c>0$. Per quale scelta della coppia $(R,c)$, il suo baricentro è il punto $(0,1)$?
+O: $(\pi,1)$
+O: $\left(\frac\pi2,42\right)$
+O: $\left(\frac\pi4,2\right)$
+O: $\left(\frac\pi4,21\right)$
+O: Nessuna delle precedenti
+A: 2
+> Con densità costante $c$ si semplifica: il baricentro non dipende da $c$. Basta trovare $R$.
++ **Parametrizzazione.** $\gamma(t)=(R\cos t,R\sin t)$, $t\in[0,\pi]$, $ds=R\,dt$; la lunghezza è $\pi R$.
++ **Coordinate.** $x_G=0$ per simmetria; $y_G=\frac1{\pi R}\int_0^\pi R\sin t\cdot R\,dt=\frac{2R}\pi$ [[prima-specie]].
++ **Condizione.** $\frac{2R}\pi=1$: $R=\frac\pi2$, con $c$ qualunque.
+= Tra le coppie solo $\left(\frac\pi2,42\right)$ ha $R=\frac\pi2$: risposta **2**.
+! Usare $\frac{4R}{3\pi}$, che è il baricentro del semidisco pieno, non della semicirconferenza.
+
+@ex p240124a12
+ch: 2
+sec: 2.4
+k: mc
+t: Differenziabilità ed esistenza del gradiente
+src: 24 gennaio 2024, fila A, n. 12
+Q: Siano $f:\mathbb R^N\to\mathbb R$ e $x_0\in\mathbb R^N$. Affinché esista $\nabla f(x_0)$, la differenziabilità di $f$ in $x_0$ è una condizione
+O: necessaria ma non sufficiente
+O: sufficiente ma non necessaria
+O: sufficiente e necessaria
+O: né sufficiente né necessaria
+O: Nessuna delle precedenti
+A: 2
+> Si controllano le due implicazioni separatamente.
++ **Sufficiente.** Differenziabile implica derivabile: il gradiente esiste [[diff-impl]].
++ **Non necessaria.** $f=\frac{xy}{x^2+y^2}$ (0 nell'origine) ha $f_x(0,0)=f_y(0,0)=0$, ma non è nemmeno continua in $(0,0)$, quindi non è differenziabile.
+= Risposta **2**.
+
+@ex p240124b01
+ch: 7
+sec: 7.2
+k: vf
+t: Lavoro di un conservativo su una curva chiusa
+src: 24 gennaio 2024, fila B, n. 1
+Q: Sia $F:\mathbb R^3\to\mathbb R^3$ un campo vettoriale e $\gamma:[0,1]\to\mathbb R^3$ la parametrizzazione di una curva regolare chiusa. Se $F$ è un campo conservativo allora il lavoro di $F$ lungo $\gamma$ è nullo.
+A: V
+> Il lavoro di un conservativo dipende solo dagli estremi della curva.
++ **Potenziale.** Se $\nabla U=F$: $\int_\gamma F\cdot dr=U(\gamma(1))-U(\gamma(0))=0$, perché la curva è chiusa: $\gamma(1)=\gamma(0)$ [[lavoro-potenziale]].
+= **Vero**.
+
+@ex p240124b02
+ch: 1
+sec: 1.7
+k: vf
+t: Weierstrass in forma contronominale
+src: 24 gennaio 2024, fila B, n. 2
+Q: Sia $E\subset\mathbb R^2$ e sia $f:E\to\mathbb R$ una funzione. Se $f$ non ammette massimo assoluto su $E$ e $E$ è chiuso allora $f$ non è continua o $E$ non è limitato.
+A: V
+> È la contronominale di Weierstrass, con l'ipotesi «chiuso» già data.
++ **Ragionamento.** Se $f$ fosse continua ed $E$ limitato, $E$ sarebbe chiuso e limitato e Weierstrass darebbe il massimo assoluto [[weierstrass]]. Poiché il massimo non c'è, almeno una delle due ipotesi manca.
+= **Vero** (per $E$ non vuoto, come si sottintende).
+
+@ex p240124b03
+ch: 5
+sec: 5.5
+k: vf
+t: Integrale su un cilindro
+src: 24 gennaio 2024, fila B, n. 3
+Q: Siano $A:=\{(x,y,z)\in\mathbb R^3:x^2+y^2\le1,\ 0\le z\le1\}$ e $f:\mathbb R^3\to\mathbb R$, $f(x,y,z):=x^2+y^2$. Allora $\displaystyle\int_Af(x,y,z)\,dx\,dy\,dz=\frac\pi2$.
+A: V
+> Cilindro: coordinate cilindriche, con jacobiano $\rho$.
++ **Cilindriche.** $\int_0^{2\pi}\!\int_0^1\!\int_0^1\rho^2\cdot\rho\,dz\,d\rho\,d\theta=2\pi\cdot\frac14\cdot1=\frac\pi2$ [[cil-sfer-int]].
+= **Vero**.
+
+@ex p240124b04
+ch: 3
+sec: 3.1
+k: vf
+t: Relativo non vuol dire su ogni palla
+src: 24 gennaio 2024, fila B, n. 4
+Q: Siano $f:\mathbb R^2\to\mathbb R$ e $x_0$ un punto di minimo relativo per $f$. Allora per ogni $r>0$, vale $f(x)\ge f(x_0)$ per ogni $x\in B_r(x_0)$.
+A: F
+> La definizione di minimo relativo chiede che **esista** un raggio, non che vada bene ogni raggio.
++ **Definizione.** Esiste $r>0$ con $f\ge f(x_0)$ su $B_r(x_0)$ [[estremi-def]]. «Per ogni $r$» renderebbe $x_0$ un minimo assoluto.
++ **Controesempio.** $f(x,y)=x^3-3x+y^2$ ha un minimo relativo in $(1,0)$ con $f=-2$, ma $f(-3,0)=-18<-2$: sulla palla $B_5(1,0)$ la disuguaglianza è falsa.
+= **Falso**.
+
+@ex p240124b05
+ch: 9
+sec: 9.4
+k: vf
+t: Una soluzione con y'' = y' + e^t
+src: 24 gennaio 2024, fila B, n. 5
+Q: Si consideri l'equazione $y''(t)-2y'(t)+y(t)=0$. Esiste una soluzione $\bar y(t)$ t.c. $\bar y''(t)=\bar y'(t)+e^t$.
+A: V
+> Si scrive l'integrale generale e si calcolano due derivate.
++ **Integrale generale.** Radice doppia $\lambda=1$: $y=(c_1+c_2t)e^t$ [[car]].
++ **Derivate.** $y'=y+c_2e^t$, e derivando ancora $y''=y'+c_2e^t$.
++ **Scelta.** Con $c_2=1$, per esempio $\bar y=te^t$, vale $\bar y''=\bar y'+e^t$.
+= **Vero**.
+
+@ex p240124b06
+ch: 6
+sec: 6.3
+k: mc
+t: Baricentro di una semicirconferenza nel semipiano x > 0
+src: 24 gennaio 2024, fila B, n. 6
+Q: Sia $C^+$ la semicirconferenza di raggio $R$ centrata nell'origine e contenuta nel piano $\{x>0\}$ con densità costante uguale a $c>0$. Per quale scelta della coppia $(R,c)$, il suo baricentro è il punto $(1,0)$?
+O: $(\pi,1)$
+O: $\left(\frac\pi2,42\right)$
+O: $\left(\frac\pi4,2\right)$
+O: $\left(\frac\pi4,21\right)$
+O: Nessuna delle precedenti
+A: 2
+> Con densità costante il baricentro non dipende da $c$: basta $R$.
++ **Parametrizzazione.** $\gamma(t)=(R\cos t,R\sin t)$, $t\in\left[-\frac\pi2,\frac\pi2\right]$, $ds=R\,dt$, lunghezza $\pi R$.
++ **Coordinate.** $y_G=0$ per simmetria; $x_G=\frac1{\pi R}\int_{-\pi/2}^{\pi/2}R^2\cos t\,dt=\frac{2R}\pi$ [[prima-specie]].
++ **Condizione.** $\frac{2R}\pi=1$: $R=\frac\pi2$, $c$ qualunque.
+= Risposta **2**.
+
+@ex p240124b07
+ch: 7
+sec: 7.3
+k: mc
+t: Fattore incognito che rende conservativo il campo
+src: 24 gennaio 2024, fila B, n. 7
+Q: Sia $g:\mathbb R\to\mathbb R$ l'unica funzione di classe $C^1(\mathbb R)$ con $g(1)=1$ tale che il campo $\big((x^2+y^2+x)\,g(x),\ xy\,g(x)\big)$ definito su $\mathbb R^2$ sia conservativo. Quanto vale $g(3)$?
+O: $1/2$
+O: $2$
+O: $3$
+O: $4$
+O: Nessuna delle precedenti
+A: 3
+> Su $\mathbb R^2$ conservativo equivale a irrotazionale: si ottiene un'equazione per $g$.
++ **Rotore nullo.** $P_y=2y\,g$, $Q_x=y\,g+xy\,g'$: $y(g-xg')=0$, quindi $xg'=g$ [[irrot]] [[sempl-conn]].
++ **Soluzione.** $g=Cx$ (stessa costante per $x>0$ e $x<0$, perché $g\in C^1(\mathbb R)$); $g(1)=1$ dà $g(x)=x$ [[separabili]].
+= $g(3)=3$: risposta **3**.
+
+@ex p240124b08
+ch: 2
+sec: 2.4
+k: mc
+t: Differenziabilità ed esistenza di una derivata direzionale
+src: 24 gennaio 2024, fila B, n. 8
+Q: Siano $f:\mathbb R^N\to\mathbb R$, $x_0\in\mathbb R^N$ e $\mathbf v$ un versore assegnato. Affinché esista $\frac{\partial f}{\partial\mathbf v}(x_0)$, la differenziabilità di $f$ in $x_0$ è una condizione
+O: necessaria ma non sufficiente
+O: sufficiente ma non necessaria
+O: sufficiente e necessaria
+O: né sufficiente né necessaria
+O: Nessuna delle precedenti
+A: 2
+> Si controllano le due implicazioni separatamente.
++ **Sufficiente.** Differenziabile implica che esistono tutte le derivate direzionali, con $\partial_{\mathbf v}f=\nabla f\cdot\mathbf v$ [[diff-impl]].
++ **Non necessaria.** $f=\frac{xy}{x^2+y^2}$ (0 nell'origine) ha $\partial_{\mathbf e_1}f(0,0)=0$ ma non è continua in $(0,0)$, quindi non è differenziabile.
+= Risposta **2**.
+
+@ex p240124b09
+ch: 2
+sec: 2.3
+k: mc
+t: Funzione radiale con parametro
+src: 24 gennaio 2024, fila B, n. 9
+Q: Sia $f:\mathbb R^2\to\mathbb R$ la funzione data da $f(x,y)=\begin{cases}\dfrac{\ln\left(1+2(x^2+y^2)\right)\sin(x^2+y^2)}{(x^2+y^2)^{\alpha/2}}, & (x,y)\ne(0,0)\\ 0, & \text{altrimenti.}\end{cases}$ La funzione $f$ è differenziabile nel punto $(0,0)$ se e solo se
+O: $\alpha>4$
+O: $\alpha=4$
+O: $\alpha=3$
+O: $\alpha<3$
+O: Nessuna delle precedenti
+A: 4
+> $f$ dipende solo da $\rho$: si trova la potenza di $\rho$ e la si confronta con $\rho^1$.
++ **Equivalenti.** $\ln(1+2\rho^2)\sim2\rho^2$, $\sin\rho^2\sim\rho^2$: $f\sim2\rho^{4-\alpha}$ [[equiv]].
++ **Se $\alpha<3$.** $f=o(\rho)$: derivate parziali nulle e resto $o(\rho)$, quindi differenziabile [[diff-def]].
++ **Se $\alpha\ge3$.** $\frac{f(t,0)}t\sim\frac{2|t|^{4-\alpha}}t$ non ha limite finito ($\alpha=3$: vale $\pm2$ dai due lati; $\alpha>3$: diverge). Manca $f_x(0,0)$ [[diff-impl]].
+= Risposta **4**.
+
+@ex p240124b10
+ch: 7
+sec: 7.4
+k: mc
+t: Flusso uscente e parametro nella divergenza
+src: 24 gennaio 2024, fila B, n. 10
+Q: Sia $A=\{(x,y)\in\mathbb R^2:|y|+x^2\le1\}$, e sia $F(x,y)=(x^2y,\ xy^2+\beta y)$ con $\beta\in\mathbb R$. Per quale valore di $\beta$ il flusso di $F$ uscente da $A$ vale 8?
+O: $1$
+O: $2$
+O: $3$
+O: $6$
+O: Nessuna delle precedenti
+A: 3
+> Flusso uscente = integrale della divergenza; il dominio è simmetrico rispetto a entrambi gli assi.
++ **Divergenza.** $\operatorname{div}F=4xy+\beta$ [[div-piano]].
++ **Simmetria.** $\iint_A4xy=0$, perché $A$ è simmetrico rispetto all'asse $y$ e $xy$ è dispari in $x$ [[simmetria]].
++ **Area.** $-1\le x\le1$, $|y|\le1-x^2$: Area $=\int_{-1}^12(1-x^2)\,dx=\frac83$.
++ **Condizione.** $\frac83\beta=8$: $\beta=3$.
+= Risposta **3**.
+
+@ex p240124b11
+ch: 5
+sec: 5.3
+k: mc
+t: Semicorona in coordinate polari
+src: 24 gennaio 2024, fila B, n. 11
+Q: Calcolare l'integrale doppio $I=\displaystyle\int_D\frac{x^2-2y^2}{x^2+y^2}\,dx\,dy$ dove $D=\{(x,y)\in\mathbb R^2:1\le x^2+y^2\le4,\ y\ge0\}$.
+O: $I=3\pi/2$
+O: $I=-3\pi/4$
+O: $I=-3\pi/2$
+O: $I=\pi/4$
+O: Nessuna delle precedenti
+A: 2
+> Semicorona e integranda che dipende solo da $\theta$: gli integrali si separano.
++ **Polari.** $1\le\rho\le2$, $0\le\theta\le\pi$, integranda $\cos^2\theta-2\sin^2\theta$ [[polari-int]].
++ **Separazione.** $I=\frac32\int_0^\pi(\cos^2\theta-2\sin^2\theta)\,d\theta=\frac32\left(\frac\pi2-\pi\right)=-\frac{3\pi}4$.
+= Risposta **2**.
+
+@ex p240124b12
+ch: 3
+sec: 3.1
+k: mc
+t: Punti critici di una radice sesta
+src: 24 gennaio 2024, fila B, n. 12
+Q: Quanti punti critici ha la funzione $f(x,y)=2+\sqrt[6]{x^4y^2}$?
+O: $1$
+O: $2$
+O: $3$
+O: $0$
+O: Nessuna delle precedenti
+A: 1
+> Punto critico = gradiente esistente e nullo. $f=2+|x|^{2/3}|y|^{1/3}$.
++ **Fuori dagli assi.** $f_y=\frac13\operatorname{sgn}(y)|x|^{2/3}|y|^{-2/3}\ne0$ [[fermat]].
++ **Sugli assi.** In $(x_0,0)$, $x_0\ne0$: $f(x_0,y)=2+|x_0|^{2/3}|y|^{1/3}$ non è derivabile in $y=0$. In $(0,y_0)$, $y_0\ne0$: $f(x,y_0)=2+|y_0|^{1/3}|x|^{2/3}$ ha una cuspide in $x=0$. Nessuno dei due è critico.
++ **Origine.** $f(x,0)=f(0,y)=2$: gradiente nullo. È l'unico punto critico.
+= Risposta **1**.
