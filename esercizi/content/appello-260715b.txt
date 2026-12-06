@@ -1,0 +1,217 @@
+# Appello del 15 luglio 2026, fila B (la fila A è nei file reali-NN): quesiti svolti nell'ordine del foglio.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p260715b01
+ch: 1
+sec: 1.4
+k: vf
+t: Dal limite ai limiti direzionali
+src: 15 luglio 2026, fila B, n. 1
+Q: Sia $f:A\subseteq\mathbb R^2\to\mathbb R$, con $A$ aperto, e sia $P_0\in A$. Se $\lim_{P\to P_0}f(P)=\ell\in\mathbb R$ allora per ogni versore $\mathbf v=(h,k)$, $\|\mathbf v\|=1$, vale che $\lim_{t\to0}f(P_0+t\mathbf v)=\ell\in\mathbb R$.
+A: V
+> È il verso «facile»: se il limite esiste, lo ha anche ogni restrizione.
++ **Restrizione.** La retta $\{P_0+t\mathbf v\}$ passa per $P_0$; restringere $f$ a essa non cambia il limite, se questo esiste [[lim-restr]].
++ **Il verso opposto è falso.** Limiti direzionali tutti uguali non garantiscono il limite (fila A, stesso appello) [[lim-dir]].
+= **Vero**.
+
+@ex p260715b02
+ch: 5
+sec: 5.4
+k: vf
+t: Integrale triplo per fili con estremi sbagliati
+src: 15 luglio 2026, fila B, n. 2
+Q: Sia $E=\{(x,y,z)\in\mathbb R^3:\sqrt{x^2+z^2}\le y\le2\}$ e $f:E\subseteq\mathbb R^3\to\mathbb R$ continua. Allora vale che $\displaystyle\iiint_Ef(x,y,z)\,dx\,dy\,dz=\iint_{\{x^2+z^2\le4\}}\left(\int_0^2f(x,y,z)\,dy\right)dx\,dz$.
+A: F
+> Per fili paralleli all'asse $y$ l'estremo inferiore deve essere $\sqrt{x^2+z^2}$, non 0.
++ **I fili.** Per $(x,z)$ con $x^2+z^2\le4$, il filo di $E$ va da $y=\sqrt{x^2+z^2}$ a $y=2$ [[fili-strati]].
++ **Che cosa calcola la formula proposta.** Integra su tutto il cilindro $\{x^2+z^2\le4,\ 0\le y\le2\}$, che contiene $E$ strettamente.
++ **Controesempio.** Con $f=1$: il volume di $E$ (un cono di raggio 2 e altezza 2) è $\frac13\pi\cdot4\cdot2=\frac{8\pi}3$, la formula dà il volume del cilindro, $8\pi$.
+= **Falso**.
+
+@ex p260715b03
+ch: 10
+sec: 10.4
+k: vf
+t: Convergenza in un punto e raggio
+src: 15 luglio 2026, fila B, n. 3
+Q: Si consideri la serie di potenze $\displaystyle\sum_{n=1}^\infty a_n(x-2)^n$ che converge nel punto $x=5$. Allora tale serie converge assolutamente nel punto $x=-1/2$.
+A: V
+> Si confrontano le distanze dal centro 2.
++ **Distanze.** $|5-2|=3$ e $\left|-\frac12-2\right|=\frac52<3$.
++ **Teorema.** Convergenza in un punto a distanza 3 dal centro implica convergenza assoluta in ogni punto a distanza minore [[abel]].
+= **Vero**.
+
+@ex p260715b04
+ch: 6
+sec: 6.2
+k: vf
+t: Lunghezza di un grafico
+src: 15 luglio 2026, fila B, n. 4
+Q: Sia $f:[a,b]\to\mathbb R$ una funzione di classe $C^1([a,b],\mathbb R)$ e sia $\gamma:[a,b]\to\mathbb R^2$ la curva definita da $\gamma(t)=(t,f(t))$. Allora la lunghezza $\ell_\gamma$ della curva è data da $\ell_\gamma=\displaystyle\int_a^b\sqrt{(f(t))^2+(f'(t))^2}\,dt$.
+A: F
+> Sotto radice va la norma del vettore velocità $\gamma'(t)=(1,f'(t))$.
++ **Velocità.** $\gamma'(t)=(1,f'(t))$, $\|\gamma'(t)\|=\sqrt{1+f'(t)^2}$.
++ **Formula.** $\ell_\gamma=\int_a^b\sqrt{1+f'(t)^2}\,dt$ [[lunghezza]].
++ **Controesempio.** Con $f(t)=2$ su $[0,1]$ il grafico è un segmento orizzontale lungo 1, mentre la formula proposta dà $\int_0^1\sqrt{4+0}\,dt=2$.
+= **Falso**: al posto di $f(t)^2$ ci va 1.
+! Mettere sotto radice le componenti di $\gamma$ invece di quelle di $\gamma'$.
+
+@ex p260715b05
+ch: 3
+sec: 3.3
+k: vf
+t: Sella su un punto di un fattore nullo
+src: 15 luglio 2026, fila B, n. 5
+Q: Il punto $(0,2)$ per la funzione $f(x,y)=y^2\big[x^2-(y-2)^2\big]$ è un punto di sella.
+A: V
+> Vicino a $(0,2)$ il fattore $y^2$ è circa 4, e $x^2-(y-2)^2$ cambia segno: si vede subito una sella.
++ **Segno.** $f(0,2)=0$. Lungo $y=2$: $f=4x^2>0$. Lungo $x=0$: $f=-y^2(y-2)^2<0$ per $y\neq2$ vicino a 2. Valori di entrambi i segni in ogni intorno [[estremi-def]].
++ **Con l'Hessiana.** $f_x=2xy^2$, $f_y=2yx^2-2y(y-2)^2-2y^2(y-2)$: entrambe nulle in $(0,2)$. Poi $f_{xx}=2y^2=8$, $f_{xy}=4xy=0$, $f_{yy}(0,2)=-8$: $\det H=-64<0$ [[hessiana]].
+= **Vero**.
+
+@ex p260715b06
+ch: 7
+sec: 7.2
+k: vf
+t: Campo radiale con potenziale
+src: 15 luglio 2026, fila B, n. 6
+Q: Sia $\vec F(x,y)=\left(\dfrac{-x}{(x^2+y^2)^{3/2}},\ \dfrac{-y}{(x^2+y^2)^{3/2}}\right)$ un campo vettoriale definito su $\mathbb R^2\setminus\{(0,0)\}$. Allora il lavoro di $\vec F$ lungo ogni curva chiusa, regolare (a tratti) e semplice contenuta in $\{(x,y)\mid x>0\}$ è nullo.
+A: V
+> Il campo è il gradiente di $\frac1{\sqrt{x^2+y^2}}$: conservativo addirittura su tutto il piano bucato.
++ **Potenziale.** $U=(x^2+y^2)^{-1/2}$: $U_x=-x(x^2+y^2)^{-3/2}$, $U_y=-y(x^2+y^2)^{-3/2}$. Quindi $\vec F=\nabla U$ [[potenziale-metodo]].
++ **Lavoro su curve chiuse.** Per un campo conservativo il lavoro lungo una curva chiusa è $U(\text{fine})-U(\text{inizio})=0$ [[lavoro-potenziale]].
+= **Vero**. (Basterebbe anche: il semipiano $x>0$ è semplicemente connesso e il campo è irrotazionale [[sempl-conn]].)
+
+@ex p260715b07
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale su un cilindro
+src: 15 luglio 2026, fila B, n. 7
+Q: Calcolare l'integrale di superficie $I=\displaystyle\iint_\Sigma|x|\,y\,e^y\,d\sigma$ dove $\Sigma$ è la porzione di cilindro circolare retto definita da $\Sigma=\{(x,y,z)\in\mathbb R^3:x^2+z^2=4,\ 0\le y\le2\}$.
+O: $I=16(e^2+1)$
+O: $I=8(e^2+3)$
+O: $I=12(e^2-1)$
+O: Nessuna delle precedenti
+A: 1
+> Cilindro di asse $y$ e raggio 2: parametri angolo e altezza, elemento d'area $2\,d\theta\,dy$.
++ **Parametrizzazione.** $(x,y,z)=(2\cos\theta,\ y,\ 2\sin\theta)$, $\theta\in[0,2\pi]$, $y\in[0,2]$; $\|\partial_\theta\wedge\partial_y\|=2$ [[superfici]] [[int-sup]].
++ **Si separa.** $I=\int_0^{2\pi}|2\cos\theta|\cdot2\,d\theta\cdot\int_0^2ye^y\,dy$.
++ **Parte angolare.** $4\int_0^{2\pi}|\cos\theta|\,d\theta=4\cdot4=16$.
++ **Parte in $y$.** Per parti, $\int_0^2ye^y\,dy=\big[(y-1)e^y\big]_0^2=e^2+1$.
+= $I=16(e^2+1)$: risposta **1**.
+! Dimenticare il fattore 2 (il raggio) nell'elemento d'area, o integrare $\cos\theta$ senza modulo, che dà 0.
+
+@ex p260715b08
+ch: 10
+sec: 10.4
+k: mc
+t: Serie di potenze con convergenza assoluta agli estremi
+src: 15 luglio 2026, fila B, n. 8
+Q: Si consideri la serie $\displaystyle\sum_{n=1}^\infty\frac{(x-3)^n}{\sqrt[3]n\,(n+1)}$. Allora vale che
+O: Il più ampio insieme di convergenza puntuale assoluta (convergenza assoluta) è $(2,4]$
+O: Il più ampio insieme di convergenza puntuale assoluta (convergenza assoluta) è $[2,4]$
+O: Il più ampio insieme di convergenza puntuale è $(2,4)$
+O: Nessuna delle precedenti
+A: 2
+> Coefficienti come $\frac1{n^{4/3}}$: raggio 1 e convergenza assoluta anche sul bordo.
++ **Raggio.** $a_n=\frac1{n^{1/3}(n+1)}$, $\frac{a_{n+1}}{a_n}\to1$: $R=1$, intervallo $(2,4)$ [[raggio]].
++ **Estremi.** In $x=2$ e $x=4$ il valore assoluto del termine è $\frac1{n^{1/3}(n+1)}\sim\frac1{n^{4/3}}$, serie convergente perché $\frac43>1$ [[confronto-serie]] [[estremi-serie]].
++ **Conclusione.** Convergenza assoluta su $[2,4]$; fuori non converge. La 3 è falsa perché esclude gli estremi.
+= Risposta **2**.
+
+@ex p260715b09
+ch: 5
+sec: 5.3
+k: mc
+t: Integrale in polari su un settore
+src: 15 luglio 2026, fila B, n. 9
+Q: Calcolare $I=\displaystyle\iint_D\ln(x^2+y^2)\,dx\,dy$, dove $D=\left\{(x,y)\in\mathbb R^2:1\le x^2+y^2\le e^2,\ \frac x{\sqrt3}\le y\le x\sqrt3,\ x>0,\ y>0\right\}$.
+O: $I=\frac\pi{12}(e^2+1)$
+O: $I=\frac\pi4(e^2-1)$
+O: $I=\frac\pi{16}(e^2+3)$
+O: Nessuna delle precedenti
+A: 1
+> Settore di corona: le rette $y=\frac x{\sqrt3}$ e $y=x\sqrt3$ hanno angoli $\frac\pi6$ e $\frac\pi3$.
++ **Dominio.** $1\le\rho\le e$ e $\frac\pi6\le\theta\le\frac\pi3$, ampiezza $\frac\pi6$ [[polari-int]].
++ **Parte radiale.** $\int_1^e\ln(\rho^2)\,\rho\,d\rho=\int_1^e2\rho\ln\rho\,d\rho=\left[\rho^2\ln\rho-\frac{\rho^2}2\right]_1^e=\frac{e^2}2+\frac12$.
++ **Risultato.** $I=\frac\pi6\cdot\frac{e^2+1}2=\frac\pi{12}(e^2+1)$.
+= Risposta **1**.
+
+@ex p260715b10
+ch: 2
+sec: 2.6
+k: mc
+t: Coseno meno uno: grado 2
+src: 15 luglio 2026, fila B, n. 10
+Q: La funzione $f(x,y)=\begin{cases}\dfrac{\cos(x^2-y^2)-1}{4x^2+y^2}, & (x,y)\neq(0,0)\\ 0, & (x,y)=(0,0)\end{cases}$
+O: non è continua in $(0,0)$
+O: non è differenziabile in $(0,0)$ e $\nabla f(0,0)=(0,0)$
+O: è differenziabile in $(0,0)$
+O: Nessuna delle precedenti
+A: 3
+> $1-\cos u\sim\frac{u^2}2$: il numeratore ha grado 4, il denominatore 2. Grado complessivo 2 > 1: differenziabile.
++ **Stima.** $|1-\cos u|\le\frac{u^2}2$, quindi $|f|\le\frac{(x^2-y^2)^2}{2(4x^2+y^2)}\le\frac{(x^2+y^2)^2}{2(x^2+y^2)}=\frac{\rho^2}2$ [[stime]] [[confronto]].
++ **Parziali.** Da $|f|\le\frac{\rho^2}2$ si ha $\frac{|f(t,0)|}{|t|}\le\frac{|t|}2\to0$, e lo stesso in $y$: $\nabla f(0,0)=(0,0)$ [[parziali]].
++ **Differenziabilità.** $\frac{|f|}\rho\le\frac\rho2\to0$ [[diff-def]].
+= Risposta **3**.
+
+@ex p260715b11
+ch: 7
+sec: 7.4
+k: mc
+t: Lavoro su una curva chiusa con Green
+src: 15 luglio 2026, fila B, n. 11
+Q: Sia $\vec F$ il campo di vettori $\vec F(x,y)=(1+y+ye^{xy},\ xe^{xy})$ e sia $\vec\gamma(t)=(2\cos t,\ \sin t)$, $t\in[-\pi,\pi]$. Allora (con $\vec T$ versore tangente e $\int_{\vec\gamma}\langle\vec F,\vec T\rangle\,ds=\int_{\vec\gamma}\vec F\cdot d\vec r$)
+O: il lavoro $\int_{\vec\gamma}\langle\vec F,\vec T\rangle\,ds=-2\pi$
+O: il lavoro $\int_{\vec\gamma}\langle\vec F,\vec T\rangle\,ds=\pi$
+O: il lavoro $\int_{\vec\gamma}\langle\vec F,\vec T\rangle\,ds=2$
+O: Nessuna delle precedenti
+A: 1
+> Curva chiusa (un'ellisse in senso antiorario): con Green conta solo $Q_x-P_y$.
++ **Rotore.** $P=1+y+ye^{xy}$, $Q=xe^{xy}$: $P_y=1+e^{xy}+xye^{xy}$, $Q_x=e^{xy}+xye^{xy}$, quindi $Q_x-P_y=-1$.
++ **Green.** Il lavoro è $\iint_E(-1)\,dx\,dy=-\text{area}(E)$, con $E$ l'ellisse di semiassi 2 e 1: $-\pi\cdot2\cdot1=-2\pi$ [[green]].
++ **Verso.** Per $t$ crescente $(2\cos t,\sin t)$ gira in senso antiorario: il segno di Green resta quello.
+= Risposta **1**.
+! Vedere $\nabla(e^{xy})$ e concludere che il lavoro è 0: resta il pezzo $(1+y,0)$, che non è un gradiente.
+
+@ex p260715b12
+ch: 3
+sec: 3.5
+k: mc
+t: Estremi assoluti su un triangolo
+src: 15 luglio 2026, fila B, n. 12
+Q: Si consideri $f(x,y)=y^2-x^2+xy-y$ sul dominio triangolare $D=\{(x,y)\mid x\ge0,\ y\ge0,\ x+y\le3\}$. Allora si ha che
+O: non assume minimo assoluto sulla frontiera
+O: $\min_{(x,y)\in D}f(x,y)=-\frac15$ e $\max_{(x,y)\in D}f(x,y)=6$
+O: $\min_{(x,y)\in D}f(x,y)=-9$ e $\max_{(x,y)\in D}f(x,y)=3$
+O: Nessuna delle precedenti
+A: 4
+> Metodo su un compatto: punti critici interni, lati, confronto dei valori [[max-assoluti]].
++ **Interno.** $f_x=-2x+y=0$, $f_y=2y+x-1=0$: $y=2x$, $5x=1$, punto $\left(\frac15,\frac25\right)$ con $f=-\frac15$ (è una sella: $\det H=-4-1<0$).
++ **Lato $y=0$.** $f=-x^2$ su $[0,3]$: da 0 a $-9$, in $(3,0)$.
++ **Lato $x=0$.** $f=y^2-y$ su $[0,3]$: minimo $-\frac14$ in $y=\frac12$, massimo 6 in $(0,3)$.
++ **Lato $x+y=3$.** $f=-x^2-2x+6$ su $[0,3]$, decrescente: da 6 a $-9$.
++ **Confronto.** Massimo 6 in $(0,3)$, minimo $-9$ in $(3,0)$, entrambi sulla frontiera.
+= Risposta **4**: $\min_Df=-9$ e $\max_Df=6$; la 2 sbaglia il minimo, la 3 il massimo, la 1 è falsa.
+! Prendere il punto critico interno per un estremo: è una sella, e comunque i valori di frontiera vanno confrontati.
+
+@ex p260715b13
+ch: 9
+sec: 9.5
+k: mc
+t: Problema di Cauchy con risonanza
+src: 15 luglio 2026, fila B, n. 13
+Q: Il problema di Cauchy $\begin{cases}y''+5y'+6y=-e^{-3t}\\ y(0)=0\\ y'(0)=0\end{cases}$ ha come soluzione
+O: $y(t)=e^{-2t}-e^{-3t}-te^{-3t}$
+O: $y(t)=0$ per ogni $t\in\mathbb R$
+O: $y(t)=2e^{-3t}-2e^{-2t}$
+O: Nessuna delle precedenti
+A: 4
+> $-3$ è radice dell'equazione caratteristica: risonanza.
++ **Omogenea.** $\lambda^2+5\lambda+6=(\lambda+2)(\lambda+3)$: $y_O=c_1e^{-2t}+c_2e^{-3t}$ [[car]].
++ **Particolare.** $y_p=Ate^{-3t}$: $y_p'=A(1-3t)e^{-3t}$, $y_p''=A(9t-6)e^{-3t}$; sostituendo, $y_p''+5y_p'+6y_p=Ae^{-3t}\big[(9t-6)+5(1-3t)+6t\big]=-Ae^{-3t}$. Quindi $A=1$ [[somiglianza]].
++ **Condizioni.** $y=c_1e^{-2t}+c_2e^{-3t}+te^{-3t}$: $y(0)=c_1+c_2=0$, $y'(0)=-2c_1-3c_2+1=0$, da cui $c_1=-1$, $c_2=1$ [[struttura]].
++ **Confronto.** $y=-e^{-2t}+e^{-3t}+te^{-3t}$: è l'opposto dell'opzione 1. La 2 non va bene perché il termine noto non è nullo, la 3 non contiene la parte di risonanza.
+= Risposta **4**.
+! Sbagliare il segno di $A$: l'opzione 1 è proprio la soluzione con il segno cambiato.

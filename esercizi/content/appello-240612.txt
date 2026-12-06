@@ -1,0 +1,209 @@
+# Appello del 12 giugno 2024, fila A: quesiti svolti nell'ordine del foglio.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p240612a01
+ch: 1
+sec: 1.4
+k: vf
+t: Limiti direzionali e continuità
+src: 12 giugno 2024, fila A, n. 1
+Q: Siano $f:\mathbb R^2\to\mathbb R$ e $x_0\in\mathbb R^2$ tali che per ogni $\nu\in\mathbb R^2$ con $\|\nu\|=1$ valga $\lim_{t\to0}f(x_0+t\nu)=f(x_0)$. Allora $f$ è continua in $x_0$.
+A: F
+> Le rette per $x_0$ non esauriscono i modi di avvicinarsi a $x_0$: una parabola può dare un altro limite.
++ **Controesempio.** $f(x,y)=\frac{x^2y}{x^4+y^2}$, $f(0,0)=0$. Su ogni retta per l'origine il limite è 0: su $y=mx$ vale $\frac{mx^3}{x^4+m^2x^2}\to0$, sugli assi $f=0$ [[lim-dir]].
++ **Ma non è continua.** Sulla parabola $y=x^2$ si ha $f=\frac{x^4}{2x^4}=\frac12\neq0$ [[lim-restr]] [[continuita]].
+= **Falso**.
+
+@ex p240612a02
+ch: 6
+sec: 6.1
+k: vf
+t: Parametrizzazione di un segmento
+src: 12 giugno 2024, fila A, n. 2
+Q: La curva $\gamma(t)=(t,3t-4)$ con $t\in[2,3]$ parametrizza il segmento di estremi $(2,2)$ e $(3,5)$.
+A: V
+> Si controllano gli estremi e che la curva sia un segmento.
++ **È un segmento.** Le componenti sono affini in $t$: il sostegno sta sulla retta $y=3x-4$ e $\gamma$ è iniettiva [[curve]].
++ **Estremi.** $\gamma(2)=(2,2)$ e $\gamma(3)=(3,5)$.
+= **Vero**.
+
+@ex p240612a03
+ch: 8
+sec: 8.1
+k: vf
+t: Normale a un grafico
+src: 12 giugno 2024, fila A, n. 3
+Q: Data la superficie parametrizzata da $g(x,y)=(x,y,f(x,y))$ con $f\in C^1(\mathbb R^2)$, il vettore $(-\nabla f(x,y),1)$ è un vettore normale alla superficie.
+A: V
+> Il vettore normale è il prodotto vettoriale delle due derivate della parametrizzazione.
++ **Derivate.** $g_x=(1,0,f_x)$, $g_y=(0,1,f_y)$.
++ **Prodotto vettoriale.** $g_x\wedge g_y=(-f_x,\ -f_y,\ 1)=(-\nabla f,1)$ [[superfici]].
+= **Vero**. È il normale che punta verso l'alto (terza componente positiva).
+
+@ex p240612a04
+ch: 3
+sec: 3.3
+k: vf
+t: Derivate seconde di segno opposto
+src: 12 giugno 2024, fila A, n. 4
+Q: Siano $f:\mathbb R^2\to\mathbb R$ una funzione di classe $C^2$ e $P$ un punto critico per $f$ tale che $\partial^2_{xx}f(P)=1$ e $\partial^2_{yy}f(P)=-2$. Allora $P$ è un punto di sella.
+A: V
+> Il determinante dell'Hessiana è $f_{xx}f_{yy}-f_{xy}^2$: con $f_{xx}f_{yy}<0$ è negativo qualunque sia $f_{xy}$.
++ **Determinante.** $\det H=1\cdot(-2)-f_{xy}(P)^2=-2-f_{xy}(P)^2<0$ [[hessiana]].
++ **Conclusione.** Determinante negativo in un punto critico: sella [[forme-quad]].
+= **Vero**.
+
+@ex p240612a05
+ch: 9
+sec: 9.5
+k: vf
+t: Una soluzione particolare sbagliata
+src: 12 giugno 2024, fila A, n. 5
+Q: Si consideri l'equazione differenziale $y''-3y'=e^{3t}$. Allora $y_p(t)=\frac13e^{3t}$ è una soluzione.
+A: F
+> Basta sostituire. E si nota che 3 è radice della caratteristica: $e^{3t}$ risolve l'omogenea.
++ **Sostituisci.** $y_p'=e^{3t}$, $y_p''=3e^{3t}$, quindi $y_p''-3y_p'=3e^{3t}-3e^{3t}=0\neq e^{3t}$.
++ **Perché.** $\lambda^2-3\lambda=0$ ha radici 0 e 3: c'è risonanza e la soluzione particolare va cercata come $Ate^{3t}$ (risulta $A=\frac13$) [[somiglianza]] [[car]].
+= **Falso**: $\frac13e^{3t}$ risolve l'omogenea; una soluzione è $\frac13te^{3t}$.
+
+@ex p240612a06
+ch: 10
+sec: 10.1
+k: vf
+t: Termine che non tende a zero
+src: 12 giugno 2024, fila A, n. 6
+Q: Sia $a\in\mathbb R$ un parametro reale. Se $a>1$ allora la serie numerica $\displaystyle\sum_{n=1}^{+\infty}\frac{n^{an}}{\sqrt n\,a^{\sqrt n}}$ converge.
+A: F
+> Il numeratore $n^{an}$ cresce molto più in fretta del denominatore: il termine esplode.
++ **Logaritmo del termine.** $\ln a_n=an\ln n-\frac12\ln n-\sqrt n\ln a$. Il primo addendo domina gli altri due, quindi $\ln a_n\to+\infty$ e $a_n\to+\infty$.
++ **Condizione necessaria.** Il termine non tende a 0, quindi la serie non converge (diverge, essendo a termini positivi) [[serie-cond]].
+= **Falso**.
+
+@ex p240612a07
+ch: 5
+sec: 5.3
+k: mc
+t: Integrale su mezza ellisse
+src: 12 giugno 2024, fila A, n. 7
+Q: Dato $D=\{(x,y)\in\mathbb R^2:3x^2+2y^2\le4,\ x\ge0\}$, l'integrale doppio $I=\displaystyle\iint_D(x+|y|)\,dx\,dy$ vale
+O: $I=\frac89\big(\sqrt2+\sqrt3\big)$
+O: $I=\frac89\big(2\sqrt3+3\sqrt2\big)$
+O: $I=\frac13\big(\sqrt2+\sqrt3\big)$
+O: Nessuna delle precedenti
+A: 1
+> Mezza ellisse: coordinate ellittiche. I semiassi sono $\frac2{\sqrt3}$ (in $x$) e $\sqrt2$ (in $y$).
++ **Coordinate ellittiche.** $x=\frac2{\sqrt3}\rho\cos\theta$, $y=\sqrt2\,\rho\sin\theta$, con $0\le\rho\le1$, $-\frac\pi2\le\theta\le\frac\pi2$; jacobiano $\frac2{\sqrt3}\sqrt2\,\rho=\frac{2\sqrt2}{\sqrt3}\rho$ [[coord-polari]] [[cambio-var]].
++ **Parte con $x$.** $\iint_Dx=\frac2{\sqrt3}\cdot\frac{2\sqrt2}{\sqrt3}\int_0^1\rho^2d\rho\int_{-\pi/2}^{\pi/2}\cos\theta\,d\theta=\frac{4\sqrt2}3\cdot\frac13\cdot2=\frac{8\sqrt2}9$.
++ **Parte con $|y|$.** $\iint_D|y|=\sqrt2\cdot\frac{2\sqrt2}{\sqrt3}\int_0^1\rho^2d\rho\int_{-\pi/2}^{\pi/2}|\sin\theta|\,d\theta=\frac4{\sqrt3}\cdot\frac13\cdot2=\frac{8}{3\sqrt3}=\frac{8\sqrt3}9$.
+= $I=\frac89(\sqrt2+\sqrt3)$: risposta **1**.
+! Usare le polari ordinarie su un'ellisse: il raggio dipenderebbe da $\theta$ e il conto si complica inutilmente.
+
+@ex p240612a08
+ch: 2
+sec: 2.6
+k: mc
+t: Gradi pesati e piano tangente
+src: 12 giugno 2024, fila A, n. 8
+Q: Sia $f:\mathbb R^2\to\mathbb R$ la funzione data da $f(x,y)=\begin{cases}\dfrac{3x^6+y^6}{x^4+2y^2}, & (x,y)\neq(0,0)\\ 0, & (x,y)=(0,0)\end{cases}$. Allora nell'origine $(0,0)$ la funzione
+O: è continua ma non differenziabile
+O: non è continua
+O: è differenziabile con piano tangente $z=0$
+O: Nessuna delle precedenti
+A: 3
+> Il denominatore mescola $x^4$ e $y^2$; si stima ogni addendo del numeratore con il pezzo del denominatore che gli somiglia.
++ **Stima.** $\frac{3x^6}{x^4+2y^2}\le\frac{3x^6}{x^4}=3x^2$ e $\frac{y^6}{x^4+2y^2}\le\frac{y^6}{2y^2}=\frac{y^4}2$. Quindi $0\le f\le3x^2+\frac{y^4}2$ [[stime]].
++ **Parziali.** $f(x,0)=3x^2$ e $f(0,y)=\frac{y^4}2$: $\nabla f(0,0)=(0,0)$ [[parziali]].
++ **Differenziabilità.** $\frac{|f|}\rho\le\frac{3x^2+y^4/2}\rho\le3\rho+\frac{\rho^3}2\to0$ [[diff-def]].
++ **Piano tangente.** $z=f(0,0)+\nabla f(0,0)\cdot(x,y)=0$ [[piano-tg]].
+= Risposta **3**.
+
+@ex p240612a09
+ch: 3
+sec: 3.5
+k: mc
+t: Un quadrato con le radici
+src: 12 giugno 2024, fila A, n. 9
+Q: Sia $f(x,y)=x+y-2\sqrt{xy}$ definita sull'insieme $E=\{(x,y)\in\mathbb R^2:0\le x\le1,\ 0\le y\le1\}$.
+O: Esiste $(\bar x,\bar y)\in E$ tale che $f(\bar x,\bar y)<0$
+O: Tutti i punti di minimo assoluto di $f$ sono in $\partial E$
+O: Il massimo assoluto di $f$ su $E$ vale $1/2$
+O: Nessuna delle precedenti
+A: 4
+> Con $x,y\ge0$: $x+y-2\sqrt{xy}=(\sqrt x-\sqrt y)^2$.
++ **Riconosci il quadrato.** $f=(\sqrt x-\sqrt y)^2\ge0$: la 1 è falsa [[estremi-def]].
++ **Minimi.** $f=0$ se e solo se $x=y$: il minimo 0 è assunto su tutta la diagonale, anche nei punti interni come $\left(\frac12,\frac12\right)$. La 2 è falsa.
++ **Massimo.** $E$ è compatto, $f$ continua [[weierstrass]]. Poiché $\sqrt{xy}\ge\min(x,y)$, si ha $f\le x+y-2\min(x,y)=\max(x,y)-\min(x,y)\le1$, e in $(1,0)$ vale proprio 1. Il massimo è 1, non $\frac12$: la 3 è falsa [[max-assoluti]].
+= Risposta **4**.
+
+@ex p240612a10
+ch: 8
+sec: 8.2
+k: mc
+t: Integrale sul cono
+src: 12 giugno 2024, fila A, n. 10
+Q: Detto $I$ l'integrale di superficie $I=\displaystyle\iint_\Sigma x^2\,d\sigma$, dove $\Sigma=\{(x,y,z)\in\mathbb R^3:z=\sqrt{x^2+y^2},\ x^2+y^2<1\}$ è il grafico della funzione $f(x,y)=\sqrt{x^2+y^2}$ definita su $D=\{(x,y)\in\mathbb R^2:x^2+y^2<1\}$. Allora
+O: $I=\pi/4$
+O: $I=\pi/3$
+O: $I=\sqrt2\pi/4$
+O: Nessuna delle precedenti
+A: 3
+> Sul cono $z=\rho$ l'elemento d'area è costante: $\sqrt2\,dx\,dy$.
++ **Elemento d'area.** $|\nabla f|^2=\frac{x^2+y^2}{x^2+y^2}=1$, quindi $d\sigma=\sqrt2\,dx\,dy$ [[int-sup]].
++ **Integrale.** $I=\sqrt2\iint_Dx^2\,dx\,dy=\sqrt2\int_0^{2\pi}\cos^2\theta\,d\theta\int_0^1\rho^3\,d\rho=\sqrt2\cdot\pi\cdot\frac14$ [[polari-int]].
+= $I=\frac{\sqrt2\pi}4$: risposta **3**.
+! Dimenticare il fattore $\sqrt2$ e rispondere $\frac\pi4$, che è l'integrale sul disco piano.
+
+@ex p240612a11
+ch: 7
+sec: 7.2
+k: mc
+t: Lavoro su un quarto di circonferenza
+src: 12 giugno 2024, fila A, n. 11
+Q: Si considerino il campo $\mathbf F:\mathbb R^2\to\mathbb R^2$, definito da $\mathbf F(x,y)=(4e^{3x}+5y,\ 3e^{4y}+5x)$ e la curva $\gamma$ parametrizzata da $\mathbf r(t)=(\cos t,\sin t)$, con $t\in[0,\pi/2]$. Il lavoro di $\mathbf F$ lungo $\gamma$ vale
+O: $\frac5{12}-\frac34e^4-\frac43e^3$
+O: $\frac74+\frac34e^4+\frac43e^3$
+O: $\frac7{12}+\frac34e^4-\frac43e^3$
+O: Nessuna delle precedenti
+A: 3
+> $\partial_yF_1=5=\partial_xF_2$ su tutto il piano: c'è un potenziale, e bastano gli estremi.
++ **Conservativo.** Irrotazionale su $\mathbb R^2$, semplicemente connesso [[irrot]] [[sempl-conn]].
++ **Potenziale.** $U=\frac43e^{3x}+5xy+\frac34e^{4y}$ [[potenziale-metodo]].
++ **Estremi.** $\mathbf r(0)=(1,0)$, $\mathbf r(\frac\pi2)=(0,1)$.
++ **Lavoro.** $U(0,1)-U(1,0)=\left(\frac43+\frac34e^4\right)-\left(\frac43e^3+\frac34\right)=\frac7{12}+\frac34e^4-\frac43e^3$ [[lavoro-potenziale]].
+= Risposta **3**.
+
+@ex p240612a12
+ch: 10
+sec: 10.4
+k: mc
+t: Insieme di convergenza di una serie di potenze
+src: 12 giugno 2024, fila A, n. 12
+Q: La serie di potenze $\displaystyle\sum_{n=1}^{+\infty}\frac{(x+1)^n}{2^n(2n+1)}$
+O: converge puntualmente in $[-2,2)$
+O: converge puntualmente in $[-3,1)$
+O: ha raggio di convergenza $R=\frac12$
+O: Nessuna delle precedenti
+A: 2
+> Centro $-1$, raggio dal rapporto, poi i due estremi.
++ **Raggio.** $a_n=\frac1{2^n(2n+1)}$, $\frac{a_{n+1}}{a_n}=\frac{2n+1}{2(2n+3)}\to\frac12$: $R=2$, intervallo $(-3,1)$ [[raggio]].
++ **$x=1$.** $\sum\frac{2^n}{2^n(2n+1)}=\sum\frac1{2n+1}$, che si comporta come $\frac1{2n}$: diverge [[confronto-serie]].
++ **$x=-3$.** $\sum\frac{(-1)^n}{2n+1}$: converge per Leibniz [[leibniz]] [[estremi-serie]].
+= Insieme $[-3,1)$: risposta **2**. (Sul foglio l'indice della somma era scritto $i$: è un refuso per $n$.)
+
+@ex p240612a13
+ch: 9
+sec: 9.3
+k: mc
+t: Lineare del primo ordine con dato in t=3
+src: 12 giugno 2024, fila A, n. 13
+Q: Sia $\bar y=\bar y(t)$ la soluzione del problema di Cauchy $\begin{cases}y'+\dfrac{2t}{2+t^2}y=\dfrac1{t(2+t^2)}\\ y(3)=0\end{cases}$. Allora
+O: $\bar y(1)=-3\big(\ln(1)-\ln(3)\big)$
+O: $\bar y(2)=\big(\ln(2)-\ln(3)\big)/8$
+O: $\bar y(4)=\big(\ln(4)-\ln(3)\big)/18$
+O: Nessuna delle precedenti
+A: 3
+> Fattore integrante $e^{\ln(2+t^2)}=2+t^2$; la soluzione vive su $t>0$ perché il termine noto non è definito in 0.
++ **Fattore integrante.** $\big((2+t^2)y\big)'=\frac1t$ [[lineari1]].
++ **Integra su $t>0$.** $(2+t^2)y=\ln t+C$; $y(3)=0$ dà $C=-\ln3$. Quindi $\bar y(t)=\frac{\ln t-\ln3}{2+t^2}$ per $t>0$ [[globale]].
++ **Valuta.** $\bar y(4)=\frac{\ln4-\ln3}{18}$ (opzione 3). Invece $\bar y(2)=\frac{\ln2-\ln3}6$ e $\bar y(1)=-\frac{\ln3}3$: le opzioni 1 e 2 sono sbagliate.
+= Risposta **3**.

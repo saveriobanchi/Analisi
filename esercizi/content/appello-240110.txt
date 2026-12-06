@@ -1,0 +1,204 @@
+# Appello del 10 gennaio 2024, fila A: quesiti svolti nell'ordine del foglio.
+# Il foglio non riporta le risposte: sono state ricavate e verificate con SymPy.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p240110a01
+ch: 2
+sec: 2.4
+k: vf
+t: Valore assoluto per un fattore che non si annulla
+src: 10 gennaio 2024, fila A, n. 1
+Q: La funzione $f(x,y):=|y|\sin(x)$ è differenziabile nel punto $(\pi/2,0)$.
+A: F
+> $|y|\,g(x)$ è differenziabile in un punto dell'asse $x$ solo se lì $g$ si annulla. Qui $\sin\frac\pi2=1$.
++ **Restrizione verticale.** $f\left(\frac\pi2,y\right)=|y|$, che non è derivabile in $y=0$: la derivata parziale $f_y\left(\frac\pi2,0\right)$ non esiste [[parziali]].
++ **Conclusione.** Senza una derivata parziale non c'è differenziabilità [[diff-impl]] [[abs-diff]].
+= **Falso**.
+
+@ex p240110a02
+ch: 5
+sec: 5.2
+k: vf
+t: Normale rispetto a un solo asse
+src: 10 gennaio 2024, fila A, n. 2
+Q: Il dominio $D=\{(x,y)\in\mathbb R^2:|x|\le1,\ x^2\le y\le|x|\}$ è normale rispetto a entrambi gli assi coordinati.
+A: F
+> Normale rispetto all'asse $x$ lo è per come è scritto; rispetto all'asse $y$ bisogna che ogni sezione orizzontale sia un solo intervallo.
++ **Rispetto all'asse $x$.** $-1\le x\le1$ e $x^2\le y\le|x|$, con $x^2\le|x|$ per $|x|\le1$: è normale [[normali]].
++ **Rispetto all'asse $y$.** Fissato $y\in(0,1)$, le condizioni sono $|x|\ge y$ e $x^2\le y$, cioè $y\le|x|\le\sqrt y$: la sezione è $[-\sqrt y,-y]\cup[y,\sqrt y]$, due intervalli separati. Non è della forma $\alpha(y)\le x\le\beta(y)$.
+= **Falso**: è normale solo rispetto all'asse $x$ (è unione di due domini normali rispetto a $y$).
+
+@ex p240110a03
+ch: 10
+sec: 10.2
+k: vf
+t: Serie con il logaritmo al denominatore
+src: 10 gennaio 2024, fila A, n. 3
+Q: La serie $\displaystyle\sum_{n=2}^\infty\frac1{n\ln(n)}$ converge.
+A: F
+> $\frac1{n\ln n}$ tende a 0 appena più in fretta di $\frac1n$: non basta. Si confronta la somma con un integrale.
++ **Confronto con l'integrale.** $\frac1{x\ln x}$ è decrescente per $x\ge2$, quindi $\frac1{n\ln n}\ge\int_n^{n+1}\frac{dx}{x\ln x}$. Sommando da 2 a $N$: $\sum_{n=2}^N\frac1{n\ln n}\ge\int_2^{N+1}\frac{dx}{x\ln x}=\ln\ln(N+1)-\ln\ln2\to+\infty$ [[confronto-serie]].
++ **Conclusione.** Le somme parziali divergono: la serie, a termini positivi, diverge [[serie-cond]].
+= **Falso**.
+! Concludere «converge» perché il termine è più piccolo di $\frac1n$: essere più piccoli di una serie divergente non dice nulla.
+
+@ex p240110a04
+ch: 9
+sec: 9.5
+k: vf
+t: Differenza tra particolare e omogenea
+src: 10 gennaio 2024, fila A, n. 4
+Q: Si consideri $y''+ay'+by=f(t)$, con $a,b\in\mathbb R$ costanti e $f:I\to\mathbb R$ continua sull'intervallo aperto $I$. Se $y_p=y_p(t)$ è una soluzione dell'equazione non omogenea assegnata e $y_o=y_o(t)$ è una soluzione dell'equazione omogenea associata, allora vale che $y_p-y_o$ è ancora soluzione dell'equazione non omogenea.
+A: V
+> L'operatore $L[y]=y''+ay'+by$ è lineare.
++ **Linearità.** $L[y_p-y_o]=L[y_p]-L[y_o]=f-0=f$ [[struttura]].
+= **Vero**: $y_p-y_o=y_p+(-y_o)$ è della forma «particolare più omogenea».
+
+@ex p240110a05
+ch: 5
+sec: 5.6
+k: vf
+t: Simmetria rispetto all'asse x
+src: 10 gennaio 2024, fila A, n. 5
+Q: Il seguente integrale doppio $I=\displaystyle\iint_Dxy^3\,dx\,dy$, dove $D=\{(x,y)\in\mathbb R^2:x^2+y^2-2x\le0\}$, vale zero, ovvero $I=0$.
+A: V
+> $D$ è il disco $(x-1)^2+y^2\le1$, simmetrico rispetto all'asse $x$; l'integranda è dispari in $y$.
++ **Dominio.** $x^2-2x+y^2\le0\iff(x-1)^2+y^2\le1$: cambiando $y$ in $-y$ il disco non cambia.
++ **Integranda.** $xy^3$ cambia segno con $y\mapsto-y$. I contributi di $y>0$ e $y<0$ si cancellano [[simmetria]].
+= **Vero**.
+
+@ex p240110a06
+ch: 2
+sec: 2.2
+k: mc
+t: Derivata direzionale con la formula del gradiente
+src: 10 gennaio 2024, fila A, n. 6
+Q: Si consideri la funzione $f:\mathbb R^2\to\mathbb R$ definita da $f(x,y)=(x^2+y^2)e^{xy}$ e il vettore $\mathbf w=(1,1)$. Sia $\mathbf v$ il versore $\mathbf v=\mathbf w/\|\mathbf w\|$. Allora vale che
+O: $\dfrac{\partial f}{\partial\mathbf v}(2,-1)=\dfrac{7e^{-2}}{2\sqrt2}$
+O: $\dfrac{\partial f}{\partial\mathbf v}(1,1)=\dfrac{4e}{\sqrt2}$
+O: $\dfrac{\partial f}{\partial\mathbf v}(-2,2)=\dfrac{24e^{-4}}{\sqrt2}$
+O: $\dfrac{\partial f}{\partial\mathbf v}(1,2)=\dfrac{21e^2}{\sqrt2}$
+O: Nessuna delle precedenti
+A: 4
+> $f$ è $C^1$: $\frac{\partial f}{\partial\mathbf v}=\nabla f\cdot\mathbf v=\frac{f_x+f_y}{\sqrt2}$. Conviene una formula generale e poi i quattro punti.
++ **Gradiente.** $f_x=e^{xy}\big(2x+y(x^2+y^2)\big)$, $f_y=e^{xy}\big(2y+x(x^2+y^2)\big)$ [[parziali]].
++ **Somma.** $f_x+f_y=e^{xy}(x+y)(2+x^2+y^2)$, quindi $\frac{\partial f}{\partial\mathbf v}=\frac{(x+y)(2+x^2+y^2)e^{xy}}{\sqrt2}$ [[grad-formula]].
++ **I punti.** $(2,-1)$: $\frac{1\cdot7\cdot e^{-2}}{\sqrt2}$, non diviso 2. $(1,1)$: $\frac{2\cdot4\cdot e}{\sqrt2}=\frac{8e}{\sqrt2}$. $(-2,2)$: 0, perché $x+y=0$. $(1,2)$: $\frac{3\cdot7\cdot e^2}{\sqrt2}=\frac{21e^2}{\sqrt2}$.
+= Risposta **4**.
+
+@ex p240110a07
+ch: 2
+sec: 2.4
+k: mc
+t: Funzione centrata in (1,0)
+src: 10 gennaio 2024, fila A, n. 7
+Q: Si consideri la funzione $f(x,y)=\begin{cases}\dfrac{y^3\cos(x)-(x-1)\sin(|y|)}{\sqrt{1+x^2+y^2-2x}}, & (x,y)\neq(1,0)\\ 0, & (x,y)=(1,0)\end{cases}$. Allora vale che
+O: La funzione non è continua in $(1,0)$
+O: La funzione è continua in $(1,0)$ ma non è derivabile (non esistono entrambe le derivate parziali) in questo punto
+O: La funzione è differenziabile in $(0,0)$
+O: La funzione è continua in $(1,0)$ ed esiste la derivata direzionale in questo punto lungo la direzione $(h,k)=(-1/\sqrt2,1/\sqrt2)$
+O: Nessuna delle precedenti
+A: 4
+> Il denominatore è $\sqrt{(x-1)^2+y^2}$, la distanza da $(1,0)$. Con $u=x-1$ conviene ragionare come nell'origine.
++ **Continuità in $(1,0)$.** Con $u=x-1$, $\rho=\sqrt{u^2+y^2}$: $|f|\le\frac{|y|^3+|u|\,|y|}\rho\le\rho^2+\rho\to0$ (si usa $|\sin|y||\le|y|$) [[stime]] [[continuita]].
++ **Derivata direzionale.** Su $u=-\frac t{\sqrt2}$, $y=\frac t{\sqrt2}$ si ha $\rho=|t|$ e $\frac{f}{t}=\frac{t^3\cos(1+u)}{2\sqrt2\,|t|\,t}+\frac{\sin(|t|/\sqrt2)}{\sqrt2\,|t|}\to0+\frac12$: esiste e vale $\frac12$ [[direz]]. La 4 è vera.
++ **Le altre.** La 1 è falsa per il primo passo. La 2: $f(1+u,0)=0$ e $f(1,y)=y|y|\cos1$, quindi $f_x(1,0)=f_y(1,0)=0$ esistono. La 3: $f(0,y)=\frac{y^3+\sin|y|}{\sqrt{1+y^2}}$ ha derivate destra e sinistra $\pm1$ in $y=0$, quindi in $(0,0)$ non c'è $f_y$ e $f$ non è differenziabile [[abs-diff]].
+= Risposta **4**.
+! Leggere il denominatore come $\sqrt{1+x^2+y^2}$ e lavorare nell'origine: il completamento del quadrato $1-2x+x^2=(x-1)^2$ sposta tutto in $(1,0)$.
+
+@ex p240110a08
+ch: 5
+sec: 5.2
+k: mc
+t: Dominio normale rispetto a y con moduli
+src: 10 gennaio 2024, fila A, n. 8
+Q: Calcolare $I=\displaystyle\iint_D\frac x{1+|y|}\,dx\,dy$, dove $D=\{(x,y)\in\mathbb R^2:|y|\le x\le\sqrt{|y|}\}$.
+O: $I=\frac32-\ln(4)$
+O: $I=\frac34+\ln(8)$
+O: $I=\frac32+\ln(4)$
+O: $I=\frac92-\ln(2)$
+O: Nessuna delle precedenti
+A: 1
+> Il dominio è dato come normale rispetto a $y$ ed è simmetrico rispetto all'asse $x$; anche l'integranda è pari in $y$.
++ **Dominio.** $|y|\le\sqrt{|y|}$ richiede $|y|\le1$. Per simmetria $I=2\int_0^1\frac1{1+y}\int_y^{\sqrt y}x\,dx\,dy$ [[normali]] [[simmetria]].
++ **Interno.** $\int_y^{\sqrt y}x\,dx=\frac{y-y^2}2$.
++ **Esterno.** $I=\int_0^1\frac{y-y^2}{1+y}\,dy$. Dividendo, $\frac{y-y^2}{1+y}=-y+2-\frac2{1+y}$, quindi $I=-\frac12+2-2\ln2=\frac32-\ln4$.
+= Risposta **1**.
+
+@ex p240110a09
+ch: 6
+sec: 6.2
+k: mc
+t: Lunghezza di un arco di cicloide
+src: 10 gennaio 2024, fila A, n. 9
+Q: Calcolare la lunghezza $L_\gamma$ della curva $\gamma(t)=(x(t),y(t))=\big(2t-\sin(2t),\ 1-\cos(2t)\big)$, con $t\in[0,\pi/4]$.
+O: $L_\gamma=2+3\sqrt2$
+O: $L_\gamma=4-\sqrt2$
+O: $L_\gamma=4-2\sqrt2$
+O: $L_\gamma=2-\sqrt2$
+O: Nessuna delle precedenti
+A: 3
+> È una cicloide: la norma della velocità si semplifica con la formula $1-\cos2t=2\sin^2t$.
++ **Velocità.** $\gamma'(t)=(2-2\cos2t,\ 2\sin2t)$, $\|\gamma'\|^2=4(1-2\cos2t+1)=8(1-\cos2t)=16\sin^2t$.
++ **Norma.** Su $[0,\frac\pi4]$ si ha $\sin t\ge0$, quindi $\|\gamma'\|=4\sin t$.
++ **Lunghezza.** $L=\int_0^{\pi/4}4\sin t\,dt=4\left(1-\frac{\sqrt2}2\right)=4-2\sqrt2$ [[lunghezza]].
+= Risposta **3**.
+
+@ex p240110a10
+ch: 9
+sec: 9.5
+k: mc
+t: Risonanza con la radice nulla
+src: 10 gennaio 2024, fila A, n. 10
+Q: Sia $\bar y(x)$ la soluzione del problema di Cauchy $\begin{cases}y''+4y'=2x\\ y(0)=0\\ y'(0)=1\end{cases}$. Allora
+O: $\bar y(x)=\frac3{16}-\frac3{16}e^{-4x}+\frac{x^2}4+\frac{7x}4$
+O: $\bar y(x)=-\frac3{16}+\frac3{16}e^{-4x}+\frac{x^2}{16}+\frac x{16}$
+O: $\bar y(x)=-\frac9{32}+\frac9{32}e^{-4x}-\frac{x^2}8+\frac{17x}8$
+O: $\bar y(x)=\frac9{32}-\frac9{32}e^{-4x}+\frac{x^2}4-\frac x8$
+O: Nessuna delle precedenti
+A: 4
+> Manca il termine in $y$: $\lambda=0$ è radice, e il termine noto polinomiale va moltiplicato per $x$.
++ **Omogenea.** $\lambda^2+4\lambda=\lambda(\lambda+4)$: $y_O=c_1+c_2e^{-4x}$ [[car]].
++ **Particolare.** Risonanza con $\lambda=0$: $y_p=x(Ax+B)$ [[somiglianza]]. Sostituendo: $2A+4(2Ax+B)=2x$, quindi $8A=2$ e $2A+4B=0$: $A=\frac14$, $B=-\frac18$.
++ **Condizioni.** $y=c_1+c_2e^{-4x}+\frac{x^2}4-\frac x8$; $y(0)=c_1+c_2=0$, $y'(0)=-4c_2-\frac18=1$: $c_2=-\frac9{32}$, $c_1=\frac9{32}$ [[struttura]].
+= Risposta **4**.
+! Cercare $y_p=Ax+B$: sostituendo, il termine $Ax$ non compare (manca $y$ nell'equazione) e il sistema è impossibile.
+
+@ex p240110a11
+ch: 3
+sec: 3.3
+k: mc
+t: Punti critici con un logaritmo
+src: 10 gennaio 2024, fila A, n. 11
+Q: Si consideri la funzione $f(x,y)=2xy+x+y-\ln(x+y)$.
+O: Il punto $\left(\frac14+\frac{\sqrt5}4,\ \frac14+\frac{\sqrt5}4\right)$ è di minimo relativo
+O: Il punto $\left(-\frac14-\frac{\sqrt5}4,\ -\frac14-\frac{\sqrt5}4\right)$ è di sella
+O: Il punto $\left(\frac14-\frac{\sqrt5}4,\ \frac14-\frac{\sqrt5}4\right)$ è di minimo relativo
+O: Il punto $\left(-\frac14+\frac{\sqrt5}4,\ -\frac14+\frac{\sqrt5}4\right)$ è di sella
+O: Nessuna delle precedenti
+A: 4
+> Prima il dominio ($x+y>0$), poi il sistema: le due equazioni danno subito $x=y$.
++ **Gradiente.** $f_x=2y+1-\frac1{x+y}$, $f_y=2x+1-\frac1{x+y}$. Sottraendo: $x=y$ [[fermat]].
++ **Punto critico.** Con $x=y$: $2x+1=\frac1{2x}$, cioè $4x^2+2x-1=0$, $x=\frac{-1\pm\sqrt5}4$. Il dominio richiede $2x>0$: resta solo $x=y=-\frac14+\frac{\sqrt5}4$. Quindi la 2 è fuori dal dominio e la 1 e la 3 non sono punti critici.
++ **Hessiana.** Con $s=x+y$: $f_{xx}=f_{yy}=\frac1{s^2}$, $f_{xy}=2+\frac1{s^2}$, e $\det H=\frac1{s^4}-\left(2+\frac1{s^2}\right)^2=-4-\frac4{s^2}<0$: sella [[hessiana]].
+= Risposta **4**.
+
+@ex p240110a12
+ch: 7
+sec: 7.3
+k: mc
+t: Irrotazionalità con quattro parametri
+src: 10 gennaio 2024, fila A, n. 12
+Q: Si consideri $\mathbf F(x,y)=\left(\dfrac{A_1x}{x^2+y^2}-\dfrac{B_1x}{(x^2+y^2)^2},\ \dfrac{A_2y}{x^2+y^2}+\dfrac{B_2y}{(x^2+y^2)^2}\right)$, con $A_1,A_2,B_1,B_2\in\mathbb R$ parametri reali. Allora $\mathbf F=\mathbf F(x,y)$ è irrotazionale su $\mathbb R^2\setminus\{(0,0)\}$ se e solo se
+O: $A_1=-A_2$ e $B_1=-B_2$
+O: $A_1=-A_2$ e $B_1=B_2$
+O: $A_1=A_2$ e $B_1=B_2$
+O: $A_1=-B_1$ e $A_2=B_2$
+O: Nessuna delle precedenti
+A: 5
+> Si calcolano le due derivate incrociate e si confrontano i coefficienti di funzioni diverse.
++ **Derivate utili.** Con $r^2=x^2+y^2$: $\partial_y\frac x{r^2}=\partial_x\frac y{r^2}=-\frac{2xy}{r^4}$ e $\partial_y\frac x{r^4}=\partial_x\frac y{r^4}=-\frac{4xy}{r^6}$.
++ **Rotore.** $\partial_yF_1=-\frac{2A_1xy}{r^4}+\frac{4B_1xy}{r^6}$, $\partial_xF_2=-\frac{2A_2xy}{r^4}-\frac{4B_2xy}{r^6}$ [[irrot]].
++ **Condizione.** La differenza è $-\frac{2xy}{r^6}\big[(A_1-A_2)r^2-2(B_1+B_2)\big]$, nulla per ogni $(x,y)$ se e solo se $A_1=A_2$ e $B_1=-B_2$.
+= Nessuna delle quattro coppie di condizioni è equivalente: risposta **5**.
+! Dimenticare il segno meno davanti a $B_1$ nel campo: porta alla condizione $B_1=B_2$, cioè all'opzione 3.
