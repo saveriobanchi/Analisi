@@ -10,95 +10,82 @@ family: int
 
 ## 7.1 Lavoro di un campo lungo una curva
 
-Un **campo vettoriale** $F:A\subseteq\mathbb R^n\to\mathbb R^n$ associa una freccia a ogni punto: una forza, una velocità. Nel piano si scrive $F=(P,Q)$, nello spazio $F=(P,Q,R)$.
+Un **campo vettoriale** $F:A\subseteq\mathbb R^n\to\mathbb R^n$ associa a ogni punto una freccia: una forza, la velocità di un fluido, un campo elettrico. Nel piano si scrive $F=(P,Q)$, nello spazio $F=(P,Q,R)$. La domanda naturale è quanto lavoro compie il campo su un punto che si muove lungo una curva. In fisica il lavoro di una forza costante su uno spostamento rettilineo è il prodotto scalare forza per spostamento; per una curva qualsiasi si somma il contributo di ogni pezzetto.
 
 :::def Integrale curvilineo di seconda specie (lavoro) [teoria]
-Sia $F$ continuo su un aperto $A$ e $\gamma:[a,b]\to A$ regolare a tratti.
+Sia $F$ continuo su un aperto $A$ e $\gamma:[a,b]\to A$ regolare a tratti. Il lavoro di $F$ lungo $\gamma$ è
 
 $$\int_\gamma F\cdot dr=\int_a^bF\big(\gamma(t)\big)\cdot\gamma'(t)\,dt.$$
 
-Nel piano si scrive anche $\int_\gamma P\,dx+Q\,dy$. Il prodotto scalare tiene solo la componente del campo lungo la direzione del moto: $\int_\gamma F\cdot dr=\int_\gamma F\cdot T\,ds$. Se la curva è chiusa si scrive $\oint_\gamma$ e si parla di **circuitazione**.
+Nel piano si scrive anche $\int_\gamma P\,dx+Q\,dy$. Se la curva è chiusa si scrive $\oint_\gamma$ e si parla di **circuitazione**.
 :::
 
-:::thm Dipendenza da parametrizzazione e verso [teoria]
-Il lavoro non cambia se si cambia parametrizzazione mantenendo il verso di percorrenza; **cambia segno** se si inverte il verso: $\int_{-\gamma}F\cdot dr=-\int_\gamma F\cdot dr$.
+Il prodotto scalare $F\cdot\gamma'$ tiene solo la componente del campo lungo la direzione del moto: la parte perpendicolare non compie lavoro. Infatti $\int_\gamma F\cdot dr=\int_\gamma F\cdot T\,ds$, cioè il lavoro è l'integrale di prima specie della componente tangente del campo. Questa forma mostra anche la differenza essenziale con la prima specie: invertendo il verso il versore tangente cambia segno, e con lui il lavoro.
+
+:::thm Dipendenza dalla parametrizzazione e dal verso [teoria]
+Il lavoro non cambia se si cambia parametrizzazione mantenendo il verso di percorrenza, e cambia segno se si inverte il verso: $\int_{-\gamma}F\cdot dr=-\int_\gamma F\cdot dr$.
 :::
 
-È la differenza fondamentale con la prima specie, dove il verso non conta.
-
-:::ex $F=(-y,x)$ sulla circonferenza unitaria, in senso antiorario
-+ Parametrizzazione: $\gamma(t)=(\cos t,\sin t)$, $t\in[0,2\pi]$, con $\gamma'(t)=(-\sin t,\cos t)$.
-+ Sulla curva $F(\gamma(t))=(-\sin t,\cos t)$, quindi $F\cdot\gamma'=\sin^2t+\cos^2t=1$.
-= $\displaystyle\oint_\gamma F\cdot dr=\int_0^{2\pi}1\,dt=2\pi$. In senso orario sarebbe $-2\pi$.
-:::
+Il calcolo diretto si fa come per la prima specie, con il prodotto scalare al posto della norma. Per $F=(-y,x)$ sulla circonferenza unitaria in senso antiorario, $\gamma(t)=(\cos t,\sin t)$ ha velocità $(-\sin t,\cos t)$; sulla curva il campo vale $(-\sin t,\cos t)$, il prodotto scalare è $\sin^2t+\cos^2t=1$, e la circuitazione è $\int_0^{2\pi}1\,dt=2\pi$. In senso orario sarebbe $-2\pi$. Il campo, qui, è sempre tangente alla circonferenza e concorde con il moto, e il lavoro è positivo.
 
 ## 7.2 Campi conservativi e potenziale
 
+Per alcuni campi il lavoro dipende solo dal punto di partenza e da quello di arrivo, non dal cammino. Sono i campi che derivano da un potenziale, come la gravità: il lavoro per portare un oggetto da un punto a un altro dipende solo dalla differenza di quota.
+
 :::def Campo conservativo e potenziale [teoria]
-$F$, continuo sull'aperto $A$, è **conservativo** se esiste $U\in C^1(A)$ con $\nabla U=F$, cioè $U_x=P$, $U_y=Q$ (e $U_z=R$). $U$ si chiama **potenziale**; su un aperto connesso è unico a meno di una costante additiva.
+Un campo $F$ continuo sull'aperto $A$ è **conservativo** se esiste $U\in C^1(A)$ tale che $\nabla U=F$, cioè $U_x=P$, $U_y=Q$ (e $U_z=R$ nello spazio). La funzione $U$ si chiama **potenziale**; su un aperto connesso è unica a meno di una costante additiva.
 :::
 
-:::thm Caratterizzazione dei campi conservativi [teoria]
-Su un aperto connesso $A$ sono equivalenti:
-1. $F$ è conservativo;
-2. $\oint_\gamma F\cdot dr=0$ per ogni curva chiusa regolare a tratti contenuta in $A$;
-3. il lavoro tra due punti non dipende dal cammino scelto.
+Per un campo conservativo il lavoro si calcola senza parametrizzare nulla. Lungo una curva $\gamma$ che va da $P_1$ a $P_2$, la regola della catena dà $\frac{d}{dt}U(\gamma(t))=\nabla U(\gamma(t))\cdot\gamma'(t)=F(\gamma(t))\cdot\gamma'(t)$, e integrando con il teorema fondamentale del calcolo si ottiene $\int_\gamma F\cdot dr=U(P_2)-U(P_1)$. Da qui escono le proprietà equivalenti.
 
-In questo caso, per ogni curva da $P_1$ a $P_2$:
+:::thm Caratterizzazione dei campi conservativi [teoria]
+Su un aperto connesso $A$ sono equivalenti: (1) $F$ è conservativo; (2) $\oint_\gamma F\cdot dr=0$ per ogni curva chiusa regolare a tratti contenuta in $A$; (3) il lavoro tra due punti non dipende dal cammino. In questo caso, per ogni curva da $P_1$ a $P_2$,
 
 $$\int_\gamma F\cdot dr=U(P_2)-U(P_1).$$
 :::
 
-Perché vale l'ultima formula: lungo la curva, $\frac{d}{dt}U(\gamma(t))=\nabla U\cdot\gamma'=F\cdot\gamma'$; si integra e si usa il teorema fondamentale del calcolo.
-
-:::method Trovare un potenziale nel piano
-1. Controlla la condizione necessaria $P_y=Q_x$ (sezione 7.3). Se non vale, il campo non è conservativo.
-2. Integra $P$ rispetto a $x$: $U=\int P\,dx+\varphi(y)$, dove $\varphi$ è la "costante" che può dipendere da $y$.
-3. Deriva rispetto a $y$ e imponi $U_y=Q$: trovi $\varphi'(y)$, quindi $\varphi$.
-4. Controlla che $\nabla U=F$. Nello spazio si prosegue allo stesso modo con $z$.
-:::
+Il potenziale si trova integrando una componente alla volta. Nel piano si integra $P$ rispetto a $x$, aggiungendo una «costante» che può dipendere da $y$: $U=\int P\,dx+\varphi(y)$. Poi si deriva rispetto a $y$ e si impone $U_y=Q$: ne esce $\varphi'(y)$, e quindi $\varphi$. Se $\varphi'$ risultasse dipendere anche da $x$, il campo non sarebbe conservativo. Nello spazio si prosegue allo stesso modo con una funzione $\psi(z)$. Alla fine conviene sempre verificare che il gradiente di $U$ sia proprio $F$.
 
 :::ex $F=(2xy+1,\ x^2+3y^2)$
-+ Condizione: $P_y=2x$ e $Q_x=2x$. Va bene, e $F$ è definito su tutto $\mathbb R^2$.
-+ Integra $P$ in $x$: $U=x^2y+x+\varphi(y)$.
-+ Deriva in $y$: $U_y=x^2+\varphi'(y)$; deve valere $x^2+3y^2$, quindi $\varphi'=3y^2$ e $\varphi=y^3$.
-+ Lavoro da $(0,0)$ a $(1,2)$ lungo qualunque curva: $U(1,2)-U(0,0)=2+1+8$.
-= Potenziale $U=x^2y+x+y^3$ (più una costante); il lavoro vale 11.
+Il campo è definito su tutto il piano e $P_y=2x=Q_x$, quindi (come vedremo tra poco) è conservativo. Integrando $P$ in $x$: $U=x^2y+x+\varphi(y)$. Derivando in $y$: $U_y=x^2+\varphi'(y)$, che deve valere $x^2+3y^2$, quindi $\varphi'=3y^2$ e $\varphi=y^3$. Il potenziale è $U=x^2y+x+y^3$, e il lavoro da $(0,0)$ a $(1,2)$, lungo qualunque curva, è $U(1,2)-U(0,0)=2+1+8=11$.
 :::
+
+All'esame questo è il modo di calcolare i lavori «brutti»: se la curva è complicata ma il campo è conservativo, bastano gli estremi. E se la curva è chiusa e il campo è conservativo, la circuitazione è zero.
 
 ## 7.3 Irrotazionale e conservativo
 
-:::thm Condizione necessaria
-Se $F\in C^1(A)$ è conservativo, allora è **irrotazionale**: $\operatorname{rot}F=0$. Nel piano questo vuol dire $P_y=Q_x$; nello spazio $R_y=Q_z$, $P_z=R_x$, $Q_x=P_y$.
+Come si riconosce un campo conservativo senza cercare il potenziale? Se $F=\nabla U$ con $U$ di classe $C^2$, il teorema di Schwarz dà $P_y=U_{xy}=U_{yx}=Q_x$: le derivate incrociate devono coincidere.
+
+:::thm Condizione necessaria: irrotazionalità
+Se $F\in C^1(A)$ è conservativo, allora è irrotazionale: $\operatorname{rot}F=0$. Nel piano questo vuol dire $P_y=Q_x$; nello spazio $R_y=Q_z$, $P_z=R_x$, $Q_x=P_y$.
 :::
 
-Il motivo è il teorema di Schwarz: se $F=\nabla U$, allora $P_y=U_{xy}=U_{yx}=Q_x$. La condizione è facile da controllare e serve soprattutto **per dire di no**: se il rotore non è nullo, il campo non è conservativo.
-
-Il viceversa vale solo se il dominio non ha "buchi" attorno a cui il campo possa girare.
+La condizione è facile da controllare, e serve soprattutto per dire di no: se il rotore non è nullo, il campo non è conservativo, e il lavoro va calcolato parametrizzando la curva (o con Green). Il viceversa è vero solo se il dominio non ha «buchi» attorno a cui il campo possa girare.
 
 :::def Insieme semplicemente connesso [teoria]
-Un aperto connesso $A$ è **semplicemente connesso** se ogni curva chiusa contenuta in $A$ si può restringere con continuità fino a un punto senza uscire da $A$. Nel piano: $A$ non ha buchi.
+Un aperto connesso $A$ è semplicemente connesso se ogni curva chiusa contenuta in $A$ si può restringere con continuità fino a un punto senza uscire da $A$. Nel piano vuol dire che $A$ non ha buchi.
 :::
 
-| Semplicemente connessi | Non semplicemente connessi |
-|---|---|
-| $\mathbb R^2$, $\mathbb R^3$, dischi, semipiani, insiemi convessi | $\mathbb R^2\setminus\{(0,0)\}$, una corona circolare |
-| $\mathbb R^3\setminus\{\text{un punto}\}$ | $\mathbb R^3$ privato di una retta |
+Sono semplicemente connessi il piano, lo spazio, i dischi, i semipiani e tutti gli insiemi convessi; non lo sono il piano senza l'origine e le corone circolari, dove una curva che gira attorno al buco non si può restringere senza attraversarlo. Nello spazio le cose sono diverse: $\mathbb R^3$ privato di un punto è semplicemente connesso (una curva può scavalcare il punto mancante), mentre $\mathbb R^3$ privato di una retta non lo è.
 
-:::thm Irrotazionale su un semplicemente connesso
+:::thm Irrotazionale su un semplicemente connesso [teoria]
 Se $A$ è aperto e semplicemente connesso e $F\in C^1(A)$ è irrotazionale, allora $F$ è conservativo su $A$.
 :::
 
-:::warn Il campo vortice
-$F=\left(\dfrac{-y}{x^2+y^2},\ \dfrac{x}{x^2+y^2}\right)$ su $\mathbb R^2\setminus\{(0,0)\}$ è irrotazionale ($P_y=Q_x=\frac{y^2-x^2}{(x^2+y^2)^2}$), ma la circuitazione sulla circonferenza unitaria in senso antiorario vale $2\pi\ne0$. Quindi **non è conservativo**: il dominio ha un buco nell'origine. Su un semipiano che non contiene l'origine, invece, è conservativo.
-:::
+L'esempio che mostra perché serve l'ipotesi sul dominio è il **campo vortice**
 
-Riassunto operativo: rotore non nullo, non conservativo; rotore nullo su un dominio semplicemente connesso, conservativo; rotore nullo su un dominio con buchi, bisogna controllare la circuitazione attorno a ogni buco.
+$$F=\left(\frac{-y}{x^2+y^2},\ \frac{x}{x^2+y^2}\right)\qquad\text{su }\mathbb R^2\setminus\{(0,0)\}.$$
+
+È irrotazionale, perché $P_y=Q_x=\frac{y^2-x^2}{(x^2+y^2)^2}$. Ma sulla circonferenza unitaria antioraria, dove $x^2+y^2=1$, coincide con il campo $(-y,x)$ di 7.1, e la circuitazione vale $2\pi\neq0$. Quindi non è conservativo sul suo dominio, che ha un buco nell'origine. Su un semipiano che non contiene l'origine, invece, è conservativo (un potenziale è l'angolo polare $\theta$).
+
+Il riassunto operativo è questo. Rotore non nullo: non conservativo. Rotore nullo su un dominio semplicemente connesso: conservativo, e si cerca il potenziale. Rotore nullo su un dominio con buchi: bisogna controllare la circuitazione attorno a ogni buco; se è zero attorno a tutti, il campo è conservativo.
 
 ## 7.4 Formula di Green
 
+La formula di Green collega il lavoro lungo una curva chiusa nel piano all'integrale doppio del rotore sulla regione che la curva racchiude. Per enunciarla serve un verso di percorrenza preciso.
+
 :::def Bordo orientato positivamente
-Il bordo $\partial D$ di un dominio piano è orientato **positivamente** se, percorrendolo, il dominio resta **a sinistra**. Per un dominio senza buchi vuol dire senso antiorario; i bordi dei buchi vanno percorsi in senso orario.
+Il bordo $\partial D$ di un dominio piano è orientato positivamente se, percorrendolo, il dominio resta a sinistra. Per un dominio senza buchi vuol dire senso antiorario; i bordi degli eventuali buchi vanno percorsi in senso orario.
 :::
 
 :::fig green
@@ -106,31 +93,23 @@ Bordo esterno in senso antiorario, bordo del buco in senso orario: chi cammina s
 :::
 
 :::thm Formula di Gauss–Green nel piano [teoria]
-Sia $D\subset\mathbb R^2$ un dominio regolare (limitato, con bordo fatto di curve regolari a tratti) con $\partial D$ orientato positivamente, e siano $P,Q$ di classe $C^1$ su un aperto che contiene $D$. Allora
+Sia $D\subset\mathbb R^2$ un dominio regolare (limitato, con bordo fatto di curve regolari a tratti), con $\partial D$ orientato positivamente, e siano $P,Q$ di classe $C^1$ su un aperto che contiene $D$. Allora
 
 $$\oint_{\partial D}P\,dx+Q\,dy=\iint_D\big(Q_x-P_y\big)\,dx\,dy.$$
-
-In parole: la circuitazione sul bordo è uguale all'integrale del rotore sul dominio.
 :::
 
-:::method Usare Green
-1. Controlla le ipotesi: curva chiusa, $P$ e $Q$ di classe $C^1$ su tutto $D$ (attenzione ai punti in cui il campo non è definito, come l'origine nel campo vortice).
-2. Controlla l'orientazione: se la curva è percorsa in senso orario, il risultato cambia segno.
-3. Calcola $Q_x-P_y$ e integralo sul dominio (capitolo 5).
-:::
+In parole: la circuitazione sul bordo è uguale all'integrale del rotore sul dominio. L'intuizione è che il rotore misura quanto il campo gira attorno a ogni punto; sommando le piccole rotazioni di tutti i quadratini del dominio, i contributi sui lati interni si cancellano a coppie (ogni lato è percorso due volte in versi opposti) e resta solo il bordo esterno.
 
-Con un campo che ha $Q_x-P_y=1$, Green calcola le **aree** con un integrale sul bordo:
+Prima di usare la formula vanno controllate due cose. La prima: la curva deve essere chiusa, e $P$ e $Q$ devono essere $C^1$ su tutto il dominio racchiuso; il campo vortice, per esempio, non è definito nell'origine, e Green non si applica al disco unitario (se lo si applicasse si troverebbe 0 invece di $2\pi$). La seconda: l'orientazione. Se la curva è percorsa in senso orario, la circuitazione è l'opposto dell'integrale doppio. Fatto questo, si calcola $Q_x-P_y$ e lo si integra sul dominio con i metodi del capitolo 5. Per $F=(-y,x)$ si ha $Q_x-P_y=2$, quindi la circuitazione sul bordo di qualunque dominio è il doppio della sua area: sul disco unitario $2\pi$, come trovato parametrizzando.
+
+Con un campo che ha $Q_x-P_y=1$, Green calcola le aree con un integrale sul bordo:
 
 $$\text{Area}(D)=\oint_{\partial D}x\,dy=-\oint_{\partial D}y\,dx=\frac12\oint_{\partial D}\big(x\,dy-y\,dx\big).$$
 
-:::ex Area dell'ellisse di semiassi $a$ e $b$
-+ Bordo: $\gamma(t)=(a\cos t,b\sin t)$, $t\in[0,2\pi]$, antiorario; $x'=-a\sin t$, $y'=b\cos t$.
-+ $x\,y'-y\,x'=ab\cos^2t+ab\sin^2t=ab$.
-= $\text{Area}=\dfrac12\displaystyle\int_0^{2\pi}ab\,dt=\pi ab$.
-:::
+Per l'ellisse $\gamma(t)=(a\cos t,b\sin t)$ si ha $x\,y'-y\,x'=ab\cos^2t+ab\sin^2t=ab$, e l'area è $\frac12\int_0^{2\pi}ab\,dt=\pi ab$.
 
-Controllo con l'esempio di 7.1: per $F=(-y,x)$ si ha $Q_x-P_y=2$, quindi la circuitazione sul bordo di $D$ vale $2\cdot\text{Area}(D)$. Sul cerchio unitario: $2\pi$, come trovato con la parametrizzazione.
+Quando la curva non è chiusa Green non si applica direttamente, ma si può usare lo stesso: si chiude la curva con un segmento, si applica Green al dominio ottenuto, e si sottrae il lavoro lungo il segmento aggiunto, che di solito è facile. È la strategia giusta quando il campo ha rotore semplice e la curva è scomoda da parametrizzare.
 
-:::warn
-Se la curva non è chiusa, Green non si applica direttamente: si chiude con un segmento, si applica Green al dominio ottenuto e si sottrae il lavoro sul segmento aggiunto.
+:::exam
+In media quasi un quesito e mezzo per prova. Le domande tipiche: trovare il potenziale di un campo o il valore di un parametro che lo rende conservativo, calcolare un lavoro (con il potenziale se il campo è conservativo, parametrizzando altrimenti), e calcolare una circuitazione con Green su un triangolo, un rettangolo o un disco, facendo attenzione al verso. Nei Vero/Falso torna sempre il campo vortice: irrotazionale non basta se il dominio ha un buco.
 :::

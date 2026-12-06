@@ -86,21 +86,22 @@ S: 25 giugno 2025, fila A, n. 11   (solo per i quesiti delle prove reali)
 Blocchi: `idea`, `def`, `thm`, `method`, `example`, `trap`, `exam`, `note`, `table` (celle separate da ` ¦ `), `lab`.
 Sezioni di capitolo: `#bank` (parete), `#theory` (`?th` con `K:` per la checklist), `#sheet` (formulario).
 
-## La guida di teoria
+## Il manuale di teoria
 
-`guida/` è un secondo documento, separato dal gioco: tutta la teoria del corso in dieci capitoli (definizioni, teoremi,
-metodi, esempi svolti), con le stesse sezioni 1.1–10.5 del gioco e l'indice delle 34 domande di teoria.
+`guida/` è un secondo documento, separato dal gioco: un manuale che spiega tutta la teoria del corso in prosa, capitolo per
+capitolo, con le stesse sezioni 1.1–10.5 del gioco e l'indice delle 34 domande di teoria. Gli enunciati da sapere sono
+evidenziati nel testo, gli esempi sono svolti per esteso e ogni capitolo chiude con una nota su come viene chiesto all'esame.
 Apri `guida/dist/index.html`; `guida/dist/guida.html` è la stessa pagina senza intestazione, per gli Artifact.
 
 ```
-guida/content/NN-*.md   un capitolo per file (front matter, ## N.M sezioni, riquadri :::def/thm/method/ex/warn/note/fig)
+guida/content/NN-*.md   un capitolo per file (front matter, ## N.M sezioni, blocchi :::def/thm/ex/exam e :::fig)
 guida/content/_*.md     introduzione e indice delle domande di teoria
 guida/figures.py        figure SVG e mappa del corso
 guida/page.html         modello; guida/style.css e guida/app.js vengono incorporati
 guida/build.py          genera guida/dist/ (usa tools/math.js: serve `npm install` nella radice)
 ```
 
-Dopo una modifica: `python3 guida/build.py` dalla radice del repository.
+Dopo una modifica: `python3 guida/build.py` dalla radice del repository (`python3 guida/build.py 3` costruisce solo il capitolo 3, per un'anteprima).
 
 ## Il portale degli esercizi
 

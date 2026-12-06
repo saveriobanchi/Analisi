@@ -419,7 +419,7 @@ details.rq[open] > summary { border-bottom: 1px dashed var(--rule); }
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = $('#app');
-  const MANUAL = '';                       // indirizzo del manuale di teoria: i paragrafi citati diventano link
+  const MANUAL = 'https://claude.ai/artifact/XjNgLLo2xher9ULaa5Td55';                       // indirizzo del manuale di teoria: i paragrafi citati diventano link
   const PTS = { vf: [2, -1], mc: [3, -1] };
   const KIND = { vf: 'Vero o falso', mc: 'Risposta multipla', open: 'Domanda aperta' };
   const ICON = {

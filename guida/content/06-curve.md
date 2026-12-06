@@ -3,108 +3,83 @@ n: 6
 title: Curve e integrali curvilinei
 short: Curve
 map: Curve
-lead: Curve parametriche, vettore tangente, lunghezza e integrale di una funzione lungo una curva, con massa e baricentro di un filo.
+lead: Curve parametriche e vettore tangente, lunghezza di una curva, integrale di una funzione lungo una curva, e massa e baricentro di un filo.
 weight: 0.6
 family: int
 ---
 
 ## 6.1 Curve parametriche
 
-Una curva è il moto di un punto: a ogni istante $t$ si associa una posizione $\gamma(t)$. La traccia lasciata dal punto è il **sostegno** della curva.
+Il modo più utile di pensare a una curva è come al moto di un punto: a ogni istante $t$ di un intervallo si associa una posizione $\gamma(t)$, e la traccia lasciata dal punto è il disegno che chiamiamo curva. Tenere distinti il moto e il disegno è importante, perché lo stesso disegno può essere percorso in modi diversi, più o meno velocemente, una o più volte, in un verso o nell'altro.
 
 :::def Curva, curva regolare, chiusa, semplice [teoria]
-Una **curva** è una funzione continua $\gamma:[a,b]\to\mathbb R^n$, $\gamma(t)=(x(t),y(t))$ nel piano o $(x(t),y(t),z(t))$ nello spazio. Il **sostegno** è l'insieme $\gamma([a,b])$.
-- $\gamma$ è **regolare** se è di classe $C^1$ e $\gamma'(t)\ne0$ per ogni $t$; **regolare a tratti** se lo è su un numero finito di sottointervalli consecutivi (per esempio il bordo di un quadrato).
-- $\gamma$ è **chiusa** se $\gamma(a)=\gamma(b)$.
-- $\gamma$ è **semplice** se non passa due volte per lo stesso punto: $\gamma(t_1)\ne\gamma(t_2)$ per $t_1\ne t_2$, con la sola eccezione possibile di $t_1=a$, $t_2=b$.
+Una **curva** è una funzione continua $\gamma:[a,b]\to\mathbb R^n$, cioè $\gamma(t)=(x(t),y(t))$ nel piano o $(x(t),y(t),z(t))$ nello spazio; l'insieme dei punti $\gamma([a,b])$ è il suo **sostegno**. La curva è **regolare** se è di classe $C^1$ e $\gamma'(t)\neq0$ per ogni $t$, **regolare a tratti** se lo è su un numero finito di sottointervalli consecutivi. È **chiusa** se $\gamma(a)=\gamma(b)$. È **semplice** se non passa due volte per lo stesso punto, salvo eventualmente il punto iniziale che coincide con quello finale.
 :::
 
-:::def Vettore e versore tangente [teoria]
-Se $\gamma$ è regolare, $\gamma'(t)$ è il **vettore tangente** (la velocità) e
+Se $\gamma$ è regolare, il vettore $\gamma'(t)$ è la velocità del punto ed è tangente alla curva; dividendolo per la sua lunghezza si ottiene il **versore tangente** $T(t)=\gamma'(t)/\|\gamma'(t)\|$, e la retta tangente nel punto $\gamma(t_0)$ è $\gamma(t_0)+s\,\gamma'(t_0)$, con $s\in\mathbb R$. La condizione $\gamma'\neq0$ serve proprio a questo: se la velocità si annulla, il punto si ferma e può ripartire in un'altra direzione, formando una punta. È il caso di $\gamma(t)=(t^2,t^3)$, che ha $\gamma'(0)=(0,0)$ e infatti nell'origine ha una cuspide. La regolarità è quindi una proprietà della parametrizzazione, non del disegno: il bordo di un quadrato è regolare a tratti (agli spigoli la velocità cambia direzione bruscamente), la circonferenza percorsa due volte, $t\in[0,4\pi]$, è regolare e chiusa ma non semplice.
 
-$$T(t)=\frac{\gamma'(t)}{\|\gamma'(t)\|}$$
+All'esame le curve vanno parametrizzate in fretta, e le parametrizzazioni da sapere sono poche. Il segmento da $P$ a $Q$ è $\gamma(t)=P+t(Q-P)$ con $t\in[0,1]$. La circonferenza di centro $(x_0,y_0)$ e raggio $R$ è $(x_0+R\cos t,\ y_0+R\sin t)$ con $t\in[0,2\pi]$, percorsa in senso antiorario; l'ellisse di semiassi $a$ e $b$ è $(a\cos t,\ b\sin t)$. Il grafico di $y=g(x)$ si parametrizza con $x$ stesso, $\gamma(x)=(x,g(x))$, ed è sempre regolare se $g\in C^1$, perché $\gamma'=(1,g')$ non si annulla mai. L'elica è $(\cos t,\ \sin t,\ t)$. Una curva data in polari, $\rho=\rho(\theta)$, diventa $(\rho(\theta)\cos\theta,\ \rho(\theta)\sin\theta)$.
 
-è il **versore tangente**. La retta tangente nel punto $\gamma(t_0)$ è $\gamma(t_0)+s\,\gamma'(t_0)$, $s\in\mathbb R$.
-:::
-
-| Curva | Parametrizzazione | Proprietà |
-|---|---|---|
-| segmento da $P$ a $Q$ | $\gamma(t)=P+t(Q-P)$, $t\in[0,1]$ | regolare, semplice, non chiusa |
-| circonferenza di centro $(x_0,y_0)$ e raggio $R$ | $(x_0+R\cos t,\ y_0+R\sin t)$, $t\in[0,2\pi]$ | regolare, chiusa, semplice, verso antiorario |
-| ellisse di semiassi $a$, $b$ | $(a\cos t,\ b\sin t)$, $t\in[0,2\pi]$ | regolare, chiusa, semplice |
-| grafico di $y=g(x)$ | $(x,\ g(x))$, $x\in[a,b]$ | sempre regolare se $g\in C^1$: $\gamma'=(1,g')\ne0$ |
-| elica | $(\cos t,\ \sin t,\ t)$ | regolare, semplice |
-| curva in polari $\rho=\rho(\theta)$ | $(\rho(\theta)\cos\theta,\ \rho(\theta)\sin\theta)$ | regolare se $\rho$ e $\rho'$ non si annullano insieme |
-
-:::warn
-Regolare riguarda la parametrizzazione, non il disegno: $\gamma(t)=(t^2,t^3)$ ha $\gamma'(0)=(0,0)$ e infatti il sostegno ha una punta (cuspide) nell'origine. Una circonferenza percorsa due volte, $t\in[0,4\pi]$, è chiusa ma non semplice.
-:::
-
-Due parametrizzazioni dello stesso sostegno percorso nello stesso modo si dicono **equivalenti**. La curva opposta $-\gamma$, che percorre il sostegno al contrario, si ottiene con $t\mapsto\gamma(a+b-t)$.
+Due parametrizzazioni dello stesso sostegno percorso nello stesso modo si dicono equivalenti: si ottengono l'una dall'altra con un cambio di parametro crescente. Se il cambio è decrescente il sostegno viene percorso al contrario, e si ottiene la curva opposta $-\gamma$, per esempio con $t\mapsto\gamma(a+b-t)$. Nella prima specie (questo capitolo) il verso non conterà; nella seconda specie (capitolo 7) cambierà il segno.
 
 ## 6.2 Lunghezza di una curva
 
-Si approssima la curva con una spezzata di punti $\gamma(t_0),\dots,\gamma(t_N)$ e si somma la lunghezza dei segmenti. Quando i punti si infittiscono, la somma tende alla lunghezza.
+Per misurare quanto è lunga una curva la si approssima con una spezzata: si prendono i punti $\gamma(t_0),\gamma(t_1),\dots,\gamma(t_N)$ e si sommano le lunghezze dei segmenti. Ogni segmento è lungo circa $\|\gamma'(t_i)\|\,\Delta t$, cioè velocità per tempo, e quando i punti si infittiscono la somma diventa un integrale.
 
 :::fig curva
 Ogni segmento della spezzata è lungo circa $\|\gamma'(t)\|\,\Delta t$: velocità per tempo.
 :::
 
 :::thm Lunghezza di una curva regolare [teoria]
+Se $\gamma:[a,b]\to\mathbb R^2$ è regolare (o regolare a tratti),
 
-$$L(\gamma)=\int_a^b\|\gamma'(t)\|\,dt=\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,dt.$$
+$$L(\gamma)=\int_a^b\|\gamma'(t)\|\,dt=\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,dt,$$
 
-Nello spazio si aggiunge $z'(t)^2$ sotto radice. La lunghezza **non dipende dalla parametrizzazione** (né dal verso di percorrenza): è una proprietà del sostegno percorso una volta.
+e nello spazio si aggiunge $z'(t)^2$ sotto radice. La lunghezza non dipende dalla parametrizzazione né dal verso di percorrenza.
 :::
 
-Due casi particolari, che si ricavano dalla formula generale:
+L'indipendenza dalla parametrizzazione è quello che ci si aspetta: percorrere lo stesso disegno più lentamente richiede più tempo ma a velocità minore, e il prodotto non cambia. Attenzione però a «percorso una volta»: se la parametrizzazione ripassa sullo stesso tratto, la formula conta il tratto due volte.
 
-$$\text{grafico } y=g(x):\ \ L=\int_a^b\sqrt{1+g'(x)^2}\,dx,\qquad \text{polari } \rho=\rho(\theta):\ \ L=\int_{\theta_1}^{\theta_2}\sqrt{\rho(\theta)^2+\rho'(\theta)^2}\,d\theta.$$
+Dalla formula generale si ricavano due casi particolari che conviene avere pronti. Per un grafico $y=g(x)$, con $\gamma'=(1,g'(x))$, si ottiene $L=\int_a^b\sqrt{1+g'(x)^2}\,dx$. Per una curva in polari $\rho=\rho(\theta)$ i conti danno $x'^2+y'^2=\rho^2+\rho'^2$, quindi
+
+$$L=\int_{\theta_1}^{\theta_2}\sqrt{\rho(\theta)^2+\rho'(\theta)^2}\,d\theta.$$
 
 :::ex Lunghezza della cardioide $\rho=1+\cos\theta$, $\theta\in[0,2\pi]$
-+ $\rho'=-\sin\theta$, quindi $\rho^2+\rho'^2=1+2\cos\theta+\cos^2\theta+\sin^2\theta=2+2\cos\theta$.
-+ Con $1+\cos\theta=2\cos^2\frac\theta2$: $\sqrt{2+2\cos\theta}=2\left|\cos\frac\theta2\right|$.
-+ Su $[0,2\pi]$ l'angolo $\frac\theta2$ va da 0 a $\pi$: si spezza in $\frac\theta2=\frac\pi2$ per togliere il modulo, e per simmetria $L=2\int_0^\pi2\cos\frac\theta2\,d\theta$.
-= $L=4\Big[2\sin\frac\theta2\Big]_0^\pi=8$.
+Si ha $\rho'=-\sin\theta$, quindi $\rho^2+\rho'^2=1+2\cos\theta+\cos^2\theta+\sin^2\theta=2+2\cos\theta$. Con la formula di bisezione $1+\cos\theta=2\cos^2\frac\theta2$ la radice diventa $2\left|\cos\frac\theta2\right|$. Il valore assoluto non si può togliere su tutto l'intervallo, perché $\cos\frac\theta2$ diventa negativo per $\theta>\pi$; per simmetria si calcola la metà: $L=2\int_0^\pi2\cos\frac\theta2\,d\theta=4\big[2\sin\frac\theta2\big]_0^\pi=8$.
 :::
 
-Altri risultati da ricordare: la circonferenza di raggio $R$ è lunga $2\pi R$; un giro di elica $(\cos t,\sin t,t)$ ha $\|\gamma'\|=\sqrt2$ e lunghezza $2\sqrt2\,\pi$.
-
-:::warn
-Il modulo sotto radice va tolto con attenzione: $\sqrt{4\cos^2\frac\theta2}=2\left|\cos\frac\theta2\right|$, non $2\cos\frac\theta2$. Dimenticarlo dà lunghezza 0, che è impossibile.
-:::
+Il valore assoluto sotto la radice è la trappola più comune: $\sqrt{4\cos^2\frac\theta2}$ è $2\left|\cos\frac\theta2\right|$, e dimenticarlo nella cardioide dà lunghezza zero, che è evidentemente impossibile. Altri due risultati che tornano spesso: la circonferenza di raggio $R$ è lunga $2\pi R$ (velocità costante $R$ per un tempo $2\pi$), e un giro di elica $(\cos t,\sin t,t)$ ha velocità costante $\sqrt2$ e lunghezza $2\sqrt2\,\pi$. Quando la velocità è costante, la lunghezza è velocità per durata, senza integrali.
 
 ## 6.3 Integrale curvilineo di prima specie
 
+L'integrale di prima specie generalizza la lunghezza: invece di sommare i pezzetti di curva, si somma il valore di una funzione su ciascun pezzetto, moltiplicato per la sua lunghezza. Se la funzione è la densità di un filo, il risultato è la sua massa.
+
 :::def Integrale curvilineo di prima specie [teoria]
-Sia $\gamma:[a,b]\to\mathbb R^n$ regolare (o regolare a tratti) e $f$ continua sul sostegno.
+Sia $\gamma:[a,b]\to\mathbb R^n$ regolare a tratti e $f$ continua sul sostegno. Allora
 
-$$\int_\gamma f\,ds=\int_a^bf\big(\gamma(t)\big)\,\|\gamma'(t)\|\,dt.$$
+$$\int_\gamma f\,ds=\int_a^bf\big(\gamma(t)\big)\,\|\gamma'(t)\|\,dt,$$
 
-$ds=\|\gamma'(t)\|\,dt$ è l'elemento di lunghezza. Come la lunghezza, l'integrale **non dipende** dalla parametrizzazione né dal verso. Con $f=1$ si ritrova $L(\gamma)$.
+dove $ds=\|\gamma'(t)\|\,dt$ è l'elemento di lunghezza. Come la lunghezza, l'integrale non dipende dalla parametrizzazione né dal verso; con $f=1$ si ritrova $L(\gamma)$.
 :::
 
-:::method Calcolare $\int_\gamma f\,ds$
-1. Parametrizza il sostegno (tabella in 6.1). Se è fatto di pezzi, parametrizzali uno per uno e somma.
-2. Calcola $\gamma'(t)$ e la sua norma.
-3. Sostituisci $x(t)$, $y(t)$ dentro $f$, moltiplica per $\|\gamma'(t)\|$ e integra in $t$.
-:::
+Il calcolo è sempre lo stesso. Si parametrizza il sostegno (se è fatto di pezzi, come il bordo di un triangolo, si parametrizza un pezzo alla volta e si sommano gli integrali), si calcola la norma di $\gamma'$, si sostituiscono $x(t)$ e $y(t)$ dentro $f$, si moltiplica per la norma e si integra in $t$. Per esempio $\int_\gamma(x+y)\,ds$ sul segmento da $(0,0)$ a $(1,1)$: con $\gamma(t)=(t,t)$ si ha $\|\gamma'\|=\sqrt2$ e $f(\gamma(t))=2t$, quindi l'integrale è $\int_0^12t\sqrt2\,dt=\sqrt2$. L'errore tipico è dimenticare il fattore $\|\gamma'\|$, che sul segmento vale $\sqrt2$ e non 1.
 
-:::ex $\displaystyle\int_\gamma(x+y)\,ds$ sul segmento da $(0,0)$ a $(1,1)$
-+ Parametrizzazione: $\gamma(t)=(t,t)$, $t\in[0,1]$, con $\gamma'=(1,1)$ e $\|\gamma'\|=\sqrt2$.
-+ Sostituzione: $f(\gamma(t))=2t$.
-= $\displaystyle\int_0^12t\cdot\sqrt2\,dt=\sqrt2$.
-:::
+La principale applicazione è ai fili, esattamente come gli integrali doppi si applicano alle lamine.
 
 :::def Massa e baricentro di un filo [teoria]
 Un filo con il sostegno di $\gamma$ e densità lineare $\mu\ge0$ ha
 
-$$m=\int_\gamma\mu\,ds,\qquad \bar x=\frac1m\int_\gamma x\,\mu\,ds,\qquad \bar y=\frac1m\int_\gamma y\,\mu\,ds\quad(\text{e }\bar z\text{ nello spazio}).$$
+$$m=\int_\gamma\mu\,ds,\qquad \bar x=\frac1m\int_\gamma x\,\mu\,ds,\qquad \bar y=\frac1m\int_\gamma y\,\mu\,ds,$$
+
+e nello spazio anche $\bar z=\frac1m\int_\gamma z\,\mu\,ds$.
 :::
 
 :::ex Baricentro della semicirconferenza omogenea di raggio $R$, $y\ge0$
-+ Parametrizzazione: $\gamma(t)=(R\cos t,R\sin t)$, $t\in[0,\pi]$, con $\|\gamma'\|=R$.
-+ Massa (densità 1): $m=\pi R$. Per simmetria rispetto all'asse $y$, $\bar x=0$.
-+ $\displaystyle\int_\gamma y\,ds=\int_0^\pi R\sin t\cdot R\,dt=2R^2$.
-= Baricentro $\left(0,\ \dfrac{2R}{\pi}\right)$: sta più in alto di quello del semidisco pieno, $\frac{4R}{3\pi}$, perché la massa è tutta sul bordo.
+Con $\gamma(t)=(R\cos t,R\sin t)$, $t\in[0,\pi]$, la velocità ha norma $R$. Con densità 1 la massa è la lunghezza, $\pi R$, e per simmetria rispetto all'asse $y$ si ha $\bar x=0$. Poi $\int_\gamma y\,ds=\int_0^\pi R\sin t\cdot R\,dt=2R^2$, quindi $\bar y=\dfrac{2R^2}{\pi R}=\dfrac{2R}{\pi}$. Sta più in alto del baricentro del semidisco pieno, $\frac{4R}{3\pi}$, perché qui tutta la massa è sul bordo, lontano dal diametro.
+:::
+
+Le simmetrie funzionano come negli integrali doppi: se il sostegno è simmetrico rispetto a un asse e la funzione è dispari rispetto alla variabile corrispondente, l'integrale è nullo.
+
+:::exam
+Circa mezzo quesito per prova. Le domande tipiche sono la lunghezza di una curva (un grafico, una curva in polari come la cardioide, un'elica, una curva con velocità costante), un integrale di prima specie su un segmento o su un arco di circonferenza, e il baricentro di un filo. Nei Vero/Falso compaiono la definizione di curva regolare e semplice e l'indipendenza dal verso: per la prima specie il verso non conta.
 :::

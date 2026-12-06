@@ -1,1 +1,5 @@
-Le sezioni hanno la stessa numerazione delle lezioni di Monte Analisi, così puoi passare dalla lettura all'esercizio senza perderti. I riquadri colorati hanno sempre lo stesso ruolo:
+Il manuale segue l'ordine del corso e usa la stessa numerazione delle sezioni (da 1.1 a 10.5) del portale degli esercizi e di Monte Analisi: quando una correzione cita «§5.3», qui trovi la sezione 5.3. Si legge dall'inizio alla fine, come un libro. Ogni sezione parte dall'idea, arriva all'enunciato preciso e mostra come lo si usa negli esercizi.
+
+Il testo scorre senza riquadri. Hanno un filo a sinistra solo le definizioni e i teoremi da sapere esattamente, e quelli chiesti nelle domande aperte portano la nota «domanda di teoria». Gli esempi svolti hanno un filo tratteggiato. Alla fine di ogni capitolo, una nota «All'esame» dice quanto pesa il capitolo nello scritto e che cosa viene chiesto più spesso.
+
+Lo scritto ha 13 quesiti: 6 Vero/Falso (+2 se giusto, −1 se sbagliato) e 7 a risposta multipla (+3, −1), dove la quarta opzione è sempre «Nessuna delle precedenti». Lasciare in bianco vale 0. Si supera con 16 punti su 33, e dal 2026 si aggiunge una domanda di teoria aperta: l'elenco completo è in fondo al manuale.

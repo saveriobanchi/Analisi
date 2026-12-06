@@ -3,227 +3,179 @@ n: 2
 title: Derivate e differenziabilità
 short: Derivate e differenziale
 map: Derivate e differenziale
-lead: Derivate parziali e direzionali, gradiente, differenziabilità e piano tangente: che cosa garantisce che cosa, con un controesempio per ogni freccia che manca.
+lead: Derivate parziali e direzionali, gradiente, differenziabilità e piano tangente: che cosa garantisce che cosa, e come si risolve il quesito della funzione a tratti che compare in quasi ogni prova.
 weight: 2.2
 family: diff
 ---
 
 ## 2.1 Derivate parziali
 
-L'idea è semplice: si blocca una variabile e si deriva rispetto all'altra, come in Analisi 1.
+Il modo più semplice di derivare una funzione di due variabili è ridursi a una variabile sola: si blocca $y$ al valore $y_0$, si guarda $x\mapsto f(x,y_0)$ come una normale funzione di Analisi 1 e la si deriva. Geometricamente si sta tagliando il grafico con il piano verticale $y=y_0$ e si misura la pendenza della curva che si ottiene.
 
-:::def Derivate parziali
-Sia $f:A\subseteq\mathbb R^2\to\mathbb R$ e $(x_0,y_0)$ interno ad $A$.
+:::def Derivate parziali e gradiente
+Sia $(x_0,y_0)$ un punto interno al dominio di $f$. Le derivate parziali sono
 
-$$f_x(x_0,y_0)=\lim_{t\to0}\frac{f(x_0+t,y_0)-f(x_0,y_0)}{t},\qquad f_y(x_0,y_0)=\lim_{t\to0}\frac{f(x_0,y_0+t)-f(x_0,y_0)}{t}.$$
+$$f_x(x_0,y_0)=\lim_{t\to0}\frac{f(x_0+t,y_0)-f(x_0,y_0)}{t},\qquad f_y(x_0,y_0)=\lim_{t\to0}\frac{f(x_0,y_0+t)-f(x_0,y_0)}{t},$$
 
-Si scrive anche $\frac{\partial f}{\partial x}$, $\frac{\partial f}{\partial y}$. Se esistono entrambe (finite), $f$ si dice **derivabile** in $(x_0,y_0)$ e il vettore $\nabla f(x_0,y_0)=(f_x,f_y)$ è il **gradiente**. In $\mathbb R^n$ è lo stesso, con $n$ derivate.
+quando questi limiti esistono finiti. Se esistono entrambe, $f$ si dice **derivabile** nel punto e il vettore $\nabla f(x_0,y_0)=(f_x,f_y)$ si chiama **gradiente**. In $\mathbb R^n$ le derivate parziali sono $n$, una per coordinata.
 :::
 
-Nei punti "normali" si usano le regole di derivazione, trattando l'altra variabile come una costante: per $f=x^2y+e^{xy}$ si ha $f_x=2xy+ye^{xy}$ e $f_y=x^2+xe^{xy}$.
+Nella pratica ci sono due situazioni molto diverse. Nei punti «normali», dove la formula di $f$ è fatta di funzioni elementari, si usano le regole di derivazione di Analisi 1 trattando l'altra variabile come una costante: per $f=x^2y+e^{xy}$ si ha $f_x=2xy+ye^{xy}$ e $f_y=x^2+xe^{xy}$. Nei punti «speciali» le regole non si possono usare, e si torna alla definizione. Sono speciali l'origine di una funzione definita a tratti, i punti in cui si annulla l'argomento di un valore assoluto o di una radice, e in generale ogni punto in cui la formula delle derivate perde senso.
 
-Nei punti "speciali" (l'origine di una funzione a tratti, un punto dove si annulla un valore assoluto o l'argomento di una radice) le regole non valgono e si usa **la definizione**.
-
-:::ex $f(x,y)=\sqrt{|xy|}$ nell'origine
-+ $f(t,0)=0$ per ogni $t$, quindi $f_x(0,0)=\lim_{t\to0}\frac{0-0}{t}=0$.
-+ Allo stesso modo $f(0,t)=0$ dà $f_y(0,0)=0$.
-= $\nabla f(0,0)=(0,0)$, anche se la formula $\frac{\partial}{\partial x}\sqrt{|xy|}$ nell'origine non ha senso.
-:::
+Per esempio $f(x,y)=\sqrt{|xy|}$ nell'origine. La formula di $\frac{\partial}{\partial x}\sqrt{|xy|}$ lì non ha senso, ma la definizione funziona benissimo: sull'asse $x$ la funzione è identicamente nulla, $f(t,0)=0$, quindi il rapporto incrementale è $\frac{0-0}{t}=0$ e $f_x(0,0)=0$. Allo stesso modo $f_y(0,0)=0$, e $\nabla f(0,0)=(0,0)$. Tieni a mente questo esempio: tra poco vedremo che, pur avendo gradiente nullo, questa funzione non ha piano tangente nell'origine.
 
 ## 2.2 Derivate direzionali e gradiente
 
-Le parziali guardano solo lungo gli assi. La derivata direzionale guarda lungo una direzione qualsiasi.
+Le derivate parziali misurano la pendenza solo lungo i due assi. Per sapere come cambia $f$ muovendosi in una direzione qualsiasi si usa la derivata direzionale, che è lo stesso rapporto incrementale fatto lungo un versore.
 
 :::def Derivata direzionale [teoria]
-Sia $v$ un versore ($\|v\|=1$) e $x_0$ interno al dominio.
+Sia $v$ un versore, $\|v\|=1$, e $x_0$ un punto interno al dominio. La derivata di $f$ in $x_0$ nella direzione $v$ è
 
 $$\frac{\partial f}{\partial v}(x_0)=\lim_{t\to0}\frac{f(x_0+tv)-f(x_0)}{t}.$$
 
-È la pendenza del grafico quando ci si muove da $x_0$ nella direzione $v$. Le parziali sono i casi $v=(1,0)$ e $v=(0,1)$.
+Le derivate parziali sono i casi $v=(1,0)$ e $v=(0,1)$.
 :::
+
+Il versore deve avere norma 1 perché la derivata misuri una pendenza vera: con un vettore lungo il doppio, a parità di $t$ ci si sposta del doppio e il rapporto raddoppia. Calcolare un limite per ogni direzione sarebbe faticoso, ma per le funzioni che chiameremo differenziabili (sezione 2.3) basta il gradiente.
 
 :::thm Formula del gradiente [teoria]
-Se $f$ è **differenziabile** in $x_0$ (sezione 2.3), allora per ogni versore $v$
+Se $f$ è differenziabile in $x_0$, allora ha derivata in ogni direzione e
 
-$$\frac{\partial f}{\partial v}(x_0)=\nabla f(x_0)\cdot v.$$
+$$\frac{\partial f}{\partial v}(x_0)=\nabla f(x_0)\cdot v\qquad\text{per ogni versore }v.$$
 :::
 
-:::ex $f=x^2y$ in $(1,2)$, nella direzione di $(3,4)$
-+ Il vettore $(3,4)$ ha norma 5: il versore è $v=(\frac35,\frac45)$.
-+ $f$ è un polinomio, quindi differenziabile: si può usare il gradiente. $\nabla f=(2xy,\ x^2)=(4,1)$ in $(1,2)$.
-+ $\frac{\partial f}{\partial v}=4\cdot\frac35+1\cdot\frac45$.
-= $\frac{\partial f}{\partial v}(1,2)=\frac{16}{5}$.
-:::
+Per esempio, per $f=x^2y$ nel punto $(1,2)$ e nella direzione di $(3,4)$: il vettore $(3,4)$ ha norma 5, quindi il versore è $v=(\frac35,\frac45)$; il gradiente è $(2xy,x^2)=(4,1)$; la derivata direzionale è $4\cdot\frac35+1\cdot\frac45=\frac{16}{5}$. Gli errori in questo calcolo sono sempre due: dimenticare di normalizzare la direzione, e usare la formula in un punto in cui $f$ non è differenziabile. In un punto speciale si torna al limite della definizione.
 
-:::warn
-Prima di usare $\nabla f\cdot v$ normalizza la direzione, e controlla che $f$ sia differenziabile. In un punto speciale si usa la definizione.
-:::
+La formula ha anche una conseguenza geometrica importante. Per Cauchy–Schwarz $\nabla f\cdot v=\|\nabla f\|\cos\alpha$, dove $\alpha$ è l'angolo tra $v$ e il gradiente. Al variare della direzione il valore massimo si ha per $\alpha=0$, il minimo per $\alpha=\pi$, e il valore è zero per $\alpha=\pm\frac\pi2$.
 
-Dalla formula e da Cauchy–Schwarz, $\nabla f\cdot v=\|\nabla f\|\cos\alpha$, dove $\alpha$ è l'angolo tra $v$ e il gradiente. Da qui il significato geometrico.
-
-:::thm Significato del gradiente [teoria]
-Se $f$ è differenziabile in $x_0$ e $\nabla f(x_0)\ne0$:
-- $\nabla f$ indica la direzione di **massima crescita**, e la pendenza massima vale $\|\nabla f\|$;
-- $-\nabla f$ è la direzione di massima decrescita;
-- nelle direzioni perpendicolari a $\nabla f$ la derivata è 0: il gradiente è **perpendicolare alla curva di livello** che passa per $x_0$.
+:::thm Significato geometrico del gradiente [teoria]
+Se $f$ è differenziabile in $x_0$ e $\nabla f(x_0)\neq0$, allora $\nabla f(x_0)$ indica la direzione di massima crescita di $f$, e la pendenza massima vale $\|\nabla f(x_0)\|$; $-\nabla f(x_0)$ è la direzione di massima decrescita; il gradiente è perpendicolare alla curva di livello che passa per $x_0$.
 :::
 
 :::fig gradiente
 In ogni punto il gradiente è perpendicolare alla curva di livello e punta verso i valori più alti.
 :::
 
+L'ultima affermazione si capisce così: lungo la curva di livello $f$ è costante, quindi la derivata nella direzione tangente alla curva è nulla, e per la formula questo vuol dire che la tangente è perpendicolare al gradiente. Nelle domande a risposta multipla si traduce spesso in «la direzione in cui $f$ cresce più rapidamente è…» oppure «il valore massimo della derivata direzionale è…»: la risposta è $\nabla f/\|\nabla f\|$ e $\|\nabla f\|$.
+
 ## 2.3 Differenziabilità
 
-In una variabile "derivabile" vuol dire che il grafico, ingrandito, diventa una retta. In due variabili il grafico, ingrandito, deve diventare **un piano, in tutte le direzioni insieme**. Le parziali controllano solo due direzioni: per questo da sole non bastano.
+In una variabile, una funzione derivabile ha la proprietà che il suo grafico, ingrandito attorno a un punto, assomiglia sempre più alla retta tangente. In due variabili l'analogo è che il grafico, ingrandito, assomigli a un piano, e deve assomigliargli in tutte le direzioni contemporaneamente. Le derivate parziali controllano solo due direzioni, ed è per questo che da sole non bastano: l'esempio $\sqrt{|xy|}$ ha derivate nulle lungo gli assi ma lungo la bisettrice sale come $|t|$, con uno spigolo.
 
 :::def Differenziabilità [teoria]
-$f$ è differenziabile in $(x_0,y_0)$ se è derivabile e
+$f$ è differenziabile in $(x_0,y_0)$ se è derivabile in quel punto e
 
-$$\lim_{(h,k)\to(0,0)}\frac{f(x_0+h,y_0+k)-f(x_0,y_0)-f_x\,h-f_y\,k}{\sqrt{h^2+k^2}}=0,$$
+$$\lim_{(h,k)\to(0,0)}\frac{f(x_0+h,y_0+k)-f(x_0,y_0)-f_x(x_0,y_0)\,h-f_y(x_0,y_0)\,k}{\sqrt{h^2+k^2}}=0.$$
 
-con $f_x$ e $f_y$ calcolate in $(x_0,y_0)$. Il numeratore è l'errore che si commette sostituendo alla funzione il suo piano tangente: deve andare a zero più in fretta della distanza $\sqrt{h^2+k^2}$. La parte lineare $df(x_0,y_0)(h,k)=f_x\,h+f_y\,k$ si chiama **differenziale**. In forma compatta: $f(x_0+h)=f(x_0)+\nabla f(x_0)\cdot h+o(\|h\|)$.
+La funzione lineare $df(x_0,y_0)(h,k)=f_x\,h+f_y\,k$ si chiama **differenziale**. In forma compatta: $f(x_0+h)=f(x_0)+\nabla f(x_0)\cdot h+o(\|h\|)$.
 :::
+
+Il numeratore è l'errore che si commette sostituendo $f$ con il suo candidato piano tangente; la definizione chiede che questo errore vada a zero più in fretta della distanza $\sqrt{h^2+k^2}$ dal punto. È un limite in due variabili, e si studia con gli strumenti del capitolo 1. Se il limite è zero, la funzione si comporta bene in tutti i sensi.
 
 :::thm Conseguenze della differenziabilità
-Se $f$ è differenziabile in $x_0$, allora in $x_0$:
-- è continua;
-- è derivabile, e ha tutte le derivate direzionali con $\frac{\partial f}{\partial v}=\nabla f\cdot v$;
-- il grafico ha piano tangente.
+Se $f$ è differenziabile in $x_0$, allora in $x_0$ è continua, ha derivata in ogni direzione con $\frac{\partial f}{\partial v}=\nabla f\cdot v$, e il suo grafico ha piano tangente.
 :::
 
-Verificare la definizione è faticoso. Per le funzioni "buone" basta un controllo sulle derivate.
+Verificare la definizione ogni volta sarebbe pesante. Per la quasi totalità delle funzioni che incontri c'è un criterio più comodo, che guarda le derivate parziali invece della funzione.
 
 :::thm Teorema del differenziale totale [teoria]
-Se le derivate parziali esistono in un intorno di $x_0$ e sono continue in $x_0$, allora $f$ è differenziabile in $x_0$. In particolare **ogni funzione di classe $C^1$ è differenziabile**: polinomi, esponenziali, funzioni trigonometriche e loro combinazioni lo sono dove le formule delle derivate hanno senso.
+Se le derivate parziali di $f$ esistono in un intorno di $x_0$ e sono continue in $x_0$, allora $f$ è differenziabile in $x_0$. In particolare ogni funzione di classe $C^1$ è differenziabile.
 :::
 
-La condizione è sufficiente ma non necessaria: esistono funzioni differenziabili con derivate non continue (sezione 2.4).
+È il motivo per cui polinomi, esponenziali, funzioni trigonometriche e loro combinazioni sono differenziabili in tutti i punti in cui le formule delle derivate hanno senso: le loro parziali sono funzioni elementari, quindi continue. La condizione è però solo sufficiente: esistono funzioni differenziabili le cui derivate non sono continue, e una è nella prossima sezione.
 
-:::method Differenziabilità in un punto speciale
-1. Se $f$ non è continua nel punto, non è differenziabile: hai finito.
-2. Calcola le parziali con la definizione. Se una non esiste, $f$ non è differenziabile.
-3. Studia il limite del rapporto $R(h,k)$ della definizione: dimostra che tende a 0 con una stima, oppure trova una direzione lungo cui non tende a 0.
-:::
+Nei punti speciali, invece, la definizione va usata. Conviene procedere in quest'ordine, fermandosi appena qualcosa fallisce: se $f$ non è continua nel punto non può essere differenziabile; se una derivata parziale non esiste non può essere differenziabile; altrimenti si studia il limite del rapporto della definizione, dimostrando che tende a zero con una stima, oppure trovando una direzione lungo cui non tende a zero. C'è anche una scorciatoia per il no: se in qualche direzione la derivata direzionale calcolata con la definizione è diversa da $\nabla f\cdot v$, la formula del gradiente fallisce e $f$ non è differenziabile.
 
-Scorciatoia per il no: se in una direzione $\frac{\partial f}{\partial v}\ne\nabla f\cdot v$, la funzione non è differenziabile.
-
-:::ex $f=\sqrt{|xy|}$: è differenziabile in $(0,0)$?
-+ Continuità: $\sqrt{|xy|}\le\frac{r}{\sqrt2}\to0=f(0,0)$. È continua.
-+ Parziali: $\nabla f(0,0)=(0,0)$, calcolate in 2.1.
-+ Rapporto: $R(h,k)=\dfrac{\sqrt{|hk|}-0-0-0}{\sqrt{h^2+k^2}}$. Lungo $k=h$ vale $\dfrac{|h|}{\sqrt2\,|h|}=\dfrac1{\sqrt2}$, che non tende a 0.
-= Continua, derivabile, ma non differenziabile in $(0,0)$.
+:::ex $f=\sqrt{|xy|}$ è differenziabile nell'origine?
+È continua, perché $\sqrt{|xy|}\le\sqrt{r^2/2}=r/\sqrt2\to0=f(0,0)$, e ha gradiente nullo, come abbiamo visto in 2.1. Il rapporto della definizione è $\dfrac{\sqrt{|hk|}}{\sqrt{h^2+k^2}}$; lungo $k=h$ vale $\dfrac{|h|}{\sqrt2\,|h|}=\dfrac1{\sqrt2}$, che non tende a zero. La funzione è continua e derivabile ma non differenziabile: il grafico ha uno spigolo lungo la bisettrice.
 :::
 
 ## 2.4 La mappa delle implicazioni
 
-Molte domande d'esame sono del tipo "se … allora …". La mappa che segue contiene tutte le implicazioni vere. Ogni freccia che manca ha il suo controesempio.
+Molte domande Vero/Falso sono del tipo «se $f$ ha la proprietà A, allora ha la proprietà B». Le implicazioni vere sono poche e conviene averle in mente come una mappa: $C^1$ implica differenziabile; differenziabile implica continua, derivabile e con tutte le derivate direzionali date dalla formula del gradiente. Tutto il resto è falso.
 
 :::fig implicazioni
 Si legge seguendo le frecce. La freccia rossa barrata è l'errore più frequente: le derivate parziali, da sole, non garantiscono neppure la continuità.
 :::
 
-| Implicazione falsa | Controesempio nell'origine (con $f(0,0)=0$) | Perché |
+La differenza con Analisi 1 è proprio qui: in una variabile «derivabile» implica «continua», in più variabili no. «Derivabile» vuol dire soltanto che esistono le due derivate parziali, che guardano due rette; la proprietà forte, quella che dà continuità e piano tangente, è la differenziabilità. Ogni freccia che manca ha un controesempio nell'origine, tutti con $f(0,0)=0$, e vale la pena conoscerli perché sono gli stessi che le prove riutilizzano.
+
+| Implicazione falsa | Controesempio | Perché |
 |---|---|---|
-| derivabile $\Rightarrow$ continua | $\dfrac{xy}{x^2+y^2}$ | parziali nulle (è 0 sugli assi), ma su $y=mx$ vale $\frac{m}{1+m^2}$ |
-| continua $\Rightarrow$ derivabile | $\sqrt{x^2+y^2}$ | $f(t,0)=\lvert t\rvert$: $f_x(0,0)$ non esiste |
+| derivabile $\Rightarrow$ continua | $\dfrac{xy}{x^2+y^2}$ | è nulla sugli assi, quindi le parziali valgono 0; ma su $y=mx$ vale $\frac{m}{1+m^2}$ |
+| continua $\Rightarrow$ derivabile | $\sqrt{x^2+y^2}$ | $f(t,0)=\lvert t\rvert$ non è derivabile in 0 |
 | tutte le direzionali $\Rightarrow$ continua | $\dfrac{x^2y}{x^4+y^2}$ | $\frac{\partial f}{\partial v}=\frac{v_1^2}{v_2}$ (0 se $v_2=0$), ma su $y=x^2$ vale $\frac12$ |
-| continua e con tutte le direzionali $\Rightarrow$ differenziabile | $\dfrac{x^2y}{x^2+y^2}$ | $\frac{\partial f}{\partial v}=v_1^2v_2$, mentre $\nabla f\cdot v=0$ |
+| continua con tutte le direzionali $\Rightarrow$ differenziabile | $\dfrac{x^2y}{x^2+y^2}$ | $\frac{\partial f}{\partial v}=v_1^2v_2$, mentre $\nabla f\cdot v=0$ |
 | differenziabile $\Rightarrow$ $C^1$ | $(x^2+y^2)\sin\dfrac{1}{\sqrt{x^2+y^2}}$ | $\lvert f\rvert\le r^2$ dà la differenziabilità, ma $f_x$ oscilla vicino all'origine |
 
-:::warn
-"Derivabile" in più variabili vuol dire solo che esistono le parziali. Non implica la continuità, a differenza di Analisi 1. La proprietà forte è la differenziabilità.
-:::
+Un caso che compare spesso nei Vero/Falso è il valore assoluto di una funzione differenziabile $g$. Se $g(x_0)
+eq0$, vicino a $x_0$ la funzione $|g|$ coincide con $g$ oppure con $-g$, ed è differenziabile. Se $g(x_0)=0$ ma $
+abla g(x_0)
+eq0$, $|g|$ non è differenziabile: lungo ogni direzione in cui $g$ cresce, $|g|$ ha uno spigolo come $|t|$, e la derivata direzionale non esiste. Se infine $g(x_0)=0$ e $
+abla g(x_0)=0$, allora $|g|$ è differenziabile con gradiente nullo, perché $|g(x)|=o(\|x-x_0\|)$. Così $|x+y|$ non è differenziabile nell'origine, mentre $|xy|$ lo è.
 
 ## 2.5 Piano tangente
+
+Se $f$ è differenziabile in $(x_0,y_0)$, il piano che approssima il grafico è quello che passa per il punto $(x_0,y_0,f(x_0,y_0))$ e ha nelle due direzioni degli assi le pendenze $f_x$ e $f_y$.
 
 :::def Piano tangente al grafico [teoria]
 Se $f$ è differenziabile in $(x_0,y_0)$, il piano tangente al grafico nel punto $(x_0,y_0,f(x_0,y_0))$ è
 
-$$z=f(x_0,y_0)+f_x\,(x-x_0)+f_y\,(y-y_0),$$
+$$z=f(x_0,y_0)+f_x(x_0,y_0)\,(x-x_0)+f_y(x_0,y_0)\,(y-y_0).$$
 
-con le derivate parziali calcolate in $(x_0,y_0)$. Un vettore normale al grafico in quel punto è $(f_x,\ f_y,\ -1)$, o il suo opposto.
+Un vettore normale al grafico in quel punto è $(f_x,\,f_y,\,-1)$, o il suo opposto.
 :::
 
-:::method Scrivere il piano tangente
-1. Calcola il valore $f(x_0,y_0)$: è la quota del punto di tangenza.
-2. Calcola le due parziali e valutale nel punto.
-3. Sostituisci nella formula senza sviluppare: ogni pendenza moltiplica la sua differenza.
-:::
+La formula si scrive in tre passi: la quota $f(x_0,y_0)$ del punto di tangenza, le due derivate parziali valutate nel punto, e la sostituzione, in cui ogni pendenza moltiplica la propria differenza. Per $f(x,y)=x^2+xy$ in $(1,1)$ la quota è 2, le derivate sono $f_x=2x+y=3$ e $f_y=x=1$, e il piano è $z=2+3(x-1)+(y-1)$, cioè $z=3x+y-2$. Le opzioni delle risposte multiple sono quasi sempre scritte in forma sviluppata, quindi conviene sviluppare alla fine e controllare che il punto $(1,1,2)$ soddisfi l'equazione.
 
-:::ex $f(x,y)=x^2+xy$ nel punto $(1,1)$
-+ Quota: $f(1,1)=1+1=2$.
-+ Parziali: $f_x=2x+y=3$, $f_y=x=1$ in $(1,1)$.
-+ Formula: $z=2+3(x-1)+1\cdot(y-1)$.
-= $z=3x+y-2$.
-:::
-
-Il piano tangente è l'approssimazione lineare di $f$ vicino al punto: $f(x,y)\approx f(x_0,y_0)+f_x\,\Delta x+f_y\,\Delta y$.
+Il piano tangente è anche l'approssimazione lineare di $f$ vicino al punto, $f(x,y)\approx f(x_0,y_0)+f_x\,\Delta x+f_y\,\Delta y$, che è proprio quello che dice la definizione di differenziabilità. E ricorda che senza differenziabilità il piano non esiste: per $\sqrt{|xy|}$ la formula darebbe il piano $z=0$, che non è tangente al grafico.
 
 ## 2.6 Il quesito della funzione a tratti
 
-In quasi tutte le prove compare una funzione $f=g(x,y)$ per $(x,y)\ne(0,0)$, con $f(0,0)=a$, e la domanda: è continua? derivabile? differenziabile? Si risponde in tre passi, **in quest'ordine**, fermandosi quando una proprietà fallisce.
+In quasi tutte le prove c'è una funzione definita come $g(x,y)$ per $(x,y)\neq(0,0)$ e come $a$ nell'origine, con la domanda: è continua? derivabile? differenziabile? Le tre proprietà si studiano in quest'ordine, perché ognuna serve alla successiva e un fallimento chiude il discorso.
 
-:::method Tre passi in ordine
-1. **Continuità.** Calcola $\lim_{(0,0)}g$ (capitolo 1) e confrontalo con $a$. Se è diverso o non esiste, $f$ non è continua e quindi non è differenziabile.
-2. **Derivabilità.** $f_x(0,0)=\lim_{t\to0}\frac{f(t,0)-a}{t}$ e $f_y(0,0)=\lim_{t\to0}\frac{f(0,t)-a}{t}$. Annota i valori: le opzioni spesso danno il gradiente.
-3. **Differenziabilità.** Studia il rapporto $R(h,k)$. Per il sì serve una stima; per il no basta una direzione, di solito $k=h$.
-:::
+Per la **continuità** si calcola il limite di $g$ nell'origine con il capitolo 1 e lo si confronta con $a$; se non esiste o è diverso da $a$, $f$ non è continua e quindi neppure differenziabile. Per la **derivabilità** si calcolano
 
-Un aiuto per prevedere l'esito: con $a=0$, sia $d=p-q$ la differenza tra il grado del numeratore e quello del denominatore (dopo aver sostituito gli equivalenti).
+$$f_x(0,0)=\lim_{t\to0}\frac{f(t,0)-a}{t},\qquad f_y(0,0)=\lim_{t\to0}\frac{f(0,t)-a}{t},$$
 
-| $d=p-q$ | Esito tipico | Esempio |
-|---|---|---|
-| $d\le0$ | non continua | $\dfrac{(x+y)^2}{x^2+y^2}$ |
-| $0<d<1$ | continua, non differenziabile | $\lvert xy\rvert^{1/3}$ |
-| $d=1$ | continua e derivabile; differenziabile quasi mai | $\dfrac{x^5}{(x^2+3y^2)^2}$, $\sqrt{\lvert xy\rvert}$ |
-| $d>1$ | differenziabile con $\nabla f=0$: basta $\lvert f\rvert\le Cr^d$ | $\dfrac{x^2y^2}{\sqrt{x^2+y^2}}$ |
+e conviene annotare i valori, perché le opzioni spesso propongono proprio il gradiente nell'origine. Per la **differenziabilità** si studia il rapporto della definizione: per il sì serve una stima che lo porti a zero, per il no basta una direzione lungo cui non tende a zero, di solito la bisettrice $k=h$ (se lì il rapporto tende a zero per caso, prova $k=2h$ o $k=-h$). Attento al valore $a$: se è diverso dal limite di $g$, i rapporti incrementali $\frac{f(t,0)-a}{t}$ esplodono e le derivate parziali di solito non esistono.
 
-:::ex $f=\dfrac{x^5}{(x^2+3y^2)^2}$, $f(0,0)=0$
-+ Continuità: $|x^5|\le r^5$ e $(x^2+3y^2)^2\ge(x^2+y^2)^2=r^4$, quindi $|f|\le r\to0$. È continua.
-+ Parziali: $f(t,0)=\frac{t^5}{t^4}=t$, quindi $f_x(0,0)=1$; $f(0,t)=0$, quindi $f_y(0,0)=0$. $\nabla f(0,0)=(1,0)$.
-+ Differenziabilità: lungo $h=k=t$ si ha $f(t,t)=\frac{t^5}{16t^4}=\frac{t}{16}$, mentre il piano dà $1\cdot t$. Il rapporto è $\dfrac{t/16-t}{\sqrt2\,|t|}=\mp\dfrac{15}{16\sqrt2}$, che non tende a 0.
-= Continua, derivabile con $\nabla f(0,0)=(1,0)$, non differenziabile.
-:::
+L'esito si può prevedere prima di fare i conti, e il motivo è l'omogeneità. Una funzione si dice omogenea di grado $\alpha$ se $f(tx,ty)=t^\alpha f(x,y)$ per $t>0$: in polari si scrive $f=r^\alpha\,h(\theta)$. Se una tale funzione, non identicamente nulla e con $f(0,0)=0$, ha $\alpha\le0$, non è continua nell'origine; se $\alpha>0$ è continua; se $\alpha=1$ ha tutte le derivate direzionali, $\frac{\partial f}{\partial v}(0,0)=f(v)$, ma è differenziabile solo se è lineare; se $\alpha>1$ è differenziabile con gradiente nullo. Le funzioni d'esame sono quasi sempre di questo tipo, o lo diventano dopo aver sostituito gli equivalenti. Con $a=0$, sia $d$ la differenza tra il grado del numeratore e quello del denominatore (dopo aver sostituito gli infinitesimi equivalenti, e con i pesi se servono). Per le altre vale la stessa regola in forma approssimata. Se $d\le0$ di solito $f$ non è continua, come $\frac{(x+y)^2}{x^2+y^2}$. Se $0<d<1$ è continua ma non differenziabile, come $|xy|^{1/3}$, che ha grado $\frac23$: il rapporto della definizione si comporta come $r^{-1/3}$ ed esplode. Se $d=1$ è continua e derivabile, ma differenziabile quasi mai, perché il rapporto della definizione ha grado zero e dipende dalla direzione: è il caso di $\sqrt{|xy|}$ e dell'esempio che segue. Se $d>1$ è differenziabile con gradiente nullo, e lo si dimostra con una stima del tipo $|f|\le Cr^d$: per esempio $\frac{x^2y^2}{\sqrt{x^2+y^2}}\le\frac{r^4}{r}=r^3$.
 
-:::warn
-Il valore $a$ conta: se $f(0,0)=a\ne\lim g$, le parziali di solito non esistono, perché $\frac{f(t,0)-a}{t}$ esplode. Se una direzione sembra dare 0 per caso, prova $k=2h$ o $k=-h$.
+:::ex $f=\dfrac{x^5}{(x^2+3y^2)^2}$ con $f(0,0)=0$
+Continuità: $|x^5|\le r^5$ e $(x^2+3y^2)^2\ge(x^2+y^2)^2=r^4$, quindi $|f|\le r\to0$ e $f$ è continua. Derivate: $f(t,0)=\frac{t^5}{t^4}=t$, quindi $f_x(0,0)=1$; $f(0,t)=0$, quindi $f_y(0,0)=0$. Il gradiente è $(1,0)$. Differenziabilità: lungo la bisettrice $f(t,t)=\frac{t^5}{16t^4}=\frac{t}{16}$, mentre il candidato piano dà $1\cdot t$; il rapporto è $\dfrac{t/16-t}{\sqrt2\,|t|}=\mp\dfrac{15}{16\sqrt2}$, che non tende a zero. Quindi $f$ è continua, derivabile con $\nabla f(0,0)=(1,0)$, ma non differenziabile.
 :::
 
 ## 2.7 Funzioni composte, derivate seconde, Schwarz
 
-:::thm Derivata lungo una curva (regola della catena)
-Se $f$ è differenziabile e $\gamma(t)=(x(t),y(t))$ è derivabile, la funzione $g(t)=f(\gamma(t))$ è derivabile e
+Quando ci si muove lungo una curva $\gamma(t)=(x(t),y(t))$, i valori $g(t)=f(\gamma(t))$ formano una funzione di una variabile, e la sua derivata si calcola con la regola della catena: la velocità di variazione di $f$ è la derivata direzionale nella direzione del moto, moltiplicata per la velocità.
 
-$$g'(t)=\nabla f(\gamma(t))\cdot\gamma'(t),$$
+:::thm Regola della catena lungo una curva
+Se $f$ è differenziabile e $\gamma$ è derivabile, $g(t)=f(\gamma(t))$ è derivabile e
 
-cioè $g'(t)=f_x\,x'(t)+f_y\,y'(t)$, con le derivate di $f$ calcolate nel punto $\gamma(t)$.
+$$g'(t)=\nabla f(\gamma(t))\cdot\gamma'(t)=f_x(\gamma(t))\,x'(t)+f_y(\gamma(t))\,y'(t).$$
 :::
 
-:::ex $f=xy$ lungo $\gamma(t)=(t^2,t^3)$
-+ $\nabla f=(y,x)=(t^3,t^2)$ sulla curva, e $\gamma'(t)=(2t,3t^2)$.
-+ Prodotto scalare: $t^3\cdot2t+t^2\cdot3t^2=5t^4$.
-= $g'(t)=5t^4$; controllo diretto: $g(t)=t^5$.
-:::
+Per $f=xy$ lungo $\gamma(t)=(t^2,t^3)$ si ha $\nabla f=(y,x)=(t^3,t^2)$ sulla curva e $\gamma'=(2t,3t^2)$, quindi $g'(t)=2t^4+3t^4=5t^4$; il controllo diretto, $g(t)=t^5$, conferma. La stessa regola, scritta con le matrici, è il contenuto della sezione 4.2. Una conseguenza utile: se $\gamma$ sta su una curva di livello, $g$ è costante e $\nabla f\cdot\gamma'=0$, che è un altro modo di vedere che il gradiente è perpendicolare alle curve di livello.
 
-Se $f$ è sempre derivabile, anche le derivate parziali sono funzioni e si possono derivare di nuovo. Le derivate seconde si raccolgono nella matrice Hessiana.
+Se le derivate parziali esistono ovunque sono a loro volta funzioni, e si possono derivare di nuovo. Le quattro derivate seconde si raccolgono nella **matrice Hessiana**
 
-:::def Derivate seconde e matrice Hessiana
+$$H_f(x_0)=\begin{pmatrix}f_{xx}&f_{xy}\\ f_{yx}&f_{yy}\end{pmatrix},\qquad f_{xy}=\frac{\partial}{\partial y}\Big(\frac{\partial f}{\partial x}\Big),$$
 
-$$H_f(x_0)=\begin{pmatrix}f_{xx}&f_{xy}\\ f_{yx}&f_{yy}\end{pmatrix},\qquad f_{xy}=\frac{\partial}{\partial y}\Big(\frac{\partial f}{\partial x}\Big).$$
-
-$f$ è di classe $C^2$ se tutte le derivate seconde esistono e sono continue.
-:::
+e $f$ si dice di classe $C^2$ se tutte esistono e sono continue. Nella pratica le due derivate miste coincidono sempre, e il teorema seguente dice quando lo si può dare per scontato.
 
 :::thm Teorema di Schwarz [teoria]
-Se le derivate miste $f_{xy}$ e $f_{yx}$ esistono in un intorno di $x_0$ e sono continue in $x_0$, allora $f_{xy}(x_0)=f_{yx}(x_0)$. In particolare per $f\in C^2$ la matrice Hessiana è simmetrica.
+Se le derivate miste $f_{xy}$ e $f_{yx}$ esistono in un intorno di $x_0$ e sono continue in $x_0$, allora $f_{xy}(x_0)=f_{yx}(x_0)$. In particolare, se $f\in C^2$ la matrice Hessiana è simmetrica.
 :::
 
-Senza continuità la tesi può cadere: $f=\dfrac{xy(x^2-y^2)}{x^2+y^2}$, con $f(0,0)=0$, ha $f_{xy}(0,0)=-1$ e $f_{yx}(0,0)=1$.
+Senza l'ipotesi di continuità la tesi può cadere: $f=\dfrac{xy(x^2-y^2)}{x^2+y^2}$, con $f(0,0)=0$, ha $f_x(0,y)=-y$ e $f_y(x,0)=x$, quindi $f_{xy}(0,0)=-1$ mentre $f_{yx}(0,0)=1$.
 
-:::thm Formula di Taylor al secondo ordine
-Se $f\in C^2$ in un intorno di $x_0$:
+L'Hessiana serve soprattutto per l'approssimazione di secondo ordine. Se $f\in C^2$ vicino a $x_0$,
 
 $$f(x_0+h)=f(x_0)+\nabla f(x_0)\cdot h+\tfrac12\,h^{T}H_f(x_0)\,h+o(\|h\|^2).$$
 
-Nei punti in cui $\nabla f=0$ resta solo il termine con l'Hessiana: è il motivo per cui l'Hessiana decide la natura dei punti critici nel capitolo 3.
+Nei punti in cui il gradiente si annulla il termine lineare sparisce e a decidere come si comporta $f$ vicino al punto è il termine con l'Hessiana. È l'idea su cui si regge tutto il capitolo 3.
+
+:::exam
+È il capitolo più presente nello scritto: in media più di due quesiti per prova. Il quesito della funzione a tratti (continua? derivabile? differenziabile? quanto vale il gradiente nell'origine?) si risolve con i tre passi di 2.6, nell'ordine. Le derivate direzionali e il piano tangente sono conti veloci, purché tu normalizzi la direzione e controlli la differenziabilità prima di usare $\nabla f\cdot v$. Nei Vero/Falso tornano le frecce mancanti della mappa di 2.4: «derivabile implica continua» è falso.
 :::

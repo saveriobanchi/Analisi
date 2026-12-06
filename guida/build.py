@@ -162,12 +162,10 @@ def inline(s, ctx):
 BOX = {
     "def": ("Definizione", "def"),
     "thm": ("Teorema", "thm"),
-    "prop": ("Proprietà", "thm"),
-    "method": ("Metodo", "method"),
     "ex": ("Esempio", "ex"),
-    "warn": ("Attenzione", "warn"),
-    "note": ("Nota", "note"),
+    "exam": ("All\u2019esame", "exam"),
 }
+PORTAL = "https://claude.ai/artifact/6wdv2iHeqEXoFAPd8o5tWR"
 
 
 def blocks(lines, ctx):
@@ -278,13 +276,15 @@ def box(kind, head, body, ctx):
         name = head.split()[0]
         cap = blocks(body, ctx) if body else ""
         return f'<figure class="fig fig-{name}">{figures.get(name)}{f"<figcaption>{cap}</figcaption>" if cap else ""}</figure>'
+    if kind not in BOX:
+        sys.exit(f"unknown block :::{kind} (allowed: {', '.join(BOX)}, fig)")
     label, cls = BOX[kind]
     theory = "[teoria]" in head
     head = head.replace("[teoria]", "").strip()
-    tag = '<span class="tag">Domanda di teoria</span>' if theory else ""
+    tag = '<span class="tag">domanda di teoria</span>' if theory else ""
     title = f'<span class="bt">{inline(head, ctx)}</span>' if head else ""
-    return (f'<section class="box {cls}"><header><span class="bl">{label}</span>{title}{tag}</header>'
-            f'<div class="bb">{blocks(body, ctx)}</div></section>')
+    return (f'<div class="blk {cls}"><p class="bh"><span class="bl">{label}</span>{title}{tag}</p>'
+            f'{blocks(body, ctx)}</div>')
 
 
 # ---------------------------------------------------------------- chapters
@@ -322,6 +322,7 @@ def parse_chapter(path, ctx):
 </header>'''
     intro = blocks(pre, ctx)
     end = (f'<div class="ch-end"><button type="button" class="done-btn" data-done="{n}" aria-pressed="false">Segna il capitolo come letto</button>'
+           f'<a href="{PORTAL}#capitolo-{n}" target="_blank" rel="noopener">Esercizi del capitolo {n}</a>'
            f'<a href="{"#cap-" + str(n + 1) if n < 10 else "#teoria"}">{"Capitolo " + str(n + 1) if n < 10 else "Le domande di teoria"}</a></div>')
     html_ = f'<article class="chapter" id="cap-{n}" data-ch="{n}">{head}{intro}{"".join(secs_html)}{end}</article>'
     return {"n": n, "meta": meta, "sections": sections, "html": html_}
@@ -363,7 +364,9 @@ def render_math(keys):
 
 def main():
     ctx = Ctx()
-    chs = [parse_chapter(p, ctx) for p in sorted((HERE / "content").glob("[0-9][0-9]-*.md"))]
+    only = [int(c) for c in sys.argv[1:]]          # preview: build only these chapters
+    chs = [parse_chapter(p, ctx) for p in sorted((HERE / "content").glob("[0-9][0-9]-*.md"))
+           if not only or int(p.name[:2]) in only]
     chs.sort(key=lambda c: c["n"])
     extra = {}
     for p in sorted((HERE / "content").glob("_*.md")):          # front and back matter

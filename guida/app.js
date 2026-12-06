@@ -78,7 +78,7 @@
         where.innerHTML = '<b>' + $('b', a).innerHTML + '</b>' + $('span', a).innerHTML;
         where.setAttribute('href', a.getAttribute('href'));
       } else {
-        where.textContent = 'Analisi 2, la teoria';
+        where.textContent = 'Analisi 2, il manuale';
         where.setAttribute('href', '#top');
       }
     }
