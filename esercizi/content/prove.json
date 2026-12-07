@@ -122,6 +122,7 @@
   },
   "note": {
     "2023-06-28-1": "Le file 2 e 3 di questo appello hanno lo stesso testo della fila 1.",
-    "2023-06-28-4": "Le file 5 e 6 di questo appello hanno lo stesso testo della fila 4."
+    "2023-06-28-4": "Le file 5 e 6 di questo appello hanno lo stesso testo della fila 4.",
+    "2026-07-01": "Del 1° luglio 2026 resta la revisione del test online, che non stampa le regole: riporta il punteggio su 27 (Vero/Falso +1, multiple +3, −1 per ogni errore) e non chiede svolgimenti. Valgono le regole stampate il 15 luglio, nella stessa sessione."
   }
 }
