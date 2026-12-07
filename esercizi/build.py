@@ -497,6 +497,8 @@ def main():
         p["r"] = rules["regole"][key]
         if rules["svolg"].get(pid) or rules["svolg"].get(pid[:10]):
             p["sv"] = rules["svolg"].get(pid) or rules["svolg"][pid[:10]]
+        if rules.get("note", {}).get(pid):
+            p["nt"] = rules["note"][pid]
     sections = sorted({(d["ch"], d["sec"]) for d in exs})
     used = defaultdict(int)
     for d in exs:
@@ -508,7 +510,7 @@ def main():
     glyphs = ('<svg id="mj-glyphs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" '
               'style="position:absolute;width:0;height:0;overflow:hidden"><defs>' + paths + "</defs></svg>")
     boot = {"chapters": CHAPTERS, "meta": meta, "papers": list(papers.values()), "tok": data["tokens"],
-            "st": SECTIONS}
+            "st": SECTIONS, "rules": rules["regole"]}
     page = (HERE / "page.html").read_text(encoding="utf-8")
     css = (HERE / "style.css").read_text(encoding="utf-8")
     js = (HERE / "app.js").read_text(encoding="utf-8")

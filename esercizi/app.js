@@ -9,7 +9,9 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = $('#app');
   const MANUAL = 'https://claude.ai/artifact/XjNgLLo2xher9ULaa5Td55';                       // indirizzo del manuale di teoria: i paragrafi citati diventano link
-  const PTS = { vf: [2, -1], mc: [3, -1] };
+  const RULE25 = Object.assign({ righe: B.rules.r25.righe }, B.rules.r25.modi[0]);   // regole della simulazione casuale: quelle stampate dal 2025
+  const ptsOf = (k, rule) => (rule || RULE25)[k];
+  const num = n => (n < 0 ? '−' + (-n) : String(n));                     // meno tipografico nei punteggi
   const KIND = { vf: 'Vero o falso', mc: 'Risposta multipla', open: 'Domanda aperta' };
   const ICON = {
     left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -23,6 +25,11 @@
   const META = {}, BYCH = {}, PAPER = {};
   B.meta.forEach(m => { META[m.i] = m; (BYCH[m.c] = BYCH[m.c] || []).push(m.i); });
   B.papers.forEach(p => { PAPER[p.id] = p; });
+  const ruleOfId = id => { const m = META[id]; return m && m.p && PAPER[m.p] ? PAPER[m.p].r.modi[0] : RULE25; };   // punteggio del foglio da cui viene il quesito
+  const sheetDate = p => p.l.replace(', fila ', ' – Fila ');
+  const filaOf = p => { const m = p.l.match(/fila (\w+)$/); return m ? 'Fila ' + m[1] : 'Foglio unico'; };
+  const dayOf = p => p.l.replace(/, fila \w+$/, '');
+  const andList = a => a.length < 2 ? String(a[0]) : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
   const CHS = Object.keys(B.chapters).map(Number).sort((a, b) => a - b);
   const scored = id => META[id] && META[id].k !== 'open';
   const WEIGHT = {};
@@ -186,7 +193,7 @@
     let m;
     if ((m = h.match(/^es-([\w-]+)$/)) && META[m[1]]) { setTab(''); return viewExercise(m[1]); }
     if ((m = h.match(/^capitolo-(\d+)$/)) && B.chapters[m[1]]) { setTab('home'); return viewChapter(+m[1]); }
-    if (h === 'simulazione') { setTab('sim'); return viewSim(); }
+    if (h === 'simulazione') { setTab(EXAM && EXAM.paper ? 'prove' : 'sim'); return viewSim(); }
     if (h === 'prove') { setTab('prove'); return viewPapers(); }
     if ((m = h.match(/^prova-([\w-]+)$/)) && PAPER[m[1]]) { setTab('prove'); return viewPaper(m[1]); }
     if (h === 'rivedere') { setTab('rivedere'); return viewReview(); }
@@ -224,37 +231,37 @@
     const all = B.meta.length, real = B.meta.filter(m => m.p).length;
     const answered = B.meta.filter(m => { const s = status(m.i); return s === 'ok' || s === 'ko'; });
     const right = answered.filter(m => status(m.i) === 'ok').length;
-    const best = S.sims.length ? Math.max.apply(null, S.sims.map(s => s.s)) : null;
+    const best = bestSim(S.sims);
     const allIds = CHS.reduce((a, c) => a.concat(BYCH[c] || []), []);
     const todo = nextTodo(allIds.filter(scored));
     const last = S.last && META[S.last] ? S.last : null;
     let h = '<div class="home-head"><div><h1>Esercizi di Analisi 2</h1>'
-      + '<p class="lead">' + all + ' esercizi nel formato dello scritto: i ' + real + ' quesiti delle prove 2025 e 2026 e ' + (all - real) + ' nuovi dello stesso tipo. Ognuno ha la correzione passo per passo e, a fianco, gli enunciati che usa.</p>'
-      + '<div class="row-btns"><a class="btn primary" href="#simulazione">Simula uno scritto</a>'
+      + '<p class="lead">' + all + ' esercizi nel formato dello scritto: i ' + real + ' quesiti di ' + paperGroups().length + ' appelli reali, dal 2023 al 2026, e ' + (all - real) + ' nuovi dello stesso tipo. Ognuno ha la correzione passo per passo e, a fianco, gli enunciati che usa.</p>'
+      + '<div class="row-btns"><a class="btn primary" href="#simulazione">Simula uno scritto</a><a class="btn" href="#prove">Svolgi un appello reale</a>'
       + (last ? '<a class="btn" href="#es-' + last + '">Riprendi da ' + esc(META[last].s) + '</a>' : '<a class="btn" href="#es-' + todo + '">Inizia dal primo esercizio</a>') + '</div></div>'
       + '<div class="tally"><div><b>' + answered.length + '</b><span>svolti su ' + all + '</span></div>'
       + '<div><b>' + (answered.length ? Math.round(100 * right / answered.length) + '%' : '–') + '</b><span>giusti</span></div>'
-      + '<div><b>' + (best === null ? '–' : best + '/33') + '</b><span>miglior simulazione</span></div></div></div>';
+      + '<div><b>' + (best ? num(best.s) + '/' + best.m : '–') + '</b><span>miglior simulazione</span></div></div></div>';
     h += '<section class="bank" aria-labelledby="bank-h"><div class="bank-head"><h2 id="bank-h">La banca degli esercizi</h2>'
-      + '<ul class="legend"><li><span class="cell"></span>da fare</li><li><span class="cell ok"></span>giusto</li><li><span class="cell ko"></span>sbagliato</li><li><span class="cell seen"></span>correzione vista</li><li><span class="cell r"></span>dalle prove reali</li><li><span class="cell open"></span>domanda aperta</li></ul></div>';
+      + '<ul class="legend"><li><span class="cell"></span>da fare</li><li><span class="cell ok"></span>giusto</li><li><span class="cell ko"></span>sbagliato</li><li><span class="cell seen"></span>correzione vista</li><li><span class="cell r"></span>dagli appelli reali</li><li><span class="cell open"></span>domanda aperta</li></ul></div>';
     CHS.forEach(c => {
       const st = chStats(c);
       h += '<div class="bank-row"><a class="lab" href="#capitolo-' + c + '"><span class="ln">' + c + '</span><span class="lt">' + esc(B.chapters[c]) + '</span><span class="lc">' + st.ok + '/' + st.n + '</span></a>'
-        + cellsHTML(BYCH[c] || []) + '<span class="w">' + st.real + ' dalle prove · in media ' + fmt1(WEIGHT[c]) + ' quesiti per scritto</span></div>';
+        + cellsHTML(BYCH[c] || []) + '<span class="w">' + st.real + ' dagli appelli · in media ' + fmt1(WEIGHT[c]) + ' quesiti per scritto</span></div>';
     });
     h += '</section><div class="home-cols"><section><h2>Ultime simulazioni</h2>' + simTable(S.sims.slice(-6).reverse(), true) + '</section>'
       + '<section><h2>Come usarlo</h2><div class="rules"><p><b>Per capitolo.</b> Apri un capitolo, rispondi, poi leggi la correzione: ogni passo cita l’enunciato che usa, numerato nella colonna della teoria.</p>'
       + '<p><b>Simulazione.</b> 13 quesiti come nello scritto vero (6 Vero/Falso, 7 multiple), con timer e punteggio +2/−1, +3/−1. Puoi aggiungere la domanda di teoria del formato 2026.</p>'
-      + '<p><b>Prove passate.</b> Le 13 prove reali, da rifare intere o da sfogliare.</p>'
+      + '<p><b>Appelli reali.</b> I ' + B.papers.length + ' fogli degli appelli dal 2023 al 2026, da svolgere esattamente come all’esame: stesso ordine, stesso punteggio e stessa soglia del foglio, con la modalità a scelta per luglio 2026.</p>'
       + '<p><b>Da rivedere.</b> Raccoglie gli esercizi sbagliati e quelli che segni.</p></div></section></div>';
     app.innerHTML = h;
   }
   function simTable(list, compact) {
     if (!list.length) return '<p class="empty">Nessuna simulazione ancora. La prima ti dice da dove partire.</p>';
     return '<div class="tw"><table class="t"><thead><tr><th>Data</th><th>Prova</th><th class="n">Punti</th>' + (compact ? '' : '<th class="n">V/F</th><th class="n">Multiple</th><th class="n">Tempo</th>') + '<th>Esito</th></tr></thead><tbody>'
-      + list.map(s => '<tr><td>' + new Date(s.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + '</td><td>' + esc(s.p && PAPER[s.p] ? PAPER[s.p].l : 'Scritto casuale') + '</td><td class="n">' + s.s + '/' + s.m + '</td>'
+      + list.map(s => '<tr><td>' + new Date(s.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + '</td><td>' + esc(s.p && PAPER[s.p] ? PAPER[s.p].l + (s.mo ? ', ' + s.mo.toLowerCase() : '') : 'Scritto casuale') + '</td><td class="n">' + num(s.s) + '/' + s.m + '</td>'
         + (compact ? '' : '<td class="n">' + s.vf[0] + '/' + (s.vf[0] + s.vf[1] + s.vf[2]) + '</td><td class="n">' + s.mc[0] + '/' + (s.mc[0] + s.mc[1] + s.mc[2]) + '</td><td class="n">' + Math.round(s.d / 60) + ' min</td>')
-        + '<td class="' + (s.s >= 16 ? 'pass' : 'fail') + '">' + (s.s >= 16 ? 'Superato' : 'Sotto soglia') + '</td></tr>').join('') + '</tbody></table></div>';
+        + '<td class="' + (s.s >= (s.g || 16) ? 'pass' : 'fail') + '">' + (s.s >= (s.g || 16) ? 'Superato' : 'Sotto soglia') + '</td></tr>').join('') + '</tbody></table></div>';
   }
 
   /* ---------------------------------------------------------------- capitolo */
@@ -277,9 +284,9 @@
     const st = chStats(c), ids = chapterIds(c);
     let h = '<nav class="crumbs"><a href="#">Capitoli</a><span>/</span><span>Capitolo ' + c + '</span></nav>'
       + '<header class="ch-head"><span class="num">' + c + '</span><div><h1>' + esc(B.chapters[c]) + '</h1>'
-      + '<p>' + st.n + ' esercizi, di cui ' + st.real + ' dalle prove reali · ' + st.ok + ' giusti, ' + (st.tried - st.ok) + ' sbagliati · nello scritto in media ' + fmt1(WEIGHT[c]) + ' quesiti</p>'
+      + '<p>' + st.n + ' esercizi, di cui ' + st.real + ' dagli appelli reali · ' + st.ok + ' giusti, ' + (st.tried - st.ok) + ' sbagliati · nello scritto in media ' + fmt1(WEIGHT[c]) + ' quesiti</p>'
       + cellsHTML(BYCH[c] || []) + '<div class="row-btns">' + (ids.length ? '<a class="btn primary" href="#es-' + nextTodo(ids) + '" data-ctx="list">Esercitati' + (F.src + F.k + F.st !== 'allallall' ? ' sui filtrati' : '') + '</a>' : '') + '</div></div></header>'
-      + '<div class="filters">' + seg('src', { label: 'Provenienza', items: [['all', 'Tutti'], ['real', 'Prove reali'], ['new', 'Nuovi']] })
+      + '<div class="filters">' + seg('src', { label: 'Provenienza', items: [['all', 'Tutti'], ['real', 'Appelli reali'], ['new', 'Nuovi']] })
       + seg('k', { label: 'Tipo', items: [['all', 'Tutti i tipi'], ['vf', 'Vero/Falso'], ['mc', 'Multipla'], ['open', 'Aperte']] })
       + seg('st', { label: 'Stato', items: [['all', 'Tutti'], ['todo', 'Da fare'], ['ko', 'Sbagliati']] }) + '</div>';
     if (!ids.length) h += '<p class="empty">Nessun esercizio con questi filtri. Togline uno per vedere il resto del capitolo.</p>';
@@ -319,10 +326,10 @@
       return '<li data-t="' + k + '"><div class="th-h"><b>' + (i + 1) + '</b><span>' + esc(t.n) + '</span>' + sec + '</div><div class="th-body">' + t.h + '</div></li>';
     }).join('') + '</ol>';
   }
-  function sideBefore(e) {
-    const p = PTS[e.k];
+  function sideBefore(e, id) {
+    const p = ruleOfId(id)[e.k];
     return '<h2>Prima di rispondere</h2><div class="side-note">'
-      + (p ? '<p>Nello scritto: <b>+' + p[0] + '</b> se giusta, <b>' + p[1] + '</b> se sbagliata, 0 in bianco. Se non sei sicuro, chiediti se sapresti escludere almeno due opzioni.</p>' : '<p>Scrivi la tua risposta come all’esame, poi confrontala con quella modello e spunta i punti che hai toccato.</p>')
+      + (p ? '<p>' + (META[id].p ? 'Nel foglio di questo appello' : 'Nello scritto') + ': <b>+' + p[0] + '</b> se giusta, <b>' + num(p[1]) + '</b> se sbagliata, 0 in bianco. Se non sei sicuro, chiediti se sapresti escludere almeno due opzioni.</p>' : '<p>Scrivi la tua risposta come all’esame, poi confrontala con quella modello e spunta i punti che hai toccato.</p>')
       + '<p>La teoria usata compare qui insieme alla correzione.</p>'
       + (p ? '<p>Tasti: <span class="kbd">' + (e.k === 'vf' ? 'V' : '1') + '</span> ' + (e.k === 'vf' ? '<span class="kbd">F</span>' : '–<span class="kbd">4</span>') + ' per rispondere, <span class="kbd">C</span> correzione, <span class="kbd">←</span> <span class="kbd">→</span> esercizi.</p>' : '') + '</div>';
   }
@@ -336,10 +343,10 @@
     const ids = CTX.ids, pos = ids.indexOf(id), prev = ids[pos - 1], next = ids[pos + 1];
     S.last = id; persist();
     const prevA = S.att[id];
-    const pl = PTS[m.k];
+    const pl = ruleOfId(id)[m.k];
     let h = '<div class="ex-top"><nav class="crumbs"><a href="' + CTX.back + '">' + esc(CTX.label) + '</a><span>/</span><span>' + m.s + ' ' + esc(B.st[m.s] || '') + '</span></nav>'
       + '<div class="pager"><a class="icon-btn" href="' + (prev ? '#es-' + prev : '#') + '" aria-label="Esercizio precedente"' + (prev ? '' : ' aria-disabled="true"') + '>' + ICON.left + '</a><span>' + (pos + 1) + ' di ' + ids.length + '</span><a class="icon-btn" href="' + (next ? '#es-' + next : '#') + '" aria-label="Esercizio successivo"' + (next ? '' : ' aria-disabled="true"') + '>' + ICON.right + '</a></div></div>'
-      + '<div class="ex-grid"><article class="ex-main" data-ex="' + id + '"><div class="ex-meta"><span class="tag' + (m.p ? ' real' : '') + '">' + (m.p ? 'Prova reale' : 'Nuovo') + '</span><span>' + KIND[m.k] + (pl ? ' · +' + pl[0] + ' / ' + pl[1] : '') + '</span><span>' + esc(m.p ? PAPER[m.p].l + ', n. ' + m.n : m.t) + '</span>'
+      + '<div class="ex-grid"><article class="ex-main" data-ex="' + id + '"><div class="ex-meta"><span class="tag' + (m.p ? ' real' : '') + '">' + (m.p ? 'Appello reale' : 'Nuovo') + '</span><span>' + KIND[m.k] + (pl ? ' · +' + pl[0] + ' / ' + num(pl[1]) : '') + '</span><span>' + esc(m.p ? PAPER[m.p].l + ', n. ' + m.n : m.t) + '</span>'
       + (prevA && prevA.r !== -1 && prevA.r !== undefined ? '<span class="muted">· l’ultima volta: ' + (prevA.r === 1 ? 'giusto' : 'sbagliato') + '</span>' : '') + '</div>'
       + '<div class="q">' + e.q + '</div>' + answersHTML(e, id)
       + (m.k === 'open' ? '<textarea class="draft" id="draft-' + id + '" placeholder="Scrivi qui la tua risposta (resta solo in questo browser)">' + esc(store.get('a2-draft-' + id) || '') + '</textarea>' : '')
@@ -348,7 +355,7 @@
       + '<button class="btn quiet' + (S.flag[id] ? ' flagged' : '') + '" type="button" data-act="flag" aria-pressed="' + !!S.flag[id] + '">' + ICON.flag + (S.flag[id] ? 'Segnato da rivedere' : 'Segna da rivedere') + '</button></div>'
       + '<div data-corr></div>'
       + '<div class="ex-foot">' + (prev ? '<a class="btn" href="#es-' + prev + '">' + ICON.left + '<span>' + esc(META[prev].t) + '</span></a>' : '<span></span>') + (next ? '<a class="btn" href="#es-' + next + '"><span>' + esc(META[next].t) + '</span>' + ICON.right + '</a>' : '<a class="btn" href="' + CTX.back + '">Fine: torna all’elenco</a>') + '</div>'
-      + '</article><aside class="side" data-side>' + sideBefore(e) + '</aside></div>';
+      + '</article><aside class="side" data-side>' + sideBefore(e, id) + '</aside></div>';
     app.innerHTML = h;
     markOverflow();
   }
@@ -371,8 +378,8 @@
       if (b.dataset.ans === String(v)) b.classList.add('pick');
       if (b.dataset.ans === String(e.a)) b.classList.add('right'); else if (b.dataset.ans === String(v)) b.classList.add('wrong');
     });
-    const p = PTS[e.k];
-    $('[data-verdict]').innerHTML = '<div class="verdict ' + (ok ? 'ok' : 'ko') + '" role="status">' + (ok ? 'Giusto' : 'Sbagliato') + ' <span>' + (ok ? '+' + p[0] : p[1]) + ' punt' + (Math.abs(ok ? p[0] : p[1]) === 1 ? 'o' : 'i') + ' nello scritto · risposta corretta: ' + (e.k === 'vf' ? (e.a === 'V' ? 'Vero' : 'Falso') : e.a) + '</span></div>';
+    const p = ruleOfId(id)[e.k];
+    $('[data-verdict]').innerHTML = '<div class="verdict ' + (ok ? 'ok' : 'ko') + '" role="status">' + (ok ? 'Giusto' : 'Sbagliato') + ' <span>' + (ok ? '+' + p[0] : num(p[1])) + ' punt' + (Math.abs(ok ? p[0] : p[1]) === 1 ? 'o' : 'i') + ' nello scritto · risposta corretta: ' + (e.k === 'vf' ? (e.a === 'V' ? 'Vero' : 'Falso') : e.a) + '</span></div>';
     record(id, ok, v); save();
     reveal(id, false);
   }
@@ -403,7 +410,7 @@
     return { items, open, paper: null };
   }
   function startExam(cfg) {
-    EXAM = { items: cfg.items, open: cfg.open || null, paper: cfg.paper || null, t0: Date.now(), lim: cfg.lim || 0, ans: {}, draft: '', done: false };
+    EXAM = { items: cfg.items, open: cfg.open || null, paper: cfg.paper || null, rule: cfg.rule || RULE25, svq: cfg.svq || [], svt: {}, t0: Date.now(), lim: cfg.lim || 0, ans: {}, draft: '', done: false };
     saveExam(); go('#simulazione'); if (location.hash === '#simulazione') route();
   }
   function viewSim() {
@@ -411,11 +418,11 @@
     if (EXAM && EXAM.done) return withData(EXAM.items.concat(EXAM.open ? [EXAM.open] : []), 'Preparo la correzione…', renderResult);
     NAV++;
     const radio = (name, v, l, d) => '<label class="chk"><input type="radio" name="' + name + '" value="' + v + '"' + (String(SIMO[name]) === String(v) ? ' checked' : '') + '><span>' + l + (d ? ' <span class="muted">' + d + '</span>' : '') + '</span></label>';
-    app.innerHTML = '<h1>Simulazione dello scritto</h1><p class="lead">Un foglio come quello vero, estratto con la stessa distribuzione per capitolo di una prova reale. Alla consegna ricevi punteggio, esito e la correzione di ogni quesito.</p>'
-      + '<div class="sim-setup"><form class="setup-form" id="sim-form"><div class="field"><span>Quesiti</span>' + radio('src', 'mix', 'Prove reali e nuovi insieme') + radio('src', 'new', 'Solo esercizi nuovi', 'per non ritrovare quesiti già visti') + radio('src', 'real', 'Solo quesiti delle prove reali') + '</div>'
+    app.innerHTML = '<h1>Simulazione dello scritto</h1><p class="lead">Un foglio nuovo ogni volta, estratto con la stessa distribuzione per capitolo di un appello reale e con le regole stampate dal 2025. Alla consegna ricevi punteggio, esito e la correzione di ogni quesito.</p>'
+      + '<div class="sim-setup"><form class="setup-form" id="sim-form"><div class="field"><span>Quesiti</span>' + radio('src', 'mix', 'Appelli reali e nuovi insieme') + radio('src', 'new', 'Solo esercizi nuovi', 'per non ritrovare quesiti già visti') + radio('src', 'real', 'Solo quesiti degli appelli reali') + '</div>'
       + '<div class="field"><span>Tempo</span><div class="row-btns">' + radio('time', 45, '45 min') + radio('time', 60, '60 min') + radio('time', 90, '90 min') + radio('time', 0, 'senza limite') + '</div></div>'
       + '<label class="chk"><input type="checkbox" name="open"' + (SIMO.open ? ' checked' : '') + '><span>Aggiungi la domanda di teoria aperta, come nel formato 2026</span></label>'
-      + '<div class="row-btns"><button class="btn primary" type="submit">Inizia lo scritto</button><a class="btn quiet" href="#prove">Oppure rifai una prova vera</a></div></form>'
+      + '<div class="row-btns"><button class="btn primary" type="submit">Inizia lo scritto</button><a class="btn quiet" href="#prove">Oppure svolgi un appello reale</a></div></form>'
       + '<div><h2>Come funziona</h2><div class="rules"><p><b>13 quesiti</b>: 6 Vero/Falso (+2 se giusto, −1 se sbagliato) e 7 a risposta multipla (+3, −1). In bianco vale 0. Massimo 33, soglia <b>16/33</b>.</p>'
       + '<p>Il tempo dello scritto non è stampato sui fogli: 45 minuti è una stima prudente, cambiala se il tuo appello dice altro.</p>'
       + '<p>Le risposte compaiono nella griglia in alto, come nel riquadro «Riportare tutte le risposte qui».</p>'
@@ -430,14 +437,40 @@
       return '<a href="#" data-goto="q-' + (i + 1) + '" class="' + cls + '" aria-label="Quesito ' + (i + 1) + (v ? ', risposta ' + v : ', in bianco') + '"><span class="sn">' + (i + 1) + '</span><span class="sv">' + (v || (r ? '–' : '')) + '</span></a>';
     }).join('') + '</div>';
   }
+  /* intestazione come sul foglio: riga del corso con data e fila, poi le righe di regole che non fanno da titolo di sezione */
+  const isVfLine = l => /^(Domande )?Vero\/Falso/.test(l), isMcLine = l => /^Risposta multipla/.test(l);
+  function ruleHead(R, k) {
+    const l = (R.righe || []).find(k === 'vf' ? isVfLine : isMcLine);
+    if (l) return l;
+    const p = ptsOf(k, R);
+    return (k === 'vf' ? 'Vero/Falso' : 'Risposta multipla') + ': ' + p[0] + (p[0] === 1 ? ' punto' : ' punti') + ' per ogni risposta corretta, ' + num(p[1]) + ' per ogni errore.';
+  }
+  function sheetHead(P, R, inExam) {
+    const lines = (R.righe || []).filter(l => !isVfLine(l) && !isMcLine(l));
+    return '<header class="sheet-head"><h1 class="sh-top"><span>Analisi 2 per Ingegneria Meccanica e Gestionale</span><span>' + esc(P ? sheetDate(P) : 'Scritto simulato') + '</span></h1>'
+      + (P && P.sv ? '<p class="sh-sv">' + esc(P.sv) + '</p>' : '')
+      + lines.map(l => '<p>' + esc(l) + '</p>').join('')
+      + (inExam && R.nome ? '<p class="sh-mode">Stai svolgendo la prova nella <b>' + esc(R.nome.toLowerCase()) + '</b>: Vero/Falso +' + R.vf[0] + ' / ' + num(R.vf[1]) + ', multiple +' + R.mc[0] + ' / ' + num(R.mc[1]) + '.</p>' : '')
+      + (R.soglia === null && inExam ? '<p class="sh-note">Il foglio non stampa una soglia: alla consegna l’esito si confronta con 16 punti, la soglia degli appelli dal 2025.</p>' : '')
+      + '</header>';
+  }
+  const svReq = n => !!(EXAM && EXAM.svq && EXAM.svq.indexOf(n) >= 0);
+  function svqOf(p, rule) {
+    const m = p.sv && p.sv.match(/domande ([\d ,e]+)/);
+    if (!m || (/nuova modalità/i.test(p.sv) && rule.nome !== 'Nuova modalità')) return [];
+    return m[1].match(/\d+/g).map(Number);
+  }
   function renderExam() {
-    const items = EXAM.items;
+    const items = EXAM.items, R = EXAM.rule || RULE25;
     const left = () => EXAM.lim ? EXAM.lim * 60 - Math.floor((Date.now() - EXAM.t0) / 1000) : null;
     let h = '<div class="exam-bar"><div class="row"><div class="timer" data-timer>' + ICON.clock + '<span></span></div><span class="muted" data-count></span><button class="btn primary" type="button" data-act="submit">Consegna</button></div><div data-sheet>' + sheetHTML(items) + '</div></div>'
-      + '<h1 style="font-size:1.6rem">' + esc(EXAM.paper ? PAPER[EXAM.paper].l : 'Scritto simulato') + '</h1><p class="muted" style="margin-top:.4rem">Vero/Falso: +2 / −1. Risposta multipla: +3 / −1. In bianco: 0. Soglia 16/33.</p>';
+      + sheetHead(EXAM.paper && PAPER[EXAM.paper], R, true);
+    let prevK = null;
     items.forEach((id, i) => {
-      const e = DATA.ex[id], k = e.k;
-      h += '<section class="eq" id="q-' + (i + 1) + '"><div class="eq-h"><span class="qn">' + (i + 1) + '.</span><span class="qk">' + KIND[k] + ' · +' + PTS[k][0] + ' / ' + PTS[k][1] + '</span></div><div class="q">' + e.q + '</div>' + answersHTML(e, id)
+      const e = DATA.ex[id], k = e.k, p = ptsOf(k, R);
+      if (k !== prevK) { h += '<h2 class="eq-sec">' + esc(ruleHead(R, k)) + '</h2>'; prevK = k; }
+      h += '<section class="eq" id="q-' + (i + 1) + '"><div class="eq-h"><span class="qn">' + (i + 1) + '.</span><span class="qk">' + KIND[k] + ' · +' + p[0] + ' / ' + num(p[1]) + '</span></div><div class="q">' + e.q + '</div>' + answersHTML(e, id)
+        + (svReq(i + 1) ? '<label class="sv-lab" for="sv-' + id + '">Svolgimento richiesto dal foglio</label><textarea class="draft sv" id="sv-' + id + '" data-sv="' + id + '" placeholder="Scrivi i passaggi come li consegneresti">' + esc((EXAM.svt || {})[id] || '') + '</textarea>' : '')
         + '<button class="btn quiet blank-btn" type="button" data-blank="' + id + '"' + (EXAM.ans[id] === undefined ? ' hidden' : '') + '>Lascia in bianco</button></section>';
     });
     if (EXAM.open) {
@@ -474,7 +507,7 @@
       const e = DATA.ex[id], a = EXAM.ans[id];
       if (a === undefined) return { id, skip: true, pts: 0 };
       const ok = String(a) === String(e.a);
-      return { id, ok, pts: ok ? PTS[e.k][0] : PTS[e.k][1] };
+      return { id, ok, pts: ok ? ptsOf(e.k, EXAM.rule)[0] : ptsOf(e.k, EXAM.rule)[1] };
     });
   }
   function submitExam(confirmed) {
@@ -492,11 +525,12 @@
     const by = k => res.filter(r => DATA.ex[r.id].k === k);
     const cnt = list => [list.filter(r => r.ok).length, list.filter(r => !r.ok && !r.skip).length, list.filter(r => r.skip).length];
     const score = res.reduce((s, r) => s + r.pts, 0);
-    const max = res.reduce((s, r) => s + PTS[DATA.ex[r.id].k][0], 0);
+    const max = res.reduce((s, r) => s + ptsOf(DATA.ex[r.id].k, EXAM.rule)[0], 0);
     const perCh = {};
     res.forEach(r => { const c = META[r.id].c; perCh[c] = perCh[c] || [0, 0]; perCh[c][1]++; if (r.ok) perCh[c][0]++; if (!r.skip) record(r.id, r.ok, EXAM.ans[r.id]); });
     EXAM.done = true; EXAM.res = res; EXAM.score = score; EXAM.max = max; EXAM.t1 = Date.now();
-    S.sims.push({ t: EXAM.t0, d: Math.round((EXAM.t1 - EXAM.t0) / 1000), p: EXAM.paper, s: score, m: max, vf: cnt(by('vf')), mc: cnt(by('mc')), c: perCh });
+    const R = EXAM.rule || RULE25;
+    S.sims.push({ t: EXAM.t0, d: Math.round((EXAM.t1 - EXAM.t0) / 1000), p: EXAM.paper, s: score, m: max, g: R.soglia || 16, mo: R.nome || '', vf: cnt(by('vf')), mc: cnt(by('mc')), c: perCh });
     if (S.sims.length > 200) S.sims.splice(0, S.sims.length - 200);
     saveExam(); save();
     window.scrollTo(0, 0);
@@ -504,23 +538,28 @@
   }
   function renderResult() {
     NAV++;
-    const res = EXAM.res, pass = EXAM.score >= 16;
+    const res = EXAM.res, R = EXAM.rule || RULE25, thr = R.soglia || 16, pass = EXAM.score >= thr, P = EXAM.paper && PAPER[EXAM.paper];
     const by = k => res.filter(r => DATA.ex[r.id].k === k);
     const c3 = l => [l.filter(r => r.ok).length, l.filter(r => !r.ok && !r.skip).length, l.filter(r => r.skip).length];
     const vf = c3(by('vf')), mc = c3(by('mc'));
-    let h = '<div class="score-head"><div class="score">' + EXAM.score + '<small>/' + EXAM.max + '</small></div><div><h1 style="font-size:1.7rem" class="' + (pass ? 'pass' : 'fail') + '">' + (pass ? 'Superato: sei sopra la soglia di 16' : 'Sotto la soglia di 16') + '</h1>'
-      + '<p class="muted" style="margin-top:.4rem">' + esc(EXAM.paper ? PAPER[EXAM.paper].l : 'Scritto simulato') + ' · ' + (mins => mins + (mins === 1 ? ' minuto' : ' minuti'))(Math.max(1, Math.round((EXAM.t1 - EXAM.t0) / 60000))) + '</p></div></div>'
+    const lost = -(vf[1] * R.vf[1] + mc[1] * R.mc[1]);
+    const verdict = R.soglia ? (pass ? 'Superato: sei sopra la soglia di ' + thr : 'Sotto la soglia di ' + thr) : (pass ? 'Sopra 16, la soglia di riferimento' : 'Sotto 16, la soglia di riferimento');
+    let h = '<div class="score-head"><div class="score">' + num(EXAM.score) + '<small>/' + EXAM.max + '</small></div><div><h1 style="font-size:1.7rem" class="' + (pass ? 'pass' : 'fail') + '">' + verdict + '</h1>'
+      + '<p class="muted" style="margin-top:.4rem">' + esc(P ? P.l : 'Scritto simulato') + (R.nome ? ', ' + esc(R.nome.toLowerCase()) : '') + ' · ' + (mins => mins + (mins === 1 ? ' minuto' : ' minuti'))(Math.max(1, Math.round((EXAM.t1 - EXAM.t0) / 60000))) + '</p>'
+      + (R.soglia ? '' : '<p class="muted">Questo foglio non stampa una soglia: il riferimento è quella degli appelli dal 2025, 16 su un massimo che anche qui è ' + EXAM.max + '.</p>')
+      + (R.nota ? '<p class="muted">' + esc(R.nota) + '</p>' : '') + '</div></div>'
       + '<div class="breakdown"><div><b>' + vf[0] + '/' + (vf[0] + vf[1] + vf[2]) + '</b><span>Vero/Falso giusti · ' + vf[1] + ' sbagliati, ' + vf[2] + ' in bianco</span></div>'
       + '<div><b>' + mc[0] + '/' + (mc[0] + mc[1] + mc[2]) + '</b><span>multiple giuste · ' + mc[1] + ' sbagliate, ' + mc[2] + ' in bianco</span></div>'
-      + '<div><b>' + (vf[1] + mc[1]) + '</b><span>errori, ' + -(vf[1] + mc[1]) + ' punti</span></div>'
-      + '<div><b>' + (2 * vf[0] + 3 * mc[0]) + '</b><span>punti dalle risposte giuste</span></div></div>'
+      + '<div><b>' + (vf[1] + mc[1]) + '</b><span>errori, ' + (lost ? '−' + lost : '0') + ' punti</span></div>'
+      + '<div><b>' + (vf[0] * R.vf[0] + mc[0] * R.mc[0]) + '</b><span>punti dalle risposte giuste (+' + R.vf[0] + ' ogni Vero/Falso, +' + R.mc[0] + ' ogni multipla)</span></div></div>'
       + sheetHTML(EXAM.items, res)
-      + '<div class="row-btns" style="margin:1.4rem 0 2rem"><button class="btn primary" type="button" data-act="new-exam">Nuova simulazione</button>' + (vf[1] + mc[1] ? '<a class="btn" href="#rivedere">Rivedi gli sbagliati</a>' : '') + '</div>'
+      + (EXAM.svq && EXAM.svq.length ? '<p class="sv-box">Il foglio chiedeva anche lo svolgimento ' + (EXAM.svq.length === 1 ? 'della domanda ' : 'delle domande ') + andList(EXAM.svq) + '. Aprile qui sotto: accanto allo svolgimento completo trovi quello che hai scritto.</p>' : '')
+      + '<div class="row-btns" style="margin:1.4rem 0 2rem"><button class="btn primary" type="button" data-act="new-exam">' + (P ? 'Torna all’appello' : 'Nuova simulazione') + '</button>' + (vf[1] + mc[1] ? '<a class="btn" href="#rivedere">Rivedi gli sbagliati</a>' : '') + (P ? '<a class="btn quiet" href="#prove">Altri appelli</a>' : '') + '</div>'
       + '<h2 style="margin-bottom:.4rem">Correzione quesito per quesito</h2><p class="muted" style="margin-bottom:.6rem">Apri un quesito per vedere lo svolgimento e la teoria usata.</p>';
     res.forEach((r, i) => {
       const e = DATA.ex[r.id], a = EXAM.ans[r.id];
       const show = v => e.k === 'vf' ? (v === 'V' ? 'Vero' : 'Falso') : v;
-      h += '<details class="rq" id="q-' + (i + 1) + '"' + (r.ok ? '' : ' data-wrong') + '><summary><span class="qn">' + (i + 1) + '.</span><span>' + esc(META[r.id].t) + ' <span class="muted">· cap. ' + META[r.id].c + '</span></span><span class="rv ' + (r.skip ? 'muted' : r.ok ? 'pass' : 'fail') + '">' + (r.skip ? 'in bianco · giusta ' + show(e.a) : r.ok ? 'giusto ' + show(a) + ' · +' + r.pts : 'hai messo ' + show(a) + ', giusta ' + show(e.a) + ' · ' + r.pts) + '</span></summary>'
+      h += '<details class="rq" id="q-' + (i + 1) + '"' + (r.ok ? '' : ' data-wrong') + '><summary><span class="qn">' + (i + 1) + '.</span><span>' + esc(META[r.id].t) + ' <span class="muted">· cap. ' + META[r.id].c + '</span>' + (svReq(i + 1) ? ' <span class="tag">svolgimento</span>' : '') + '</span><span class="rv ' + (r.skip ? 'muted' : r.ok ? 'pass' : 'fail') + '">' + (r.skip ? 'in bianco · giusta ' + show(e.a) : r.ok ? 'giusto ' + show(a) + ' · +' + r.pts : 'hai messo ' + show(a) + ', giusta ' + show(e.a) + ' · ' + num(r.pts)) + '</span></summary>'
         + '<div class="rq-body" data-rq="' + r.id + '"></div></details>';
     });
     if (EXAM.open) {
@@ -536,35 +575,67 @@
     if (!body || body.dataset.ready) return;
     const id = body.dataset.rq, e = DATA.ex[id], a = EXAM && EXAM.ans[id];
     body.dataset.ready = '1';
-    body.innerHTML = '<div class="ex-grid"><div><div class="q">' + e.q + '</div>' + answersHTML(e, 'r' + id) + corrHTML(e, false) + '<p style="margin-top:1rem"><a href="#es-' + id + '">Apri come esercizio</a></p></div><aside class="side">' + theoryHTML(e, TH()) + '</aside></div>';
+    const mine = EXAM && EXAM.svt && EXAM.svt[id];
+    body.innerHTML = '<div class="ex-grid"><div><div class="q">' + e.q + '</div>' + answersHTML(e, 'r' + id) + (mine ? '<h3 style="margin-top:1rem">Il tuo svolgimento</h3><p class="model" style="white-space:pre-wrap">' + esc(mine) + '</p>' : '') + corrHTML(e, false) + '<p style="margin-top:1rem"><a href="#es-' + id + '">Apri come esercizio</a></p></div><aside class="side">' + theoryHTML(e, TH()) + '</aside></div>';
     $$('.opt', body).forEach(b => { b.disabled = true; if (b.dataset.ans === String(a)) b.classList.add('pick'); if (b.dataset.ans === String(e.a)) b.classList.add('right'); else if (b.dataset.ans === String(a)) b.classList.add('wrong'); });
     body.querySelector('.answers') && body.querySelector('.answers').parentElement.classList.add('done');
     markOverflow();
   }
 
-  /* ---------------------------------------------------------------- prove passate */
+  /* ---------------------------------------------------------------- appelli reali */
+  function ruleLine(r) {
+    const m = r.modi;
+    if (m.length > 1) return 'Due modalità: Vero/Falso +' + m[0].vf[0] + ' oppure +' + m[1].vf[0] + ', multiple +' + m[0].mc[0] + ', soglia ' + m[0].soglia;
+    return 'Vero/Falso +' + m[0].vf[0] + ' / ' + num(m[0].vf[1]) + ', multiple +' + m[0].mc[0] + ' / ' + num(m[0].mc[1]) + ', ' + (m[0].soglia ? 'soglia ' + m[0].soglia : 'soglia non stampata');
+  }
+  function paperGroups() {                 // un gruppo per appello (stessa data), dal piu' recente
+    const groups = [];
+    B.papers.slice().sort((x, y) => (x.id < y.id ? 1 : -1)).forEach(p => {
+      const d = p.id.slice(0, 10), g = groups.find(z => z.d === d);
+      if (g) g.ps.unshift(p); else groups.push({ d, ps: [p] });
+    });
+    return groups;
+  }
+  function bestSim(list) { return list.length ? list.reduce((a, x) => (x.s > a.s ? x : a)) : null; }
+  function paperCard(p) {
+    const best = bestSim(S.sims.filter(x => x.p === p.id));
+    const done = p.q.filter(id => status(id) === 'ok').length;
+    const chs = Array.from(new Set(p.q.map(id => META[id].c))).sort((x, y) => x - y).join(', ');
+    return '<a class="paper" href="#prova-' + p.id + '"><span class="pf">' + filaOf(p) + '</span><span class="mini" aria-hidden="true">' + p.q.map(id => '<i class="' + META[id].k + '"></i>').join('') + '</span>'
+      + '<span class="meta">Capitoli ' + chs + '</span><span class="meta">' + done + '/' + p.q.length + ' quesiti giusti' + (best ? ' · migliore ' + num(best.s) + '/' + best.m : '') + '</span>'
+      + (p.nt ? '<span class="nt">' + esc(p.nt) + '</span>' : '') + '</a>';
+  }
   function viewPapers() {
     NAV++;
-    const years = {};
-    B.papers.forEach(p => { const y = p.id.slice(0, 4); (years[y] = years[y] || []).push(p); });
-    let h = '<h1>Prove passate</h1><p class="lead">Le ' + B.papers.length + ' prove reali disponibili, ognuna con i suoi 13 quesiti nell’ordine del foglio. Rifalla a tempo o sfoglia i quesiti uno per uno con la correzione.</p>';
-    Object.keys(years).sort().reverse().forEach(y => {
-      h += '<h2 class="year-h">' + y + '</h2><div class="papers">' + years[y].map(p => {
-        const sims = S.sims.filter(s => s.p === p.id), best = sims.length ? Math.max.apply(null, sims.map(s => s.s)) : null;
-        const done = p.q.filter(id => status(id) === 'ok').length;
-        return '<div class="paper"><h3>' + esc(p.l) + '</h3><div class="mini" aria-hidden="true">' + p.q.map(id => '<i class="' + META[id].k + '" title="cap. ' + META[id].c + '"></i>').join('') + '</div>'
-          + '<p class="meta">Capitoli ' + Array.from(new Set(p.q.map(id => META[id].c))).sort((a, b) => a - b).join(', ') + ' · ' + done + '/' + p.q.length + ' quesiti giusti' + (best !== null ? ' · migliore ' + best + '/33' : '') + '</p>'
-          + '<div class="row-btns"><button class="btn primary" type="button" data-paper="' + p.id + '">Fai la prova</button><a class="btn quiet" href="#prova-' + p.id + '">Sfoglia</a></div></div>';
-      }).join('') + '</div>';
+    const groups = paperGroups();
+    let h = '<h1>Appelli reali</h1><p class="lead">I ' + B.papers.length + ' fogli di ' + groups.length + ' appelli, da giugno 2023 a luglio 2026, così come sono stati consegnati: stessi quesiti nello stesso ordine, stesso punteggio, stessa soglia. Scegli un foglio, svolgilo a tempo e alla consegna hai il punteggio e lo svolgimento completo di ogni quesito.</p>'
+      + '<ul class="legend paper-legend"><li><span class="lk vf"></span>Vero/Falso</li><li><span class="lk mc"></span>risposta multipla</li></ul>';
+    let year = '';
+    groups.forEach(g => {
+      const y = g.d.slice(0, 4), p0 = g.ps[0];
+      if (y !== year) { h += (year ? '</div>' : '') + '<h2 class="year-h">' + y + '</h2><div class="appelli">'; year = y; }
+      h += '<section class="appello"><div class="ap-h"><h3>' + esc(dayOf(p0)) + '</h3><p>' + ruleLine(p0.r) + '</p><p>' + p0.q.length + ' quesiti' + (g.ps.length > 1 ? ', ' + g.ps.length + ' file' : '') + '</p></div><div class="papers">' + g.ps.map(paperCard).join('') + '</div></section>';
     });
-    app.innerHTML = h;
+    app.innerHTML = h + '</div>';
   }
+  const radioIn = (name, v, l, d, on) => '<label class="chk"><input type="radio" name="' + name + '" value="' + v + '"' + (on ? ' checked' : '') + '><span>' + l + (d ? ' <span class="muted">' + d + '</span>' : '') + '</span></label>';
   function viewPaper(pid) {
     NAV++;
-    const p = PAPER[pid];
-    app.innerHTML = '<nav class="crumbs"><a href="#prove">Prove passate</a><span>/</span><span>' + esc(p.l) + '</span></nav><h1>' + esc(p.l) + '</h1><p class="lead">I quesiti nell’ordine del foglio. Apri un quesito per rispondere e vedere la correzione.</p>'
-      + '<div class="row-btns" style="margin:1.2rem 0"><button class="btn primary" type="button" data-paper="' + pid + '">Fai la prova a tempo</button></div>'
-      + '<ul class="ex-list">' + p.q.map(id => exRow(id, 'paper')).join('') + '</ul>';
+    const p = PAPER[pid], R = p.r, sims = S.sims.filter(x => x.p === pid);
+    const nv = p.q.filter(id => META[id].k === 'vf').length, nm = p.q.length - nv;
+    const maxOf = m => nv * m.vf[0] + nm * m.mc[0];
+    let h = '<nav class="crumbs"><a href="#prove">Appelli reali</a><span>/</span><span>' + esc(p.l) + '</span></nav>'
+      + '<div class="paper-top"><div>' + sheetHead(p, Object.assign({ righe: R.righe }, R.modi[0]), false)
+      + '<p class="paper-sum">' + p.q.length + ' quesiti: ' + nv + ' Vero/Falso e ' + nm + ' a risposta multipla, nell’ordine del foglio.' + (R.modi.length > 1 ? '' : ' Massimo ' + maxOf(R.modi[0]) + ' punti' + (R.modi[0].soglia ? ', soglia ' + R.modi[0].soglia + '.' : '; il foglio non stampa una soglia, e alla consegna si usa 16 come riferimento.')) + '</p>'
+      + (p.nt ? '<p class="muted">' + esc(p.nt) + '</p>' : '') + '</div>'
+      + '<form class="setup-form" id="paper-form" data-pid="' + pid + '">'
+      + (R.modi.length > 1 ? '<div class="field"><span>Modalità</span>' + R.modi.map((m, i) => radioIn('mode', i, m.nome, 'Vero/Falso +' + m.vf[0] + ', multiple +' + m.mc[0] + ', massimo ' + maxOf(m) + (p.sv && /nuova modalità/i.test(p.sv) && m.nome === 'Nuova modalità' ? ', con gli svolgimenti richiesti' : ''), i === 0)).join('') + '</div>' : '')
+      + '<div class="field"><span>Tempo</span><div class="row-btns">' + [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'senza limite']].map(([v, l]) => radioIn('time', v, l, '', SIMO.time === v)).join('') + '</div></div>'
+      + '<div class="row-btns"><button class="btn primary" type="submit">Inizia l’appello</button></div>'
+      + '<p class="muted small">Il tempo non è stampato sui fogli: 45 minuti è una stima prudente. Le risposte vanno nella griglia in alto, come nel riquadro del foglio.</p></form></div>'
+      + (sims.length ? '<h2 class="list-h">I tuoi tentativi</h2>' + simTable(sims.slice().reverse(), false) : '')
+      + '<h2 class="list-h">I quesiti uno per uno</h2><p class="muted">Per studiare senza tempo: apri un quesito, rispondi e leggi lo svolgimento.</p><ul class="ex-list">' + p.q.map(id => exRow(id, 'paper')).join('') + '</ul>';
+    app.innerHTML = h;
     CTX = { ids: p.q.slice(), label: p.l, back: '#prova-' + pid };
   }
 
@@ -619,7 +690,6 @@
     }
     if (t.dataset.blank) { delete EXAM.ans[t.dataset.blank]; saveExam(); $$('.opt[data-q="' + t.dataset.blank + '"]').forEach(b => b.classList.remove('pick')); t.hidden = true; $('[data-sheet]').innerHTML = sheetHTML(EXAM.items); return; }
     if (t.dataset.goto) { ev.preventDefault(); const q = document.getElementById(t.dataset.goto); if (q) { if (q.tagName === 'DETAILS') { q.open = true; fillRq(q); } q.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
-    if (t.dataset.paper) { const p = PAPER[t.dataset.paper]; startExam({ items: p.q.slice(), paper: p.id, lim: SIMO.time }); return; }
     if (t.dataset.check !== undefined) {
       const host = t.closest('[data-ex]');
       const oid = host ? host.dataset.ex : (EXAM && EXAM.open);
@@ -647,11 +717,19 @@
     else if (act === 'submit-ok') submitExam(true);
     else if (act === 'submit-no') { $('[data-confirm]').innerHTML = ''; }
     else if (act === 'abandon') { EXAM = null; saveExam(); clearInterval(TICK); route(); }
-    else if (act === 'new-exam') { EXAM = null; saveExam(); route(); }
+    else if (act === 'new-exam') { const pid = EXAM && EXAM.paper; EXAM = null; saveExam(); if (pid && PAPER[pid]) go('#prova-' + pid); else route(); }
     else if (act === 'retry') { route(); }
   });
   app.addEventListener('toggle', ev => { if (ev.target.matches && ev.target.matches('details.rq') && ev.target.open) fillRq(ev.target); }, true);
   app.addEventListener('submit', ev => {
+    if (ev.target.id === 'paper-form') {
+      ev.preventDefault();
+      const fd = new FormData(ev.target), p = PAPER[ev.target.dataset.pid];
+      const rule = Object.assign({ righe: p.r.righe }, p.r.modi[+(fd.get('mode') || 0)] || p.r.modi[0]);
+      SIMO.time = +(fd.get('time') || 0);
+      startExam({ items: p.q.slice(), paper: p.id, lim: SIMO.time, rule, svq: svqOf(p, rule) });
+      return;
+    }
     if (ev.target.id !== 'sim-form') return;
     ev.preventDefault();
     const fd = new FormData(ev.target);
@@ -661,6 +739,7 @@
   });
   app.addEventListener('input', ev => {
     if (ev.target.matches('[data-exam-draft]') && EXAM) { EXAM.draft = ev.target.value; saveExam(); }
+    else if (ev.target.dataset.sv && EXAM) { EXAM.svt = EXAM.svt || {}; EXAM.svt[ev.target.dataset.sv] = ev.target.value; saveExam(); }
     else if (ev.target.matches('textarea.draft') && ev.target.id) store.set('a2-draft-' + ev.target.id.slice(6), ev.target.value);
   });
   document.addEventListener('keydown', ev => {
