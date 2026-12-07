@@ -1,0 +1,399 @@
+# Appello del 12 luglio 2023, file 1 e 2: quesiti svolti nell'ordine del foglio.
+# Il foglio non riporta le risposte: sono state ricavate e verificate con SymPy.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p230712f1n01
+ch: 5
+sec: 5.6
+k: vf
+t: Seno di xy sul semidisco
+src: 12 luglio 2023, fila 1, n. 1
+Q: Sia $D:=\{(x,y)\in\mathbb R^2:\ x^2+y^2\le1,\ y\ge0\}$. Allora $\displaystyle\iint_D\sin(xy)\,dx\,dy=0$.
+A: V
+> Il semidisco superiore è simmetrico rispetto all'asse $y$; si guarda la parità in $x$ dell'integranda. (Il foglio scrive $(x,y,z)\in\mathbb R^2$: è un refuso, il dominio è piano.)
++ **Simmetria.** $(x,y)\in D\iff(-x,y)\in D$.
++ **Parità.** $\sin(-xy)=-\sin(xy)$: l'integranda è dispari in $x$, e i contributi di $x>0$ e $x<0$ si cancellano [[simmetria]].
+= **Vero**.
+
+@ex p230712f1n02
+ch: 2
+sec: 2.5
+k: vf
+t: Due paraboloidi con lo stesso piano tangente
+src: 12 luglio 2023, fila 1, n. 2
+Q: I grafici delle funzioni $f(x,y):=x^2+y^2$ e $g(x,y):=(x+y)^2$ hanno lo stesso piano tangente in $(0,0,0)$.
+A: V
+> Il piano tangente dipende solo dal valore e dal gradiente nel punto.
++ **Valori e gradienti.** $f(0,0)=g(0,0)=0$; $\nabla f=(2x,2y)$ e $\nabla g=(2(x+y),2(x+y))$ sono entrambi nulli nell'origine.
++ **Piano.** Per tutte e due $z=0$ [[piano-tg]].
+= **Vero**.
+
+@ex p230712f1n03
+ch: 3
+sec: 3.1
+k: vf
+t: Composta con una funzione crescente
+src: 12 luglio 2023, fila 1, n. 3
+Q: La funzione $f(x,y):=xy+\sin(xy)$ non ha nessun punto di massimo relativo.
+A: V
+> $f=h(xy)$ con $h(u)=u+\sin u$. Se $h$ è strettamente crescente, $f$ ha un massimo relativo solo dove lo ha $u=xy$, che non ne ha.
++ **$h$ crescente.** $h'(u)=1+\cos u\ge0$ e si annulla solo in punti isolati: $h$ è strettamente crescente.
++ **$xy$ non ha massimi relativi.** In ogni intorno di $(x_0,y_0)$ ci sono punti con $xy>x_0y_0$: se $(x_0,y_0)\ne(0,0)$ basta muoversi lungo $\nabla(xy)=(y_0,x_0)\ne0$; nell'origine, i punti $(t,t)$ danno $t^2>0$.
++ **Conclusione.** In quei punti $f=h(xy)>h(x_0y_0)=f(x_0,y_0)$: nessun punto è di massimo relativo [[estremi-def]].
+= **Vero**.
+
+@ex p230712f1n04
+ch: 7
+sec: 7.3
+k: vf
+t: Corona tra una sfera e un ellissoide interno
+src: 12 luglio 2023, fila 1, n. 4
+Q: Sia $D:=\left\{(x,y,z)\in\mathbb R^3:\ x^2+y^2+z^2\le4,\ x^2+y^2+\frac12z^2\ge1\right\}$. Sia $F:D\to\mathbb R^3$ un campo irrotazionale. Allora $F$ è conservativo.
+A: V
+> Bisogna capire se l'ellissoide tolto sta tutto dentro la palla (resta un guscio, semplicemente connesso) o la buca da parte a parte (resta un buco passante).
++ **Ellissoide.** $x^2+y^2+\frac{z^2}2<1$ ha semiassi $1,1,\sqrt2$, tutti minori di 2: è contenuto all'interno della palla di raggio 2.
++ **Forma di $D$.** Palla meno un ellissoide interno: un guscio. In $\mathbb R^3$ un guscio è semplicemente connesso (ogni curva chiusa si contrae girando attorno alla cavità, come $\mathbb R^3$ privato di un punto) [[sempl-conn]].
+= **Vero** (per un campo $C^1$). Nella fila 2 l'ellissoide ha semiasse $\sqrt8>2$ e la risposta cambia.
+
+@ex p230712f1n05
+ch: 9
+sec: 9.4
+k: vf
+t: Una funzione che risolve due equazioni
+src: 12 luglio 2023, fila 1, n. 5
+Q: Esiste almeno una funzione non nulla tale che $y'=y$ e $y''+2y'+y=0$.
+A: F
+> Le soluzioni della prima sono $Ce^x$: si sostituiscono nella seconda.
++ **Prima equazione.** $y=Ce^x$.
++ **Seconda.** $y''+2y'+y=4Ce^x=0$ solo per $C=0$. In altre parole, $e^x$ non è soluzione della seconda: le sue radici caratteristiche sono $\lambda=-1$ doppia, non $1$ [[car]].
+= Solo la funzione nulla: **Falso**.
+
+@ex p230712f1n06
+ch: 7
+sec: 7.3
+k: mc
+t: Campo con radice su un semipiano
+src: 12 luglio 2023, fila 1, n. 6
+Q: Si consideri il seguente campo vettoriale dipendente dai parametri $a,b\in\mathbb R$, definito da: $\mathbf F_{a,b}(x,y)=\left(\dfrac a{\sqrt{x-2y}}+\dfrac1{1+x^2},\ \dfrac{-b}{\sqrt{x-2y}}+4\right)$. Una volta determinato il suo dominio di esistenza, quale delle seguenti affermazioni è vera?
+O: Il campo è conservativo sul suo dominio di esistenza, per $a=2$ e $b=-4$
+O: Il campo è conservativo sul suo dominio di esistenza, per $a=6$ e $b=3$
+O: Il campo è conservativo sul suo dominio di esistenza, per $a=1$ e $b=2$
+O: Il campo è conservativo sul suo dominio di esistenza, per $a=-3$ e $b=3$
+O: Nessuna delle precedenti
+A: 3
+> Dominio: il semipiano aperto $x-2y>0$, convesso. Lì conservativo equivale a irrotazionale.
++ **Derivate incrociate.** $\partial_yF_1=a\cdot\left(-\frac12\right)(x-2y)^{-3/2}\cdot(-2)=a\,(x-2y)^{-3/2}$; $\partial_xF_2=-b\cdot\left(-\frac12\right)(x-2y)^{-3/2}=\frac b2(x-2y)^{-3/2}$ [[irrot]].
++ **Condizione.** $a=\frac b2$, cioè $b=2a$, sufficiente sul semipiano [[sempl-conn]]. Solo $a=1$, $b=2$ la soddisfa.
+= Risposta **3**.
+! Dimenticare il fattore $-2$ della derivata interna rispetto a $y$: si trova $b=-a$ e si sceglie l'opzione 4.
+
+@ex p230712f1n07
+ch: 9
+sec: 9.5
+k: mc
+t: Dato iniziale incognito su y'
+src: 12 luglio 2023, fila 1, n. 7
+Q: Determinare per quale valore del parametro $a$ la soluzione $y(x)$ del problema di Cauchy $\begin{cases}y''+4y=x\\ y(0)=0\\ y'(0)=a\end{cases}$ è tale che $y\left(\frac\pi4\right)=-\frac18$.
+O: $a=-\frac\pi8$
+O: $a=-\frac\pi4$
+O: $a=\frac\pi8$
+O: $a=0$
+O: Nessuna delle precedenti
+A: 1
+> Integrale generale con le costanti, poi le tre condizioni.
++ **Integrale generale.** $y=c_1\cos2x+c_2\sin2x+\frac x4$ ($y_p=Ax+B$ dà $4A=1$, $B=0$) [[car]] [[somiglianza]].
++ **Condizioni in 0.** $y(0)=c_1=0$; $y'(0)=2c_2+\frac14=a$.
++ **Condizione in $\frac\pi4$.** $y\left(\frac\pi4\right)=c_2+\frac\pi{16}=-\frac18$, quindi $c_2=-\frac18-\frac\pi{16}$.
++ **Parametro.** $a=2c_2+\frac14=-\frac\pi8$.
+= Risposta **1**.
+
+@ex p230712f1n08
+ch: 5
+sec: 5.3
+k: mc
+t: Dominio tra due iperboli
+src: 12 luglio 2023, fila 1, n. 8
+Q: Calcolare $I=\displaystyle\iint_Dxy\ln(xy)\,dx\,dy$, dove $D=\{(x,y)\in\mathbb R^2:1\le x\le2,\ 1\le xy\le2\}$.
+O: $I=\frac{\ln2}4\big(8\ln2-3\big)$
+O: $I=\frac{\ln2}4\big(8\ln2-5\big)$
+O: $I=\frac{\ln2}4\big(4\ln2-3\big)$
+O: $I=\frac{\ln2}8\big(8\ln2-5\big)$
+O: Nessuna delle precedenti
+A: 1
+> Per $x$ fissato, $y$ va da $\frac1x$ a $\frac2x$. Nell'integrale interno conviene sostituire $u=xy$.
++ **Interno.** Con $u=xy$, $dy=\frac{du}x$: $\int_{1/x}^{2/x}xy\ln(xy)\,dy=\frac1x\int_1^2u\ln u\,du$ [[normali]].
++ **Integrale in $u$.** Per parti: $\int_1^2u\ln u\,du=\left[\frac{u^2}2\ln u-\frac{u^2}4\right]_1^2=2\ln2-\frac34$.
++ **Esterno.** $I=\left(2\ln2-\frac34\right)\int_1^2\frac{dx}x=\ln2\left(2\ln2-\frac34\right)=\frac{\ln2}4(8\ln2-3)$.
+= Risposta **1**.
+
+@ex p230712f1n09
+ch: 7
+sec: 7.2
+k: mc
+t: Il potenziale x^y
+src: 12 luglio 2023, fila 1, n. 9
+Q: Calcolare il lavoro $L$ del campo vettoriale $\mathbf F(x,y)=\left(x^{y-1}y,\ x^y\ln(x)\right)$ lungo la curva $\gamma\subset\{(x,y):x>0\}$ parametrizzata come segue: $\gamma(t)=(t,\sin^2(t))$, $t\in\left[\frac\pi4,\frac\pi2\right]$.
+O: $L=\frac12(\pi+\sqrt\pi)$
+O: $L=\frac14(\pi+\sqrt\pi)$
+O: $L=\frac12(\pi^2-\sqrt\pi)$
+O: $L=\frac12(\pi-\sqrt\pi)$
+O: Nessuna delle precedenti
+A: 4
+> Le due componenti sono le derivate di $x^y=e^{y\ln x}$: il campo è conservativo e basta valutare il potenziale agli estremi.
++ **Potenziale.** $\partial_x(x^y)=yx^{y-1}$, $\partial_y(x^y)=x^y\ln x$: $U=x^y$ su $x>0$ [[conservativo]].
++ **Estremi.** $\gamma\left(\frac\pi4\right)=\left(\frac\pi4,\frac12\right)$, $\gamma\left(\frac\pi2\right)=\left(\frac\pi2,1\right)$.
++ **Lavoro.** $L=U\left(\frac\pi2,1\right)-U\left(\frac\pi4,\frac12\right)=\frac\pi2-\sqrt{\frac\pi4}=\frac12(\pi-\sqrt\pi)$ [[lavoro-potenziale]].
+= Risposta **4**.
+
+@ex p230712f1n10
+ch: 3
+sec: 3.3
+k: mc
+t: Esponenziale per una forma quadratica
+src: 12 luglio 2023, fila 1, n. 10
+Q: La funzione $f:\mathbb R^2\to\mathbb R$ definita da $f(x,y)=e^{y-x}(y^2-2x^2)$
+O: ha un massimo relativo in $(-4,-2)$
+O: ha un minimo relativo in $(0,0)$
+O: non ha punti di sella in $\mathbb R^2$
+O: ha un massimo relativo in $(-2,-4)$
+O: Nessuna delle precedenti
+A: 4
+> Si raccoglie l'esponenziale, che non si annulla mai: il sistema diventa polinomiale.
++ **Gradiente.** $f_x=e^{y-x}(2x^2-4x-y^2)$, $f_y=e^{y-x}(y^2-2x^2+2y)$ [[fermat]].
++ **Sistema.** Sommando le due parentesi: $-4x+2y=0$, $y=2x$. Nella prima: $-2x^2-4x=0$, $x=0$ o $x=-2$. Punti critici $(0,0)$ e $(-2,-4)$.
++ **Hessiana.** In $(0,0)$: $\begin{pmatrix}-4&0\\0&2\end{pmatrix}$, sella. In $(-2,-4)$: $e^{-2}\begin{pmatrix}-12&8\\8&-6\end{pmatrix}$, $\det=8e^{-4}>0$, $f_{xx}<0$: massimo relativo [[hessiana]].
++ **Le altre.** $(-4,-2)$ non è critico; $(0,0)$ è una sella, quindi la 2 e la 3 sono false.
+= Risposta **4**.
+
+@ex p230712f1n11
+ch: 10
+sec: 10.4
+k: mc
+t: Serie di potenze in 3x+2
+src: 12 luglio 2023, fila 1, n. 11
+Q: La seguente serie $\displaystyle\sum_{n=1}^\infty\frac{(3x+2)^n}{n^{2/3}}$
+O: Converge per ogni $x\in\left[-1,-\frac13\right]$
+O: Ha raggio di convergenza $R=\frac23$
+O: Non converge per $x=-\frac13$
+O: È una serie di potenze di centro 2
+O: Nessuna delle precedenti
+A: 3
+> Con $t=3x+2$ è $\sum\frac{t^n}{n^{2/3}}$: raggio 1 in $t$, poi si torna a $x$.
++ **In $t$.** Converge per $|t|<1$; in $t=1$ è $\sum\frac1{n^{2/3}}$, che diverge ($\frac23\le1$); in $t=-1$ converge per Leibniz [[serie-note]] [[leibniz]].
++ **In $x$.** $(3x+2)^n=3^n\left(x+\frac23\right)^n$: centro $-\frac23$, raggio $\frac13$ [[raggio]]. Converge per $x\in\left[-1,-\frac13\right)$.
++ **Le opzioni.** La 1 include $x=-\frac13$, dove la serie diverge; la 2 e la 4 sbagliano raggio e centro. La 3 è vera.
+= Risposta **3**.
+
+@ex p230712f1n12
+ch: 6
+sec: 6.1
+k: mc
+t: Retta tangente a una curva piana
+src: 12 luglio 2023, fila 1, n. 12
+Q: Data la curva parametrica $\gamma(t)=(te^t,\ t^2-1)$, quale delle seguenti è l'equazione della retta tangente al sostegno della curva nel punto $\gamma(1)$?
+O: $y=x-e$
+O: $y=-\frac xe+1$
+O: $y=\frac{x-e}{e^2}$
+O: $y=\frac xe-1$
+O: Nessuna delle precedenti
+A: 4
+> La retta passa per $\gamma(1)$ con direzione $\gamma'(1)$.
++ **Punto.** $\gamma(1)=(e,0)$.
++ **Direzione.** $\gamma'(t)=\big((1+t)e^t,\ 2t\big)$, $\gamma'(1)=(2e,2)$: pendenza $\frac2{2e}=\frac1e$ [[curve]].
++ **Retta.** $y=\frac1e(x-e)=\frac xe-1$.
+= Risposta **4**.
+
+@ex p230712f2n01
+ch: 7
+sec: 7.3
+k: vf
+t: Ellissoide che buca la sfera
+src: 12 luglio 2023, fila 2, n. 1
+Q: Sia $D:=\left\{(x,y,z)\in\mathbb R^3:\ x^2+y^2+z^2\le4,\ x^2+y^2+\frac18z^2\ge1\right\}$. Sia $F:D\to\mathbb R^3$ un campo irrotazionale. Allora $F$ è conservativo.
+A: F
+> L'ellissoide tolto ha semiasse $\sqrt8\approx2{,}83$ lungo $z$, più lungo del raggio 2: buca la palla da parte a parte.
++ **Forma di $D$.** Si toglie alla palla un «tubo» attorno all'asse $z$ che esce da entrambi i poli: resta un solido con un foro passante, come una ciambella spessa. Una curva che gira attorno all'asse $z$ non si contrae: $D$ non è semplicemente connesso [[sempl-conn]].
++ **Controesempio.** In $D$ si ha sempre $x^2+y^2>0$ (sull'asse $z$ servirebbe $\frac{z^2}8\ge1$, cioè $|z|\ge\sqrt8>2$). Il campo vortice $F=\left(\frac{-y}{x^2+y^2},\frac x{x^2+y^2},0\right)$ è irrotazionale su $D$, ma il suo lavoro lungo la circonferenza $x^2+y^2=\frac94$, $z=0$ vale $2\pi\ne0$ [[vortice]].
+= **Falso**.
+
+@ex p230712f2n02
+ch: 3
+sec: 3.3
+k: vf
+t: Sella nell'origine
+src: 12 luglio 2023, fila 2, n. 2
+Q: La funzione $f(x,y):=xy+\sin(xy)$ non ha nessun punto di sella.
+A: F
+> L'origine è critica e vicino a essa $f\approx2xy$, che è una sella.
++ **Punto critico.** $\nabla f=(1+\cos xy)(y,x)$ si annulla in $(0,0)$ [[fermat]].
++ **Hessiana.** $f_{xx}=f_{yy}=0$ e $f_{xy}=2$ in $(0,0)$: $\det H=-4<0$, sella [[hessiana]].
++ **Senza Hessiana.** $f=h(xy)$ con $h(u)=u+\sin u$ crescente e $h(0)=0$: $f$ ha il segno di $xy$, positivo nel primo quadrante e negativo nel secondo.
+= **Falso** (sono selle anche i punti critici sulle iperboli $xy=(2k+1)\pi$).
+
+@ex p230712f2n03
+ch: 5
+sec: 5.6
+k: vf
+t: Coseno di xy sul semidisco
+src: 12 luglio 2023, fila 2, n. 3
+Q: Sia $D:=\{(x,y)\in\mathbb R^2:\ x^2+y^2\le1,\ y\ge0\}$. Allora $\displaystyle\iint_D\cos(xy)\,dx\,dy=0$.
+A: F
+> $\cos(xy)$ è pari: la simmetria non annulla nulla. Conviene guardare il segno.
++ **Segno.** Su $D$ si ha $|xy|\le\frac12$, quindi $\cos(xy)\ge\cos\frac12>0$.
++ **Conclusione.** L'integrale di una funzione positiva su un insieme di area $\frac\pi2$ è positivo: $I\ge\frac\pi2\cos\frac12>0$.
+= **Falso**.
+
+@ex p230712f2n04
+ch: 9
+sec: 9.4
+k: vf
+t: Una funzione che risolve due equazioni
+src: 12 luglio 2023, fila 2, n. 4
+Q: Esiste almeno una funzione non nulla tale che $y'=y$ e $y''-2y'+y=0$.
+A: V
+> Le soluzioni della prima sono $Ce^x$: si sostituiscono nella seconda.
++ **Sostituzione.** $y=e^x$: $y''-2y'+y=e^x(1-2+1)=0$. La seconda ha radice caratteristica doppia $\lambda=1$, quindi contiene $e^x$ tra le sue soluzioni [[car]].
+= **Vero** (per esempio $y=e^x$).
+
+@ex p230712f2n05
+ch: 2
+sec: 2.5
+k: vf
+t: Sella e quadrato con lo stesso piano tangente
+src: 12 luglio 2023, fila 2, n. 5
+Q: I grafici delle funzioni $f(x,y):=x^2-y^2$ e $g(x,y):=(x-y)^2$ hanno lo stesso piano tangente in $(0,0,0)$.
+A: V
+> Valore e gradiente nell'origine bastano.
++ **Calcolo.** $f(0,0)=g(0,0)=0$; $\nabla f=(2x,-2y)$ e $\nabla g=(2(x-y),-2(x-y))$ sono nulli in $(0,0)$.
++ **Piano.** $z=0$ per entrambe [[piano-tg]].
+= **Vero**.
+
+@ex p230712f2n06
+ch: 5
+sec: 5.3
+k: mc
+t: Dominio tra due iperboli nel quarto quadrante
+src: 12 luglio 2023, fila 2, n. 6
+Q: Calcolare $I=\displaystyle\iint_Dxy\ln(-xy)\,dx\,dy$, dove $D=\{(x,y)\in\mathbb R^2:1\le x\le2,\ -2\le xy\le-1\}$.
+O: $I=\frac{\ln2}4\big(3-4\ln2\big)$
+O: $I=\frac{\ln2}2\big(5-8\ln2\big)$
+O: $I=\frac{\ln2}4\big(3-8\ln2\big)$
+O: $I=\frac{\ln2}8\big(5-8\ln2\big)$
+O: Nessuna delle precedenti
+A: 3
+> Per $x$ fissato $y$ va da $-\frac2x$ a $-\frac1x$. Si sostituisce $u=-xy\in[1,2]$.
++ **Interno.** Con $u=-xy$, $dy=-\frac{du}x$ e $xy=-u$: $\int_{-2/x}^{-1/x}xy\ln(-xy)\,dy=\int_2^1(-u\ln u)\left(-\frac{du}x\right)=-\frac1x\int_1^2u\ln u\,du$ [[normali]].
++ **Valori.** $\int_1^2u\ln u\,du=2\ln2-\frac34$, $\int_1^2\frac{dx}x=\ln2$.
++ **Risultato.** $I=-\ln2\left(2\ln2-\frac34\right)=\frac{\ln2}4(3-8\ln2)$.
+= Risposta **3**. (È l'opposto dell'integrale della fila 1: $xy<0$ su $D$.)
+
+@ex p230712f2n07
+ch: 7
+sec: 7.2
+k: mc
+t: Il potenziale x^y
+src: 12 luglio 2023, fila 2, n. 7
+Q: Calcolare il lavoro $L$ del campo vettoriale $\mathbf F(x,y)=\left(x^{y-1}y,\ x^y\ln(x)\right)$ lungo la curva $\gamma\subset\{(x,y):x>0\}$ parametrizzata come segue: $\gamma(t)=(t,\sin^2(t))$, $t\in\left[\frac\pi4,\frac\pi2\right]$.
+O: $L=\frac12(\pi+\sqrt\pi)$
+O: $L=\frac14(\pi+\sqrt\pi)$
+O: $L=\frac12(\pi^2-\sqrt\pi)$
+O: $L=\frac12(\pi-\sqrt\pi)$
+O: Nessuna delle precedenti
+A: 4
+> $\mathbf F=\nabla(x^y)$ su $x>0$: basta il potenziale agli estremi.
++ **Potenziale.** $U=x^y$: $U_x=yx^{y-1}$, $U_y=x^y\ln x$ [[conservativo]].
++ **Lavoro.** Estremi $\left(\frac\pi4,\frac12\right)$ e $\left(\frac\pi2,1\right)$: $L=\frac\pi2-\sqrt{\frac\pi4}=\frac12(\pi-\sqrt\pi)$ [[lavoro-potenziale]].
+= Risposta **4**.
+
+@ex p230712f2n08
+ch: 9
+sec: 9.5
+k: mc
+t: Dato iniziale incognito su y'
+src: 12 luglio 2023, fila 2, n. 8
+Q: Determinare per quale valore del parametro $a$ la soluzione $y(x)$ del problema di Cauchy $\begin{cases}y''+4y=x\\ y(0)=0\\ y'(0)=a\end{cases}$ è tale che $y\left(\frac\pi4\right)=-\frac18$.
+O: $a=-\frac\pi8$
+O: $a=-\frac\pi4$
+O: $a=\frac\pi8$
+O: $a=0$
+O: Nessuna delle precedenti
+A: 1
+> Integrale generale, poi le tre condizioni.
++ **Integrale generale.** $y=c_1\cos2x+c_2\sin2x+\frac x4$ [[car]] [[somiglianza]].
++ **Condizioni.** $c_1=0$; $y\left(\frac\pi4\right)=c_2+\frac\pi{16}=-\frac18$; $a=y'(0)=2c_2+\frac14$.
++ **Parametro.** $a=-\frac14-\frac\pi8+\frac14=-\frac\pi8$.
+= Risposta **1**.
+
+@ex p230712f2n09
+ch: 10
+sec: 10.4
+k: mc
+t: Serie di potenze in 3x+2
+src: 12 luglio 2023, fila 2, n. 9
+Q: La seguente serie $\displaystyle\sum_{n=1}^\infty\frac{(3x+2)^n}{n^{2/3}}$
+O: Converge per ogni $x\in\left[-1,-\frac13\right]$
+O: Ha raggio di convergenza $R=\frac23$
+O: Non converge per $x=-\frac13$
+O: È una serie di potenze di centro 2
+O: Nessuna delle precedenti
+A: 3
+> Con $t=3x+2$: $\sum\frac{t^n}{n^{2/3}}$, raggio 1.
++ **Estremi in $t$.** $t=1$: $\sum\frac1{n^{2/3}}$ diverge; $t=-1$: converge per Leibniz [[serie-note]] [[leibniz]].
++ **In $x$.** Centro $-\frac23$, raggio $\frac13$: insieme di convergenza $\left[-1,-\frac13\right)$ [[raggio]].
+= In $x=-\frac13$ non converge: risposta **3**.
+
+@ex p230712f2n10
+ch: 2
+sec: 2.2
+k: mc
+t: Versore con derivata direzionale assegnata
+src: 12 luglio 2023, fila 2, n. 10
+Q: Rispetto a quale versore, tra quelli proposti, la derivata direzionale della funzione $f(x,y)=\dfrac1{2x^2+3y}$ nel punto $(1,-1)$ è uguale a 5?
+O: $-\left(\frac45,\frac35\right)$
+O: $\left(\frac45,\frac35\right)$
+O: $-\left(\frac35,\frac45\right)$
+O: $\left(\frac1{\sqrt2},-\frac1{\sqrt2}\right)$
+O: Nessuna delle precedenti
+A: 1
+> $f$ è $C^1$ vicino a $(1,-1)$ (il denominatore vale $-1\ne0$): $\partial_vf=\nabla f\cdot v$. Il valore massimo è $\|\nabla f\|$, ottenuto lungo il gradiente.
++ **Gradiente.** $f_x=-\frac{4x}{(2x^2+3y)^2}=-4$, $f_y=-\frac3{(2x^2+3y)^2}=-3$ in $(1,-1)$ [[parziali]].
++ **Direzione.** $\|\nabla f\|=5$: la derivata vale 5 esattamente lungo il versore del gradiente, $v=\frac{(-4,-3)}5=-\left(\frac45,\frac35\right)$ [[grad-formula]].
++ **Controllo delle altre.** $\left(\frac45,\frac35\right)$ dà $-5$; $-\left(\frac35,\frac45\right)$ dà $\frac{12+12}5=\frac{24}5$; $\left(\frac1{\sqrt2},-\frac1{\sqrt2}\right)$ dà $-\frac1{\sqrt2}$.
+= Risposta **1**.
+
+@ex p230712f2n11
+ch: 7
+sec: 7.3
+k: mc
+t: Campo con radice su un semipiano
+src: 12 luglio 2023, fila 2, n. 11
+Q: Si consideri il seguente campo vettoriale dipendente dai parametri $a,b\in\mathbb R$, definito da: $\mathbf F_{a,b}(x,y)=\left(\dfrac a{\sqrt{x-2y}}+\dfrac1{1+x^2},\ \dfrac{-b}{\sqrt{x-2y}}+4\right)$. Una volta determinato il suo dominio di esistenza, quale delle seguenti affermazioni è vera?
+O: Il campo è conservativo sul suo dominio di esistenza, per $a=2$ e $b=4$
+O: Il campo è conservativo sul suo dominio di esistenza, per $a=6$ e $b=3$
+O: Il campo è conservativo sul suo dominio di esistenza, per $a=1$ e $b=-2$
+O: Il campo è conservativo sul suo dominio di esistenza, per $a=3$ e $b=-3$
+O: Nessuna delle precedenti
+A: 1
+> Dominio $x-2y>0$, un semipiano: conservativo equivale a irrotazionale.
++ **Derivate incrociate.** $\partial_yF_1=a(x-2y)^{-3/2}$, $\partial_xF_2=\frac b2(x-2y)^{-3/2}$ [[irrot]].
++ **Condizione.** $b=2a$ [[sempl-conn]]: tra le coppie solo $a=2$, $b=4$.
+= Risposta **1**.
+
+@ex p230712f2n12
+ch: 3
+sec: 3.3
+k: mc
+t: Esponenziale per una forma quadratica
+src: 12 luglio 2023, fila 2, n. 12
+Q: La funzione $f:\mathbb R^2\to\mathbb R$ definita da $f(x,y)=e^{x-y}(x^2-2y^2)$
+O: ha un massimo relativo in $(-4,-2)$
+O: ha un minimo relativo in $(0,0)$
+O: non ha punti di sella in $\mathbb R^2$
+O: ha un minimo relativo in $(-2,-4)$
+O: Nessuna delle precedenti
+A: 1
+> Si raccoglie l'esponenziale; il sistema diventa polinomiale. (È la funzione della fila 1 con $x$ e $y$ scambiate.)
++ **Gradiente.** $f_x=e^{x-y}(x^2-2y^2+2x)$, $f_y=e^{x-y}(2y^2-4y-x^2)$ [[fermat]].
++ **Sistema.** Sommando: $2x-4y=0$, $x=2y$. Nella seconda: $-2y^2-4y=0$, $y=0$ o $y=-2$. Punti $(0,0)$ e $(-4,-2)$.
++ **Hessiana.** In $(0,0)$: $\begin{pmatrix}2&0\\0&-4\end{pmatrix}$, sella. In $(-4,-2)$: $e^{-2}\begin{pmatrix}-6&8\\8&-12\end{pmatrix}$, $\det=8e^{-4}>0$, $f_{xx}<0$: massimo relativo [[hessiana]].
+= Risposta **1**.

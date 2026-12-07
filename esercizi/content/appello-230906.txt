@@ -1,0 +1,392 @@
+# Appello del 6 settembre 2023, file 1 e 2: quesiti svolti nell'ordine del foglio.
+# Il foglio non riporta le risposte: sono state ricavate e verificate con SymPy.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p230906f1n01
+ch: 7
+sec: 7.3
+k: vf
+t: Lastra con un tubo che la attraversa
+src: 6 settembre 2023, fila 1, n. 1
+Q: Sia $D:=\{(x,y,z)\in\mathbb R^3:\ x\in[1,2],\ \sqrt{y^2+z^2}\ge x^3-9x^2+18x\}$. Sia $F:D\to\mathbb R^3$ un campo irrotazionale. Allora $F$ è conservativo.
+A: F
+> $\sqrt{y^2+z^2}$ è la distanza dall'asse $x$. Bisogna vedere se il tubo tolto attraversa tutta la lastra $1\le x\le2$.
++ **Il raggio del tubo.** $g(x)=x^3-9x^2+18x=x(x-3)(x-6)$: $g(1)=10$, $g(2)=8$, e $g>0$ su tutto $[1,2]$.
++ **Forma di $D$.** In ogni sezione $x=\text{cost}$ si toglie il disco di raggio $g(x)>0$ attorno all'asse: il buco attraversa la lastra da una faccia all'altra. Una curva che gira attorno all'asse $x$ non si contrae: $D$ non è semplicemente connesso [[sempl-conn]].
++ **Controesempio.** Il vortice attorno all'asse $x$, $F=\left(0,\frac{-z}{y^2+z^2},\frac y{y^2+z^2}\right)$, è irrotazionale su $D$ ma ha lavoro $2\pi$ lungo una circonferenza attorno all'asse [[vortice]].
+= **Falso**. Nella fila 2 la lastra arriva a $x=4$ e il tubo si chiude prima: la risposta cambia.
+
+@ex p230906f1n02
+ch: 6
+sec: 6.3
+k: vf
+t: Prima specie con integranda positiva
+src: 6 settembre 2023, fila 1, n. 2
+Q: Sia $\gamma:[-1,1]\to\mathbb R^2:\ t\mapsto(t,\sin t)$. Allora $\displaystyle\int_\gamma xy\,ds=0$.
+A: F
+> Si scrive l'integrale in $t$ e si guarda il segno dell'integranda.
++ **Formula.** $\int_\gamma xy\,ds=\int_{-1}^1t\sin t\,\sqrt{1+\cos^2t}\,dt$ [[prima-specie]].
++ **Segno.** $t\sin t\ge0$ su $[-1,1]$ (i due fattori hanno lo stesso segno) e si annulla solo in $t=0$: l'integrale è positivo. La funzione $t\sin t$ è pari, quindi non c'è cancellazione.
+= **Falso**. Nella fila 2, con $\cos t$, l'integranda è dispari e l'integrale vale 0.
+
+@ex p230906f1n03
+ch: 3
+sec: 3.4
+k: vf
+t: Minimo con una punta conica
+src: 6 settembre 2023, fila 1, n. 3
+Q: La funzione $f(x,y):=\sin\sqrt{x^2+y^2}$ ha un punto di estremo relativo in cui la funzione non è differenziabile.
+A: V
+> Nell'origine $f=\sin\rho\approx\rho$: il grafico ha una punta a cono.
++ **Estremo.** $f(0,0)=0$ e $\sin\rho\ge0$ per $0\le\rho\le\pi$: l'origine è di minimo relativo [[estremi-def]].
++ **Non differenziabile.** $f(t,0)=\sin|t|$ ha derivata destra 1 e sinistra $-1$ in $t=0$: $f_x(0,0)$ non esiste [[diff-impl]].
+= **Vero**.
+
+@ex p230906f1n04
+ch: 9
+sec: 9.1
+k: vf
+t: Soluzioni globali di y' = g(y)² + 1
+src: 6 settembre 2023, fila 1, n. 4
+Q: Sia $g:\mathbb R\to\mathbb R$ continua. Allora l'equazione $y'=g(y)^2+1$ ha sicuramente una soluzione strettamente crescente $y:\mathbb R\to\mathbb R$, tale che $\lim_{t\to+\infty}y(t)=+\infty$.
+A: F
+> «Sicuramente» chiede che valga per ogni $g$ continua. Le soluzioni sono crescenti ($y'\ge1$), ma possono esplodere in tempo finito e non essere definite su tutto $\mathbb R$.
++ **Controesempio.** $g(y)=y$: $y'=1+y^2$ è separabile, $\arctan y=t+c$, cioè $y=\tan(t+c)$ [[separabili]].
++ **Intervallo massimale.** Ogni soluzione vive su un intervallo di lunghezza $\pi$ e tende a $+\infty$ alla fine di esso: nessuna è definita su tutto $\mathbb R$. L'esistenza globale vale per le lineari, non per questa equazione [[globale]].
+= **Falso**.
+
+@ex p230906f1n05
+ch: 10
+sec: 10.1
+k: vf
+t: Serie geometrica in 2 sin x
+src: 6 settembre 2023, fila 1, n. 5
+Q: L'insieme di convergenza della serie $\displaystyle\sum_{k=0}^\infty2^k\sin^k(x)$ è un intervallo con raggio di convergenza $\frac12$.
+A: F
+> È una serie geometrica di ragione $q=2\sin x$, non una serie di potenze in $x$.
++ **Convergenza.** Converge se e solo se $|2\sin x|<1$, cioè $|\sin x|<\frac12$ [[serie-note]].
++ **Insieme.** $|\sin x|<\frac12$ vale per $x\in\left(k\pi-\frac\pi6,k\pi+\frac\pi6\right)$, $k\in\mathbb Z$: infiniti intervalli disgiunti, non un intervallo. E «raggio di convergenza» ha senso solo per le serie di potenze.
+= **Falso**.
+
+@ex p230906f1n06
+ch: 3
+sec: 3.3
+k: mc
+t: Punti critici di 1 + x² + y² − 3xy²
+src: 6 settembre 2023, fila 1, n. 6
+Q: Si consideri la funzione $f(x,y)=1+x^2+y^2-3xy^2$
+O: ha un punto di sella in $(0,0)$
+O: ha un punto di massimo relativo in $(1/3,-\sqrt2/3)$
+O: non ha punti di minimo relativo
+O: ha un punto di sella in $(1/3,\sqrt2/3)$
+O: Nessuna delle precedenti
+A: 4
+> Si trovano i punti critici e si usa l'Hessiana.
++ **Sistema.** $f_x=2x-3y^2=0$, $f_y=2y(1-3x)=0$. Con $y=0$: $x=0$. Con $x=\frac13$: $y^2=\frac29$, $y=\pm\frac{\sqrt2}3$ [[fermat]].
++ **Hessiana.** $f_{xx}=2$, $f_{yy}=2-6x$, $f_{xy}=-6y$. In $(0,0)$: $\begin{pmatrix}2&0\\0&2\end{pmatrix}$, minimo. In $\left(\frac13,\pm\frac{\sqrt2}3\right)$: $f_{yy}=0$, $f_{xy}=\mp2\sqrt2$, $\det=-8<0$, sella [[hessiana]].
++ **Le opzioni.** La 1 e la 3 sono false per il minimo nell'origine; la 2 è falsa perché $\left(\frac13,-\frac{\sqrt2}3\right)$ è una sella.
+= Risposta **4**.
+
+@ex p230906f1n07
+ch: 6
+sec: 6.3
+k: mc
+t: Una curva che è un segmento
+src: 6 settembre 2023, fila 1, n. 7
+Q: Quali sono le coordinate del baricentro della curva $\gamma(t)=(1-\sin t,\ 2\sin t)$, $t\in\left[-\frac\pi2,\frac\pi2\right]$?
+O: $(1,0)$
+O: $(0,1)$
+O: $(\sqrt5,0)$
+O: $(1,1)$
+O: Nessuna delle precedenti
+A: 1
+> Con $s=\sin t\in[-1,1]$ la curva è $(1-s,2s)$: un segmento, percorso una volta perché $\sin t$ è crescente su $\left[-\frac\pi2,\frac\pi2\right]$.
++ **Sostegno.** Il segmento da $(2,-2)$ a $(0,2)$.
++ **Calcolo.** $\|\gamma'(t)\|\,dt=\sqrt5\cos t\,dt=\sqrt5\,d(\sin t)$: nella variabile $s=\sin t$ l'elemento di lunghezza è costante, cioè la massa è distribuita in modo uniforme. $x_G=\frac{\int_{-1}^1(1-s)\sqrt5\,ds}{2\sqrt5}=1$, $y_G=\frac{\int_{-1}^12s\sqrt5\,ds}{2\sqrt5}=0$ [[prima-specie]].
+= Il baricentro è il punto medio $(1,0)$: risposta **1**.
+
+@ex p230906f1n08
+ch: 5
+sec: 5.3
+k: mc
+t: Settore di corona attorno all'asse x
+src: 6 settembre 2023, fila 1, n. 8
+Q: Calcolare $I=\displaystyle\iint_D\frac{|y|}x\,dx\,dy$, dove $D=\{(x,y)\in\mathbb R^2\mid1\le x^2+y^2\le4,\ x\ge|y|\}$.
+O: $I=\frac34\ln2$
+O: $I=\frac32\ln2$
+O: $I=\frac23\ln2$
+O: $I=\frac94\ln2$
+O: Nessuna delle precedenti
+A: 2
+> $x\ge|y|$ è il settore $|\theta|\le\frac\pi4$; l'integranda è $|\tan\theta|$, e gli integrali si separano.
++ **Polari.** $1\le\rho\le2$, $-\frac\pi4\le\theta\le\frac\pi4$, integranda $\frac{|\sin\theta|}{\cos\theta}$, jacobiano $\rho$ [[polari-int]].
++ **Separazione.** $\int_1^2\rho\,d\rho=\frac32$; $\int_{-\pi/4}^{\pi/4}|\tan\theta|\,d\theta=2\big[-\ln\cos\theta\big]_0^{\pi/4}=2\ln\sqrt2=\ln2$.
+= $I=\frac32\ln2$: risposta **2**.
+
+@ex p230906f1n09
+ch: 10
+sec: 10.4
+k: mc
+t: Serie di potenze in x² + 2x
+src: 6 settembre 2023, fila 1, n. 9
+Q: La seguente serie $\displaystyle\sum_{n=1}^\infty\frac{(x^2+2x)^n}{\sqrt{n^2+n^{5/2}}}$
+O: Converge per ogni $x\in\left[-1-\sqrt2,-1+\sqrt2\right]$
+O: Converge per ogni $x\in\left(-2-\sqrt2,-2+\sqrt2\right]$
+O: Non converge per $x=-1+\sqrt2$
+O: L'insieme di convergenza puntuale è un intervallo aperto
+O: Nessuna delle precedenti
+A: 1
+> Con $t=x^2+2x$ è una serie di potenze in $t$; poi si risolve $|x^2+2x|\le1$.
++ **In $t$.** $a_n=\frac1{\sqrt{n^2+n^{5/2}}}\sim\frac1{n^{5/4}}$: raggio 1 [[raggio]], e per $|t|=1$ converge assolutamente perché $\frac54>1$ [[assoluta]]. Converge se e solo se $|t|\le1$.
++ **In $x$.** $x^2+2x=(x+1)^2-1$: la condizione $\ge-1$ è sempre vera, quella $\le1$ dà $(x+1)^2\le2$, cioè $x\in\left[-1-\sqrt2,-1+\sqrt2\right]$.
++ **Le opzioni.** L'intervallo è chiuso: la 3 e la 4 sono false; la 2 ha il centro sbagliato.
+= Risposta **1**.
+
+@ex p230906f1n10
+ch: 2
+sec: 2.2
+k: mc
+t: Versore con derivata direzionale 1
+src: 6 settembre 2023, fila 1, n. 10
+Q: Rispetto a quale versore $\bar v$, tra quelli che seguono, la funzione $f(x,y)=4\sin x\cos y-9\sin^2x+\sqrt2\sin^2y$ ha derivata direzionale uguale a 1 nel punto $P=\left(\pi,\frac\pi4\right)$?
+O: $\bar v=\left(\frac1{\sqrt2},-\frac1{\sqrt2}\right)$
+O: $\bar v=\left(\frac{\sqrt3}2,-\frac12\right)$
+O: $\bar v=\left(-\frac1{\sqrt2},-\frac1{\sqrt2}\right)$
+O: $\bar v=(0,1)$
+O: Nessuna delle precedenti
+A: 3
+> $f$ è $C^\infty$: $\partial_{\bar v}f(P)=\nabla f(P)\cdot\bar v$. Si calcola il gradiente una volta e si provano i versori.
++ **Derivate.** $f_x=4\cos x\cos y-18\sin x\cos x$, $f_y=-4\sin x\sin y+2\sqrt2\sin y\cos y$ [[parziali]].
++ **In $P$.** $\sin\pi=0$, $\cos\pi=-1$, $\sin\frac\pi4=\cos\frac\pi4=\frac{\sqrt2}2$: $f_x=-2\sqrt2$, $f_y=\sqrt2$.
++ **Prodotti scalari.** Versore 1: $-2-1=-3$. Versore 2: $-\sqrt6-\frac{\sqrt2}2$. Versore 3: $2-1=1$. Versore 4: $\sqrt2$ [[grad-formula]].
+= Risposta **3**.
+
+@ex p230906f1n11
+ch: 1
+sec: 1.6
+k: mc
+t: Limite in un punto diverso dall'origine
+src: 6 settembre 2023, fila 1, n. 11
+Q: Il limite $\displaystyle\lim_{(x,y)\to(0,1)}\frac{\ln(1+x)\sin^2(1-y)}{y^2+x^2-2y+1}$
+O: è $+\infty$
+O: è $0$
+O: non esiste
+O: è $1$
+O: Nessuna delle precedenti
+A: 2
+> Il denominatore è $x^2+(y-1)^2$: con $u=y-1$ ci si riporta all'origine.
++ **Cambio.** $\frac{\ln(1+x)\sin^2u}{x^2+u^2}$ con $(x,u)\to(0,0)$.
++ **Stima.** $|\ln(1+x)|\le2|x|$ vicino a 0 e $\sin^2u\le u^2$: $\left|\frac{\ln(1+x)\sin^2u}{x^2+u^2}\right|\le\frac{2|x|u^2}{x^2+u^2}\le2|x|\to0$ [[stime]].
+= Risposta **2**.
+
+@ex p230906f1n12
+ch: 7
+sec: 7.2
+k: mc
+t: Lavoro di un campo con due parametri
+src: 6 settembre 2023, fila 1, n. 12
+Q: Dati due parametri $\alpha,\beta\in\mathbb R$, si considerino il campo vettoriale $\mathbf F_{\alpha,\beta}(x,y)=\left(\dfrac{x^3+2\alpha y}{x^2},\ \dfrac{2x+\beta}x\right)$ e la curva $\gamma:[0,\pi/2]\to\mathbb R^2$, $\gamma(t)=(1+\cos t,\ 2\sin t)$. Allora:
+O: Per $(\alpha,\beta)=\left(-\frac12,1\right)$, il lavoro $L_\gamma(\mathbf F_{\alpha,\beta})=\frac92$
+O: Per $(\alpha,\beta)=(-1,2)$, il lavoro $L_\gamma(\mathbf F_{\alpha,\beta})=\frac{11}2$
+O: Per $(\alpha,\beta)=\left(-\frac12,1\right)$, il lavoro $L_\gamma(\mathbf F_{\alpha,\beta})=\frac32$
+O: Per $(\alpha,\beta)=(-1,2)$, il lavoro $L_\gamma(\mathbf F_{\alpha,\beta})=\frac{15}2$
+O: Nessuna delle precedenti
+A: 1
+> Entrambe le coppie proposte soddisfano $\beta=-2\alpha$, che rende il campo conservativo sul semipiano $x>0$, dove sta la curva. Si trova un potenziale e lo si valuta agli estremi.
++ **Irrotazionalità.** $F=\left(x+\frac{2\alpha y}{x^2},\ 2+\frac\beta x\right)$: $\partial_yF_1=\frac{2\alpha}{x^2}$, $\partial_xF_2=-\frac\beta{x^2}$. Uguali se $\beta=-2\alpha$; $x>0$ è semplicemente connesso [[irrot]] [[sempl-conn]].
++ **Potenziale.** $U=\frac{x^2}2-\frac{2\alpha y}x+2y$: $U_x=x+\frac{2\alpha y}{x^2}$, $U_y=-\frac{2\alpha}x+2=2+\frac\beta x$ [[potenziale-metodo]].
++ **Estremi.** $\gamma(0)=(2,0)$, $\gamma\left(\frac\pi2\right)=(1,2)$. $L=U(1,2)-U(2,0)=\left(\frac12-4\alpha+4\right)-2=\frac52-4\alpha$ [[lavoro-potenziale]].
++ **Valori.** $\alpha=-\frac12$: $L=\frac92$. $\alpha=-1$: $L=\frac{13}2$, che non compare tra le opzioni 2 e 4.
+= Risposta **1**.
+
+@ex p230906f2n01
+ch: 7
+sec: 7.3
+k: vf
+t: Lastra con una cavità che si chiude
+src: 6 settembre 2023, fila 2, n. 1
+Q: Sia $D:=\{(x,y,z)\in\mathbb R^3:\ x\in[1,4],\ \sqrt{y^2+z^2}\ge x^3-9x^2+18x\}$. Sia $F:D\to\mathbb R^3$ un campo irrotazionale. Allora $F$ è conservativo.
+A: V
+> $\sqrt{y^2+z^2}$ è la distanza dall'asse $x$; il raggio del buco è $g(x)=x(x-3)(x-6)$. Va controllato se si annulla dentro $[1,4]$.
++ **Segno di $g$.** $g>0$ su $[1,3)$, $g(3)=0$, $g<0$ su $(3,4]$.
++ **Forma di $D$.** Per $x<3$ si toglie un disco attorno all'asse; per $x\ge3$ la condizione è sempre vera e la sezione è il piano intero. Il buco entra dalla faccia $x=1$ e si chiude a $x=3$: è una cavità, non un tunnel.
++ **Semplice connessione.** Una curva che gira attorno alla cavità si sposta nella zona $x>3$, dove le sezioni sono piene, e lì si contrae. $D$ è semplicemente connesso [[sempl-conn]].
+= **Vero** (per un campo $C^1$).
+
+@ex p230906f2n02
+ch: 6
+sec: 6.3
+k: vf
+t: Prima specie con integranda dispari
+src: 6 settembre 2023, fila 2, n. 2
+Q: Sia $\gamma:[-1,1]\to\mathbb R^2:\ t\mapsto(t,\cos t)$. Allora $\displaystyle\int_\gamma xy\,ds=0$.
+A: V
+> Si scrive l'integrale in $t$ e si guarda la parità.
++ **Formula.** $\int_{-1}^1t\cos t\,\sqrt{1+\sin^2t}\,dt$ [[prima-specie]].
++ **Parità.** $t\cos t$ è dispari, $\sqrt{1+\sin^2t}$ è pari: l'integranda è dispari su un intervallo simmetrico, quindi l'integrale è 0 [[simmetria]].
+= **Vero**.
+
+@ex p230906f2n03
+ch: 3
+sec: 3.4
+k: vf
+t: Coseno della distanza: tutto liscio
+src: 6 settembre 2023, fila 2, n. 3
+Q: La funzione $f(x,y):=\cos\sqrt{x^2+y^2}$ ha un punto di estremo relativo in cui la funzione non è differenziabile.
+A: F
+> A differenza di $\sin\rho$, la funzione $\cos\rho$ è pari in $\rho$: nell'origine non c'è punta.
++ **Origine.** $\cos\sqrt u=\sum_{n\ge0}\frac{(-u)^n}{(2n)!}=1-\frac u2+\dots$ è una funzione $C^\infty$ di $u=x^2+y^2$: $f\approx1-\frac{\rho^2}2$, differenziabile, con massimo relativo.
++ **Altrove.** Fuori dall'origine $\rho$ è $C^\infty$, quindi anche $f$. Gli altri estremi (le circonferenze $\rho=k\pi$) sono punti di differenziabilità [[diff-impl]].
+= $f$ è differenziabile ovunque: **Falso**.
+
+@ex p230906f2n04
+ch: 9
+sec: 9.1
+k: vf
+t: Esplosione in tempo finito, sicuramente?
+src: 6 settembre 2023, fila 2, n. 4
+Q: Sia $g:\mathbb R\to\mathbb R$ continua. Allora l'equazione $y'=g(y)^2+1$ ha sicuramente una soluzione strettamente crescente $y:(a,b)\to\mathbb R$ definita in un intervallo limitato $(a,b)$, tale che $\lim_{t\to b^-}y(t)=+\infty$.
+A: F
+> «Sicuramente» chiede che valga per ogni $g$: basta una $g$ per cui nessuna soluzione esplode.
++ **Controesempio.** $g\equiv0$: $y'=1$, soluzioni $y=t+c$, definite su tutto $\mathbb R$ e limitate su ogni intervallo limitato. Nessuna tende a $+\infty$ in un tempo finito $b$ [[globale]].
+= **Falso**. (Con $g(y)=y$ invece l'esplosione c'è: $y=\tan(t+c)$.)
+
+@ex p230906f2n05
+ch: 10
+sec: 10.1
+k: vf
+t: Serie geometrica in 2 sin x
+src: 6 settembre 2023, fila 2, n. 5
+Q: L'insieme di convergenza della serie $\displaystyle\sum_{k=0}^\infty2^k\sin^k(x)$ è un intervallo con raggio di convergenza $\frac\pi6$.
+A: F
+> È geometrica di ragione $2\sin x$.
++ **Convergenza.** $|2\sin x|<1\iff|\sin x|<\frac12\iff x\in\bigcup_{k\in\mathbb Z}\left(k\pi-\frac\pi6,k\pi+\frac\pi6\right)$ [[serie-note]].
++ **Conclusione.** Infiniti intervalli disgiunti, non uno solo. L'intervallo attorno a 0 ha semiampiezza $\frac\pi6$, ed è la trappola.
+= **Falso**.
+
+@ex p230906f2n06
+ch: 7
+sec: 7.2
+k: mc
+t: Lavoro di un campo con due parametri
+src: 6 settembre 2023, fila 2, n. 6
+Q: Dati due parametri $\alpha,\beta\in\mathbb R$, si considerino il campo vettoriale $\mathbf F_{\alpha,\beta}(x,y)=\left(\dfrac{x^3+2\alpha y}{x^2},\ \dfrac{2x+\beta}x\right)$ e la curva $\gamma:[0,\pi/2]\to\mathbb R^2$, $\gamma(t)=(1+\cos t,\ 2\sin t)$. Allora:
+O: Per $(\alpha,\beta)=\left(-\frac12,1\right)$, il lavoro $L_\gamma(\mathbf F_{\alpha,\beta})=\frac72$
+O: Per $(\alpha,\beta)=(-1,2)$, il lavoro $L_\gamma(\mathbf F_{\alpha,\beta})=\frac{13}2$
+O: Per $(\alpha,\beta)=\left(-\frac12,1\right)$, il lavoro $L_\gamma(\mathbf F_{\alpha,\beta})=\frac52$
+O: Per $(\alpha,\beta)=(-1,2)$, il lavoro $L_\gamma(\mathbf F_{\alpha,\beta})=\frac{15}2$
+O: Nessuna delle precedenti
+A: 2
+> Con $\beta=-2\alpha$, come in entrambe le coppie, il campo è conservativo su $x>0$.
++ **Potenziale.** $U=\frac{x^2}2-\frac{2\alpha y}x+2y$ [[irrot]] [[potenziale-metodo]].
++ **Lavoro.** Da $(2,0)$ a $(1,2)$: $L=\left(\frac12-4\alpha+4\right)-2=\frac52-4\alpha$ [[lavoro-potenziale]].
++ **Valori.** $\alpha=-\frac12$: $\frac92$ (né $\frac72$ né $\frac52$). $\alpha=-1$: $\frac{13}2$.
+= Risposta **2**.
+
+@ex p230906f2n07
+ch: 10
+sec: 10.4
+k: mc
+t: Serie di potenze in x² + 2x
+src: 6 settembre 2023, fila 2, n. 7
+Q: La seguente serie $\displaystyle\sum_{n=1}^\infty\frac{(x^2+2x)^n}{\sqrt{n^2+n^{5/2}}}$
+O: Converge per ogni $x\in\left[-1-\sqrt2,-1+\sqrt2\right]$
+O: Converge per ogni $x\in\left(-2-\sqrt2,-2+\sqrt2\right]$
+O: Non converge per $x=-1+\sqrt2$
+O: L'insieme di convergenza puntuale è un intervallo aperto
+O: Nessuna delle precedenti
+A: 1
+> Con $t=x^2+2x$: raggio 1 e convergenza assoluta per $|t|=1$, perché $a_n\sim n^{-5/4}$.
++ **In $t$.** Converge se e solo se $|t|\le1$ [[raggio]] [[assoluta]].
++ **In $x$.** $(x+1)^2-1\in[-1,1]\iff(x+1)^2\le2\iff x\in\left[-1-\sqrt2,-1+\sqrt2\right]$.
+= Risposta **1**.
+
+@ex p230906f2n08
+ch: 2
+sec: 2.2
+k: mc
+t: Versore con derivata direzionale 1
+src: 6 settembre 2023, fila 2, n. 8
+Q: Rispetto a quale versore $\bar v$, tra quelli che seguono, la funzione $f(x,y)=4\sin x\cos y-9\sin^2x+\sqrt2\sin^2y$ ha derivata direzionale uguale a 1 nel punto $P=\left(\pi,\frac\pi4\right)$?
+O: $\bar v=\left(\frac1{\sqrt2},-\frac1{\sqrt2}\right)$
+O: $\bar v=\left(\frac{\sqrt3}2,-\frac12\right)$
+O: $\bar v=\left(-\frac1{\sqrt2},-\frac1{\sqrt2}\right)$
+O: $\bar v=(0,1)$
+O: Nessuna delle precedenti
+A: 3
+> $\partial_{\bar v}f(P)=\nabla f(P)\cdot\bar v$.
++ **Gradiente in $P$.** $f_x=4\cos x\cos y-18\sin x\cos x=-2\sqrt2$, $f_y=-4\sin x\sin y+2\sqrt2\sin y\cos y=\sqrt2$ [[parziali]].
++ **Prodotti.** $-3$, $-\sqrt6-\frac{\sqrt2}2$, $1$, $\sqrt2$ [[grad-formula]].
+= Risposta **3**.
+
+@ex p230906f2n09
+ch: 6
+sec: 6.3
+k: mc
+t: Una curva che è un segmento
+src: 6 settembre 2023, fila 2, n. 9
+Q: Quali sono le coordinate del baricentro della curva $\gamma(t)=(2\sin t,\ 1-\sin t)$, $t\in\left[-\frac\pi2,\frac\pi2\right]$?
+O: $(1,0)$
+O: $(0,1)$
+O: $(\sqrt5,0)$
+O: $(1,1)$
+O: Nessuna delle precedenti
+A: 2
+> Con $s=\sin t$ la curva è $(2s,1-s)$, $s\in[-1,1]$: il segmento da $(-2,2)$ a $(2,0)$, percorso una volta.
++ **Densità uniforme.** $\|\gamma'\|=\sqrt5\cos t$: nella variabile $s$ l'elemento di lunghezza è $\sqrt5\,ds$, costante [[prima-specie]].
++ **Baricentro.** È il punto medio del segmento: $\left(\frac{-2+2}2,\frac{2+0}2\right)=(0,1)$.
+= Risposta **2**.
+
+@ex p230906f2n10
+ch: 1
+sec: 1.6
+k: mc
+t: Limite in un punto diverso dall'origine
+src: 6 settembre 2023, fila 2, n. 10
+Q: Il limite $\displaystyle\lim_{(x,y)\to(1,0)}\frac{\ln(1+\sqrt y)\sin^2(1-x)}{x^2+y^2-2x+1}$
+O: è $+\infty$
+O: è $0$
+O: non esiste
+O: è $1$
+O: Nessuna delle precedenti
+A: 2
+> Il denominatore è $(x-1)^2+y^2$; con $u=x-1$ ci si riporta all'origine. ($\sqrt y$ impone $y\ge0$.)
++ **Stima.** $\ln(1+\sqrt y)\le\sqrt y$ e $\sin^2u\le u^2$: $0\le\frac{\ln(1+\sqrt y)\sin^2u}{u^2+y^2}\le\frac{\sqrt y\,u^2}{u^2+y^2}\le\sqrt y\to0$ [[stime]].
+= Risposta **2**.
+
+@ex p230906f2n11
+ch: 5
+sec: 5.3
+k: mc
+t: Settore di corona attorno all'asse y
+src: 6 settembre 2023, fila 2, n. 11
+Q: Calcolare $I=\displaystyle\iint_D\frac{|x|}y\,dx\,dy$, dove $D=\{(x,y)\in\mathbb R^2\mid1\le x^2+y^2\le9,\ y\ge|x|\}$.
+O: $I=\frac43\ln2$
+O: $I=\frac32\ln2$
+O: $I=3\ln2$
+O: $I=4\ln2$
+O: Nessuna delle precedenti
+A: 4
+> $y\ge|x|$ è il settore $\frac\pi4\le\theta\le\frac{3\pi}4$; l'integranda è $|\cot\theta|$.
++ **Polari.** $1\le\rho\le3$, integranda $\frac{|\cos\theta|}{\sin\theta}$, jacobiano $\rho$ [[polari-int]].
++ **Separazione.** $\int_1^3\rho\,d\rho=4$; $\int_{\pi/4}^{3\pi/4}|\cot\theta|\,d\theta=2\big[\ln\sin\theta\big]_{\pi/4}^{\pi/2}=2\ln\sqrt2=\ln2$.
+= $I=4\ln2$: risposta **4**.
+
+@ex p230906f2n12
+ch: 3
+sec: 3.3
+k: mc
+t: Punti critici di 1 + x² + y² − 3x²y
+src: 6 settembre 2023, fila 2, n. 12
+Q: Si consideri la funzione $f(x,y)=1+x^2+y^2-3x^2y$
+O: ha un punto di massimo relativo in $(1/3,\sqrt2/3)$
+O: ha un punto di massimo relativo in $(\sqrt2/3,1/3)$
+O: non ha punti di minimo relativo
+O: ha un punto di sella in $(-\sqrt2/3,1/3)$
+O: Nessuna delle precedenti
+A: 4
+> Punti critici e Hessiana.
++ **Sistema.** $f_x=2x(1-3y)=0$, $f_y=2y-3x^2=0$. Con $x=0$: $y=0$. Con $y=\frac13$: $x^2=\frac29$, $x=\pm\frac{\sqrt2}3$ [[fermat]].
++ **Hessiana.** $f_{xx}=2-6y$, $f_{yy}=2$, $f_{xy}=-6x$. In $(0,0)$: minimo. In $\left(\pm\frac{\sqrt2}3,\frac13\right)$: $f_{xx}=0$, $f_{xy}=\mp2\sqrt2$, $\det=-8<0$, selle [[hessiana]].
++ **Le opzioni.** $\left(\frac13,\frac{\sqrt2}3\right)$ non è critico; $\left(\frac{\sqrt2}3,\frac13\right)$ è una sella, non un massimo; il minimo nell'origine smentisce la 3.
+= Risposta **4**.

@@ -1,0 +1,392 @@
+# Appello del 28 giugno 2023: quesiti svolti nell'ordine del foglio.
+# L'appello ha sei file ma solo due testi diversi: le file 2 e 3 sono identiche alla fila 1,
+# le file 5 e 6 alla fila 4. Il foglio non riporta le risposte: sono state ricavate e verificate con SymPy.
+# > strategia   + passo   = risultato   ! errore tipico   [[chiave]] enunciato citato
+
+@ex p230628f1n01
+ch: 6
+sec: 6.1
+k: vf
+t: Una curva pari non è semplice
+src: 28 giugno 2023, fila 1, n. 1
+Q: La curva parametrizzata da $\gamma(t)=(\sin t^2,\cos t^2)$ per $t\in[-\sqrt\pi,\sqrt\pi]$ è semplice.
+A: F
+> $\gamma$ dipende da $t$ solo attraverso $t^2$: $t$ e $-t$ danno lo stesso punto.
++ **Simmetria.** $\gamma(-t)=\gamma(t)$: per esempio $\gamma\left(\pm\sqrt{\pi/2}\right)=(1,0)$. La curva passa due volte per gli stessi punti, e non si tratta solo degli estremi [[curve]].
+= **Falso**. (La curva è però chiusa: $\gamma(\pm\sqrt\pi)=(0,-1)$, che è la domanda 5 della fila 4.)
+
+@ex p230628f1n02
+ch: 9
+sec: 9.1
+k: vf
+t: Dove vive la soluzione di una lineare
+src: 28 giugno 2023, fila 1, n. 2
+Q: Data l'equazione differenziale $y'=y\sin x+\ln x$ con dato iniziale $y(2)=0$, esiste un'unica soluzione definita su tutto l'intervallo $(0,+\infty)$, mentre non esistono soluzioni definite su intervalli $(a,+\infty)$ con $a<0$.
+A: V
+> È lineare del primo ordine: i coefficienti $-\sin x$ e $\ln x$ sono continui esattamente su $(0,+\infty)$.
++ **Esistenza globale.** Coefficienti continui su $(0,+\infty)$, che contiene $x_0=2$: la soluzione esiste, è unica ed è definita su tutto $(0,+\infty)$ [[globale]] [[cauchy]].
++ **Oltre lo 0.** Per $x\le0$ il termine $\ln x$ non è definito, quindi l'equazione stessa non ha senso su un intervallo $(a,+\infty)$ con $a<0$.
+= **Vero**.
+
+@ex p230628f1n03
+ch: 3
+sec: 3.1
+k: vf
+t: Minimo assoluto lungo un'iperbole
+src: 28 giugno 2023, fila 1, n. 3
+Q: La funzione $f(x,y):=x^2y^2-2xy$ ha esattamente due punti di minimo assoluto in $(1,1)$ e $(-1,-1)$.
+A: F
+> $f$ dipende solo da $u=xy$: si completa il quadrato.
++ **Quadrato.** $f=(xy-1)^2-1\ge-1$, con uguaglianza se e solo se $xy=1$ [[estremi-def]].
++ **Conclusione.** Il minimo assoluto $-1$ è raggiunto in tutti i punti dell'iperbole $xy=1$, infiniti, tra cui $(1,1)$, $(-1,-1)$, $\left(2,\frac12\right)$.
+= **Falso**: non sono «esattamente due».
+
+@ex p230628f1n04
+ch: 7
+sec: 7.4
+k: vf
+t: Flusso di un campo a divergenza nulla
+src: 28 giugno 2023, fila 1, n. 4
+Q: Il flusso del campo vettoriale $F(x,y)=(x,-y)$, uscente dal cerchio di raggio 1 centrato nel punto $(2,2)$, è strettamente positivo.
+A: F
+> Flusso uscente da un dominio piano = integrale della divergenza.
++ **Divergenza.** $\operatorname{div}F=1-1=0$.
++ **Flusso.** $\oint F\cdot n\,ds=\iint_D0=0$ [[div-piano]]. Il centro del cerchio non conta.
+= Il flusso è 0: **Falso**.
+
+@ex p230628f1n05
+ch: 10
+sec: 10.1
+k: vf
+t: Segni alterni ma termine che non tende a 0
+src: 28 giugno 2023, fila 1, n. 5
+Q: La serie $\displaystyle\sum_{n=1}^\infty(-1)^n\frac{n^2+1}{n^2+2}$ converge.
+A: F
+> Prima di Leibniz si controlla la condizione necessaria.
++ **Termine generale.** $\frac{n^2+1}{n^2+2}\to1$, quindi $(-1)^n\frac{n^2+1}{n^2+2}$ oscilla vicino a $\pm1$ e non tende a 0 [[serie-cond]].
+= La serie non converge: **Falso**.
+! Applicare Leibniz senza controllare che il modulo tenda a 0.
+
+@ex p230628f1n06
+ch: 9
+sec: 9.5
+k: mc
+t: Termine noto cos(ax) e risonanza
+src: 28 giugno 2023, fila 1, n. 6
+Q: Sia $a\in\mathbb R$ un parametro reale. Sia $y_a=y_a(x)$ la soluzione generale della seguente equazione differenziale $y''+9y=\cos(ax)$. Allora si ha che:
+O: $y_3(x)=c_1e^x\cos(3x)+c_2e^x\sin(3x)+\frac1{12}x\sin(3x)$
+O: $y_{-3}(x)=c_1e^{3x}+c_2e^{-3x}-\frac1{18}\sin(3x)$
+O: $y_2(x)=c_1\cos(3x)+c_2\sin(3x)+\frac25\cos(2x)$
+O: $y_3(x)=c_1\cos(3x)+c_2\sin(3x)+\frac16x\sin(3x)$
+O: Nessuna delle precedenti
+A: 4
+> L'omogenea è sempre $c_1\cos3x+c_2\sin3x$ ($\lambda=\pm3i$): le opzioni 1 e 2 cadono subito. Poi si calcolano le particolari per $a=2$ e $a=3$.
++ **Omogenea.** $\lambda^2+9=0$, $\lambda=\pm3i$ [[car]]. Le opzioni 1 ($e^x$) e 2 (esponenziali reali) hanno l'omogenea sbagliata.
++ **$a=2$.** $y_p=A\cos2x$: $-4A+9A=1$, $A=\frac15$, non $\frac25$ [[somiglianza]].
++ **$a=3$, risonanza.** $y_p=x(A\cos3x+B\sin3x)$. Sostituendo restano solo i termini $-6A\sin3x+6B\cos3x=\cos3x$: $A=0$, $B=\frac16$. Quindi $y_p=\frac16x\sin3x$.
+= Risposta **4**.
+
+@ex p230628f1n07
+ch: 5
+sec: 5.2
+k: mc
+t: Dominio tra due parabole, simmetrico
+src: 28 giugno 2023, fila 1, n. 7
+Q: Calcolare il seguente integrale doppio: $I=\displaystyle\iint_D\frac{|x|}{y^2}\,dx\,dy$, dove $D=\left\{(x,y)\in\mathbb R^2:1\le|x|\le2,\ \frac{x^2}2\le y\le x^2\right\}$.
+O: $I=\frac{\ln2}2$
+O: $I=2\ln2$
+O: $I=4\ln2$
+O: $I=\frac{3\ln2}2$
+O: Nessuna delle precedenti
+A: 2
+> $D$ ha due pezzi simmetrici rispetto all'asse $y$ e l'integranda è pari in $x$: si calcola il pezzo con $x\in[1,2]$ e si raddoppia.
++ **Simmetria.** $I=2\int_1^2x\int_{x^2/2}^{x^2}\frac{dy}{y^2}\,dx$ [[simmetria]] [[normali]].
++ **Interno.** $\int_{x^2/2}^{x^2}y^{-2}\,dy=\frac2{x^2}-\frac1{x^2}=\frac1{x^2}$.
++ **Esterno.** $I=2\int_1^2\frac{dx}x=2\ln2$.
+= Risposta **2**.
+
+@ex p230628f1n08
+ch: 1
+sec: 1.5
+k: mc
+t: Una parte trascurabile e una omogenea di grado 2
+src: 28 giugno 2023, fila 1, n. 8
+Q: Il limite $\displaystyle\lim_{(x,y)\to(0,0)}\frac{|y|\ln(1+|xy|)+\sqrt{|x||y|^3}}{x^2+y^2}$
+O: è uguale a $+\infty$
+O: è uguale a $0$
+O: non esiste
+O: è uguale a $1$
+O: Nessuna delle precedenti
+A: 3
+> Il primo addendo ha grado 3 e sparisce; il secondo ha grado 2 come il denominatore e dipende dalla direzione.
++ **Primo pezzo.** $\ln(1+|xy|)\le|xy|$, quindi $\frac{|y|\ln(1+|xy|)}{\rho^2}\le\frac{|x|y^2}{\rho^2}\le\rho\to0$ [[stime]].
++ **Secondo pezzo.** In polari $\frac{\sqrt{|x||y|^3}}{\rho^2}=\sqrt{|\cos\theta|\,|\sin\theta|^3}$, che non dipende da $\rho$ [[gradi]].
++ **Due restrizioni.** Su $y=0$ la funzione vale 0; su $y=x$, con $x>0$, vale $\frac{x\ln(1+x^2)+x^2}{2x^2}\to\frac12$. Limiti diversi [[lim-restr]].
+= Risposta **3**.
+
+@ex p230628f1n09
+ch: 7
+sec: 7.2
+k: mc
+t: Potenziali di una famiglia di campi
+src: 28 giugno 2023, fila 1, n. 9
+Q: Al variare del parametro $a\in\mathbb R$, si consideri la seguente famiglia di campi vettoriali piani: $\mathbf F_a(x,y)=(3ax^2,\ 4ay^3)$, $(x,y)\in\mathbb R^2$. Quale delle seguenti affermazioni è vera?
+O: $U(x,y)=-3x^3-3y^4+10$ è un potenziale di $\mathbf F_{-3}$ su $\mathbb R^2$
+O: $U(x,y)=2x^3+2y^4-11$ è un potenziale di $\mathbf F_1$ su $\mathbb R^2$
+O: $U(x,y)=3x^3-3y^4-4$ è un potenziale di $\mathbf F_3$ su $\mathbb R^2$
+O: $U(x,y)=2x^3-2y^4$ è un potenziale di $\mathbf F_1$ su $\mathbb R^2$
+O: Nessuna delle precedenti
+A: 1
+> Ogni componente dipende da una sola variabile: il potenziale si scrive a vista, $U=ax^3+ay^4+C$.
++ **Potenziale.** $\partial_x(ax^3+ay^4)=3ax^2$, $\partial_y(ax^3+ay^4)=4ay^3$ [[potenziale-metodo]].
++ **Confronto.** $a=-3$: $U=-3x^3-3y^4+C$, che con $C=10$ è l'opzione 1. Per $a=1$ servirebbe $x^3+y^4+C$, non le opzioni 2 e 4; per $a=3$ servirebbe $3x^3+3y^4+C$, non $3x^3-3y^4$.
+= Risposta **1**.
+
+@ex p230628f1n10
+ch: 2
+sec: 2.5
+k: mc
+t: Piano tangente a y e^(y/x)
+src: 28 giugno 2023, fila 1, n. 10
+Q: Data la funzione $f(x,y)=ye^{y/x}$, qual è l'equazione del piano tangente al grafico della funzione, se esiste, nel punto $\left(\frac12,1,f\left(\frac12,1\right)\right)$?
+O: $z=e^2(4x-y)$
+O: $z=e^2(-4x+4y-1)$
+O: $z=e^2(-2x+3y-1)$
+O: $z=e^2(-4x+3y)$
+O: Nessuna delle precedenti
+A: 4
+> $f$ è $C^1$ vicino a $\left(\frac12,1\right)$ (serve solo $x\ne0$): il piano tangente esiste.
++ **Valore.** $f\left(\frac12,1\right)=e^2$.
++ **Derivate.** $f_x=-\frac{y^2}{x^2}e^{y/x}$, $f_y=e^{y/x}\left(1+\frac yx\right)$; nel punto $f_x=-4e^2$, $f_y=3e^2$ [[parziali]].
++ **Piano.** $z=e^2-4e^2\left(x-\frac12\right)+3e^2(y-1)=e^2(-4x+3y)$ [[piano-tg]].
+= Risposta **4**.
+
+@ex p230628f1n11
+ch: 3
+sec: 3.1
+k: mc
+t: Punti critici di un prodotto
+src: 28 giugno 2023, fila 1, n. 11
+Q: Si consideri la funzione $f(x,y)=(x^4-2x^2)(y^3-3y)$, $(x,y)\in\mathbb R^2$. Quale dei seguenti è un punto stazionario (cioè un punto critico) per $f$?
+O: $(-\sqrt2,0)$
+O: $(2,1)$
+O: $(\sqrt3,-2\sqrt2)$
+O: $(-\sqrt3,-2\sqrt2)$
+O: Nessuna delle precedenti
+A: 1
+> $f=g(x)h(y)$: $f_x=g'(x)h(y)$, $f_y=g(x)h'(y)$. Si sostituiscono i punti.
++ **Fattori.** $g=x^4-2x^2$, $g'=4x^3-4x$; $h=y^3-3y$, $h'=3y^2-3$ [[fermat]].
++ **$(-\sqrt2,0)$.** $g(-\sqrt2)=0$ e $h(0)=0$: entrambe le derivate sono nulle. È critico.
++ **Gli altri.** $(2,1)$: $f_x=24\cdot(-2)\ne0$. $(\pm\sqrt3,-2\sqrt2)$: $g'(\pm\sqrt3)=\pm8\sqrt3\ne0$ e $h(-2\sqrt2)=-10\sqrt2\ne0$, quindi $f_x\ne0$.
+= Risposta **1**.
+
+@ex p230628f1n12
+ch: 10
+sec: 10.4
+k: mc
+t: Serie di potenze in 1/(x−3)
+src: 28 giugno 2023, fila 1, n. 12
+Q: La seguente serie $\displaystyle\sum_{n=1}^\infty\frac{\sqrt n}{(1+n^2)(x-3)^n}$
+O: Ha l'insieme di convergenza formato da un solo intervallo
+O: Converge per ogni $x\in(-\infty,1]\cup(3,+\infty)$
+O: Converge per $x=5/2$
+O: Converge per ogni $x\in(-\infty,2]\cup[4,+\infty)$
+O: Nessuna delle precedenti
+A: 4
+> Con $t=\frac1{x-3}$ diventa una serie di potenze in $t$; poi si torna a $x$.
++ **Serie in $t$.** $\sum\frac{\sqrt n}{1+n^2}t^n$ ha raggio 1 [[raggio]]. Per $|t|=1$ il modulo del termine è $\frac{\sqrt n}{1+n^2}\sim\frac1{n^{3/2}}$: converge assolutamente [[assoluta]]. Quindi converge se e solo se $|t|\le1$.
++ **Ritorno a $x$.** $\frac1{|x-3|}\le1\iff|x-3|\ge1\iff x\le2$ oppure $x\ge4$.
++ **Le opzioni.** L'insieme è unione di due semirette: la 1 è falsa. La 2 contiene $x=3.5$, dove $|t|=2$: falsa. In $x=\frac52$ si ha $|t|=2$: la 3 è falsa.
+= Risposta **4**.
+
+@ex p230628f4n01
+ch: 9
+sec: 9.1
+k: vf
+t: Dove vive la soluzione di una lineare
+src: 28 giugno 2023, fila 4, n. 1
+Q: Data l'equazione differenziale $y'=y\sin x+\ln x$ con dato iniziale $y(2)=0$, esiste un'unica soluzione definita su tutto l'intervallo $(1,+\infty)$, mentre non esistono soluzioni definite su intervalli $(a,+\infty)$ con $a<1$.
+A: F
+> L'equazione è lineare con coefficienti continui su $(0,+\infty)$: la soluzione vive su tutto $(0,+\infty)$, non solo su $(1,+\infty)$.
++ **Esistenza globale.** La soluzione esiste ed è unica su $(0,+\infty)$ [[globale]].
++ **La seconda affermazione.** Restringendo quella soluzione a $\left(\frac12,+\infty\right)$ si ottiene una soluzione su un intervallo $(a,+\infty)$ con $a=\frac12<1$. Quindi è falso che non ne esistano.
+= **Falso** (la prima parte è vera, la seconda no).
+
+@ex p230628f4n02
+ch: 7
+sec: 7.4
+k: vf
+t: Flusso di un campo a divergenza nulla
+src: 28 giugno 2023, fila 4, n. 2
+Q: Il flusso del campo vettoriale $F(x,y)=(x,-y)$, uscente dal cerchio di raggio 1 centrato nel punto $(2,2)$, è strettamente negativo.
+A: F
+> Flusso uscente = integrale della divergenza.
++ **Calcolo.** $\operatorname{div}F=1-1=0$, quindi il flusso è $\iint_D0=0$ [[div-piano]].
+= **Falso**: è nullo, né positivo né negativo.
+
+@ex p230628f4n03
+ch: 10
+sec: 10.1
+k: vf
+t: Segni alterni ma termine che non tende a 0
+src: 28 giugno 2023, fila 4, n. 3
+Q: La serie $\displaystyle\sum_{n=1}^\infty(-1)^n\frac{n^2+2}{n^2+1}$ converge.
+A: F
+> Condizione necessaria: il termine generale deve tendere a 0.
++ **Termine generale.** $\frac{n^2+2}{n^2+1}\to1$: il termine oscilla vicino a $\pm1$ [[serie-cond]].
+= **Falso**.
+
+@ex p230628f4n04
+ch: 3
+sec: 3.1
+k: vf
+t: Minimo assoluto lungo un'iperbole
+src: 28 giugno 2023, fila 4, n. 4
+Q: La funzione $f(x,y):=x^2y^2+2xy$ ha esattamente due punti di minimo assoluto in $(1,-1)$ e $(-1,1)$.
+A: F
+> $f$ dipende solo da $xy$: si completa il quadrato.
++ **Quadrato.** $f=(xy+1)^2-1\ge-1$, con uguaglianza su tutta l'iperbole $xy=-1$ [[estremi-def]].
+= I punti di minimo assoluto sono infiniti: **Falso**.
+
+@ex p230628f4n05
+ch: 6
+sec: 6.1
+k: vf
+t: Estremi della curva
+src: 28 giugno 2023, fila 4, n. 5
+Q: La curva parametrizzata da $\gamma(t)=(\sin t^2,\cos t^2)$ per $t\in[-\sqrt\pi,\sqrt\pi]$ è chiusa.
+A: V
+> Chiusa vuol dire che il punto iniziale e quello finale coincidono.
++ **Estremi.** $\gamma(-\sqrt\pi)=(\sin\pi,\cos\pi)=(0,-1)=\gamma(\sqrt\pi)$ [[curve]].
+= **Vero**. (Non è semplice: $\gamma(-t)=\gamma(t)$.)
+
+@ex p230628f4n06
+ch: 7
+sec: 7.2
+k: mc
+t: Potenziali di una famiglia di campi
+src: 28 giugno 2023, fila 4, n. 6
+Q: Al variare del parametro $a\in\mathbb R$, si consideri la seguente famiglia di campi vettoriali piani: $\mathbf F_a(x,y)=(3ax^2,\ -4ay^3)$, $(x,y)\in\mathbb R^2$. Quale delle seguenti affermazioni è vera?
+O: $U(x,y)=-3x^3-3y^4+10$ è un potenziale di $\mathbf F_{-3}$ su $\mathbb R^2$
+O: $U(x,y)=2x^3+2y^4-11$ è un potenziale di $\mathbf F_1$ su $\mathbb R^2$
+O: $U(x,y)=3x^3-3y^4-4$ è un potenziale di $\mathbf F_3$ su $\mathbb R^2$
+O: $U(x,y)=2x^3-2y^4$ è un potenziale di $\mathbf F_1$ su $\mathbb R^2$
+O: Nessuna delle precedenti
+A: 3
+> Il potenziale si scrive a vista: $U=ax^3-ay^4+C$.
++ **Potenziale.** $\partial_x(ax^3-ay^4)=3ax^2$, $\partial_y(ax^3-ay^4)=-4ay^3$ [[potenziale-metodo]].
++ **Confronto.** $a=3$: $3x^3-3y^4+C$, con $C=-4$ è l'opzione 3. Per $a=-3$ servirebbe $-3x^3+3y^4$; per $a=1$ servirebbe $x^3-y^4$ ($2x^3-2y^4$ è il potenziale di $\mathbf F_2$).
+= Risposta **3**.
+
+@ex p230628f4n07
+ch: 9
+sec: 9.5
+k: mc
+t: Termine noto a cos(ax) e risonanza
+src: 28 giugno 2023, fila 4, n. 7
+Q: Sia $a\in\mathbb R$ un parametro reale. Sia $y_a=y_a(x)$ la soluzione generale della seguente equazione differenziale $y''+9y=a\cos(ax)$. Allora si ha che:
+O: $y_3(x)=c_1e^x\cos(3x)+c_2e^x\sin(3x)+\frac1{12}x\sin(3x)$
+O: $y_{-3}(x)=c_1e^{3x}+c_2e^{-3x}-\frac1{18}\sin(3x)$
+O: $y_2(x)=c_1\cos(3x)+c_2\sin(3x)+\frac25\cos(2x)$
+O: $y_3(x)=c_1\cos(3x)+c_2\sin(3x)+\frac16x\sin(3x)$
+O: Nessuna delle precedenti
+A: 3
+> L'omogenea è $c_1\cos3x+c_2\sin3x$: le opzioni 1 e 2 cadono. Il termine noto ora è moltiplicato per $a$.
++ **Omogenea.** $\lambda=\pm3i$ [[car]].
++ **$a=2$.** Termine noto $2\cos2x$; $y_p=A\cos2x$: $5A=2$, $A=\frac25$. L'opzione 3 è corretta [[somiglianza]].
++ **$a=3$.** Termine noto $3\cos3x$, in risonanza: $y_p=3\cdot\frac16x\sin3x=\frac12x\sin3x$, non $\frac16x\sin3x$.
+= Risposta **3**.
+! Non accorgersi del fattore $a$ davanti al coseno: sarebbe la domanda della fila 1, con risposta 4.
+
+@ex p230628f4n08
+ch: 5
+sec: 5.2
+k: mc
+t: Quattro pezzi tra due parabole
+src: 28 giugno 2023, fila 4, n. 8
+Q: Calcolare il seguente integrale doppio: $I=\displaystyle\iint_D\frac{|x|}{y^2}\,dx\,dy$, dove $D=\left\{(x,y)\in\mathbb R^2:1\le|x|\le2,\ \frac{x^2}2\le|y|\le x^2\right\}$.
+O: $I=\frac{\ln2}2$
+O: $I=2\ln2$
+O: $I=4\ln2$
+O: $I=\frac{3\ln2}2$
+O: Nessuna delle precedenti
+A: 3
+> Con $|y|$ il dominio ha quattro pezzi, uno per quadrante, e l'integranda è pari in $x$ e in $y$.
++ **Simmetria.** $I=4\int_1^2x\int_{x^2/2}^{x^2}\frac{dy}{y^2}\,dx$ [[simmetria]] [[normali]].
++ **Calcolo.** L'interno vale $\frac1{x^2}$, quindi $I=4\int_1^2\frac{dx}x=4\ln2$.
+= Risposta **3**.
+
+@ex p230628f4n09
+ch: 1
+sec: 1.5
+k: mc
+t: Una parte trascurabile e una omogenea di grado 2
+src: 28 giugno 2023, fila 4, n. 9
+Q: Il limite $\displaystyle\lim_{(x,y)\to(0,0)}\frac{y\ln(1+|xy|)+\sqrt{|x||y|^3}}{x^2+y^2}$
+O: è uguale a $+\infty$
+O: è uguale a $0$
+O: non esiste
+O: è uguale a $1$
+O: Nessuna delle precedenti
+A: 3
+> Il primo addendo tende a 0; il secondo è omogeneo di grado 2 e dipende dalla direzione.
++ **Primo pezzo.** $\left|\frac{y\ln(1+|xy|)}{\rho^2}\right|\le\frac{|x|y^2}{\rho^2}\le\rho\to0$ [[stime]].
++ **Secondo pezzo.** In polari vale $\sqrt{|\cos\theta||\sin\theta|^3}$: dipende da $\theta$ [[gradi]].
++ **Due restrizioni.** Su $y=0$: 0. Su $y=x>0$: $\frac{x\ln(1+x^2)+x^2}{2x^2}\to\frac12$ [[lim-restr]].
+= Risposta **3**.
+
+@ex p230628f4n10
+ch: 10
+sec: 10.4
+k: mc
+t: Raggio con il limite notevole di e
+src: 28 giugno 2023, fila 4, n. 10
+Q: La seguente serie $\displaystyle\sum_{n=1}^\infty\left(1+\frac1n\right)^{n^2}(x-1)^n$
+O: Converge per ogni $x\in(-1-\sqrt e,-1+\sqrt e)$
+O: Ha raggio di convergenza $R=\sqrt e$
+O: Ha raggio di convergenza $R=\frac1{e^2}$
+O: Converge per ogni $x\in\left(1-\frac1e,1+\frac1e\right)$
+O: Nessuna delle precedenti
+A: 4
+> L'esponente $n^2$ suggerisce il criterio della radice.
++ **Radice.** $\sqrt[n]{\left(1+\frac1n\right)^{n^2}}=\left(1+\frac1n\right)^n\to e$, quindi $R=\frac1e$ [[raggio]].
++ **Intervallo.** Centro 1: la serie converge (assolutamente) per $|x-1|<\frac1e$, cioè in $\left(1-\frac1e,1+\frac1e\right)$. (Negli estremi non converge: $\left(1+\frac1n\right)^{n^2}e^{-n}\to e^{-1/2}\ne0$.)
++ **Le opzioni.** La 1 ha il centro sbagliato e la 2 e la 3 il raggio sbagliato.
+= Risposta **4**.
+
+@ex p230628f4n11
+ch: 2
+sec: 2.5
+k: mc
+t: Piano tangente a y e^(y/x)
+src: 28 giugno 2023, fila 4, n. 11
+Q: Data la funzione $f(x,y)=ye^{y/x}$, qual è l'equazione del piano tangente al grafico della funzione, se esiste, nel punto $\left(\frac12,1,f\left(\frac12,1\right)\right)$?
+O: $z=e^2(4x-y)$
+O: $z=e^2(-4x+4y-1)$
+O: $z=e^2(-2x+3y-1)$
+O: $z=e^2(-4x+3y)$
+O: Nessuna delle precedenti
+A: 4
+> $f$ è $C^1$ dove $x\ne0$: il piano tangente esiste.
++ **Valori.** $f=e^2$, $f_x=-\frac{y^2}{x^2}e^{y/x}=-4e^2$, $f_y=e^{y/x}\left(1+\frac yx\right)=3e^2$ [[parziali]].
++ **Piano.** $z=e^2-4e^2\left(x-\frac12\right)+3e^2(y-1)=e^2(-4x+3y)$ [[piano-tg]].
+= Risposta **4**.
+
+@ex p230628f4n12
+ch: 3
+sec: 3.1
+k: mc
+t: Punti critici di un prodotto
+src: 28 giugno 2023, fila 4, n. 12
+Q: Si consideri la funzione $f(x,y)=(x^4-8x^2)(y^3-3y)$, $(x,y)\in\mathbb R^2$. Quale dei seguenti è un punto stazionario (cioè un punto critico) per $f$?
+O: $(-\sqrt2,0)$
+O: $(2,1)$
+O: $(\sqrt3,-2\sqrt2)$
+O: $(-\sqrt3,-2\sqrt2)$
+O: Nessuna delle precedenti
+A: 2
+> $f=g(x)h(y)$ con $g=x^4-8x^2$, $h=y^3-3y$: $f_x=g'h$, $f_y=gh'$.
++ **Derivate dei fattori.** $g'=4x^3-16x=4x(x^2-4)$, $h'=3(y^2-1)$ [[fermat]].
++ **$(2,1)$.** $g'(2)=0$ e $h'(1)=0$: entrambe le derivate sono nulle. È critico.
++ **Gli altri.** $(-\sqrt2,0)$: $h(0)=0$ dà $f_x=0$, ma $f_y=g(-\sqrt2)h'(0)=(-12)(-3)=36\ne0$. $(\pm\sqrt3,-2\sqrt2)$: $g'(\pm\sqrt3)=\mp4\sqrt3\ne0$ e $h(-2\sqrt2)=-10\sqrt2\ne0$.
+= Risposta **2**.
