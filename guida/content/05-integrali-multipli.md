@@ -4,7 +4,7 @@ title: Integrali doppi e tripli
 short: Integrali multipli
 map: Integrali multipli
 lead: Come si riduce un integrale doppio o triplo a integrali in una variabile, come si sceglie l'ordine, come si cambiano le coordinate senza perdere lo Jacobiano, e come le simmetrie fanno risparmiare i conti.
-weight: 1.3
+weight: 1.6
 family: int
 ---
 
@@ -149,5 +149,5 @@ Il semidisco è simmetrico rispetto all'asse $y$, quindi $\bar x=0$. Con densit�
 Quando la densità non è costante va moltiplicata dentro tutti gli integrali, non solo in quello della massa: è l'errore che le opzioni sbagliate sfruttano di più.
 
 :::exam
-In media poco più di un quesito per prova. I tipi ricorrenti: un integrale doppio su un triangolo o su un dominio tra due curve, lo scambio dell'ordine di integrazione (disegna sempre il dominio), un integrale in polari su un disco, una corona o un disco non centrato, il volume o un integrale triplo in cilindriche o sferiche, e baricentri di figure simmetriche. Prima di calcolare guarda le simmetrie: un integrale nullo per disparità è un punto regalato.
+Più di un quesito e mezzo per prova. I tipi ricorrenti: un integrale doppio su un triangolo o su un dominio tra due curve (parabole, iperboli, sinusoidi), il riconoscimento di un dominio normale rispetto a un asse (anche un poligono dato per vertici: disegnalo), lo scambio dell'ordine di integrazione, un integrale in polari su un disco, una corona, un settore o un mezzo disco tagliato da una retta, il volume o un integrale triplo in cilindriche o sferiche, e baricentri di figure simmetriche. Prima di calcolare guarda le simmetrie: un integrale nullo per disparità è un punto regalato.
 :::

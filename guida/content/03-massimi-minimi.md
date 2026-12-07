@@ -4,7 +4,7 @@ title: Massimi e minimi
 short: Massimi e minimi
 map: Massimi e minimi
 lead: Dove cercare gli estremi di una funzione di due variabili, come classificarli con l'Hessiana, che cosa fare quando il test non decide e come si trovano massimo e minimo assoluti su un insieme chiuso e limitato.
-weight: 2
+weight: 1.7
 family: diff
 ---
 
@@ -87,5 +87,5 @@ All'interno $\nabla f=(2x-2,\,2y)$ si annulla in $(1,0)$, che sta nel disco, con
 Sui triangoli e sui rettangoli il lavoro è più lungo ma identico: ogni lato è un segmento, su cui una delle variabili è fissa o legata linearmente all'altra, e i vertici vanno sempre aggiunti alla lista. Gli errori tipici sono dimenticare un lato o un vertice, tenere un punto critico che sta fuori da $K$, e dare per scontato che il minimo sia nel punto critico interno.
 
 :::exam
-Vale in media due quesiti per prova. I più frequenti: la natura dell'origine al variare di un parametro (leggi l'Hessiana dai termini di secondo grado, e ricorda che con determinante nullo decide lo studio del segno), i punti critici di una funzione con esponenziali o polinomi di terzo grado, e il valore del massimo o del minimo assoluto su un triangolo, un rettangolo o un disco. Nei Vero/Falso compaiono le condizioni su determinante e traccia e la differenza tra condizione necessaria e sufficiente.
+Quasi due quesiti per prova. I più frequenti: i punti critici di una funzione con esponenziali, logaritmi o polinomi di terzo grado e la loro natura (il tipo più chiesto del capitolo, in 12 appelli su 19), la natura dell'origine al variare di un parametro (leggi l'Hessiana dai termini di secondo grado, e ricorda che con determinante nullo decide lo studio del segno), e il valore del massimo o del minimo assoluto su un triangolo, un rettangolo o un disco. Le funzioni con un valore assoluto o una radice, dove il gradiente non esiste, vanno studiate direttamente: un minimo può stare in una punta. Nei Vero/Falso compaiono le condizioni su determinante e traccia e la differenza tra condizione necessaria e sufficiente.
 :::

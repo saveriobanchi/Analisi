@@ -4,7 +4,7 @@ title: Funzioni vettoriali e cambi di coordinate
 short: Coordinate e operatori
 map: Coordinate e operatori
 lead: La matrice jacobiana e la regola della catena in forma matriciale, le coordinate polari, cilindriche e sferiche con i loro Jacobiani, e i tre operatori gradiente, divergenza e rotore che servono nei capitoli 7 e 8.
-weight: 0.6
+weight: 0.2
 family: diff
 ---
 
@@ -113,5 +113,5 @@ $$\operatorname{rot}(\nabla f)=0,\qquad \operatorname{div}(\operatorname{rot}F)=
 Entrambe seguono dal teorema di Schwarz: scrivendo le componenti, le derivate miste compaiono a coppie con segni opposti e si cancellano. La prima dice che ogni gradiente è irrotazionale, ed è il motivo per cui «rotore nullo» è la prima cosa da controllare quando ci si chiede se un campo ammette potenziale. Prima di fare qualunque conto, controlla il tipo: la divergenza di uno scalare, il rotore di uno scalare o il gradiente di un campo vettoriale non hanno senso, e un'opzione che li nomina è sbagliata a prescindere dai calcoli.
 
 :::exam
-È il capitolo che pesa meno da solo, circa mezzo quesito per prova, ma i suoi strumenti servono ovunque: gli Jacobiani dei cambi di coordinate nel capitolo 5, divergenza e rotore nei capitoli 7 e 8. Le domande dirette sono la jacobiana di una composizione in un punto (valuta quella esterna nel punto immagine), lo Jacobiano delle coordinate ellittiche e i tipi degli operatori: «$\operatorname{div}(\operatorname{rot}F)=0$» e «$\operatorname{rot}(\nabla f)=0$» sono veri per funzioni $C^2$.
+È il capitolo che pesa meno da solo, un quesito ogni quattro o cinque prove, ma i suoi strumenti servono ovunque: gli Jacobiani dei cambi di coordinate nel capitolo 5, divergenza e rotore nei capitoli 7 e 8. Le domande dirette sono la jacobiana di una composizione in un punto (valuta quella esterna nel punto immagine), lo Jacobiano delle coordinate ellittiche e i tipi degli operatori: «$\operatorname{div}(\operatorname{rot}F)=0$» e «$\operatorname{rot}(\nabla f)=0$» sono veri per funzioni $C^2$, mentre $\operatorname{div}(\nabla f)$ è il laplaciano, che in generale non è zero.
 :::

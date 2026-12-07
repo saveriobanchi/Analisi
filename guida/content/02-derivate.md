@@ -4,7 +4,7 @@ title: Derivate e differenziabilità
 short: Derivate e differenziale
 map: Derivate e differenziale
 lead: Derivate parziali e direzionali, gradiente, differenziabilità e piano tangente: che cosa garantisce che cosa, e come si risolve il quesito della funzione a tratti che compare in quasi ogni prova.
-weight: 2.2
+weight: 2
 family: diff
 ---
 
@@ -177,5 +177,5 @@ $$f(x_0+h)=f(x_0)+\nabla f(x_0)\cdot h+\tfrac12\,h^{T}H_f(x_0)\,h+o(\|h\|^2).$$
 Nei punti in cui il gradiente si annulla il termine lineare sparisce e a decidere come si comporta $f$ vicino al punto è il termine con l'Hessiana. È l'idea su cui si regge tutto il capitolo 3.
 
 :::exam
-È il capitolo più presente nello scritto: in media più di due quesiti per prova. Il quesito della funzione a tratti (continua? derivabile? differenziabile? quanto vale il gradiente nell'origine?) si risolve con i tre passi di 2.6, nell'ordine. Le derivate direzionali e il piano tangente sono conti veloci, purché tu normalizzi la direzione e controlli la differenziabilità prima di usare $\nabla f\cdot v$. Nei Vero/Falso tornano le frecce mancanti della mappa di 2.4: «derivabile implica continua» è falso.
+È il capitolo più presente nello scritto: in media due quesiti per prova. Il quesito della funzione a tratti (continua? derivabile? differenziabile? quanto vale il gradiente nell'origine?) si risolve con i tre passi di 2.6, nell'ordine; una variante frequente è il prodotto di un valore assoluto per un fattore, che decide tutto a seconda che il fattore si annulli o no dove si annulla il modulo. Le derivate direzionali e il piano tangente sono conti veloci, purché tu normalizzi la direzione e controlli la differenziabilità prima di usare $\nabla f\cdot v$. Quando le opzioni sono dei versori, si calcola il gradiente una volta e si fa il prodotto scalare con ciascuna: i vettori di norma diversa da 1 sono trappole. Negli appelli del 2023 e d'inizio 2024 tornano anche il piano tangente comune a due superfici e la derivata di $f$ lungo una curva. Nei Vero/Falso tornano le frecce mancanti della mappa di 2.4: «derivabile implica continua» è falso.
 :::

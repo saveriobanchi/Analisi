@@ -315,5 +315,55 @@ VF = [
 ]
 
 
+
+# ---------------------------------------------------------------- which unit vector gives a prescribed directional derivative
+R2, R3 = sp.sqrt(2), sp.sqrt(3)
+UNITS = [(1, 0), (0, 1), (-1, 0), (0, -1), (1 / R2, 1 / R2), (1 / R2, -1 / R2), (-1 / R2, 1 / R2), (-1 / R2, -1 / R2),
+         (R3 / 2, sp.Rational(1, 2)), (R3 / 2, -sp.Rational(1, 2)), (sp.Rational(1, 2), R3 / 2), (-sp.Rational(1, 2), R3 / 2),
+         (sp.Rational(3, 5), sp.Rational(4, 5)), (sp.Rational(4, 5), -sp.Rational(3, 5)), (-sp.Rational(3, 5), sp.Rational(4, 5))]
+
+
+def unit_vectors():
+    specs = [  # f, point, index in UNITS of the right versor
+        (4 * sp.sin(x) * sp.cos(y) - 9 * sp.sin(x) ** 2 + sp.sqrt(2) * sp.sin(y) ** 2, (sp.pi, sp.pi / 4), 7),
+        (sp.exp(x - y) + x * y, (1, 1), 10),
+        (x * sp.sin(y) + y ** 2, (2, 0), 9),
+        (sp.log(x ** 2 + y ** 2), (1, 1), 4),
+        (sp.sqrt(x ** 2 + y ** 2), (3, 4), 12),
+        (x ** 2 * y - 3 * y, (1, 2), 4),
+        (x ** 3 - 3 * x * y + y ** 2, (1, 1), 9),
+        (y * sp.exp(x) - x ** 2, (0, 2), 12),
+    ]
+    out = []
+    rng = random.Random(206)
+    for i, (f, P, ri) in enumerate(specs, 1):
+        fx, fy = sp.diff(f, x), sp.diff(f, y)
+        g = [sp.nsimplify(sp.simplify(e.subs({x: P[0], y: P[1]}))) for e in (fx, fy)]
+        dot = lambda v: sp.nsimplify(sp.simplify(g[0] * v[0] + g[1] * v[1]))  # noqa: E731
+        v = UNITS[ri]
+        c = dot(v)
+        twins = [w for w in UNITS if w != v and sp.simplify(dot(w) - c) == 0]
+        wrong = [w for w in UNITS if sp.simplify(dot(w) - c) != 0]
+        rng.shuffle(wrong)
+        # a non-unit vector with the right dot product is the classic trap
+        fake = None if c == 0 else (sp.Integer(0), c / g[1]) if g[1] != 0 and abs(c / g[1]) != 1 else (c / g[0], sp.Integer(0)) if g[0] != 0 and abs(c / g[0]) != 1 else None
+        fmt = lambda w: f"$\\bar v={pvec(w[0], w[1])}$"  # noqa: E731
+        cands = ([fmt(fake)] if fake is not None else []) + [fmt(w) for w in wrong]
+        Q = (f"Rispetto a quale versore $\\bar v$, tra quelli che seguono, la funzione $f(x,y)={tex(f)}$ ha derivata direzionale "
+             f"uguale a ${tex(c)}$ nel punto $P={pvec(*P)}$?")
+        st = [f"**Derivate parziali.** $f_x={tex(fx)}$ e $f_y={tex(fy)}$.",
+              f"**Gradiente nel punto.** $\\nabla f(P)={pvec(*g)}$.",
+              f"**Formula del gradiente.** $f$ è $C^1$, quindi $\\frac{{\\partial f}}{{\\partial\\bar v}}(P)=\\nabla f(P)\\cdot\\bar v$ [[grad-formula]]: "
+              f"con $\\bar v={pvec(*v)}$ viene ${tex(g[0])}\\cdot{tex(v[0])}+({tex(g[1])})\\cdot{tex(v[1])}={tex(c)}$."]
+        if fake is not None:
+            st.append(f"**Controllo delle altre opzioni.** Ogni opzione va moltiplicata per il gradiente; un vettore come ${pvec(*fake)}$ dà ${tex(c)}$ ma non ha norma $1$, quindi non è un versore.")
+        if twins:
+            st.append(f"**Un secondo versore.** Anche ${pvec(*twins[0])}$ darebbe ${tex(c)}$: le soluzioni di $\\nabla f(P)\\cdot\\bar v=c$ con $\\|\\bar v\\|=1$ sono in genere due.")
+        out.append(mc(rng, f"g02u{i:02d}", 2, "2.2", "Versore con derivata direzionale assegnata", Q, fmt(v), cands,
+                      "Si calcola il gradiente una volta sola e si prova il prodotto scalare con ogni opzione.", st,
+                      f"il versore è ${pvec(*v)}$", "Scegliere un vettore con il prodotto scalare giusto ma norma diversa da $1$.", fmt=KEEP))
+    return out
+
+
 def exercises():
-    return directional() + plane() + chain() + piecewise() + absval() + bank("g02v", 2, VF)
+    return directional() + unit_vectors() + plane() + chain() + piecewise() + absval() + bank("g02v", 2, VF)

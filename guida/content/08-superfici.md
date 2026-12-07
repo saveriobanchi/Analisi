@@ -4,7 +4,7 @@ title: Superfici, flusso, teoremi di Gauss e Stokes
 short: Superfici, Gauss, Stokes
 map: Superfici, Gauss, Stokes
 lead: Superfici parametriche e vettore normale, area e integrali di superficie, flusso di un campo, e i due grandi teoremi che legano i flussi alla divergenza e al rotore.
-weight: 0.6
+weight: 0.5
 family: int
 ---
 
@@ -105,5 +105,5 @@ Il bordo è la circonferenza unitaria nel piano $z=0$ percorsa in senso antiorar
 La scelta tra i due teoremi si fa guardando la superficie e la domanda. Gauss vuole una superficie chiusa e trasforma un flusso in un integrale triplo della divergenza. Stokes vuole una superficie con bordo e lega una circuitazione al flusso del rotore. Se la domanda chiede il flusso di un campo qualsiasi attraverso una superficie aperta, nessuno dei due si applica direttamente: si parametrizza, oppure si chiude la superficie e si usa Gauss.
 
 :::exam
-Circa mezzo quesito per prova, quasi sempre un flusso: attraverso una sfera, un cilindro o un paraboloide, da calcolare con il teorema della divergenza se la superficie è chiusa (o si chiude con un coperchio), oppure un'area o un integrale su un grafico. Nei Vero/Falso compaiono il legame tra Stokes e Green, il flusso di un rotore attraverso una superficie chiusa (zero) e il verso della normale.
+Circa mezzo quesito per prova: non compare negli appelli dal 2023 a febbraio 2024, poi quasi uno per prova. È quasi sempre un flusso attraverso una sfera, un cilindro o un paraboloide, da calcolare con il teorema della divergenza se la superficie è chiusa (o si chiude con un coperchio), oppure un'area o un integrale su un grafico. Nei Vero/Falso compaiono il legame tra Stokes e Green, il flusso di un rotore attraverso una superficie chiusa (zero) e il verso della normale.
 :::

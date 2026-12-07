@@ -4,7 +4,7 @@ title: Serie numeriche e serie di potenze
 short: Serie
 map: Serie numeriche e di potenze
 lead: Che cosa vuol dire sommare infiniti numeri, quali criteri decidono la convergenza e come si sceglie quello giusto, e come le serie di potenze rappresentano le funzioni.
-weight: 1.8
+weight: 1.5
 family: ser
 ---
 
@@ -51,6 +51,14 @@ Sia $a_n>0$. Se $\frac{a_{n+1}}{a_n}\to L$, oppure $\sqrt[n]{a_n}\to L$, allora 
 L'idea è che, se il rapporto tra un termine e il precedente tende a $L<1$, da un certo punto in poi i termini decrescono almeno come una geometrica di ragione poco più grande di $L$, che converge. Il rapporto è comodo con fattoriali ed esponenziali, perché $\frac{(n+1)!}{n!}=n+1$ e $\frac{2^{n+1}}{2^n}=2$ si semplificano; per esempio per $\sum\frac{n}{2^n}$ il rapporto è $\frac{n+1}{2n}\to\frac12$, e la serie converge. La radice è comoda quando tutto il termine è elevato alla $n$: per $\sum\left(\frac{n}{2n+1}\right)^n$ si ha $\sqrt[n]{a_n}=\frac{n}{2n+1}\to\frac12$, e la serie converge. Un limite che torna spesso nel rapporto è $\left(1+\frac kn\right)^n\to e^k$, da cui per esempio $\left(\frac{n}{n+1}\right)^n\to\frac1e$, che serve per $\sum\frac{n!}{n^n}$.
 
 Il limite $L=1$ è il caso in cui i due criteri tacciono, e capita con tutte le serie del tipo $\frac{1}{n^\alpha}$: per $\frac1n$ (che diverge) e per $\frac1{n^2}$ (che converge) il rapporto tende a 1 in entrambi i casi. Se il rapporto dà 1, si torna al confronto asintotico.
+
+Resta un caso che nessuno di questi criteri risolve: i termini con un logaritmo accanto a $\frac1n$. Lì si confronta la serie con un integrale improprio.
+
+:::thm Confronto con un integrale
+Sia $f:[1,+\infty)\to[0,+\infty)$ continua e decrescente. Allora $\sum f(n)$ e $\int_1^{+\infty}f(x)\,dx$ convergono o divergono insieme.
+:::
+
+L'idea è che la somma $f(1)+f(2)+\dots$ è l'area di rettangoli di base 1 che stanno sopra e sotto il grafico di $f$. Con la sostituzione $u=\ln x$ si ha $\int_2^{+\infty}\frac{dx}{x(\ln x)^p}=\int_{\ln2}^{+\infty}\frac{du}{u^p}$, finito se e solo se $p>1$. Quindi $\sum\frac{1}{n\ln n}$ diverge, anche se il suo termine è più piccolo di $\frac1n$ e tende a zero più in fretta, mentre $\sum\frac{1}{n(\ln n)^2}$ converge.
 
 ## 10.3 Convergenza assoluta e criterio di Leibniz
 
@@ -106,6 +114,8 @@ Il centro è $x_0=2$ e i coefficienti sono $a_n=\frac{1}{n\,3^n}$. Il rapporto �
 
 Due varianti ricorrono. Se compaiono solo alcune potenze, come in $\sum\frac{x^{2n}}{4^n}$, la formula di $R$ con i coefficienti non si applica direttamente (metà dei coefficienti sono zero), e conviene applicare il criterio del rapporto ai termini interi, con la $x$ dentro: $\frac{x^2}{4}<1$ dà $|x|<2$. Se invece al posto di $x-x_0$ compare un'altra espressione, come in $\sum\frac{(2x-1)^n}{n}$, si ragiona su quella: la serie converge per $-1\le2x-1<1$, cioè $0\le x<1$.
 
+La stessa idea funziona quando l'espressione non è lineare, ed è un tipo di quesito frequente: si pone $t$ uguale a ciò che è elevato alla $n$, si trova l'insieme di convergenza in $t$, e poi si torna a $x$ risolvendo le disuguaglianze. In $\sum\frac{(x^2+2x)^n}{n\,3^n}$, con $t=x^2+2x$, la serie in $t$ converge per $-3\le t<3$. Ma $x^2+2x=(x+1)^2-1$ non scende mai sotto $-1$: l'estremo $t=-3$ non viene raggiunto da nessun $x$, e resta solo $x^2+2x<3$, cioè $-3<x<1$. In $\sum\frac{1}{n^2(x-3)^n}$, con $t=\frac{1}{x-3}$, l'insieme in $t$ è $[-1,1]$, e $\left|\frac1{x-3}\right|\le1$ dà $|x-3|\ge1$: l'insieme è l'unione di due semirette, $(-\infty,2]\cup[4,+\infty)$, e non un intervallo.
+
 Dentro l'intervallo di convergenza la somma di una serie di potenze si comporta come un polinomio: si può derivare e integrare termine a termine.
 
 :::thm Derivazione e integrazione termine a termine [teoria]
@@ -150,5 +160,5 @@ Sostituendo $x^2$ nello sviluppo dell'esponenziale, $e^{x^2}=\sum_{n\ge0}\frac{x
 Gli sviluppi servono anche nel verso opposto, per calcolare la somma di una serie numerica riconoscendo in essa uno sviluppo calcolato in un punto: $\sum_{n\ge0}\frac{1}{n!}=e$ (l'esponenziale in $x=1$), $\sum_{n\ge0}\frac{2^n}{n!}=e^2$, $\sum_{n\ge1}\frac{(-1)^{n+1}}{n}=\ln2$ (il logaritmo in $x=1$), $\sum_{n\ge0}\frac{(-1)^n}{2n+1}=\frac\pi4$ (l'arcotangente in $x=1$). Ogni sviluppo però vale solo nel suo insieme: scrivere $\ln3=\sum(-1)^{n+1}\frac{2^n}{n}$ è falso, perché in $x=2$ quella serie non converge.
 
 :::exam
-Quasi due quesiti per prova. I più frequenti: il carattere di una serie numerica (quasi sempre con il confronto asintotico, a volte con rapporto o radice), una serie con un parametro di cui trovare i valori che la fanno convergere, l'insieme di convergenza di una serie di potenze con lo studio degli estremi, la somma di una serie riconducendola a una geometrica o a uno sviluppo noto, e una derivata $f^{(n)}(0)$ letta dai coefficienti. Nei Vero/Falso tornano la condizione necessaria usata al contrario e la differenza tra convergenza assoluta e semplice.
+Un quesito e mezzo per prova, e l'insieme di convergenza di una serie di potenze è il tipo più frequente di tutto lo scritto: compare in 15 appelli su 19, spesso con una variabile composta come $3x+2$, $x^2+2x$ o $\frac{1}{x-3}$, da trattare come in 10.4. Gli altri: il carattere di una serie numerica (quasi sempre con il confronto asintotico, a volte con rapporto, radice o un integrale se c'è un logaritmo), una serie con un parametro, una serie geometrica di funzioni come $\sum(2\sin x)^n$, la somma di una serie riconducendola a una geometrica o a uno sviluppo noto, e una derivata $f^{(n)}(0)$ letta dai coefficienti. Nei Vero/Falso tornano la condizione necessaria usata al contrario e la differenza tra convergenza assoluta e semplice.
 :::

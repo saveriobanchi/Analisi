@@ -34,7 +34,11 @@
   const scored = id => META[id] && META[id].k !== 'open';
   const WEIGHT = {};
   CHS.forEach(c => { WEIGHT[c] = 0; });
-  B.papers.forEach(p => p.q.forEach(id => { WEIGHT[META[id].c] += 1 / B.papers.length; }));
+  // quesiti per appello: le file dello stesso giorno contano come un solo appello
+  const DAYS = {};
+  B.papers.forEach(p => { const d = p.l.replace(/, fila \w+$/, ''); (DAYS[d] = DAYS[d] || []).push(p); });
+  const ND = Object.keys(DAYS).length;
+  Object.values(DAYS).forEach(ps => ps.forEach(p => p.q.forEach(id => { WEIGHT[META[id].c] += 1 / ps.length / ND; })));
   const fmt1 = x => x.toFixed(1).replace('.', ',');
 
   /* ---------------------------------------------------------------- tema */
@@ -247,7 +251,7 @@
     CHS.forEach(c => {
       const st = chStats(c);
       h += '<div class="bank-row"><a class="lab" href="#capitolo-' + c + '"><span class="ln">' + c + '</span><span class="lt">' + esc(B.chapters[c]) + '</span><span class="lc">' + st.ok + '/' + st.n + '</span></a>'
-        + cellsHTML(BYCH[c] || []) + '<span class="w">' + st.real + ' dagli appelli · in media ' + fmt1(WEIGHT[c]) + ' quesiti per scritto</span></div>';
+        + cellsHTML(BYCH[c] || []) + '<span class="w">' + st.real + ' dagli appelli · in media ' + fmt1(WEIGHT[c]) + ' quesiti per appello</span></div>';
     });
     h += '</section><div class="home-cols"><section><h2>Ultime simulazioni</h2>' + simTable(S.sims.slice(-6).reverse(), true) + '</section>'
       + '<section><h2>Come usarlo</h2><div class="rules"><p><b>Per capitolo.</b> Apri un capitolo, rispondi, poi leggi la correzione: ogni passo cita l’enunciato che usa, numerato nella colonna della teoria.</p>'
@@ -284,7 +288,7 @@
     const st = chStats(c), ids = chapterIds(c);
     let h = '<nav class="crumbs"><a href="#">Capitoli</a><span>/</span><span>Capitolo ' + c + '</span></nav>'
       + '<header class="ch-head"><span class="num">' + c + '</span><div><h1>' + esc(B.chapters[c]) + '</h1>'
-      + '<p>' + st.n + ' esercizi, di cui ' + st.real + ' dagli appelli reali · ' + st.ok + ' giusti, ' + (st.tried - st.ok) + ' sbagliati · nello scritto in media ' + fmt1(WEIGHT[c]) + ' quesiti</p>'
+      + '<p>' + st.n + ' esercizi, di cui ' + st.real + ' dagli appelli reali · ' + st.ok + ' giusti, ' + (st.tried - st.ok) + ' sbagliati · in media ' + fmt1(WEIGHT[c]) + ' quesiti per appello</p>'
       + cellsHTML(BYCH[c] || []) + '<div class="row-btns">' + (ids.length ? '<a class="btn primary" href="#es-' + nextTodo(ids) + '" data-ctx="list">Esercitati' + (F.src + F.k + F.st !== 'allallall' ? ' sui filtrati' : '') + '</a>' : '') + '</div></div></header>'
       + '<div class="filters">' + seg('src', { label: 'Provenienza', items: [['all', 'Tutti'], ['real', 'Appelli reali'], ['new', 'Nuovi']] })
       + seg('k', { label: 'Tipo', items: [['all', 'Tutti i tipi'], ['vf', 'Vero/Falso'], ['mc', 'Multipla'], ['open', 'Aperte']] })

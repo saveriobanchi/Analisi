@@ -4,7 +4,7 @@ title: Campi vettoriali, lavoro e formula di Green
 short: Campi e Green
 map: Campi e Green
 lead: Il lavoro di un campo lungo una curva, i campi conservativi e il loro potenziale, il ruolo del rotore e dei domini semplicemente connessi, e la formula di Green che trasforma un giro sul bordo in un integrale doppio.
-weight: 1.4
+weight: 1.7
 family: int
 ---
 
@@ -68,6 +68,8 @@ Un aperto connesso $A$ è semplicemente connesso se ogni curva chiusa contenuta 
 
 Sono semplicemente connessi il piano, lo spazio, i dischi, i semipiani e tutti gli insiemi convessi; non lo sono il piano senza l'origine e le corone circolari, dove una curva che gira attorno al buco non si può restringere senza attraversarlo. Nello spazio le cose sono diverse: $\mathbb R^3$ privato di un punto è semplicemente connesso (una curva può scavalcare il punto mancante), mentre $\mathbb R^3$ privato di una retta non lo è.
 
+Negli appelli il dominio nello spazio è dato da disuguaglianze, e il modo sicuro di riconoscerlo è affettarlo con i piani $z=\text{costante}$. La distinzione che conta è tra **cavità** e **tunnel**. Una cavità è un pezzo tolto che resta chiuso dentro il solido, oppure un buco che si apre su una sola faccia, come una coppa scavata dall'alto: una curva che le gira attorno si sposta sopra o sotto e si restringe, e il dominio è semplicemente connesso. Il guscio $1<x^2+y^2+z^2<4$ e il cilindro $\{-1<z<1,\ x^2+y^2<4\}$ con una coppa $x^2+y^2\le z$ tolta dall'alto sono di questo tipo: nel secondo, per $z<0$ gli strati sono dischi pieni, e lì le curve si restringono. Un tunnel, invece, attraversa il solido da una faccia all'altra: se **ogni** strato è una corona, il buco va dal fondo al coperchio e il dominio non è semplicemente connesso. Sono tunnel il tubo $\{-1<z<1,\ 1<x^2+y^2<4\}$, la palla privata del cilindro $x^2+y^2\le1$ e la palla privata di un ellissoide che sporge sopra e sotto (per l'ellissoide si confrontano i semiassi con il raggio). Attenzione ai casi limite: in $\{0<z<1,\ z^2<x^2+y^2<4\}$ il buco è un cono con la punta sul piano $z=0$, ma quel piano non fa parte del dominio, ogni strato è una corona e il dominio ha un tunnel. Quando c'è un tunnel attorno all'asse $z$, il campo vortice $\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2},0\right)$ è il controesempio pronto: irrotazionale, con circuitazione $2\pi$ attorno al buco.
+
 :::thm Irrotazionale su un semplicemente connesso [teoria]
 Se $A$ è aperto e semplicemente connesso e $F\in C^1(A)$ è irrotazionale, allora $F$ è conservativo su $A$.
 :::
@@ -110,6 +112,16 @@ Per l'ellisse $\gamma(t)=(a\cos t,b\sin t)$ si ha $x\,y'-y\,x'=ab\cos^2t+ab\sin^
 
 Quando la curva non è chiusa Green non si applica direttamente, ma si può usare lo stesso: si chiude la curva con un segmento, si applica Green al dominio ottenuto, e si sottrae il lavoro lungo il segmento aggiunto, che di solito è facile. È la strategia giusta quando il campo ha rotore semplice e la curva è scomoda da parametrizzare.
 
+La stessa formula, applicata al campo ruotato $(-Q,P)$, dà il flusso attraverso il bordo, cioè quanto campo esce dal dominio. Se $n$ è la normale esterna, sul bordo percorso in senso antiorario si ha $F\cdot n\,ds=P\,dy-Q\,dx$, e Green trasforma questo integrale nell'integrale della divergenza.
+
+:::thm Teorema della divergenza nel piano
+Con le ipotesi della formula di Green, il flusso di $F=(P,Q)$ uscente da $D$, con $n$ versore normale esterno, è
+
+$$\oint_{\partial D}F\cdot n\,ds=\iint_D\operatorname{div}F\,dx\,dy=\iint_D\big(P_x+Q_y\big)\,dx\,dy.$$
+:::
+
+Le due formule si distinguono dalla parola chiave: **circuitazione** o lavoro lungo il bordo vuol dire rotore $Q_x-P_y$; **flusso uscente** vuol dire divergenza $P_x+Q_y$. Per $F=(x^3,y^3)$ sul disco di raggio 2 la divergenza è $3(x^2+y^2)$, e in polari il flusso è $\int_0^{2\pi}\!\int_0^2 3r^3\,dr\,d\theta=24\pi$, senza toccare il bordo. Anche qui vale l'avvertenza sulle ipotesi: $F=\frac{(x,y)}{x^2+y^2}$ ha divergenza nulla fuori dall'origine, ma il suo flusso uscente dalla circonferenza unitaria è $2\pi$, perché l'origine sta dentro il disco.
+
 :::exam
-In media quasi un quesito e mezzo per prova. Le domande tipiche: trovare il potenziale di un campo o il valore di un parametro che lo rende conservativo, calcolare un lavoro (con il potenziale se il campo è conservativo, parametrizzando altrimenti), e calcolare una circuitazione con Green su un triangolo, un rettangolo o un disco, facendo attenzione al verso. Nei Vero/Falso torna sempre il campo vortice: irrotazionale non basta se il dominio ha un buco.
+Quasi due quesiti per prova, e il lavoro di un campo conservativo è tra i tipi più chiesti di tutto lo scritto (14 appelli su 19). Le domande tipiche: trovare il potenziale di un campo o il valore dei parametri che lo rendono conservativo, calcolare un lavoro (con il potenziale se il campo è conservativo, parametrizzando altrimenti), e calcolare una circuitazione con Green su un triangolo, un rettangolo o un disco, facendo attenzione al verso. Negli appelli del 2023 torna più volte un Vero/Falso su un dominio dello spazio («irrotazionale su $D$ implica conservativo?»), da decidere distinguendo cavità e tunnel come in 7.3; e compare il flusso uscente nel piano, che si calcola con la divergenza e non con il rotore. Nei Vero/Falso torna sempre il campo vortice: irrotazionale non basta se il dominio ha un buco.
 :::

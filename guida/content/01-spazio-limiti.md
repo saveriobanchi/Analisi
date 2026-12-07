@@ -4,7 +4,7 @@ title: Lo spazio $\mathbb R^n$, limiti e continuità
 short: $\mathbb R^n$, limiti, continuità
 map: ℝⁿ, limiti, continuità
 lead: Come si misura la vicinanza tra punti, che cosa vuol dire che una funzione di due variabili ha un limite, e come lo si dimostra o lo si smentisce in un esercizio d'esame.
-weight: 1.4
+weight: 0.8
 family: diff
 ---
 
@@ -159,5 +159,5 @@ Sia $K\subset\mathbb R^n$ non vuoto, chiuso e limitato, e sia $f:K\to\mathbb R$ 
 Ognuna delle tre ipotesi è necessaria, e saperlo mostrare con un controesempio è una tipica domanda di teoria. Senza la chiusura: $x^2+y^2$ sul disco aperto $x^2+y^2<1$ si avvicina a 1 senza raggiungerlo, quindi non ha massimo. Senza la limitatezza: $f(x,y)=x$ sul semipiano $x\ge0$ cresce senza limite. Senza la continuità: $\frac{1}{x^2+y^2}$ con $f(0,0)=0$ sul disco chiuso è illimitata vicino all'origine. Il teorema, poi, garantisce che massimo e minimo esistono ma non dice dove sono, ed è una condizione sufficiente, non necessaria: $e^{-x^2-y^2}$ ha massimo su tutto $\mathbb R^2$, che non è limitato.
 
 :::exam
-Nelle prove questo capitolo vale in media un quesito e mezzo. Quasi sempre è una funzione a tratti: si chiede se è continua nell'origine, o per quale valore del parametro lo è. Leggi i gradi (o i pesi) prima di fare qualunque conto: decidono se cercare due percorsi in disaccordo o una stima uniforme. Nei Vero/Falso di teoria tornano Weierstrass con le sue ipotesi e la differenza tra «tutti i limiti direzionali coincidono» e «il limite esiste».
+In media poco meno di un quesito per prova. Quasi sempre è una funzione a tratti: si chiede se è continua nell'origine, o per quale valore del parametro lo è; a volte il limite è in un punto diverso dall'origine, e conviene traslarlo in $(0,0)$ prima di tutto. Leggi i gradi (o i pesi) prima di fare qualunque conto: decidono se cercare due percorsi in disaccordo o una stima uniforme. Nei Vero/Falso di teoria tornano Weierstrass con le sue ipotesi, anche in forma contronominale (una funzione continua senza massimo su un insieme: l'insieme non è compatto), e la differenza tra «tutti i limiti direzionali coincidono» e «il limite esiste».
 :::

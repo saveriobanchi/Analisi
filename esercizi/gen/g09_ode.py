@@ -307,6 +307,65 @@ BANK = [
      ["**Calcolo.** $(y_1-y_2)'+a(y_1-y_2)=b-b=0$ [[struttura]] [[lineari1]]."], None, None),
 ]
 
+
+# ---------------------------------------------------------------- a solution of y''+by'+cy=0 that also satisfies a first-order relation
+def joint():
+    specs = [  # b, c, a, g: is there a solution (non-zero if g = 0) of y'' + b y' + c y = 0 with y' = a y + g ?
+        (-2, 1, 1, sp.exp(x)), (-3, 2, 1, sp.exp(x)), (-3, 2, 1, sp.exp(2 * x)), (0, 1, 1, sp.cos(x)),
+        (0, 1, 1, sp.Integer(1)), (0, -1, 1, sp.exp(-x)), (2, 1, 1, 0), (-3, 2, 2, 0), (0, 4, 0, sp.sin(2 * x)), (1, -2, -2, 0),
+    ]
+    out = []
+    for i, (b, c, a, g) in enumerate(specs, 1):
+        lam = sp.Symbol("lambda")
+        roots = sp.roots(lam ** 2 + b * lam + c, lam)
+        rs = sorted(roots, key=lambda w: (sp.re(w), sp.im(w)))
+        if len(roots) == 1:
+            r0 = rs[0]
+            ygen = (c1 + c2 * x) * sp.exp(r0 * x)
+        elif all(w.is_real for w in rs):
+            ygen = c1 * sp.exp(rs[0] * x) + c2 * sp.exp(rs[1] * x)
+        else:
+            al, be = sp.re(rs[1]), sp.im(rs[1])
+            ygen = sp.exp(al * x) * (c1 * sp.cos(be * x) + c2 * sp.sin(be * x))
+        assert sp.simplify(sp.diff(ygen, x, 2) + b * sp.diff(ygen, x) + c * ygen) == 0
+        rel = sp.collect(sp.expand(sp.diff(ygen, x) - a * ygen), [sp.exp(w * x) for w in (-2, -1, 1, 2)] + [sp.sin(x), sp.cos(x), sp.sin(2 * x), sp.cos(2 * x)])
+        expr = sp.expand(rel - g)
+        sol = sp.solve([expr.subs(x, v) for v in (0, 1, 2, sp.Rational(1, 2))], [c1, c2], dict=True)
+        ok = False
+        pick = None
+        for s_ in sol:
+            if sp.simplify(expr.subs(s_)) != 0:
+                continue
+            full = {c1: s_.get(c1, c1), c2: s_.get(c2, c2)}
+            ys = ygen.subs(full)
+            if g == 0:
+                free = ys.free_symbols & {c1, c2}
+                if free:
+                    ok, pick = True, ys.subs({w: 1 for w in free})
+            else:
+                ok, pick = True, ys.subs({c1: 0, c2: 0}) if not (ys.free_symbols & {c1, c2}) else ys.subs({w: 0 for w in ys.free_symbols & {c1, c2}})
+        if ok:
+            assert sp.simplify(sp.diff(pick, x) - a * pick - g) == 0 and sp.simplify(sp.diff(pick, x, 2) + b * sp.diff(pick, x) + c * pick) == 0
+            assert g != 0 or sp.simplify(pick) != 0
+        first = "y'=" + (("" if a == 1 else tex(a)) + "y" if a != 0 else "") + ("" if g == 0 else ("+" if a != 0 else "") + tex(g))
+        if g == 0:
+            Q = f"Esiste almeno una funzione non nulla $y(x)$ tale che ${first}$ e ${ode_tex(1, b, c)}=0$."
+        else:
+            Q = f"Si consideri l'equazione ${ode_tex(1, b, c)}=0$. Esiste una sua soluzione $\\bar y(x)$ tale che $\\bar y'(x)=" + first[3:].replace("y", "\\bar y(x)", 1) + "$."
+        steps = [f"**Integrale generale.** $\\lambda^2{'+' if b > 0 else '-' if b < 0 else ''}{'' if abs(b) in (0, 1) else abs(b)}{'\\lambda' if b else ''}{'+' if c > 0 else '-'}{abs(c)}=0$: $y={tex(ygen)}$ [[car]].",
+                 f"**Calcolo.** $y'{'' if a == 0 else ('-' if a > 0 else '+') + ('' if abs(a) == 1 else str(abs(a))) + 'y'}={tex(rel)}$."]
+        if ok:
+            steps.append(f"**Confronto.** Con costanti scelte bene si ottiene ${tex(g)}$: ad esempio $\\bar y={tex(pick)}$ va bene." if g != 0
+                         else f"**Confronto.** Si annulla senza prendere nulle tutte le costanti: ad esempio $y={tex(pick)}$, non nulla, risolve entrambe.")
+        else:
+            steps.append(f"**Confronto.** " + (f"${tex(rel)}$ non può mai coincidere con ${tex(g)}$: le funzioni in gioco sono linearmente indipendenti." if g != 0
+                                              else "Annullarlo identicamente richiede tutte le costanti nulle: resta solo la funzione nulla."))
+        out.append(vf(f"g09j{i:02d}", CH, "9.4", "Soluzione con una condizione in più", Q, ok,
+                      "Si scrive l'integrale generale dell'equazione del secondo ordine e si controlla se, scegliendo le costanti, soddisfa anche la relazione del primo ordine.",
+                      steps, None, "Rispondere senza scrivere l'integrale generale: il calcolo è breve e decide tutto."))
+    return out
+
+
 def exercises():
     return (separable() + linear1() + general2() + cauchy2() + similarity() + particular_values() + param_limits()
-            + qualitative() + bank("g09v", CH, BANK))
+            + qualitative() + joint() + bank("g09v", CH, BANK))

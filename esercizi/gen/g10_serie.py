@@ -266,5 +266,79 @@ BANK = [
 ]
 
 
+
+# ---------------------------------------------------------------- power series in a composite variable t = u(x)
+def composite():
+    xr = sp.Symbol("x", real=True)
+    specs = [  # term in t, set in t (Interval), u(x), TeX of u, displayed series
+        ("\\frac{(3x+2)^n}{n}", sp.Interval.Ropen(-1, 1), 3 * xr + 2, "3x+2", "Per $t=1$ armonica, per $t=-1$ Leibniz"),
+        ("\\frac{(x^2+2x)^n}{n\\,3^n}", sp.Interval.Ropen(-3, 3), xr ** 2 + 2 * xr, "x^2+2x", "Per $t=3$ armonica, per $t=-3$ Leibniz"),
+        ("\\frac{1}{n^2(x-3)^n}", sp.Interval(-1, 1), 1 / (xr - 3), "\\frac{1}{x-3}", "Per $|t|=1$ la serie dei moduli è $\\sum\\frac1{n^2}$"),
+        ("\\frac{(1-x^2)^n}{n\\,2^n}", sp.Interval.Ropen(-2, 2), 1 - xr ** 2, "1-x^2", "Per $t=2$ armonica, per $t=-2$ Leibniz"),
+        ("n\\,(2x-1)^n", sp.Interval.open(-1, 1), 2 * xr - 1, "2x-1", "Per $|t|=1$ il termine non tende a $0$"),
+        ("\\frac{(\\ln x)^n}{n^2}", sp.Interval(-1, 1), sp.log(xr), "\\ln x", "Per $|t|=1$ la serie dei moduli è $\\sum\\frac1{n^2}$"),
+        ("\\frac{(x^2-x)^n}{\\sqrt n\\,2^n}", sp.Interval.Ropen(-2, 2), xr ** 2 - xr, "x^2-x", "Per $t=2$ è $\\sum\\frac1{\\sqrt n}$, che diverge; per $t=-2$ Leibniz"),
+    ]
+    dom = {5: sp.Interval.open(0, sp.oo)}
+    out = []
+    rng = random.Random(1007)
+    for i, (term, T, u, ut, ends) in enumerate(specs, 1):
+        base = dom.get(i - 1, sp.S.Reals)
+        X = (sp.solveset(u > T.start if T.left_open else u >= T.start, xr, base)
+             & sp.solveset(u < T.end if T.right_open else u <= T.end, xr, base))
+        X = sp.simplify(X)
+        def show(S):
+            if isinstance(S, sp.Union):
+                return "$" + "\\cup".join(show(a)[1:-1] for a in S.args) + "$"
+            if S == sp.S.Reals:
+                return "$\\mathbb R$"
+            return f"${'(' if S.left_open else '['}{tex(S.start)},{tex(S.end)}{')' if S.right_open else ']'}$".replace("\\infty]", "\\infty)").replace("[-\\infty", "(-\\infty").replace(",\\infty", ",+\\infty")
+        right = show(X)
+        # distractors: flip an end, forget the substitution, take the image instead of the preimage
+        alt = []
+        for S in (sp.Interval(X.start, X.end) if isinstance(X, sp.Interval) else None,
+                  sp.Interval.open(X.start, X.end) if isinstance(X, sp.Interval) else None, T,
+                  sp.Interval(T.start, T.end), sp.Interval.open(T.start, T.end)):
+            if S is not None and S != X:
+                alt.append(show(S))
+        if isinstance(X, sp.Union):
+            a0, a1 = X.args
+            alt += [show(sp.Union(sp.Interval.open(a0.start, a0.end), sp.Interval.open(a1.start, a1.end))),
+                    show(sp.Interval(a0.end, a1.start))]
+        Rt = T.end if T.end == -T.start else None
+        Q = f"L'insieme di convergenza della serie $\\displaystyle\\sum_{{n\\ge1}}{term}$ è"
+        steps = [f"**Cambio di variabile.** Con $t={ut}$ la serie diventa una serie di potenze in $t$ centrata in $0$.",
+                 f"**Raggio in $t$.** Con rapporto o radice: $R={tex(Rt)}$ [[raggio]].",
+                 f"**Estremi in $t$.** {ends}: in $t$ l'insieme è ${'(' if T.left_open else '['}{tex(T.start)},{tex(T.end)}{')' if T.right_open else ']'}$ [[estremi-serie]].",
+                 f"**Ritorno a $x$.** Si risolve ${tex(T.start)}{'<' if T.left_open else '\\le '}{ut}{'<' if T.right_open else '\\le '}{tex(T.end)}$" + (" (con $x>0$ per il logaritmo)" if i == 6 else "") + f": l'insieme è {right}."]
+        if i in (2, 4, 7):
+            mn = sp.minimum(u, xr, base) if i != 4 else None
+            mx = sp.maximum(u, xr, base) if i == 4 else None
+            steps.insert(3, f"**Valori assunti.** ${ut}$ " + (f"non scende sotto ${tex(mn)}$" if mn is not None else f"non supera ${tex(mx)}$")
+                         + ": uno dei due estremi in $t$ non viene mai raggiunto e conta solo l'altro.")
+        out.append(mc(rng, f"g10c{i:02d}", CH, "10.4", "Serie di potenze in una variabile composta", Q, right, alt,
+                      "Si pone $t$ uguale alla quantità elevata alla $n$, si trova l'insieme in $t$ e poi si torna a $x$ risolvendo le disuguaglianze.",
+                      steps, f"l'insieme è {right}", "Fermarsi all'insieme in $t$ dimenticando di tornare alla variabile $x$.", fmt=KEEP))
+    return out
+
+
+BANK2 = [
+    ("10.2", "Logaritmo al quadrato", "La serie $\\displaystyle\\sum_{n\\ge2}\\frac{1}{n(\\ln n)^2}$ converge.", True,
+     "Termini positivi e decrescenti: si confronta con l'integrale improprio.",
+     ["**Confronto con un integrale.** $\\int_2^{+\\infty}\\frac{dx}{x(\\ln x)^2}=\\left[-\\frac1{\\ln x}\\right]_2^{+\\infty}=\\frac1{\\ln2}<+\\infty$: converge [[confronto-serie]]."], None,
+     "Confondere con $\\sum\\frac1{n\\ln n}$, che invece diverge."),
+    ("10.2", "Logaritmo alla prima", "La serie $\\displaystyle\\sum_{n\\ge2}\\frac{1}{n\\ln n}$ converge, perché $\\frac{1}{n\\ln n}\\le\\frac1n$ e il termine tende a $0$ più in fretta di $\\frac1n$.", False,
+     "Stare sotto una serie divergente non dice nulla.",
+     ["**Confronto con un integrale.** $\\int_2^{+\\infty}\\frac{dx}{x\\ln x}=[\\ln\\ln x]_2^{+\\infty}=+\\infty$: diverge [[confronto-serie]]."], None,
+     "Usare il confronto nel verso sbagliato."),
+    ("10.2", "Esponente del logaritmo", "Per ogni $p>1$ la serie $\\displaystyle\\sum_{n\\ge2}\\frac{1}{n(\\ln n)^p}$ converge.", True,
+     "Con la sostituzione $u=\\ln x$ l'integrale diventa $\\int\\frac{du}{u^p}$.",
+     ["**Confronto con un integrale.** $\\int_2^{+\\infty}\\frac{dx}{x(\\ln x)^p}=\\int_{\\ln2}^{+\\infty}\\frac{du}{u^p}<+\\infty$ per $p>1$ [[confronto-serie]]."], None, None),
+    ("10.1", "Geometrica in 2 sin x", "La serie $\\displaystyle\\sum_{n\\ge0}(2\\sin x)^n$ converge per ogni $x\\in\\left(-\\frac\\pi6,\\frac\\pi6\\right)$.", True,
+     "È una geometrica di ragione $2\\sin x$.",
+     ["**Condizione.** Converge se e solo se $|2\\sin x|<1$, cioè $|\\sin x|<\\frac12$ [[serie-note]].", "**Intervallo.** Per $|x|<\\frac\\pi6$ si ha $|\\sin x|<\\frac12$: converge."], None, None),
+]
+
+
 def exercises():
-    return power_sets() + radii() + geometric() + numeric() + alpha_vf() + taylor_coef() + sums() + bank("g10v", CH, BANK)
+    return power_sets() + composite() + radii() + geometric() + numeric() + alpha_vf() + taylor_coef() + sums() + bank("g10v", CH, BANK) + bank("g10w", CH, BANK2)

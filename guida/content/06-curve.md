@@ -4,7 +4,7 @@ title: Curve e integrali curvilinei
 short: Curve
 map: Curve
 lead: Curve parametriche e vettore tangente, lunghezza di una curva, integrale di una funzione lungo una curva, e massa e baricentro di un filo.
-weight: 0.6
+weight: 0.9
 family: int
 ---
 
@@ -81,5 +81,5 @@ Con $\gamma(t)=(R\cos t,R\sin t)$, $t\in[0,\pi]$, la velocità ha norma $R$. Con
 Le simmetrie funzionano come negli integrali doppi: se il sostegno è simmetrico rispetto a un asse e la funzione è dispari rispetto alla variabile corrispondente, l'integrale è nullo.
 
 :::exam
-Circa mezzo quesito per prova. Le domande tipiche sono la lunghezza di una curva (un grafico, una curva in polari come la cardioide, un'elica, una curva con velocità costante), un integrale di prima specie su un segmento o su un arco di circonferenza, e il baricentro di un filo. Nei Vero/Falso compaiono la definizione di curva regolare e semplice e l'indipendenza dal verso: per la prima specie il verso non conta.
+Quasi un quesito per prova, di più negli appelli del 2023. Le domande tipiche sono la lunghezza di una curva (un grafico, una cicloide, una curva in polari come la cardioide o la spirale logaritmica, un'elica), un integrale di prima specie su un segmento o su un arco di circonferenza, e il baricentro di un filo, spesso una semicirconferenza. Quando una curva percorre due volte lo stesso tratto, o è un segmento travestito, conviene accorgersene prima di integrare. Nei Vero/Falso compaiono la definizione di curva regolare e semplice (una curva pari non è semplice) e l'indipendenza dal verso: per la prima specie il verso non conta.
 :::

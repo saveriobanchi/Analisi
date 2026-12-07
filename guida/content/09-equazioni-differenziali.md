@@ -4,7 +4,7 @@ title: Equazioni differenziali
 short: Equazioni differenziali
 map: Equazioni differenziali
 lead: Che cos'è un problema di Cauchy e quando ha una sola soluzione, come si studiano le soluzioni senza risolvere l'equazione, e come si risolvono le equazioni a variabili separabili, le lineari del primo ordine e le lineari del secondo ordine a coefficienti costanti.
-weight: 1.8
+weight: 1.7
 family: ode
 ---
 
@@ -133,5 +133,5 @@ L'omogenea ha equazione caratteristica $\lambda^2-1=0$, con radici $\pm1$, e int
 I due errori classici sono cercare $y_p=Ae^t$ in risonanza (sostituendo si ottiene $0=e^t$, che è impossibile e segnala proprio il problema) e imporre le condizioni iniziali sulla sola parte omogenea, dimenticando $y_p$.
 
 :::exam
-Quasi due quesiti per prova. I più frequenti: la forma della soluzione particolare con il metodo di somiglianza (attenzione alla risonanza), l'integrale generale di un'equazione del secondo ordine, il problema di Cauchy per una lineare del primo ordine o una separabile (con l'intervallo di definizione), il valore di un parametro per cui le soluzioni sono limitate o tendono a zero, e lo studio qualitativo di un'equazione autonoma: soluzioni costanti, monotonia, limiti.
+Quasi due quesiti per prova. I più frequenti: la forma della soluzione particolare con il metodo di somiglianza, con attenzione alla risonanza (il tipo più chiesto del capitolo, in 12 appelli su 19), l'integrale generale di un'equazione del secondo ordine, il problema di Cauchy per una lineare del primo ordine o una separabile, con l'intervallo su cui vive la soluzione, il valore di un parametro per cui le soluzioni sono limitate o tendono a zero, e lo studio qualitativo di un'equazione autonoma: soluzioni costanti, monotonia, limiti, esplosione in tempo finito. Negli appelli del 2023 e del 2024 compare anche una domanda del tipo «esiste una soluzione di $y''-2y'+y=0$ con $y'=y+e^t$?»: si scrive l'integrale generale e si controlla se le costanti si possono scegliere.
 :::

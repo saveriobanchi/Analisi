@@ -3,7 +3,7 @@ import random
 
 import sympy as sp
 
-from common import KEEP, bank, mc, pt, tex, x, y, z, t
+from common import KEEP, bank, mc, pt, r, tex, th, x, y, z, t
 
 CH = 7
 pi = sp.pi
@@ -224,5 +224,114 @@ BANK = [
 ]
 
 
+
+# ---------------------------------------------------------------- outward flux in the plane via the divergence
+def flux2d():
+    """Outward flux of F across the boundary of D, checked against the boundary integral of P dy - Q dx."""
+    def poly_flux(P, Q, verts):
+        tot = 0
+        for (a, b), (c, d) in zip(verts, verts[1:] + verts[:1]):
+            X, Yv = a + (c - a) * t, b + (d - b) * t
+            tot += sp.integrate((P.subs({x: X, y: Yv}) * sp.diff(Yv, t) - Q.subs({x: X, y: Yv}) * sp.diff(X, t)), (t, 0, 1))
+        return sp.simplify(tot)
+
+    def circ_flux(P, Q, R):
+        X, Yv = R * sp.cos(t), R * sp.sin(t)
+        return sp.simplify(sp.integrate(P.subs({x: X, y: Yv}) * sp.diff(Yv, t) - Q.subs({x: X, y: Yv}) * sp.diff(X, t), (t, 0, 2 * pi)))
+
+    specs = [  # P, Q, domain kind, data, text of D
+        (x ** 3, y ** 3, "disc", 2, "il disco $x^2+y^2\\le4$"),
+        (x * y ** 2, x ** 2 * y, "poly", [(0, 0), (1, 0), (1, 2), (0, 2)], "il rettangolo $[0,1]\\times[0,2]$"),
+        (x + sp.sin(y), y + sp.exp(x), "poly", [(0, 0), (2, 0), (0, 2)], "il triangolo di vertici $(0,0)$, $(2,0)$, $(0,2)$"),
+        (x * sp.exp(y), y - sp.exp(y), "disc", 1, "il disco $x^2+y^2\\le1$"),
+        (x ** 2, y ** 2, "poly", [(-1, -1), (1, -1), (1, 1), (-1, 1)], "il quadrato $[-1,1]\\times[-1,1]$"),
+        (x ** 2 * y, x - y ** 3, "poly", [(0, 0), (1, 0), (1, 1), (0, 1)], "il quadrato $[0,1]\\times[0,1]$"),
+        (x * (x ** 2 + y ** 2), y * (x ** 2 + y ** 2), "disc", 1, "il disco $x^2+y^2\\le1$"),
+    ]
+    out = []
+    rng = random.Random(706)
+    for i, (P, Qf, kind, data, Dtxt) in enumerate(specs, 1):
+        div = sp.simplify(sp.diff(P, x) + sp.diff(Qf, y))
+        if kind == "disc":
+            val = sp.simplify(sp.integrate(sp.integrate(div.subs({x: r * sp.cos(th), y: r * sp.sin(th)}) * r, (r, 0, data)), (th, 0, 2 * pi)))
+            direct = circ_flux(P, Qf, data)
+            how = f"In polari: $\\displaystyle\\int_0^{{2\\pi}}\\!\\!\\int_0^{{{data}}}{tex(sp.simplify(div.subs({x: r * sp.cos(th), y: r * sp.sin(th)})))}\\,r\\,dr\\,d\\theta={tex(val)}$ [[polari-int]]."
+        else:
+            xs = [p[0] for p in data]
+            if len(data) == 4:
+                val = sp.integrate(sp.integrate(div, (y, min(p[1] for p in data), max(p[1] for p in data))), (x, min(xs), max(xs)))
+                how = f"Su un rettangolo si integra prima in $y$ e poi in $x$: il risultato è ${tex(val)}$ [[fubini]]."
+            else:
+                val = sp.integrate(sp.integrate(div, (y, 0, 2 - x)), (x, 0, 2))
+                how = f"La divergenza è costante: il flusso è ${tex(div)}$ per l'area del triangolo, cioè ${tex(val)}$."
+            direct = poly_flux(P, Qf, data)
+        assert abs(sp.N(val - direct, 30)) < 1e-12, (i, val, direct)  # the boundary integral may stay unevaluated: compare numerically
+        if div == 0 or (kind == "poly" and len(data) == 4 and data[0] == (-1, -1)):
+            how += " La simmetria del quadrato annulla i termini dispari [[simmetria]]."
+        Q = (f"Sia $F(x,y)={vec(P, Qf)}$ e sia $D$ {Dtxt}. Il flusso di $F$ uscente dal bordo di $D$, cioè "
+             f"$\\displaystyle\\oint_{{\\partial D}}F\\cdot n\\,ds$ con $n$ normale esterna, vale")
+        steps = [f"**Divergenza.** $\\operatorname{{div}}F=\\partial_xF_1+\\partial_yF_2={tex(div)}$.",
+                 "**Teorema della divergenza nel piano.** Il flusso uscente è l'integrale doppio della divergenza: niente parametrizzazioni del bordo [[div-piano]].",
+                 f"**Integrale.** {how}"]
+        rot = sp.simplify(sp.diff(Qf, x) - sp.diff(P, y))
+        if kind == "disc":
+            rot_val = sp.integrate(sp.integrate(rot.subs({x: r * sp.cos(th), y: r * sp.sin(th)}) * r, (r, 0, data)), (th, 0, 2 * pi))
+        elif len(data) == 4:
+            rot_val = sp.integrate(sp.integrate(rot, (y, min(p[1] for p in data), max(p[1] for p in data))), (x, min(xs), max(xs)))
+        else:
+            rot_val = sp.integrate(sp.integrate(rot, (y, 0, 2 - x)), (x, 0, 2))
+        wrong = [sp.simplify(rot_val), -val, 2 * val, val / 2 if val != 0 else 1, val + pi, sp.Integer(0) if val != 0 else pi, 4 * val if val else 2]
+        out.append(mc(rng, f"g07f{i:02d}", CH, "7.4", "Flusso uscente nel piano", Q, val, wrong,
+                      "Flusso uscente da un dominio del piano: integrale doppio della divergenza.", steps,
+                      f"il flusso vale ${tex(val)}$",
+                      "Usare il rotore $\\partial_xF_2-\\partial_yF_1$ (che dà la circuitazione, formula di Green) al posto della divergenza." if sp.simplify(rot_val - val) != 0
+                      else "Mettersi a parametrizzare i lati uno per uno: il teorema della divergenza evita tutti quei conti."))
+    return out
+
+
+SC3 = [
+    ("7.3", "Guscio sferico", "Sia $D=\\{(x,y,z):\\ 1<x^2+y^2+z^2<4\\}$ e sia $F:D\\to\\mathbb R^3$ un campo $C^1$ irrotazionale. Allora $F$ è conservativo.", True,
+     "Nello spazio un buco «chiuso», una cavità interna, non impedisce di contrarre le curve.",
+     ["**Forma.** $D$ è la palla di raggio $2$ senza la palla chiusa di raggio $1$: una cavità interna, come lo spazio senza un punto.",
+      "**Curve chiuse.** Una curva che gira attorno alla cavità si sfila passando sopra o sotto di essa e si contrae: $D$ è semplicemente connesso [[sempl-conn]]."], None,
+     "Trattare la cavità come il buco di una corona nel piano: nello spazio le curve possono girarle attorno passando dall'altra parte."),
+    ("7.3", "Spazio senza l'asse z", "Sia $D=\\{(x,y,z):\\ x^2+y^2>0\\}$ e sia $F:D\\to\\mathbb R^3$ un campo $C^1$ irrotazionale. Allora $F$ è conservativo.", False,
+     "Togliere una retta intera crea un buco che nessuna curva può aggirare.",
+     ["**Forma.** $D$ è lo spazio senza l'asse $z$: una circonferenza attorno all'asse non si contrae senza attraversarlo.",
+      "**Controesempio.** $F=\\left(\\frac{-y}{x^2+y^2},\\frac{x}{x^2+y^2},0\\right)$ è irrotazionale su $D$ ma ha lavoro $2\\pi$ sulla circonferenza $x^2+y^2=1$, $z=0$ [[vortice]]."], None, None),
+    ("7.3", "Cilindro con un tunnel", "Sia $D=\\{(x,y,z):\\ -1<z<1,\\ 1<x^2+y^2<4\\}$ e sia $F:D\\to\\mathbb R^3$ un campo $C^1$ irrotazionale. Allora $F$ è conservativo.", False,
+     "Ogni strato orizzontale è una corona, e il buco attraversa tutto il solido: è un tubo spesso.",
+     ["**Strati.** Per ogni $z\\in(-1,1)$ lo strato è la corona $1<\\rho<2$: il buco va dal fondo al coperchio.",
+      "**Controesempio.** Il campo vortice $\\left(\\frac{-y}{x^2+y^2},\\frac{x}{x^2+y^2},0\\right)$ è irrotazionale su $D$ e ha lavoro $2\\pi$ lungo $\\rho=\\frac32$, $z=0$: non è conservativo [[vortice]] [[sempl-conn]]."], None, None),
+    ("7.3", "Palla trafitta da un cilindro", "Sia $D=\\{(x,y,z):\\ x^2+y^2+z^2<4,\\ x^2+y^2>1\\}$ e sia $F:D\\to\\mathbb R^3$ un campo $C^1$ irrotazionale. Allora $F$ è conservativo.", False,
+     "Il cilindro $x^2+y^2\\le1$ è illimitato: esce dalla palla sopra e sotto e ci scava un tunnel.",
+     ["**Forma.** Si toglie alla palla tutto ciò che sta entro distanza $1$ dall'asse $z$: resta un anello spesso, forato da parte a parte.",
+      "**Controesempio.** Il campo vortice attorno all'asse $z$ è irrotazionale su $D$ e ha lavoro $2\\pi$ lungo $\\rho=\\frac32$, $z=0$ [[vortice]] [[sempl-conn]]."], None, None),
+    ("7.3", "Ellissoide dentro la sfera", "Sia $D=\\{(x,y,z):\\ x^2+y^2+z^2<9,\\ x^2+\\frac{y^2}{4}+\\frac{z^2}{4}>1\\}$ e sia $F:D\\to\\mathbb R^3$ un campo $C^1$ irrotazionale. Allora $F$ è conservativo.", True,
+     "Si controlla se l'ellissoide tolto sta tutto dentro la palla.",
+     ["**Ellissoide.** I semiassi sono $1,2,2$: il punto più lontano dall'origine dista $2<3$, quindi l'ellissoide chiuso è interno alla palla.",
+      "**Forma.** $D$ è una palla con una cavità interna: semplicemente connesso, quindi irrotazionale implica conservativo [[sempl-conn]]."], None, None),
+    ("7.3", "Ellissoide che buca la sfera", "Sia $D=\\{(x,y,z):\\ x^2+y^2+z^2<9,\\ x^2+y^2+\\frac{z^2}{16}>1\\}$ e sia $F:D\\to\\mathbb R^3$ un campo $C^1$ irrotazionale. Allora $F$ è conservativo.", False,
+     "Il semiasse lungo $z$ è $4>3$: l'ellissoide sporge dalla sfera sopra e sotto.",
+     ["**Ellissoide.** Tocca l'asse $z$ in $z=\\pm4$, fuori dalla palla di raggio $3$: dentro la palla l'ellissoide è un «tappo» che la attraversa da parte a parte.",
+      "**Forma.** $D$ è una palla forata lungo l'asse $z$: una curva attorno al foro non si contrae. Il campo vortice attorno all'asse $z$ è irrotazionale su $D$ e non conservativo [[vortice]] [[sempl-conn]]."], None,
+     "Guardare solo l'equatore, dove l'ellissoide sta dentro la sfera: conta se esce in alto e in basso."),
+    ("7.3", "Una punta che non chiude il buco", "Sia $D=\\{(x,y,z):\\ 0<z<1,\\ z^2<x^2+y^2<4\\}$ e sia $F:D\\to\\mathbb R^3$ un campo $C^1$ irrotazionale. Allora $F$ è conservativo.", False,
+     "Il buco è un cono con la punta in basso, ma la quota $z=0$ non fa parte di $D$: ogni strato è una corona.",
+     ["**Strati.** Per ogni $z\\in(0,1)$ lo strato è la corona $z<\\rho<2$; il disco pieno, che servirebbe per contrarre le curve, non c'è mai.",
+      "**Controesempio.** Il campo vortice attorno all'asse $z$ è irrotazionale su $D$ e ha lavoro $2\\pi$ lungo $\\rho=1$, $z=\\frac12$ [[vortice]] [[sempl-conn]]."], None,
+     "Pensare che la punta del cono chiuda il buco: la punta sta sul piano $z=0$, escluso dal dominio."),
+    ("7.3", "Una coppa scavata dall'alto", "Sia $D=\\{(x,y,z):\\ -1<z<1,\\ x^2+y^2<4,\\ x^2+y^2>z\\}$ e sia $F:D\\to\\mathbb R^3$ un campo $C^1$ irrotazionale. Allora $F$ è conservativo.", True,
+     "Per $z<0$ la condizione $\\rho^2>z$ è sempre vera: sotto il piano $z=0$ gli strati sono dischi pieni.",
+     ["**Strati.** Per $z<0$ disco pieno; per $z\\ge0$ si toglie il disco $\\rho\\le\\sqrt z$: una coppa a forma di paraboloide aperta verso l'alto.",
+      "**Curve chiuse.** Una curva attorno alla coppa si abbassa sotto $z=0$ e lì si contrae: $D$ è semplicemente connesso [[sempl-conn]]."], None,
+     "Vedere un buco attorno all'asse e concludere subito di no: il buco non attraversa il solido."),
+    ("7.4", "Divergenza nulla fuori dall'origine", "Sia $F(x,y)=\\left(\\frac{x}{x^2+y^2},\\frac{y}{x^2+y^2}\\right)$. Poiché $\\operatorname{div}F=0$ su $\\mathbb R^2\\setminus\\{(0,0)\\}$, il flusso di $F$ uscente dalla circonferenza $x^2+y^2=1$ è $0$.", False,
+     "Il teorema della divergenza vale su un dominio dove $F$ è $C^1$: il disco contiene l'origine.",
+     ["**Ipotesi mancante.** $F$ non è definito in $(0,0)$, che sta dentro il disco: il teorema della divergenza non si applica [[div-piano]].",
+      "**Calcolo diretto.** Sulla circonferenza $n=(x,y)$ e $F\\cdot n=\\frac{x^2+y^2}{x^2+y^2}=1$: il flusso è la lunghezza, $2\\pi$."], None, None),
+]
+
+
 def exercises():
-    return potentials() + ugly_work() + direct_work() + green() + params() + bank("g07v", CH, BANK)
+    return potentials() + ugly_work() + direct_work() + green() + params() + flux2d() + bank("g07v", CH, BANK) + bank("g07k", CH, SC3)

@@ -105,14 +105,18 @@ Dopo una modifica: `python3 guida/build.py` dalla radice del repository (`python
 
 ## Il portale degli esercizi
 
-`esercizi/` è il terzo documento: 695 esercizi nel formato dello scritto (Vero/Falso +2/−1, risposta multipla +3/−1,
-domande di teoria aperte), cioè i 168 quesiti delle 13 prove reali 2025–2026 e 527 esercizi nuovi dello stesso tipo.
-Ognuno ha la correzione passo per passo e cita gli enunciati che usa. Si studia per capitolo, si simula uno scritto
-con timer e punteggio, si rifanno le prove passate e si ripassano gli errori.
+`esercizi/` è il terzo documento: 989 esercizi nel formato dello scritto (Vero/Falso, risposta multipla, domande di
+teoria aperte), cioè i 417 quesiti dei 33 fogli reali (19 appelli, da giugno 2023 a luglio 2026) e 572 esercizi nuovi
+dello stesso tipo. Ognuno ha la correzione passo per passo e cita gli enunciati che usa. Si studia per capitolo, si
+simula uno scritto casuale con timer e punteggio, e nella sezione «Appelli reali» si svolge ogni foglio esattamente com'era:
+stesso ordine, regole e soglia stampate (che cambiano tra 2023, 2024, 2025 e la nuova modalità di luglio 2026),
+svolgimenti richiesti dal foglio, poi la correzione completa. Gli errori finiscono in «Da rivedere».
 
 ```
 esercizi/content/teoria.txt     enunciati citabili ([[chiave]] negli svolgimenti)
-esercizi/content/reali-NN.txt   quesiti delle prove reali, con la soluzione confrontata con le chiavi ufficiali
+esercizi/content/reali-NN.txt   quesiti delle prime 13 prove raccolte (2025–2026), ordinati per capitolo
+esercizi/content/appello-*.txt  quesiti degli altri fogli, un file per appello, nell'ordine del foglio
+esercizi/content/prove.json     regole di punteggio e soglia stampate su ogni foglio, svolgimenti richiesti
 esercizi/content/aperte.txt     domande di teoria aperte con risposta modello e punti di controllo
 esercizi/gen/gNN_*.py           generatori degli esercizi nuovi: risposte calcolate e controllate con SymPy
 esercizi/page.html, app.js, style.css   l'applicazione
