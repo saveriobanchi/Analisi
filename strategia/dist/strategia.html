@@ -352,6 +352,7 @@ function scoreSheet(sh, set) {
 }
 function sheetLabel(sh) {
   const mo = +sh.id.slice(5, 7), d = +sh.id.slice(8, 10), f = sh.id.slice(11).toUpperCase();
+  if (/^Esempio/.test(sh.l)) return 'esempio ' + MON[mo - 1];  // foglio d'esempio del docente: la data non è un appello
   return d + ' ' + MON[mo - 1] + (f ? ', fila ' + f : '');
 }
 function renderWall() {
