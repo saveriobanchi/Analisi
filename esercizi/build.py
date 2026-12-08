@@ -110,6 +110,11 @@ def split_top(tex, sep, drop=False, parens=False, after=False):
     while i < len(tex):
         c = tex[i]
         if c == "\\":
+            m = re.match(r"\\not\s*(\\[a-zA-Z]+|[^\s\\])", tex[i:])
+            if m:  # a negated relation is one symbol: never cut between \not and what it negates
+                cur += m.group(0)
+                i += len(m.group(0))
+                continue
             m = re.match(r"\\(left|right|begin|end)(?![a-zA-Z])", tex[i:])
             if m:
                 depth += 1 if m.group(1) in ("left", "begin") else -1
@@ -142,6 +147,94 @@ def split_top(tex, sep, drop=False, parens=False, after=False):
     return pieces
 
 
+STYLE_RE = re.compile(r"\\(displaystyle|textstyle|scriptstyle|scriptscriptstyle)(?![a-zA-Z])")
+
+
+def top_style(tex):
+    """The last style switch at brace depth 0 (it lasts to the end of the formula), or None."""
+    depth, last, i = 0, None, 0
+    while i < len(tex):
+        c = tex[i]
+        if c == "\\":
+            m = re.match(r"\\([a-zA-Z]+|.)", tex[i:])
+            if depth == 0 and STYLE_RE.match(m.group(0)):
+                last = m.group(0)
+            i += len(m.group(0))
+            continue
+        depth += (c == "{") - (c == "}")
+        i += 1
+    return last
+
+
+def carry_style(parts):
+    """A style switch such as \\displaystyle lasts to the end of the formula: when the formula is cut into
+    pieces, every later piece must start with it too, or its fractions and integrals shrink back."""
+    out, style = [], None
+    for p in parts:
+        if style and not re.match(r"\s*(\{\})?\s*" + STYLE_RE.pattern, p):
+            lead = re.match(r"\s*(\{\})?", p).group(0)  # keep the {} that gives a leading sign its spacing
+            p = lead + style + " " + p[len(lead):]
+        out.append(p)
+        style = top_style(p) or style
+    return out
+
+
+def display_fracs(tex):
+    """Inline fractions at text size have numerator and denominator at script size, too small to read on a
+    screen. Turn \\frac into \\dfrac where it stands in the main line of the formula; inside exponents,
+    subscripts, other fractions, environments (cases, matrices) and set braces it stays as it is."""
+    out, i, stack, want, env, lr = [], 0, [], [], 0, []
+    depth = lambda: len(stack)  # noqa: E731
+
+    def take(kind_if_group=None):
+        """The next argument at this depth was consumed: return the kind it was expected as, if any."""
+        if want and want[0][1] == depth():
+            return want.pop(0)[0]
+        return kind_if_group
+    while i < len(tex):
+        c = tex[i]
+        if c.isspace():
+            out.append(c)
+            i += 1
+            continue
+        if c == "\\":
+            m = re.match(r"\\([a-zA-Z]+|.)", tex[i:])
+            tok = m.group(0)
+            i += len(tok)
+            if tok in ("\\begin", "\\end"):
+                env += 1 if tok == "\\begin" else -1
+            if tok == "\\left":  # set-builder braces \\left\\{ ... \\right\\}: conditions stay at text size
+                lr.append(tex.startswith("\\{", i) or tex.startswith(" \\{", i))
+            elif tok == "\\right" and lr:
+                lr.pop()
+            if tok == "\\frac":
+                as_script = bool(want) and want[0] == ("script", depth())
+                inside = any(k in ("script", "frac") for k in stack)
+                take()
+                if not (as_script or inside or env or any(lr)):
+                    tok = "\\dfrac"
+                want[:0] = [("frac", depth()), ("frac", depth())]
+            elif tok in ("\\dfrac", "\\tfrac", "\\binom"):
+                take()
+                want[:0] = [("frac", depth()), ("frac", depth())]
+            elif re.match(r"\\[a-zA-Z]", tok) and tok not in ("\\left", "\\right") or len(tok) == 2:
+                take()
+            out.append(tok)
+            continue
+        if c == "{":
+            stack.append(take("plain") or "plain")
+        elif c == "}":
+            if stack:
+                stack.pop()
+        elif c in "^_":
+            want.insert(0, ("script", depth()))
+        else:
+            take()
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
 class Math:
     """Collects formulas; each becomes a placeholder replaced after rendering."""
 
@@ -154,22 +247,25 @@ class Math:
         return "\x00M" + k + "\x00"
 
     def __call__(self, tex, display):
-        size = lambda t: len(re.sub(r"\s+", "", t))
+        # length of the source without spaces and style switches: long formulas are cut where they may wrap
+        size = lambda t: len(re.sub(r"\s+|\\(displaystyle|textstyle)(?![a-zA-Z])", "", t.replace("\\dfrac", "\\frac")))  # noqa: E731
         if display:
-            parts = [p for p in split_top(tex, r"\\qquad|\\quad", drop=True) if p.strip()]
+            parts = carry_style([p for p in split_top(tex, r"\\qquad|\\quad", drop=True) if p.strip()])
             if len(parts) > 1:
                 return '<span class="mxg">' + "".join(self.one(p, True) for p in parts) + "</span>"
             if size(tex) > 46:
-                parts = [p for p in split_top(tex, REL) if p.strip()]
+                parts = carry_style([p for p in split_top(tex, REL) if p.strip()])
                 if len(parts) > 1:
                     return '<span class="mxg rel">' + "".join(self.one(p, True) for p in parts) + "</span>"
             return self.one(tex, True)
+        tex = display_fracs(tex)
         if size(tex) > 24:
             parts = [p for p in split_top(tex, REL, after=True) if p.strip()]
             fine = []
             for p in parts:
                 fine += ([q for q in split_top(p, r"\+|-", parens=True, after=True) if q.strip()]
                          if size(p) > 30 else [p])
+            fine = carry_style(fine)
             if len(fine) > 1:
                 return "<wbr>".join(self.one(p, False) for p in fine)
         return self.one(tex, False)
@@ -225,10 +321,23 @@ def inline(s, cites=None):
     h = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", h)
     h = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", h)
     if cites is not None:
-        h = re.sub(r"\[\[([\w-]+)\]\]", lambda m: cites.chip(m.group(1)), h)
+        h = re.sub(r"\[\[([\w-]+)\]\]([.,;:)]*)", lambda m: (
+            '<span class="nb">' + cites.chip(m.group(1)) + m.group(2) + "</span>" if m.group(2) else cites.chip(m.group(1))), h)
     elif "[[" in h:
         sys.exit("theory citation outside an exercise: " + s[:80])
-    return re.sub(r"\x01(\d+)\x01", lambda m: maths[int(m.group(1))], h)
+
+    def glue(m):
+        """Punctuation touching an inline formula goes to the same line as it: no '(' left at a line end."""
+        pre, body, post = m.group(1), maths[int(m.group(2))], m.group(3)
+        if not (pre or post) or body.startswith("<span") or body.startswith("\x00MD:"):
+            return pre + body + post
+        pieces = body.split("<wbr>")
+        if pre:
+            pieces[0] = '<span class="nb">' + pre + pieces[0] + "</span>"
+        if post:
+            pieces[-1] = '<span class="nb">' + pieces[-1] + post + "</span>"
+        return "<wbr>".join(pieces)
+    return re.sub(r"([(\[\u00ab\u201c]*)\x01(\d+)\x01([.,;:!?)\]\u00bb\u201d]*)", glue, h)
 
 
 def paras(s, cites=None):

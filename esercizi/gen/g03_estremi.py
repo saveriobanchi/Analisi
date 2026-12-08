@@ -416,7 +416,7 @@ BANK = [
     ("3.3", "Test dell'Hessiana", "Se $(0,0)$ è critico per $f\\in C^2$ e $\\det H_f(0,0)<0$, allora $(0,0)$ è un punto di sella.", True,
      "Determinante negativo: autovalori di segno opposto, la forma quadratica è indefinita.",
      ["**Test.** $\\det H<0$ in un punto critico implica sella [[hessiana]]."], None, None),
-    ("3.3", "Il segno di $f_{xx}$", "Se $(0,0)$ è critico per $f\\in C^2$ e $f_{xx}(0,0)>0$, allora $(0,0)$ è di minimo relativo.", False,
+    ("3.3", "Il segno di fₓₓ", "Se $(0,0)$ è critico per $f\\in C^2$ e $f_{xx}(0,0)>0$, allora $(0,0)$ è di minimo relativo.", False,
      "Il segno di $f_{xx}$ conta solo quando $\\det H>0$.",
      ["**Controesempio.** $f=x^2-y^2$: $f_{xx}=2>0$, ma $\\det H=-4<0$ e l'origine è una sella [[hessiana]]."], None,
      "Guardare $f_{xx}$ prima del determinante."),

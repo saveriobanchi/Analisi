@@ -6,7 +6,7 @@
 ch: 9
 sec: 9.4
 k: vf
-t: Una soluzione con y' = y + e^t
+t: Una soluzione con y′ = y + eᵗ
 src: 24 gennaio 2024, fila A, n. 1
 Q: Si consideri l'equazione $y''(t)-2y'(t)+y(t)=0$. Esiste una soluzione $\bar y(t)$ t.c. $\bar y'(t)=\bar y(t)+e^t$.
 A: V
@@ -252,7 +252,7 @@ A: F
 ch: 9
 sec: 9.4
 k: vf
-t: Una soluzione con y'' = y' + e^t
+t: Una soluzione con y″ = y′ + eᵗ
 src: 24 gennaio 2024, fila B, n. 5
 Q: Si consideri l'equazione $y''(t)-2y'(t)+y(t)=0$. Esiste una soluzione $\bar y(t)$ t.c. $\bar y''(t)=\bar y'(t)+e^t$.
 A: V

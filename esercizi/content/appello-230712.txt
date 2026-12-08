@@ -130,7 +130,7 @@ A: 1
 ch: 7
 sec: 7.2
 k: mc
-t: Il potenziale x^y
+t: Il potenziale xʸ
 src: 12 luglio 2023, fila 1, n. 9
 Q: Calcolare il lavoro $L$ del campo vettoriale $\mathbf F(x,y)=\left(x^{y-1}y,\ x^y\ln(x)\right)$ lungo la curva $\gamma\subset\{(x,y):x>0\}$ parametrizzata come segue: $\gamma(t)=(t,\sin^2(t))$, $t\in\left[\frac\pi4,\frac\pi2\right]$.
 O: $L=\frac12(\pi+\sqrt\pi)$
@@ -291,7 +291,7 @@ A: 3
 ch: 7
 sec: 7.2
 k: mc
-t: Il potenziale x^y
+t: Il potenziale xʸ
 src: 12 luglio 2023, fila 2, n. 7
 Q: Calcolare il lavoro $L$ del campo vettoriale $\mathbf F(x,y)=\left(x^{y-1}y,\ x^y\ln(x)\right)$ lungo la curva $\gamma\subset\{(x,y):x>0\}$ parametrizzata come segue: $\gamma(t)=(t,\sin^2(t))$, $t\in\left[\frac\pi4,\frac\pi2\right]$.
 O: $L=\frac12(\pi+\sqrt\pi)$

@@ -146,7 +146,7 @@ A: 1
 ch: 2
 sec: 2.5
 k: mc
-t: Piano tangente a y e^(y/x)
+t: Piano tangente a y·exp(y/x)
 src: 28 giugno 2023, fila 1, n. 10
 Q: Data la funzione $f(x,y)=ye^{y/x}$, qual è l'equazione del piano tangente al grafico della funzione, se esiste, nel punto $\left(\frac12,1,f\left(\frac12,1\right)\right)$?
 O: $z=e^2(4x-y)$
@@ -358,7 +358,7 @@ A: 4
 ch: 2
 sec: 2.5
 k: mc
-t: Piano tangente a y e^(y/x)
+t: Piano tangente a y·exp(y/x)
 src: 28 giugno 2023, fila 4, n. 11
 Q: Data la funzione $f(x,y)=ye^{y/x}$, qual è l'equazione del piano tangente al grafico della funzione, se esiste, nel punto $\left(\frac12,1,f\left(\frac12,1\right)\right)$?
 O: $z=e^2(4x-y)$

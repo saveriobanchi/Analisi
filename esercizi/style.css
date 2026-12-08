@@ -385,6 +385,7 @@ details.rq[open] > summary { border-bottom: 1px dashed var(--rule); }
 /* ---------------------------------------------------------------- formulas */
 .mx { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; white-space: nowrap; padding: 0 .04em; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
 .mx > svg { display: block; overflow: visible; }
+.nb { white-space: nowrap; }
 .mxd { display: block; margin: .55rem 0; padding: .25rem 0; text-align: center; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 .mxd > svg { overflow: visible; max-width: none; display: inline-block; }
 .mxg { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 2.2em; row-gap: 0; margin: .55rem 0; }
