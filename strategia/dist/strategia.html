@@ -1,0 +1,553 @@
+<title>Piano per lo scritto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;1,400&display=swap">
+<style>
+/* VOICE everyday: a study plan, precise like a good exam paper
+   IDEA the exam answer sheet, filled in blue pen and corrected in red: the 33 real sheets as 33 bars of points
+   PICTURE every real sheet as a bar of 33 points; the questions you can do turn blue, the red line marks 16
+   COLOUR white paper, near-black ink, biro blue leading, correction red for the threshold; night: navy paper
+   TYPE Instrument Sans for everything, STIX Two Text italic for formulas (as in the exercise portal)
+   LAYOUT laptop: blue title band, then the wall of sheets left and the controls right; phone: title, number, wall, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1320);--ink:light-dark(#15171c,#e8ebf3);--mut:light-dark(#596073,#9aa3b6);--rule:light-dark(#d6dbe6,#2b3346);--soft:light-dark(#f3f5fa,#161b2a);--pen:light-dark(#1f3fbf,#8ea8ff);--pen2:light-dark(#6d84de,#5a73c9);--pens:light-dark(#e4e9fb,#1c2647);--red:light-dark(#cf2e1c,#ff7d6b);--reds:light-dark(#fdeae6,#3a1f1c);--band:light-dark(#1f3fbf,#16224d);--bandink:#ffffff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pen);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.m{font-family:"STIX Two Text",Georgia,serif;font-style:italic;font-size:1.06em;white-space:nowrap}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:2rem}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end}
+.top h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700;max-width:15ch}
+.top p{margin:0;max-width:62ch;font-size:17px;color:color-mix(in srgb,var(--bandink) 88%,transparent)}
+.sync{font-size:13px;color:color-mix(in srgb,var(--bandink) 75%,transparent);white-space:nowrap;align-self:start}
+.top .lead{grid-column:1/-1}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 .4em}
+h3{font-size:19px;line-height:1.25;margin:0;letter-spacing:-.01em}
+h4{font-size:14px;margin:1em 0 .25em;color:var(--mut);font-weight:600}
+.sub{color:var(--mut);max-width:68ch;margin:0 0 1.4em}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.wall{display:grid;gap:4px}
+.wall-h{display:grid;grid-template-columns:var(--lw) minmax(0,1fr) 44px;gap:10px;font-size:13px;color:var(--mut);align-items:end}
+.wall-h .scale{position:relative;height:20px}
+.wall-h .scale span{position:absolute;bottom:0;transform:translateX(-50%);white-space:nowrap}
+.wall-h .scale .t16{color:var(--red);font-weight:600}
+.row{--lw:104px;display:grid;grid-template-columns:var(--lw) minmax(0,1fr) 44px;gap:10px;align-items:center}
+.wall{--lw:104px}
+.row .lab{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.row .lab a{color:inherit;text-decoration:none}
+.row .lab a:hover{color:var(--pen);text-decoration:underline}
+.trk{position:relative;display:flex;height:15px}
+.trk::after{content:"";position:absolute;left:calc(16/33*100%);top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--red)}
+.c{display:block;height:100%;border:1px solid var(--rule);border-right-width:0;background:transparent}
+.c:last-child{border-right-width:1px}
+.c.k{background:var(--pen);border-color:var(--pen);box-shadow:inset -1px 0 0 var(--bg)}
+.c.k.vf{background:var(--pen2);border-color:var(--pen2)}
+.c.g{background:repeating-linear-gradient(135deg,var(--pens) 0 3px,transparent 3px 6px)}
+.tick{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px;z-index:1}
+.row .sc{font-size:13px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}
+.row.ok .sc{color:var(--pen);font-weight:700}
+.row.ok .lab{color:var(--ink)}
+.yr{font-size:13px;font-weight:600;color:var(--ink);margin:8px 0 2px}
+.yr:first-child{margin-top:0}
+.panel{position:sticky;top:16px;display:grid;gap:18px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font-size:clamp(64px,8vw,96px);line-height:.9;letter-spacing:-.04em;color:var(--pen);font-variant-numeric:tabular-nums}
+.big span{font-size:20px;font-weight:600;line-height:1.2}
+.verdict{margin:10px 0 0;color:var(--mut)}
+.verdict b{color:var(--ink)}
+.ctl{display:grid;gap:6px}
+.ctl>label,.ctl>.lbl{font-size:14px;font-weight:600}
+.ctl .hint{font-size:13px;color:var(--mut);margin:0}
+input[type=range]{width:100%;accent-color:var(--pen);height:28px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+.seg button:hover,.btn:hover{border-color:var(--pen)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--pen);flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:18px;height:11px;margin-right:6px;vertical-align:-1px;border:1px solid var(--rule)}
+.legend .lk{background:var(--pen);border-color:var(--pen)}
+.legend .lv{background:var(--pen2);border-color:var(--pen2)}
+.legend .lr{width:2px;background:var(--red);border:0;height:14px;vertical-align:-3px}
+/* method */
+.alt{background:var(--soft)}
+.method .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.phases{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.phases li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--rule)}
+.phases .n{grid-row:span 3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--bg);background:var(--pen)}
+.phases li:nth-child(2) .n{background:var(--pen2)}
+.phases li:nth-child(3) .n{background:var(--ink)}
+.phases li:nth-child(4) .n{background:var(--red)}
+.phases h3{align-self:center}
+.phases p{margin:0}
+.phases .exit{font-size:14px;color:var(--mut)}
+.cal{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:12px}
+.cal-h{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between}
+.cal-h label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.cal-h input{font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:40px}
+.cal-note{font-size:13px;color:var(--mut);margin:0}
+.days{list-style:none;margin:0;padding:0;max-height:640px;overflow-y:auto;border-top:1px solid var(--rule)}
+.day{display:grid;grid-template-columns:24px 74px minmax(0,1fr);gap:10px;padding:10px 2px;border-bottom:1px solid var(--rule);align-items:start}
+.day input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--pen)}
+.day time{font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.day time small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.day .tk{font-size:15px}
+.day .ph{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;border-radius:99px;margin-right:6px;color:var(--bg);background:var(--pen)}
+.day .ph.p2{background:var(--pen2)}
+.day .ph.p3{background:var(--ink)}
+.day .ph.p4{background:var(--red)}
+.day.done .tk{color:var(--mut);text-decoration:line-through}
+.day.today{background:var(--pens)}
+/* recipes */
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:end;margin-bottom:18px}
+.rhead p{margin:0}
+.mine{font-size:15px;padding:8px 12px;border-radius:8px;background:var(--pens);color:var(--ink)}
+.mine b{color:var(--pen)}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rc{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;background:var(--bg)}
+.rc.on{border-color:var(--pen);box-shadow:inset 4px 0 0 var(--pen)}
+.rc header{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;align-items:start}
+.rk{width:36px;height:36px;border-radius:50%;border:2px solid var(--pen);color:var(--pen);display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums}
+.rc.on .rk{background:var(--pen);color:var(--bg)}
+.freq{margin:.35em 0 0;font-size:14px;color:var(--mut)}
+.fbar{display:flex;gap:2px;margin-top:8px}
+.fbar i{flex:1;height:6px;border-radius:2px;background:var(--rule)}
+.fbar i.y{background:var(--pen)}
+.rc ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.rc p{margin:0}
+.trap,.unb{margin-top:.8em!important;font-size:15px}
+.trap b{color:var(--red)}
+.unb b{color:var(--pen)}
+.rc footer{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:14px}
+.rc footer .lk{display:flex;flex-wrap:wrap;gap:4px 16px}
+.know{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;padding:6px 12px 6px 8px;border-radius:8px;border:1px solid var(--rule)}
+.know input{width:20px;height:20px;margin:0;accent-color:var(--pen)}
+.rc.on .know{border-color:var(--pen);color:var(--pen)}
+/* exam */
+.exam .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.rounds{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.rounds li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start}
+.rounds .min{font-weight:700;font-size:22px;color:var(--pen);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rounds .min small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.rounds p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.y{color:var(--pen);font-weight:600}
+td.n{color:var(--mut)}
+.map td,.map th{text-align:center;padding:6px 4px;font-variant-numeric:tabular-nums;border:1px solid var(--rule);font-size:14px}
+.map td.p{background:var(--pen);color:var(--bg);font-weight:600}
+.map td.e{background:var(--pens);color:var(--ink);font-weight:700}
+.map th{background:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.fact{border-top:3px solid var(--pen);padding-top:10px}
+.fact b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;color:var(--pen);font-variant-numeric:tabular-nums}
+.fact p{margin:.3em 0 0;font-size:15px}
+.kit td:first-child{width:38%;color:var(--mut)}
+.calm .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.calm h3{margin-bottom:.4em}
+.calm p{margin:0}
+.foot{font-size:13px;color:var(--mut);border-top:1px solid var(--rule)}
+.foot p{margin:0 0 .4em;max-width:90ch}
+@media(max-width:1000px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static;order:-1;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:16px 28px}.rgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.method .wrap,.exam .wrap{grid-template-columns:minmax(0,1fr)}.calm .wrap{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.sync{order:3}.row,.wall,.wall-h{--lw:96px}.days{max-height:none}.row,.wall-h{grid-template-columns:var(--lw) minmax(0,1fr) 36px;gap:6px}.trk{height:12px}.day{grid-template-columns:22px 64px minmax(0,1fr)}.rc{padding:16px}table{font-size:14px}th,td{padding:6px 5px}.rounds li{grid-template-columns:60px minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.c{transition:background-color .25s}.tick{transition:left .25s}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>Il piano per superare lo scritto</h1>
+    <span class="sync" id="sync">Salvato in questo browser</span>
+    <p class="lead">Non serve sapere tutto il corso. Lo scritto ripete sempre gli stessi venti tipi di quesito, e per ognuno esiste una ricetta. Impara le ricette nell'ordine in cui rendono di più, poi allenati sui fogli veri a tempo: la paura cala quando il compito somiglia a qualcosa che hai già fatto molte volte.</p>
+  </div>
+</header>
+
+<section class="band hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div>
+      <h2 id="hero-h" style="font-size:20px;margin-bottom:.2em">I 33 fogli veri, rifatti con le ricette che sai</h2>
+      <p class="sub" style="margin-bottom:14px;font-size:15px">Ogni riga è un foglio d'esame dal 2023 al 2026. Ogni casella è un quesito, larga quanto i punti che vale: diventa blu se è di una ricetta che sai fare. La linea rossa è la soglia dei 16 punti. Tocca una casella per aprire quel quesito nel portale.</p>
+      <div class="wall" id="wall"></div>
+    </div>
+    <aside class="panel" aria-label="Simulazione">
+      <div>
+        <div class="big"><b id="pass">0</b><span>fogli su 33<br>superati</span></div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+      <div class="ctl">
+        <label for="k">Ricette imparate, nell'ordine del piano: <span id="kv"></span></label>
+        <input type="range" id="k" min="0" max="20" step="1" value="10">
+        <p class="hint" id="klast"></p>
+        <button type="button" class="btn" id="usemine" aria-pressed="false"></button>
+      </div>
+      <div class="ctl">
+        <span class="lbl" id="acc-l">Errori sulle ricette che sai</span>
+        <div class="seg" role="group" aria-labelledby="acc-l" id="acc">
+          <button type="button" data-v="1">Nessuno</button><button type="button" data-v="0.9">1 su 10</button><button type="button" data-v="0.8">2 su 10</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="lbl" id="mode-l">Punteggio</span>
+        <div class="seg" role="group" aria-labelledby="mode-l" id="mode">
+          <button type="button" data-v="old">Vecchia: Vero/Falso +2</button><button type="button" data-v="new">Nuova: Vero/Falso +1</button>
+        </div>
+        <p class="hint" id="modehint"></p>
+        <label class="chk"><input type="checkbox" id="guess"> <span>Tiro a indovinare sui Vero/Falso che non so</span></label>
+      </div>
+      <div class="legend" aria-hidden="true"><span><i class="lk"></i>multipla che sai fare</span><span><i class="lv"></i>Vero/Falso che sai fare</span><span><i></i>quesito che non sai</span><span><i class="lr"></i> 16 punti</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="band method alt" id="metodo" aria-labelledby="met-h">
+  <div class="wrap">
+    <div>
+      <h2 id="met-h">Il metodo, in quattro fasi</h2>
+      <p class="sub">Prima si imparano le ricette una alla volta, poi si impara a riconoscerle mescolate, poi si prova il compito vero a tempo. Ogni fase ha un segnale chiaro per passare alla successiva.</p>
+      <ol class="phases">
+        <li><span class="n">1</span><h3>Le ricette, una alla volta</h3><p>Leggi la ricetta qui sotto, poi nel portale fai gli esercizi «Nuovo» di quella sezione e i quesiti degli appelli 2023 e 2024. Prima senza tempo, guardando la soluzione solo dopo aver risposto.</p><p class="exit">Passi alla ricetta dopo quando ne fai 4 su 5 di fila senza aprire la correzione. Allora spunta «La so fare».</p></li>
+        <li><span class="n">2</span><h3>Riconoscere il tipo</h3><p>Apri una simulazione casuale nel portale. Per ogni quesito scrivi solo il nome della ricetta, in 30 secondi; poi risolvi soltanto quelli su cui hai esitato. È l'abilità che al compito fa passare la paura: sapere subito che cosa ti stanno chiedendo.</p><p class="exit">Passi oltre quando riconosci 12 quesiti su 13.</p></li>
+        <li><span class="n">3</span><h3>Fogli veri, a tempo</h3><p>Un appello al giorno dalla sezione «Appelli reali», con il timer e i tre giri descritti più in basso. Tieni per questa fase i fogli dal 2025 in poi, che non hai ancora visto. Dopo la correzione, per ogni errore scrivi la causa: non sapevo la ricetta, errore di conto, letto male, tempo.</p><p class="exit">Sei pronto quando superi 20 punti in tre fogli di fila.</p></li>
+        <li><span class="n">4</span><h3>Gli ultimi due giorni</h3><p>Niente argomenti nuovi. Rifai i quesiti di «Da rivedere» e rileggi il kit dei controesempi. Il giorno prima un solo foglio già fatto, a tempo, per il ritmo; poi basta.</p><p class="exit">Al compito porti tre cose: le ricette, i tre giri, la regola su quando rispondere.</p></li>
+      </ol>
+    </div>
+    <div class="cal" aria-labelledby="cal-h">
+      <div class="cal-h">
+        <div><h3 id="cal-h">Il tuo calendario</h3><p class="cal-note" id="cal-note"></p></div>
+        <label for="exam">Data dello scritto<input type="date" id="exam"></label>
+      </div>
+      <ul class="days" id="days"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ricette" aria-labelledby="ric-h">
+  <div class="wrap">
+    <div class="rhead">
+      <div><h2 id="ric-h">Le venti ricette, in ordine di priorità</h2>
+      <p class="sub" style="margin:0">L'ordine viene dai 33 fogli: ogni ricetta è quella che, aggiunta alle precedenti, fa superare più fogli. Le prime dieci valgono più di metà dei punti di ogni appello.</p></div>
+      <p class="mine" id="mine" role="status"></p>
+    </div>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+</section>
+
+<section class="band exam alt" id="compito" aria-labelledby="ex-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ex-h">Al compito: tre giri</h2>
+      <p class="sub">Non si risolve dall'1 al 13. Si passa il foglio tre volte, e ogni giro ha un compito diverso. Il tempo non è stampato sui fogli: i minuti qui sono per 45, la stessa stima del portale. Se ne hai di più, allunga il secondo giro.</p>
+      <ol class="rounds">
+        <li><span class="min">15<small>minuti</small></span><p><b>Giro dei sicuri.</b> Leggi tutto il foglio. Accanto a ogni quesito scrivi il nome della ricetta. Rispondi subito a quelli brevi che riconosci e riporta la risposta nella griglia appena la trovi.</p></li>
+        <li><span class="min">20<small>minuti</small></span><p><b>Giro dei conti.</b> I quesiti di ricette che sai ma che chiedono un calcolo lungo. Se un conto non torna dopo due tentativi, lascialo e vai avanti.</p></li>
+        <li><span class="min">10<small>minuti</small></span><p><b>Giro delle decisioni.</b> Per ogni quesito rimasto applica la regola qui a fianco: rispondere o lasciare in bianco. Poi ricontrolla la griglia, casella per casella: un errore di trascrizione costa come un errore di conto.</p></li>
+      </ol>
+      <div class="facts" id="facts"></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:.4em">Rispondere o lasciare in bianco</h3>
+      <p class="sub" style="margin-bottom:.8em">Conta il guadagno medio di una risposta, calcolato dai punti stampati sul foglio. Questa tabella segue il punteggio scelto in alto: ora è <b id="mode-name"></b>.</p>
+      <div class="scroll"><table id="ev"></table></div>
+      <h3 style="margin:1.4em 0 .4em">La mappa dei 16 punti</h3>
+      <p class="sub" style="margin-bottom:.8em">Quante risposte giuste servono, se lasci in bianco le altre. Ogni errore toglie un punto.</p>
+      <div class="scroll"><table class="map" id="map"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kit" aria-labelledby="kit-h">
+  <div class="wrap">
+    <h2 id="kit-h">Il kit dei controesempi</h2>
+    <p class="sub">Un Vero/Falso falso si smonta con un esempio solo, e negli appelli tornano sempre gli stessi. Impara questi a memoria: valgono decine di punti.</p>
+    <div class="scroll"><table class="kit"><thead><tr><th>Affermazione falsa che ricorre</th><th>Controesempio</th></tr></thead><tbody id="kitb"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band calm alt" aria-label="Contro la paura">
+  <div class="wrap">
+    <div><h3>Non devi sapere tutto</h3><p id="calm1"></p></div>
+    <div><h3>Gli errori costano poco</h3><p>Una multipla giusta vale 3, una sbagliata toglie 1. Sbagliare per aver provato una ricetta che conosci non è il pericolo: il pericolo è lasciare in bianco i quesiti che sapresti fare perché ti sei bloccato sul primo.</p></div>
+    <div><h3>I primi cinque minuti</h3><p>Leggi il foglio senza scrivere. Segna i tre quesiti che riconosci per primi e comincia da quelli: i primi punti sicuri sono quelli che calmano. Se un quesito ti spaventa, scrivi il nome della ricetta e passa oltre; ci torni al secondo giro.</p></div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>Dati: i 417 quesiti dei 33 fogli reali (19 appelli, da giugno 2023 a luglio 2026) trascritti nel portale degli esercizi. Le simulazioni contano le ricette che sai come giuste e lasciano in bianco le altre; i fogli del 2023 hanno 12 quesiti, quindi un massimo più basso.</p>
+    <p>Esercizi: <a href="https://claude.ai/artifact/6wdv2iHeqEXoFAPd8o5tWR" target="_blank" rel="noopener">portale degli esercizi</a>. Teoria: <a href="https://claude.ai/artifact/XjNgLLo2xher9ULaa5Td55" target="_blank" rel="noopener">manuale</a>.</p>
+  </div>
+</footer>
+
+<script>
+{
+const D = {"recipes":[{"id":"potenze","n":"Insieme di convergenza di una serie di potenze","app":15,"per":0.95,"vf":11,"mc":20,"ch":10,"gen":"g10c01","nGen":27,"old":"p230614f1n10","oldL":"14 giugno 2023, fila 1","seg":"Una somma con \u003cspan class=\"m\">(x − x₀)ⁿ\u003c/span>, o con un'espressione in \u003cspan class=\"m\">x\u003c/span> elevata alla \u003cspan class=\"m\">n\u003c/span>, e la domanda «per quali \u003cspan class=\"m\">x\u003c/span> converge».","passi":["Trova il centro e la variabile: se alla \u003cspan class=\"m\">n\u003c/span> c'è un'espressione \u003cspan class=\"m\">u(x)\u003c/span> diversa da \u003cspan class=\"m\">x − x₀\u003c/span>, poni \u003cspan class=\"m\">t = u(x)\u003c/span>.","Raggio con rapporto o radice sui coefficienti: \u003cspan class=\"m\">R = lim |aₙ / aₙ₊₁|\u003c/span>. Con somme di potenze conta la base più grande; ricorda \u003cspan class=\"m\">(1 + 1/n)ⁿ → e\u003c/span>.","Sostituisci i due estremi: escono due serie numeriche. Di solito da una parte c'è un'armonica, dall'altra Leibniz.","Torna a \u003cspan class=\"m\">x\u003c/span> risolvendo le disuguaglianze, e controlla quali estremi in \u003cspan class=\"m\">t\u003c/span> vengono davvero raggiunti."],"trap":"Decidere gli estremi a occhio, oppure fermarsi all'insieme in \u003cspan class=\"m\">t\u003c/span> senza tornare a \u003cspan class=\"m\">x\u003c/span>.","sblocco":"Le opzioni di solito differiscono solo negli estremi: calcola R, studia un estremo solo, ed elimini metà delle opzioni."},{"id":"potenziale","n":"Potenziale e lavoro di un campo conservativo","app":14,"per":0.82,"vf":7,"mc":22,"ch":7,"gen":"g07l01","nGen":22,"old":"p230628f1n09","oldL":"28 giugno 2023, fila 1","seg":"Un campo \u003cspan class=\"m\">F\u003c/span> e una curva, spesso scomoda da parametrizzare, oppure la richiesta di un potenziale o dei parametri che rendono \u003cspan class=\"m\">F\u003c/span> conservativo.","passi":["Controlla le derivate incrociate: \u003cspan class=\"m\">∂F₁/∂y = ∂F₂/∂x\u003c/span>, e nello spazio le altre due coppie. Se una fallisce, il campo non è conservativo.","Ricostruisci \u003cspan class=\"m\">U\u003c/span>: integra \u003cspan class=\"m\">F₁\u003c/span> in \u003cspan class=\"m\">x\u003c/span>, poi deriva in \u003cspan class=\"m\">y\u003c/span> e confronta con \u003cspan class=\"m\">F₂\u003c/span> per trovare il pezzo che manca.","Il lavoro è \u003cspan class=\"m\">U(fine) − U(inizio)\u003c/span>: della curva servono solo gli estremi. Su una curva chiusa è zero.","Fissa la costante solo se il testo dà un valore di \u003cspan class=\"m\">U\u003c/span> in un punto."],"trap":"Parametrizzare una curva complicata quando bastano gli estremi, oppure usare il potenziale su un campo che non è conservativo.","sblocco":"Deriva le opzioni: il potenziale giusto ha gradiente uguale a \u003cspan class=\"m\">F\u003c/span>. Per un lavoro, valuta \u003cspan class=\"m\">U\u003c/span> solo nei due estremi."},{"id":"somiglianza","n":"Equazioni del secondo ordine e risonanza","app":14,"per":0.95,"vf":13,"mc":16,"ch":9,"gen":"g09c01","nGen":43,"old":"p230614f1n07","oldL":"14 giugno 2023, fila 1","seg":"\u003cspan class=\"m\">y″ + a y′ + b y = g(t)\u003c/span>, con la domanda sulla forma della soluzione particolare, sull'integrale generale o su un problema di Cauchy.","passi":["Equazione caratteristica \u003cspan class=\"m\">λ² + aλ + b = 0\u003c/span>: radici reali distinte, doppia o complesse danno l'integrale dell'omogenea.","Leggi il termine noto: polinomio, \u003cspan class=\"m\">e\u003csup>αt\u003c/sup>\u003c/span>, \u003cspan class=\"m\">cos βt\u003c/span> o \u003cspan class=\"m\">sin βt\u003c/span>, o un prodotto. La soluzione di prova ha la stessa forma con coefficienti incogniti; con un seno o un coseno servono entrambi.","Risonanza: se \u003cspan class=\"m\">α\u003c/span> (o \u003cspan class=\"m\">α ± iβ\u003c/span>) è radice, moltiplica la prova per \u003cspan class=\"m\">t\u003c/span>, per \u003cspan class=\"m\">t²\u003c/span> se è radice doppia.","Sostituisci e trova i coefficienti; le condizioni iniziali vanno imposte sulla somma omogenea più particolare."],"trap":"Dimenticare la risonanza, o imporre le condizioni iniziali sull'omogenea prima di aggiungere la particolare.","sblocco":"Sostituisci l'opzione nell'equazione: due derivate, e vedi subito quale funziona."},{"id":"hessiana","n":"Punti critici e test dell'Hessiana","app":14,"per":0.82,"vf":12,"mc":14,"ch":3,"gen":"g03q01","nGen":34,"old":"p230614f1n08","oldL":"14 giugno 2023, fila 1","seg":"Una \u003cspan class=\"m\">f(x, y)\u003c/span> polinomiale o con esponenziali e logaritmi: trovare i punti critici e dire se sono massimi, minimi o selle.","passi":["Risolvi \u003cspan class=\"m\">∇f = 0\u003c/span>: fattorizza le equazioni e studia un fattore nullo alla volta, incrociando i casi.","Hessiana nel punto: \u003cspan class=\"m\">det > 0\u003c/span> e \u003cspan class=\"m\">fₓₓ > 0\u003c/span> minimo, \u003cspan class=\"m\">det > 0\u003c/span> e \u003cspan class=\"m\">fₓₓ \u003c 0\u003c/span> massimo, \u003cspan class=\"m\">det \u003c 0\u003c/span> sella.","Con \u003cspan class=\"m\">det = 0\u003c/span> il test tace: studia il segno di \u003cspan class=\"m\">f − f(P)\u003c/span> vicino al punto, lungo rette e curve.","Per \u003cspan class=\"m\">e\u003csup>g\u003c/sup>\u003c/span> o \u003cspan class=\"m\">ln g\u003c/span> i punti critici e la loro natura sono quelli di \u003cspan class=\"m\">g\u003c/span>: la funzione esterna è crescente."],"trap":"Perdere soluzioni del sistema dividendo per un'espressione che può annullarsi.","sblocco":"Conta i punti critici prima di classificarli: molte opzioni cadono già sul numero."},{"id":"irrot","n":"Irrotazionale, parametri e domini","app":12,"per":0.66,"vf":11,"mc":9,"ch":7,"gen":"g07k01","nGen":16,"old":"p230614f1n01","oldL":"14 giugno 2023, fila 1","seg":"Un campo con parametri da scegliere perché sia conservativo, o un Vero/Falso «\u003cspan class=\"m\">F\u003c/span> irrotazionale su \u003cspan class=\"m\">D\u003c/span> è conservativo».","passi":["Scrivi le condizioni sulle derivate incrociate: sono identità in \u003cspan class=\"m\">x, y\u003c/span>. Uguaglia i coefficienti e trovi i parametri.","Guarda il dominio: nel piano senza buchi, o nello spazio senza tunnel, irrotazionale basta.","Con un buco nel piano o un tunnel nello spazio serve la circuitazione attorno al buco: il campo vortice è il controesempio.","Nello spazio affetta con \u003cspan class=\"m\">z = costante\u003c/span>: se tutti gli strati sono corone c'è un tunnel; se da qualche parte sono dischi pieni è una cavità."],"trap":"Concludere «conservativo» da rotore nullo su un dominio con un buco.","sblocco":"Per i parametri valuta le derivate incrociate in due o tre punti comodi: ottieni equazioni numeriche semplici."},{"id":"normali","n":"Domini normali e integrali doppi","app":11,"per":0.68,"vf":6,"mc":15,"ch":5,"gen":"g05f01","nGen":24,"old":"p230614f1n02","oldL":"14 giugno 2023, fila 1","seg":"Un dominio dato da disuguaglianze o da vertici: è normale rispetto a un asse? Scambiare l'ordine, calcolare un integrale.","passi":["Disegna il dominio: interseca le curve di bordo e segna i punti d'incontro.","Normale rispetto all'asse \u003cspan class=\"m\">x\u003c/span>: ogni retta verticale lo taglia in un solo segmento, \u003cspan class=\"m\">g₁(x) ≤ y ≤ g₂(x)\u003c/span>.","Scegli l'ordine in cui ogni bordo resta una sola formula; se serve, spezza il dominio.","Integra dall'interno all'esterno: gli estremi interni dipendono dalla variabile esterna."],"trap":"Scrivere gli estremi senza disegno: una curva fa da bordo solo per metà del dominio.","sblocco":"Per «è normale?» cerca una retta verticale, o orizzontale, che tagli il dominio in due pezzi."},{"id":"polari","n":"Integrali in coordinate polari","app":10,"per":0.53,"vf":0,"mc":17,"ch":5,"gen":"g05p01","nGen":9,"old":"p230614f1n12","oldL":"14 giugno 2023, fila 1","seg":"Dischi, corone, settori, semipiani, o \u003cspan class=\"m\">x² + y²\u003c/span> dentro l'integranda.","passi":["\u003cspan class=\"m\">x = ρ cos θ\u003c/span>, \u003cspan class=\"m\">y = ρ sin θ\u003c/span>, e lo Jacobiano \u003cspan class=\"m\">ρ\u003c/span>.","Traduci ogni disuguaglianza: le circonferenze danno gli estremi in \u003cspan class=\"m\">ρ\u003c/span>, le rette per l'origine quelli in \u003cspan class=\"m\">θ\u003c/span> (la bisettrice \u003cspan class=\"m\">y = x\u003c/span> è \u003cspan class=\"m\">θ = π/4\u003c/span>).","Se l'integranda è \u003cspan class=\"m\">f(ρ)·g(θ)\u003c/span> e gli estremi sono costanti, l'integrale è il prodotto di due integrali semplici.","Domini tra iperboli o curve non circolari: prova il cambio \u003cspan class=\"m\">u = xy\u003c/span>, con il suo Jacobiano."],"trap":"Dimenticare \u003cspan class=\"m\">ρ\u003c/span>, o sbagliare l'intervallo di \u003cspan class=\"m\">θ\u003c/span> per un settore nel secondo o quarto quadrante.","sblocco":"Stima: valore massimo dell'integranda per l'area del dominio è un tetto. Scarta le opzioni sopra."},{"id":"implicazioni","n":"Continua, derivabile, differenziabile","app":8,"per":0.63,"vf":11,"mc":9,"ch":2,"gen":"g02v03","nGen":10,"old":"p230614f1n05","oldL":"14 giugno 2023, fila 1","seg":"Vero/Falso del tipo «se f è … allora …», o una funzione con un modulo o una radice.","passi":["La mappa: \u003cspan class=\"m\">C¹ ⇒\u003c/span> differenziabile \u003cspan class=\"m\">⇒\u003c/span> continua e con tutte le derivate direzionali. Nessuna freccia al contrario.","Derivabile, cioè con le derivate parziali, non implica continua: \u003cspan class=\"m\">xy / (x² + y²)\u003c/span> con \u003cspan class=\"m\">f(0, 0) = 0\u003c/span>.","\u003cspan class=\"m\">|g|·h\u003c/span> è differenziabile dove \u003cspan class=\"m\">g = 0\u003c/span> se anche \u003cspan class=\"m\">h = 0\u003c/span> lì; altrimenti di solito no.","Radiale \u003cspan class=\"m\">f = φ(√(x² + y²))\u003c/span>: è differenziabile nell'origine se \u003cspan class=\"m\">φ′(0) = 0\u003c/span>."],"trap":"Invertire una freccia: «differenziabile \u003cspan class=\"m\">⇒ C¹\u003c/span>» è falso.","sblocco":"Per un Falso basta un controesempio: prendilo dal kit più in basso."},{"id":"tratti","n":"Funzione definita a tratti nell'origine","app":8,"per":0.42,"vf":0,"mc":14,"ch":2,"gen":"g02f01","nGen":15,"old":"p240612a08","oldL":"12 giugno 2024, fila A","seg":"\u003cspan class=\"m\">f = g(x, y)\u003c/span> fuori dall'origine e un valore in \u003cspan class=\"m\">(0, 0)\u003c/span>: continua? derivabile? differenziabile? quanto vale il gradiente?","passi":["Continuità: limite di g con i gradi, o in polari con una stima; deve valere proprio il valore dato.","Derivate parziali con la definizione: \u003cspan class=\"m\">[f(h, 0) − f(0, 0)] / h\u003c/span>, e lo stesso in \u003cspan class=\"m\">y\u003c/span>.","Differenziabilità: \u003cspan class=\"m\">[f(h, k) − f(0) − ∇f·(h, k)] / √(h² + k²) → 0\u003c/span>. Grado sopra 1 sì; grado 1 di solito no.","Con un parametro: imponi una condizione alla volta e incrocia."],"trap":"Derivare la formula di \u003cspan class=\"m\">g\u003c/span> e poi valutare in \u003cspan class=\"m\">(0, 0)\u003c/span>, dove \u003cspan class=\"m\">g\u003c/span> non è definita.","sblocco":"Leggi il grado di omogeneità: minore o uguale a 0 di solito non continua; tra 0 e 1 continua non differenziabile; sopra 1 differenziabile."},{"id":"direzionali","n":"Derivate direzionali e piano tangente","app":11,"per":0.66,"vf":11,"mc":11,"ch":2,"gen":"g02v10","nGen":35,"old":"p230628f1n10","oldL":"28 giugno 2023, fila 1","seg":"Un punto e una direzione o un versore, oppure il piano tangente a un grafico.","passi":["Se \u003cspan class=\"m\">f\u003c/span> è \u003cspan class=\"m\">C¹\u003c/span> vicino al punto: \u003cspan class=\"m\">∂f/∂v = ∇f · v\u003c/span>, con \u003cspan class=\"m\">v\u003c/span> di norma 1.","Normalizza la direzione: \u003cspan class=\"m\">(3, 4)\u003c/span> diventa \u003cspan class=\"m\">(3/5, 4/5)\u003c/span>.","Piano tangente: \u003cspan class=\"m\">z = f(P) + fₓ(P)(x − x₀) + f\u003csub>y\u003c/sub>(P)(y − y₀)\u003c/span>.","La pendenza massima vale \u003cspan class=\"m\">‖∇f‖\u003c/span> nella direzione di \u003cspan class=\"m\">∇f\u003c/span>; è nulla nelle direzioni ortogonali."],"trap":"Usare il vettore senza normalizzarlo, o la formula del gradiente su una funzione non differenziabile.","sblocco":"Con opzioni che sono versori: gradiente una volta, poi prodotto scalare con ciascuna. Scarta subito i vettori di norma diversa da 1."},{"id":"curve","n":"Curve: lunghezza, prima specie, baricentro","app":15,"per":0.87,"vf":14,"mc":13,"ch":6,"gen":"g06v01","nGen":27,"old":"p230614f1n03","oldL":"14 giugno 2023, fila 1","seg":"Una curva \u003cspan class=\"m\">γ(t)\u003c/span> data o da costruire (segmento, arco, cicloide, spirale), con \u003cspan class=\"m\">∫ f ds\u003c/span>, una lunghezza o il baricentro di un filo.","passi":["Parametrizza: segmento \u003cspan class=\"m\">P + t(Q − P)\u003c/span>, circonferenza \u003cspan class=\"m\">(R cos t, R sin t)\u003c/span>, grafico \u003cspan class=\"m\">(x, g(x))\u003c/span>.","Calcola \u003cspan class=\"m\">‖γ′(t)‖\u003c/span> e semplificalo prima di integrare: spesso è costante o un quadrato perfetto sotto radice.","\u003cspan class=\"m\">∫ f ds = ∫ f(γ(t)) ‖γ′(t)‖ dt\u003c/span>. La lunghezza è il caso \u003cspan class=\"m\">f = 1\u003c/span>; il baricentro è \u003cspan class=\"m\">∫ x ds\u003c/span> diviso la lunghezza.","Un filo simmetrico rispetto all'asse y ha la coordinata x del baricentro nulla."],"trap":"Dimenticare \u003cspan class=\"m\">‖γ′(t)‖\u003c/span>. Per la prima specie il verso di percorrenza non conta.","sblocco":"Il baricentro sta sull'asse di simmetria e dentro la regione che il filo avvolge: elimina le opzioni fuori."},{"id":"primo","n":"Equazioni del primo ordine","app":12,"per":0.79,"vf":19,"mc":9,"ch":9,"gen":"g09u01","nGen":26,"old":"p230628f1n02","oldL":"28 giugno 2023, fila 1","seg":"\u003cspan class=\"m\">y′ = f(t, y)\u003c/span> con un dato iniziale: risolvere, dire dove vive la soluzione, o dire qualcosa senza risolvere.","passi":["Riconosci il tipo: separabile \u003cspan class=\"m\">y′ = a(t) b(y)\u003c/span>, lineare \u003cspan class=\"m\">y′ + a(t) y = b(t)\u003c/span>.","Separabile: prima le soluzioni costanti, dove \u003cspan class=\"m\">b(y) = 0\u003c/span>; poi \u003cspan class=\"m\">∫ dy / b(y) = ∫ a(t) dt\u003c/span> e la costante dal dato.","Lineare: \u003cspan class=\"m\">y = e\u003csup>−A\u003c/sup>(∫ b e\u003csup>A\u003c/sup> dt + C)\u003c/span>. Vive su tutto l'intervallo che contiene \u003cspan class=\"m\">t₀\u003c/span> dove \u003cspan class=\"m\">a\u003c/span> e \u003cspan class=\"m\">b\u003c/span> sono continue.","Senza risolvere: le soluzioni costanti non si attraversano, e il segno di \u003cspan class=\"m\">f\u003c/span> dice dove la soluzione cresce."],"trap":"Perdere le soluzioni costanti dividendo per \u003cspan class=\"m\">b(y)\u003c/span>, o indicare un intervallo che non contiene \u003cspan class=\"m\">t₀\u003c/span>.","sblocco":"Sostituisci l'opzione nell'equazione e nel dato iniziale: la verifica è sempre più corta della soluzione."},{"id":"fermat","n":"Estremi: definizioni e punti critici senza Hessiana","app":7,"per":0.45,"vf":11,"mc":6,"ch":3,"gen":"g03e01","nGen":15,"old":"p230628f1n03","oldL":"28 giugno 2023, fila 1","seg":"Vero/Falso su massimi e minimi relativi e su Fermat, o una funzione in cui il gradiente non esiste.","passi":["Fermat: estremo interno e \u003cspan class=\"m\">f\u003c/span> differenziabile \u003cspan class=\"m\">⇒ ∇f = 0\u003c/span>. Il contrario è falso.","Relativo vuol dire su una palla attorno al punto, non su ogni palla.","Composte con una funzione crescente (\u003cspan class=\"m\">e\u003csup>g\u003c/sup>\u003c/span>, \u003cspan class=\"m\">√g\u003c/span>, \u003cspan class=\"m\">ln g\u003c/span>) hanno gli stessi punti di estremo di \u003cspan class=\"m\">g\u003c/span>.","Dove il gradiente non esiste (moduli, radici) il punto va studiato a mano: può essere un minimo."],"trap":"Pensare che \u003cspan class=\"m\">∇f = 0\u003c/span> garantisca un estremo: ci sono le selle.","sblocco":"Controesempi pronti: \u003cspan class=\"m\">x² − y²\u003c/span> ha gradiente nullo senza estremo; \u003cspan class=\"m\">√(x² + y²)\u003c/span> ha un minimo senza gradiente."},{"id":"limiti","n":"Limiti e continuità","app":13,"per":0.79,"vf":14,"mc":13,"ch":1,"gen":"g01v06","nGen":50,"old":"p230614f1n09","oldL":"14 giugno 2023, fila 1","seg":"Un limite per \u003cspan class=\"m\">(x, y) → (0, 0)\u003c/span> o verso un altro punto, o la continuità di una funzione a tratti.","passi":["Se il punto non è l'origine, trasla. Usa gli equivalenti: \u003cspan class=\"m\">sin u ∼ u\u003c/span>, \u003cspan class=\"m\">e\u003csup>u\u003c/sup> − 1 ∼ u\u003c/span>, \u003cspan class=\"m\">1 − cos u ∼ u²/2\u003c/span>.","Confronta il grado del numeratore con quello del denominatore, pesando le variabili se il denominatore è del tipo \u003cspan class=\"m\">x⁴ + y²\u003c/span>.","Numeratore di grado più alto: il limite è 0, con una stima come \u003cspan class=\"m\">|x| ≤ √(x² + y²)\u003c/span> o in polari con una stima che non dipende da \u003cspan class=\"m\">θ\u003c/span>.","Grado uguale o più basso: cerca due rette, o parabole \u003cspan class=\"m\">y = kx²\u003c/span>, che diano valori diversi."],"trap":"Dire che il limite esiste perché vale lo stesso lungo tutte le rette.","sblocco":"Prova \u003cspan class=\"m\">y = 0\u003c/span>, \u003cspan class=\"m\">y = x\u003c/span> e \u003cspan class=\"m\">y = x²\u003c/span>: se due danno valori diversi, il limite non esiste."},{"id":"numeriche","n":"Serie numeriche","app":9,"per":0.58,"vf":12,"mc":8,"ch":10,"gen":"g10g01","nGen":47,"old":"p230628f1n05","oldL":"28 giugno 2023, fila 1","seg":"Una serie \u003cspan class=\"m\">∑ aₙ\u003c/span>: converge, diverge, converge assolutamente? Anche con un parametro, o una geometrica di funzioni.","passi":["Condizione necessaria: se \u003cspan class=\"m\">aₙ\u003c/span> non tende a 0, la serie non converge.","Termini positivi: confronto asintotico con \u003cspan class=\"m\">1/nᵖ\u003c/span>; rapporto o radice con fattoriali ed esponenziali; con i logaritmi, il confronto con un integrale.","Segni alterni: prima la serie dei moduli (convergenza assoluta), poi Leibniz (\u003cspan class=\"m\">|aₙ|\u003c/span> decrescente a 0).","Geometrica \u003cspan class=\"m\">∑ qⁿ\u003c/span>: converge se e solo se \u003cspan class=\"m\">|q| \u003c 1\u003c/span>."],"trap":"Usare la condizione necessaria al contrario, o applicare Leibniz senza controllare che il termine decresca.","sblocco":"Riscrivi il termine come \u003cspan class=\"m\">c / nᵖ\u003c/span> per n grande: quasi sempre decide \u003cspan class=\"m\">p\u003c/span>."},{"id":"dubbi","n":"Casi dubbi, valori assoluti, estremi assoluti","app":9,"per":0.47,"vf":3,"mc":13,"ch":3,"gen":"g03o09","nGen":22,"old":"p230906f1n03","oldL":"6 settembre 2023, fila 1","seg":"Hessiana con determinante nullo, funzioni con un valore assoluto, o massimo e minimo su un triangolo, un rettangolo o un disco.","passi":["Determinante nullo: studia il segno di \u003cspan class=\"m\">f(P + h) − f(P)\u003c/span> lungo rette e curve. Un cambio di segno è una sella.","Valori assoluti: se \u003cspan class=\"m\">f ≥ 0\u003c/span> e si annulla in un punto, lì c'è un minimo; altrimenti spezza nelle regioni dove il modulo ha segno fisso.","Estremi assoluti su un compatto: punti critici interni, poi ogni lato parametrizzato, poi i vertici. Confronta i valori.","Sul disco parametrizza il bordo con \u003cspan class=\"m\">(R cos t, R sin t)\u003c/span>."],"trap":"Dimenticare i vertici o i punti critici sul bordo.","sblocco":"Valuta f nei vertici e in un punto interno comodo: spesso basta per escludere opzioni."},{"id":"superfici","n":"Superfici, integrali di superficie e flussi","app":8,"per":0.47,"vf":1,"mc":13,"ch":8,"gen":"g08n01","nGen":27,"old":"p240612a03","oldL":"12 giugno 2024, fila A","seg":"Una porzione di sfera, cilindro, cono, paraboloide o piano, con un'area, un integrale di superficie o un flusso.","passi":["Grafico \u003cspan class=\"m\">z = g(x, y)\u003c/span>: \u003cspan class=\"m\">dσ = √(1 + gₓ² + g\u003csub>y\u003c/sub>²) dx dy\u003c/span>. Sfera e cilindro: parametrizza con gli angoli.","Integrale di superficie: la funzione valutata sulla parametrizzazione per dσ, poi un integrale doppio sui parametri.","Flusso attraverso una superficie chiusa: teorema della divergenza, \u003cspan class=\"m\">∭ div F\u003c/span>. Se non è chiusa, chiudila con un coperchio e sottrai.","Flusso di un rotore attraverso una superficie con bordo: Stokes, cioè la circuitazione sul bordo."],"trap":"Sbagliare l'orientazione della normale, o dimenticare di sottrarre il coperchio.","sblocco":"Sulla sfera di raggio R: \u003cspan class=\"m\">dσ = R² sin φ dφ dθ\u003c/span> e l'area è \u003cspan class=\"m\">4πR²\u003c/span>. Confronta l'ordine di grandezza con le opzioni."},{"id":"composte","n":"Composte, derivate lungo curve, operatori","app":5,"per":0.47,"vf":16,"mc":2,"ch":2,"gen":"g02c01","nGen":54,"old":"p240207a03","oldL":"7 febbraio 2024, fila A","seg":"\u003cspan class=\"m\">f(γ(t))\u003c/span> o \u003cspan class=\"m\">f(g(x, y))\u003c/span>, Schwarz, jacobiane, gradiente, divergenza e rotore.","passi":["\u003cspan class=\"m\">d/dt f(γ(t)) = ∇f(γ(t)) · γ′(t)\u003c/span>: il gradiente va valutato nel punto \u003cspan class=\"m\">γ(t₀)\u003c/span>.","Jacobiana di una composizione: \u003cspan class=\"m\">J(f∘g)(P) = Jf(g(P)) · Jg(P)\u003c/span>.","Schwarz: se \u003cspan class=\"m\">f ∈ C²\u003c/span>, le derivate miste coincidono e l'Hessiana è simmetrica.","Tipi: il gradiente di uno scalare è un vettore, la divergenza di un vettore è uno scalare; \u003cspan class=\"m\">rot ∇f = 0\u003c/span> e \u003cspan class=\"m\">div rot F = 0\u003c/span>."],"trap":"Valutare la jacobiana esterna nel punto di partenza invece che nel punto immagine.","sblocco":"Controlla i tipi: un'opzione che dà uno scalare dove serve un vettore è sbagliata."},{"id":"simmetrie","n":"Simmetrie, baricentri, integrali tripli","app":8,"per":0.42,"vf":10,"mc":3,"ch":5,"gen":"g05v01","nGen":19,"old":"p230614f1n04","oldL":"14 giugno 2023, fila 1","seg":"Domini simmetrici con integrande dispari, baricentri di lamine, integrali su palle, cilindri e solidi tra due superfici.","passi":["Dominio simmetrico rispetto all'asse y e integranda dispari in \u003cspan class=\"m\">x\u003c/span>: l'integrale è zero.","Baricentro: momento diviso area, o volume; sull'asse di simmetria la coordinata si sa già.","Integrali tripli per fili (\u003cspan class=\"m\">z\u003c/span> tra due superfici, poi un doppio) o per strati (la sezione a \u003cspan class=\"m\">z\u003c/span> fissato).","Coordinate sferiche: Jacobiano \u003cspan class=\"m\">ρ² sin φ\u003c/span>; cilindriche: \u003cspan class=\"m\">r\u003c/span>."],"trap":"Usare la simmetria con un'integranda che non è dispari, come \u003cspan class=\"m\">|x|\u003c/span> o \u003cspan class=\"m\">x²\u003c/span>.","sblocco":"Il baricentro di una figura simmetrica sta sull'asse: le opzioni fuori dall'asse sono sbagliate."},{"id":"green","n":"Green e flusso nel piano","app":4,"per":0.21,"vf":4,"mc":4,"ch":7,"gen":"g07f01","nGen":16,"old":"p230628f1n04","oldL":"28 giugno 2023, fila 1","seg":"Una curva chiusa nel piano, con un lavoro (circuitazione) o un flusso uscente.","passi":["Circuitazione in senso antiorario: \u003cspan class=\"m\">∮ P dx + Q dy = ∬ (Qₓ − P\u003csub>y\u003c/sub>) dx dy\u003c/span>.","Flusso uscente: \u003cspan class=\"m\">∮ F · n ds = ∬ (Pₓ + Q\u003csub>y\u003c/sub>) dx dy\u003c/span>.","Verso orario: cambia segno. Il campo deve essere C¹ su tutto il dominio racchiuso.","Curva non chiusa: chiudila con un segmento, applica Green e sottrai il segmento."],"trap":"Confondere rotore e divergenza, o applicare Green quando dentro c'è un buco, come per il vortice.","sblocco":"Se \u003cspan class=\"m\">Qₓ − P\u003csub>y\u003c/sub>\u003c/span> è costante, la circuitazione è quella costante per l'area: un calcolo di un secondo."}],"order":[0,1,2,10,13,3,4,9,5,14,11,6,15,7,8,16,12,17,18,19],"sheets":[{"id":"2026-07-15-b","l":"15 luglio 2026, fila B","q":[["vf",13,"p260715b01"],["vf",18,"p260715b02"],["vf",0,"p260715b03"],["vf",10,"p260715b04"],["vf",3,"p260715b05"],["vf",1,"p260715b06"],["mc",16,"p260715b07"],["mc",0,"p260715b08"],["mc",6,"p260715b09"],["mc",8,"p260715b10"],["mc",19,"p260715b11"],["mc",15,"p260715b12"],["mc",2,"p260715b13"]]},{"id":"2026-07-15-a","l":"15 luglio 2026, fila A","q":[["vf",10,"p260715x01"],["vf",13,"p260715x02"],["vf",18,"p260715x03"],["vf",0,"p260715x04"],["vf",4,"p260715x05"],["vf",3,"p260715x06"],["mc",6,"p260715x07"],["mc",16,"p260715x08"],["mc",0,"p260715x09"],["mc",8,"p260715x10"],["mc",19,"p260715x11"],["mc",2,"p260715x12"],["mc",15,"p260715x13"]]},{"id":"2026-07-01","l":"1 luglio 2026","q":[["vf",10,"p260701x01"],["vf",0,"p260701x02"],["vf",4,"p260701x03"],["vf",7,"p260701x04"],["vf",2,"p260701x05"],["vf",5,"p260701x06"],["mc",9,"p260701x07"],["mc",18,"p260701x08"],["mc",0,"p260701x09"],["mc",2,"p260701x10"],["mc",16,"p260701x11"],["mc",3,"p260701x12"],["mc",4,"p260701x13"]]},{"id":"2026-01-28","l":"Esempio gennaio 2026","q":[["vf",9,"p260128x01"],["vf",5,"p260128x02"],["vf",11,"p260128x03"],["vf",10,"p260128x04"],["vf",13,"p260128x05"],["vf",15,"p260128x06"],["mc",3,"p260128x07"],["mc",2,"p260128x08"],["mc",8,"p260128x09"],["mc",6,"p260128x10"],["mc",16,"p260128x11"],["mc",0,"p260128x12"],["mc",1,"p260128x13"]]},{"id":"2026-01-14-b","l":"14 gennaio 2026, fila B","q":[["vf",11,"p260114b01"],["vf",18,"p260114b02"],["vf",3,"p260114b03"],["vf",7,"p260114b04"],["vf",10,"p260114b05"],["vf",9,"p260114b06"],["mc",11,"p260114b07"],["mc",16,"p260114b08"],["mc",8,"p260114b09"],["mc",6,"p260114b10"],["mc",15,"p260114b11"],["mc",0,"p260114b12"],["mc",1,"p260114b13"]]},{"id":"2026-01-14-a","l":"14 gennaio 2026, fila A","q":[["vf",3,"p260114a01"],["vf",11,"p260114a02"],["vf",7,"p260114a03"],["vf",9,"p260114a04"],["vf",10,"p260114a05"],["vf",18,"p260114a06"],["mc",15,"p260114a07"],["mc",8,"p260114a08"],["mc",1,"p260114a09"],["mc",6,"p260114a10"],["mc",0,"p260114a11"],["mc",11,"p260114a12"],["mc",16,"p260114a13"]]},{"id":"2025-12-17-b","l":"17 dicembre 2025, fila B","q":[["vf",10,"p251217b01"],["vf",2,"p251217b02"],["vf",7,"p251217b03"],["vf",0,"p251217b04"],["vf",13,"p251217b05"],["vf",4,"p251217b06"],["mc",14,"p251217b07"],["mc",3,"p251217b08"],["mc",1,"p251217b09"],["mc",16,"p251217b10"],["mc",7,"p251217b11"],["mc",5,"p251217b12"],["mc",11,"p251217b13"]]},{"id":"2025-12-17-a","l":"17 dicembre 2025, fila A","q":[["vf",7,"p251217a01"],["vf",1,"p251217a02"],["vf",0,"p251217a03"],["vf",13,"p251217a04"],["vf",10,"p251217a05"],["vf",2,"p251217a06"],["mc",3,"p251217a07"],["mc",14,"p251217a08"],["mc",5,"p251217a09"],["mc",11,"p251217a10"],["mc",7,"p251217a11"],["mc",1,"p251217a12"],["mc",16,"p251217a13"]]},{"id":"2025-09-03-b","l":"3 settembre 2025, fila B","q":[["vf",3,"p250903b01"],["vf",11,"p250903b02"],["vf",17,"p250903b03"],["vf",14,"p250903b04"],["vf",1,"p250903b05"],["vf",17,"p250903b06"],["mc",0,"p250903b07"],["mc",3,"p250903b08"],["mc",1,"p250903b09"],["mc",16,"p250903b10"],["mc",8,"p250903b11"],["mc",5,"p250903b12"],["mc",2,"p250903b13"]]},{"id":"2025-09-03-a","l":"3 settembre 2025, fila A","q":[["vf",4,"p250903a01"],["vf",11,"p250903a02"],["vf",17,"p250903a03"],["vf",14,"p250903a04"],["vf",3,"p250903a05"],["vf",17,"p250903a06"],["mc",3,"p250903a07"],["mc",0,"p250903a08"],["mc",5,"p250903a09"],["mc",2,"p250903a10"],["mc",8,"p250903a11"],["mc",1,"p250903a12"],["mc",16,"p250903a13"]]},{"id":"2025-07-09-b","l":"9 luglio 2025, fila B","q":[["vf",3,"p250709b01"],["vf",0,"p250709b02"],["vf",11,"p250709b03"],["vf",13,"p250709b04"],["vf",19,"p250709b05"],["vf",14,"p250709b06"],["mc",17,"p250709b07"],["mc",14,"p250709b08"],["mc",1,"p250709b09"],["mc",8,"p250709b10"],["mc",12,"p250709b11"],["mc",5,"p250709b12"],["mc",11,"p250709b13"]]},{"id":"2025-07-09-a","l":"9 luglio 2025, fila A","q":[["vf",13,"p250709a01"],["vf",19,"p250709a02"],["vf",3,"p250709a03"],["vf",14,"p250709a04"],["vf",0,"p250709a05"],["vf",11,"p250709a06"],["mc",5,"p250709a07"],["mc",12,"p250709a08"],["mc",17,"p250709a09"],["mc",1,"p250709a10"],["mc",11,"p250709a11"],["mc",8,"p250709a12"],["mc",14,"p250709a13"]]},{"id":"2025-06-25-b","l":"25 giugno 2025, fila B","q":[["vf",12,"p250625b01"],["vf",13,"p250625b02"],["vf",1,"p250625b03"],["vf",11,"p250625b04"],["vf",0,"p250625b05"],["vf",7,"p250625b06"],["mc",2,"p250625b07"],["mc",9,"p250625b08"],["mc",1,"p250625b09"],["mc",15,"p250625b10"],["mc",14,"p250625b11"],["mc",7,"p250625b12"],["mc",5,"p250625b13"]]},{"id":"2025-06-25-a","l":"25 giugno 2025, fila A","q":[["vf",4,"p250625a01"],["vf",0,"p250625a02"],["vf",11,"p250625a03"],["vf",13,"p250625a04"],["vf",7,"p250625a05"],["vf",12,"p250625a06"],["mc",14,"p250625a07"],["mc",7,"p250625a08"],["mc",5,"p250625a09"],["mc",1,"p250625a10"],["mc",9,"p250625a11"],["mc",2,"p250625a12"],["mc",15,"p250625a13"]]},{"id":"2025-06-11-b","l":"11 giugno 2025, fila B","q":[["vf",13,"p250611b01"],["vf",2,"p250611b02"],["vf",7,"p250611b03"],["vf",4,"p250611b04"],["vf",12,"p250611b05"],["vf",9,"p250611b06"],["mc",11,"p250611b07"],["mc",6,"p250611b08"],["mc",3,"p250611b09"],["mc",13,"p250611b10"],["mc",18,"p250611b11"],["mc",1,"p250611b12"],["mc",8,"p250611b13"]]},{"id":"2025-06-11-a","l":"11 giugno 2025, fila A","q":[["vf",9,"p250611a01"],["vf",7,"p250611a02"],["vf",13,"p250611a03"],["vf",1,"p250611a04"],["vf",12,"p250611a05"],["vf",2,"p250611a06"],["mc",13,"p250611a07"],["mc",3,"p250611a08"],["mc",6,"p250611a09"],["mc",8,"p250611a10"],["mc",11,"p250611a11"],["mc",1,"p250611a12"],["mc",18,"p250611a13"]]},{"id":"2025-02-05-b","l":"5 febbraio 2025, fila B","q":[["vf",11,"p250205b01"],["vf",14,"p250205b02"],["vf",3,"p250205b03"],["vf",11,"p250205b04"],["vf",17,"p250205b05"],["vf",9,"p250205b06"],["mc",5,"p250205b07"],["mc",13,"p250205b08"],["mc",1,"p250205b09"],["mc",10,"p250205b10"],["mc",15,"p250205b11"],["mc",14,"p250205b12"],["mc",8,"p250205b13"]]},{"id":"2025-02-05-a","l":"5 febbraio 2025, fila A","q":[["vf",9,"p250205a01"],["vf",3,"p250205a02"],["vf",17,"p250205a03"],["vf",11,"p250205a04"],["vf",14,"p250205a05"],["vf",11,"p250205a06"],["mc",13,"p250205a07"],["mc",15,"p250205a08"],["mc",8,"p250205a09"],["mc",5,"p250205a10"],["mc",1,"p250205a11"],["mc",14,"p250205a12"],["mc",10,"p250205a13"]]},{"id":"2025-01-22-b","l":"22 gennaio 2025, fila B","q":[["vf",17,"p250122b01"],["vf",17,"p250122b02"],["vf",17,"p250122b03"],["vf",12,"p250122b04"],["vf",11,"p250122b05"],["vf",0,"p250122b06"],["mc",0,"p250122b07"],["mc",13,"p250122b08"],["mc",6,"p250122b09"],["mc",16,"p250122b10"],["mc",13,"p250122b11"],["mc",15,"p250122b12"],["mc",10,"p250122b13"]]},{"id":"2025-01-22-a","l":"22 gennaio 2025, fila A","q":[["vf",12,"p250122a01"],["vf",0,"p250122a02"],["vf",17,"p250122a03"],["vf",17,"p250122a04"],["vf",17,"p250122a05"],["vf",11,"p250122a06"],["mc",13,"p250122a07"],["mc",13,"p250122a08"],["mc",6,"p250122a09"],["mc",15,"p250122a10"],["mc",16,"p250122a11"],["mc",0,"p250122a12"],["mc",10,"p250122a13"]]},{"id":"2024-06-12-a","l":"12 giugno 2024, fila A","q":[["vf",13,"p240612a01"],["vf",10,"p240612a02"],["vf",16,"p240612a03"],["vf",3,"p240612a04"],["vf",2,"p240612a05"],["vf",14,"p240612a06"],["mc",6,"p240612a07"],["mc",8,"p240612a08"],["mc",15,"p240612a09"],["mc",16,"p240612a10"],["mc",1,"p240612a11"],["mc",0,"p240612a12"],["mc",11,"p240612a13"]]},{"id":"2024-02-07-b","l":"7 febbraio 2024, fila B","q":[["vf",5,"p240207b01"],["vf",17,"p240207b02"],["vf",2,"p240207b03"],["vf",17,"p240207b04"],["vf",9,"p240207b05"],["mc",10,"p240207b06"],["mc",9,"p240207b07"],["mc",15,"p240207b08"],["mc",4,"p240207b09"],["mc",2,"p240207b10"],["mc",5,"p240207b11"],["mc",0,"p240207b12"]]},{"id":"2024-02-07-a","l":"7 febbraio 2024, fila A","q":[["vf",2,"p240207a01"],["vf",9,"p240207a02"],["vf",17,"p240207a03"],["vf",5,"p240207a04"],["vf",17,"p240207a05"],["mc",9,"p240207a06"],["mc",10,"p240207a07"],["mc",15,"p240207a08"],["mc",0,"p240207a09"],["mc",5,"p240207a10"],["mc",4,"p240207a11"],["mc",2,"p240207a12"]]},{"id":"2024-01-24-b","l":"24 gennaio 2024, fila B","q":[["vf",1,"p240124b01"],["vf",13,"p240124b02"],["vf",18,"p240124b03"],["vf",12,"p240124b04"],["vf",2,"p240124b05"],["mc",10,"p240124b06"],["mc",4,"p240124b07"],["mc",7,"p240124b08"],["mc",7,"p240124b09"],["mc",19,"p240124b10"],["mc",6,"p240124b11"],["mc",12,"p240124b12"]]},{"id":"2024-01-24-a","l":"24 gennaio 2024, fila A","q":[["vf",2,"p240124a01"],["vf",1,"p240124a02"],["vf",18,"p240124a03"],["vf",12,"p240124a04"],["vf",13,"p240124a05"],["mc",6,"p240124a06"],["mc",7,"p240124a07"],["mc",4,"p240124a08"],["mc",19,"p240124a09"],["mc",12,"p240124a10"],["mc",10,"p240124a11"],["mc",7,"p240124a12"]]},{"id":"2024-01-10-a","l":"10 gennaio 2024, fila A","q":[["vf",7,"p240110a01"],["vf",5,"p240110a02"],["vf",14,"p240110a03"],["vf",2,"p240110a04"],["vf",18,"p240110a05"],["mc",9,"p240110a06"],["mc",7,"p240110a07"],["mc",5,"p240110a08"],["mc",10,"p240110a09"],["mc",2,"p240110a10"],["mc",3,"p240110a11"],["mc",4,"p240110a12"]]},{"id":"2023-09-06-2","l":"6 settembre 2023, fila 2","q":[["vf",4,"p230906f2n01"],["vf",10,"p230906f2n02"],["vf",15,"p230906f2n03"],["vf",11,"p230906f2n04"],["vf",14,"p230906f2n05"],["mc",1,"p230906f2n06"],["mc",0,"p230906f2n07"],["mc",9,"p230906f2n08"],["mc",10,"p230906f2n09"],["mc",13,"p230906f2n10"],["mc",6,"p230906f2n11"],["mc",3,"p230906f2n12"]]},{"id":"2023-09-06-1","l":"6 settembre 2023, fila 1","q":[["vf",4,"p230906f1n01"],["vf",10,"p230906f1n02"],["vf",15,"p230906f1n03"],["vf",11,"p230906f1n04"],["vf",14,"p230906f1n05"],["mc",3,"p230906f1n06"],["mc",10,"p230906f1n07"],["mc",6,"p230906f1n08"],["mc",0,"p230906f1n09"],["mc",9,"p230906f1n10"],["mc",13,"p230906f1n11"],["mc",1,"p230906f1n12"]]},{"id":"2023-07-12-2","l":"12 luglio 2023, fila 2","q":[["vf",4,"p230712f2n01"],["vf",3,"p230712f2n02"],["vf",18,"p230712f2n03"],["vf",2,"p230712f2n04"],["vf",9,"p230712f2n05"],["mc",6,"p230712f2n06"],["mc",1,"p230712f2n07"],["mc",2,"p230712f2n08"],["mc",0,"p230712f2n09"],["mc",9,"p230712f2n10"],["mc",4,"p230712f2n11"],["mc",3,"p230712f2n12"]]},{"id":"2023-07-12-1","l":"12 luglio 2023, fila 1","q":[["vf",18,"p230712f1n01"],["vf",9,"p230712f1n02"],["vf",12,"p230712f1n03"],["vf",4,"p230712f1n04"],["vf",2,"p230712f1n05"],["mc",4,"p230712f1n06"],["mc",2,"p230712f1n07"],["mc",6,"p230712f1n08"],["mc",1,"p230712f1n09"],["mc",3,"p230712f1n10"],["mc",0,"p230712f1n11"],["mc",10,"p230712f1n12"]]},{"id":"2023-06-28-4","l":"28 giugno 2023, fila 4","q":[["vf",11,"p230628f4n01"],["vf",19,"p230628f4n02"],["vf",14,"p230628f4n03"],["vf",12,"p230628f4n04"],["vf",10,"p230628f4n05"],["mc",1,"p230628f4n06"],["mc",2,"p230628f4n07"],["mc",5,"p230628f4n08"],["mc",13,"p230628f4n09"],["mc",0,"p230628f4n10"],["mc",9,"p230628f4n11"],["mc",12,"p230628f4n12"]]},{"id":"2023-06-28-1","l":"28 giugno 2023, fila 1","q":[["vf",10,"p230628f1n01"],["vf",11,"p230628f1n02"],["vf",12,"p230628f1n03"],["vf",19,"p230628f1n04"],["vf",14,"p230628f1n05"],["mc",2,"p230628f1n06"],["mc",5,"p230628f1n07"],["mc",13,"p230628f1n08"],["mc",1,"p230628f1n09"],["mc",9,"p230628f1n10"],["mc",12,"p230628f1n11"],["mc",0,"p230628f1n12"]]},{"id":"2023-06-14-1","l":"14 giugno 2023, fila 1","q":[["vf",4,"p230614f1n01"],["vf",5,"p230614f1n02"],["vf",10,"p230614f1n03"],["vf",18,"p230614f1n04"],["vf",7,"p230614f1n05"],["mc",4,"p230614f1n06"],["mc",2,"p230614f1n07"],["mc",3,"p230614f1n08"],["mc",13,"p230614f1n09"],["mc",0,"p230614f1n10"],["mc",10,"p230614f1n11"],["mc",6,"p230614f1n12"]]}],"answers":{"vfTrue":90,"vf":186,"four":147,"fourNone":22,"five":84,"fiveNone":1},"days":19,"kit":[["Derivabile in un punto implica continua.","\u003cspan class=\"m\">xy / (x² + y²)\u003c/span>, con \u003cspan class=\"m\">f(0, 0) = 0\u003c/span>: ha le derivate parziali nulle nell'origine ma non è continua."],["Continua implica derivabile.","\u003cspan class=\"m\">√(x² + y²)\u003c/span>: continua, senza derivate parziali nell'origine."],["Gradiente nullo implica estremo.","\u003cspan class=\"m\">x² − y²\u003c/span> nell'origine: gradiente nullo, ed è una sella."],["Hessiana nulla: non si può dire niente, quindi è una sella.","\u003cspan class=\"m\">x⁴ + y⁴\u003c/span> ha un minimo, \u003cspan class=\"m\">x⁴ − y⁴\u003c/span> una sella: entrambe con Hessiana nulla."],["Irrotazionale implica conservativo.","Il vortice \u003cspan class=\"m\">(−y, x) / (x² + y²)\u003c/span>: irrotazionale fuori dall'origine, circuitazione \u003cspan class=\"m\">2π\u003c/span> sulla circonferenza."],["Se il termine tende a 0, la serie converge.","\u003cspan class=\"m\">∑ 1/n\u003c/span> e \u003cspan class=\"m\">∑ 1/(n ln n)\u003c/span> divergono."],["Se una serie converge, converge assolutamente.","\u003cspan class=\"m\">∑ (−1)ⁿ / n\u003c/span> converge per Leibniz, ma la serie dei moduli è l'armonica."],["Una funzione continua su un insieme limitato ha massimo.","\u003cspan class=\"m\">f = x\u003c/span> sul disco aperto: i valori riempiono \u003cspan class=\"m\">(−1, 1)\u003c/span>, senza massimo."],["Le soluzioni di un problema di Cauchy esistono per ogni t.","\u003cspan class=\"m\">y′ = y²\u003c/span>, \u003cspan class=\"m\">y(0) = 1\u003c/span>: la soluzione \u003cspan class=\"m\">1/(1 − t)\u003c/span> esplode in \u003cspan class=\"m\">t = 1\u003c/span>."],["Il problema di Cauchy ha sempre una sola soluzione.","\u003cspan class=\"m\">y′ = 2√|y|\u003c/span>, \u003cspan class=\"m\">y(0) = 0\u003c/span>: vanno bene \u003cspan class=\"m\">y = 0\u003c/span> e \u003cspan class=\"m\">y = t²\u003c/span> per \u003cspan class=\"m\">t ≥ 0\u003c/span>."],["Una funzione C∞ coincide con la sua serie di Taylor.","\u003cspan class=\"m\">e\u003csup>−1/x²\u003c/sup>\u003c/span>, con valore 0 in 0: tutte le derivate nell'origine sono nulle, la funzione no."],["Se i limiti lungo tutte le rette valgono L, il limite è L.","\u003cspan class=\"m\">x²y / (x⁴ + y²)\u003c/span>: 0 lungo ogni retta, \u003cspan class=\"m\">1/2\u003c/span> lungo \u003cspan class=\"m\">y = x²\u003c/span>."]]};
+const PORTAL = 'https://claude.ai/artifact/6wdv2iHeqEXoFAPd8o5tWR';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const R = D.recipes, ORDER = D.order, SH = D.sheets, NR = R.length;
+const RANK = {}; ORDER.forEach((ri, k) => { RANK[ri] = k; });
+const IDX = {}; R.forEach((r, i) => { IDX[r.id] = i; });
+const PTS = { old: { vf: [2, -1], mc: [3, -1] }, new: { vf: [1, -1], mc: [3, -1] } };
+const MON = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+const MONL = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const WD = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+const fmt = x => (Math.round(x * 10) / 10).toString().replace('.', ',').replace('-', '−');
+
+/* ---------- stato: in questo browser e, se disponibile, nell'account */
+const KEY = 'analisi2-strategia';
+let S = { mine: [], k: 10, use: 'k', acc: 1, mode: 'old', guess: false, exam: '', done: {}, upd: 0 };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') S = Object.assign(S, s); } catch (e) { /* niente memoria locale */ }
+const CLOUD = { db: null, path: '', timer: 0 };
+function save() {
+  S.upd = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignora */ }
+  if (CLOUD.db) { clearTimeout(CLOUD.timer); CLOUD.timer = setTimeout(push, 1500); }
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms || 10000))]);
+const syncEl = $('#sync');
+async function push() {
+  syncEl.textContent = 'Salvataggio…';
+  try { await withTimeout(CLOUD.db.doc(CLOUD.path).set({ json: JSON.stringify(S), updatedAt: S.upd })); syncEl.textContent = 'Salvato nel tuo account'; }
+  catch (e) { syncEl.textContent = 'Salvato in questo browser'; }
+}
+async function cloud() {
+  if (!window.claude || typeof window.claude.use !== 'function') return;
+  try {
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    const uid = db && user ? await user.id() : null;
+    if (!db || !uid) return;
+    CLOUD.db = db; CLOUD.path = 'data/users/' + uid + '/strategia';
+    syncEl.textContent = 'Collegamento all’account…';
+    const snap = await withTimeout(db.doc(CLOUD.path).get());
+    const remote = snap.exists ? JSON.parse(snap.data().json || 'null') : null;
+    if (remote && (remote.upd || 0) > (S.upd || 0)) { S = Object.assign(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignora */ } renderAll(); syncEl.textContent = 'Salvato nel tuo account'; }
+    else if (S.upd) await push(); else syncEl.textContent = 'Salvato nel tuo account';
+  } catch (e) { syncEl.textContent = 'Salvato in questo browser'; }
+}
+
+/* ---------- simulazione sui fogli veri */
+const mineSet = () => new Set(S.mine.filter(id => id in IDX).map(id => IDX[id]));
+const chosen = () => S.use === 'mine' ? mineSet() : new Set(ORDER.slice(0, S.k));
+function scoreSheet(sh, set) {
+  const P = PTS[S.mode];
+  let e = 0, base = 0, max = 0;
+  const cells = sh.q.map(([k, r, id], i) => {
+    const [p, m] = P[k]; max += p;
+    const known = set.has(r);
+    if (known) { e += S.acc * p + (1 - S.acc) * m; base += p; }
+    else if (S.guess && k === 'vf') e += (p + m) / 2;
+    return { k, r, id, n: i + 1, p, known };
+  });
+  return { e, base, max, cells };
+}
+function sheetLabel(sh) {
+  const mo = +sh.id.slice(5, 7), d = +sh.id.slice(8, 10), f = sh.id.slice(11).toUpperCase();
+  return d + ' ' + MON[mo - 1] + (f ? ', fila ' + f : '');
+}
+function renderWall() {
+  const set = chosen();
+  let h = '<div class="wall-h" aria-hidden="true"><span></span><div class="scale"><span style="left:0;transform:none">0</span><span class="t16" style="left:' + (16 / 33 * 100) + '%">16 punti</span><span style="left:100%;transform:translateX(-100%)">33</span></div><span></span></div>';
+  let pass = 0, tot = 0, year = '';
+  SH.forEach(sh => {
+    const s = scoreSheet(sh, set);
+    const ok = s.e >= 16 - 1e-9;
+    if (ok) pass++;
+    tot += s.e;
+    const y = sh.id.slice(0, 4);
+    if (y !== year) { year = y; h += '<div class="yr">' + y + '</div>'; }
+    const cells = s.cells.slice().sort((a, b) => (b.known - a.known) || (a.n - b.n));
+    h += '<div class="row' + (ok ? ' ok' : '') + '"><span class="lab"><a href="' + PORTAL + '#prova-' + esc(sh.id) + '" target="_blank" rel="noopener" title="Apri il foglio del ' + esc(sh.l) + ' nel portale">' + esc(sheetLabel(sh)) + '</a></span><div class="trk">'
+      + cells.map(c => '<a class="c ' + c.k + (c.known ? ' k' : '') + (!c.known && S.guess && c.k === 'vf' && S.mode === 'old' ? ' g' : '') + '" style="width:' + (c.p / 33 * 100) + '%" href="' + PORTAL + '#es-' + esc(c.id) + '" target="_blank" rel="noopener" title="n. ' + c.n + ': ' + esc(R[c.r].n) + (c.known ? '' : ' (non ancora)') + '" aria-label="Quesito ' + c.n + ', ' + esc(R[c.r].n) + '"></a>').join('')
+      + (Math.abs(s.e - s.base) > 1e-9 ? '<span class="tick" style="left:' + (Math.max(0, s.e) / 33 * 100) + '%" title="punteggio atteso"></span>' : '')
+      + '</div><span class="sc">' + fmt(s.e) + '</span></div>';
+  });
+  $('#wall').innerHTML = h;
+  $('#pass').textContent = pass;
+  const n = set.size;
+  const who = S.use === 'mine' ? (n ? 'con le ' + n + ' ricette che hai segnato' : 'con le ricette che hai segnato (per ora nessuna)') : (n ? 'con le prime ' + n + ' ricette del piano' : 'senza nessuna ricetta');
+  const err = S.acc === 1 ? 'senza errori' : 'sbagliandone ' + (S.acc === 0.9 ? 'una' : 'due') + ' su dieci';
+  $('#verdict').innerHTML = 'Così andrebbe <b>' + esc(who) + '</b>, ' + err + '. Punteggio medio ' + fmt(tot / SH.length) + '.';
+}
+function renderPanel() {
+  $('#k').value = S.k;
+  $('#kv').textContent = S.k;
+  $('#klast').textContent = S.k ? 'Ultima aggiunta: ' + (S.k) + '. ' + R[ORDER[S.k - 1]].n + '.' : 'Nessuna ricetta: trascina verso destra.';
+  const n = mineSet().size;
+  const b = $('#usemine');
+  b.textContent = S.use === 'mine' ? 'Torna all’ordine del piano' : 'Usa le ricette che sai (' + n + ')';
+  b.setAttribute('aria-pressed', String(S.use === 'mine'));
+  $('#k').disabled = S.use === 'mine';
+  document.querySelectorAll('#acc button').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.v === S.acc)));
+  document.querySelectorAll('#mode button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === S.mode)));
+  $('#guess').checked = !!S.guess;
+  // quante ricette servono, con questo punteggio, per superare almeno 30 fogli su 33 sbagliandone una su dieci
+  const keep = [S.acc, S.guess]; S.acc = 0.9; S.guess = false;
+  let need = 0;
+  for (let k = 1; k <= NR && !need; k++) { const set = new Set(ORDER.slice(0, k)); if (SH.filter(sh => scoreSheet(sh, set).e >= 16 - 1e-9).length >= 30) need = k; }
+  [S.acc, S.guess] = keep;
+  $('#modehint').textContent = (S.mode === 'old' ? 'Le regole stampate sui fogli dal 2024. ' : 'Dal luglio 2026 si può scegliere questa: i Vero/Falso valgono la metà, e sopra i 16 punti si correggono anche gli svolgimenti richiesti. ')
+    + 'Per superare almeno 30 fogli su 33 sbagliando una risposta su dieci servono le prime ' + need + ' ricette.';
+}
+
+/* ---------- ricette */
+function freqText(r) {
+  const p = r.per;
+  const how = p >= 0.85 ? 'circa un quesito per appello' : p >= 0.75 ? 'quasi un quesito per appello' : p >= 0.6 ? 'circa due quesiti ogni tre appelli' : p >= 0.4 ? 'circa un quesito ogni due appelli' : 'circa un quesito ogni cinque appelli';
+  const kinds = [r.vf ? r.vf + ' Vero/Falso' : '', r.mc ? r.mc + (r.mc === 1 ? ' multipla' : ' multiple') : ''].filter(Boolean).join(' e ');
+  return 'In ' + r.app + ' appelli su ' + D.days + ', ' + how + '. Nei fogli: ' + kinds + '.';
+}
+function renderRecipes() {
+  const mine = mineSet();
+  $('#rgrid').innerHTML = ORDER.map((ri, k) => {
+    const r = R[ri], on = mine.has(ri);
+    const bars = Array.from({ length: D.days }, (_, i) => '<i' + (i < r.app ? ' class="y"' : '') + '></i>').join('');
+    const links = [
+      r.gen ? '<a href="' + PORTAL + '#es-' + esc(r.gen) + '" target="_blank" rel="noopener">Un esercizio nuovo</a>' : '',
+      r.old ? '<a href="' + PORTAL + '#es-' + esc(r.old) + '" target="_blank" rel="noopener">Un quesito del ' + esc(r.oldL) + '</a>' : '',
+      '<a href="' + PORTAL + '#capitolo-' + r.ch + '" target="_blank" rel="noopener">Il capitolo ' + r.ch + ', con altri ' + (r.nGen - 1) + ' nuovi</a>'
+    ].filter(Boolean).join('');
+    return '<article class="rc' + (on ? ' on' : '') + '" id="r-' + r.id + '"><header><span class="rk">' + (k + 1) + '</span><div><h3>' + esc(r.n) + '</h3><p class="freq">' + esc(freqText(r)) + '</p><div class="fbar" aria-hidden="true">' + bars + '</div></div></header>'
+      + '<h4>Come la riconosci</h4><p>' + r.seg + '</p>'
+      + '<h4>La ricetta</h4><ol>' + r.passi.map(x => '<li>' + x + '</li>').join('') + '</ol>'
+      + '<p class="trap"><b>La trappola.</b> ' + r.trap + '</p>'
+      + '<p class="unb"><b>Se sei bloccato.</b> ' + r.sblocco + '</p>'
+      + '<footer><span class="lk">' + links + '</span><label class="know"><input type="checkbox" data-r="' + r.id + '"' + (on ? ' checked' : '') + '> La so fare</label></footer></article>';
+  }).join('');
+  renderMine();
+}
+function renderMine() {
+  const set = mineSet(), n = set.size;
+  let pass = 0;
+  if (n) SH.forEach(sh => { if (scoreSheet(sh, set).e >= 16 - 1e-9) pass++; });
+  $('#mine').innerHTML = n ? 'Sai fare <b>' + n + '</b> ricette su ' + NR + ': con queste avresti superato <b>' + pass + '</b> fogli su ' + SH.length + '.' : 'Spunta «La so fare» quando una ricetta ti riesce 4 volte su 5.';
+}
+
+/* ---------- calendario */
+function today() { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function parseDate(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function renderPlan() {
+  const t0 = today();
+  const ex = parseDate(S.exam) || addDays(t0, 28);
+  $('#exam').value = iso(ex);
+  $('#exam').min = iso(addDays(t0, 1));
+  const days = Math.round((ex - t0) / 864e5);
+  const note = $('#cal-note');
+  if (days < 1) { note.textContent = 'Scegli una data futura.'; $('#days').innerHTML = ''; return; }
+  const mine = mineSet();
+  const todo = ORDER.filter(ri => !mine.has(ri));
+  const n4 = days >= 6 ? 2 : days >= 3 ? 1 : 0;
+  const rest = days - n4;
+  let n2 = rest >= 8 ? Math.max(1, Math.round(rest * 0.12)) : 0;
+  let n1 = todo.length ? Math.max(1, Math.round(rest * 0.5)) : 0;
+  let n3 = rest - n1 - n2;
+  if (n3 < 1 && rest >= 2) { n3 = 1; n1 = Math.max(todo.length ? 1 : 0, rest - n2 - 1); }
+  const per = n1 ? Math.min(4, Math.ceil(todo.length / n1)) : 0;
+  const dropped = todo.slice(n1 * per);
+  // fogli per la fase 3: un foglio per appello, dal più vecchio al più recente, tenendo i più recenti
+  const seen = {}, firsts = [], others = [];
+  SH.slice().reverse().forEach(sh => { const d = sh.id.slice(0, 10); if (seen[d]) others.push(sh); else { seen[d] = 1; firsts.push(sh); } });
+  const pool = firsts.concat(others.reverse());
+  const pick = firsts.length >= n3 ? firsts.slice(firsts.length - n3) : pool.slice(0, n3).sort((a, b) => a.id < b.id ? -1 : 1);
+  const tasks = [];
+  for (let i = 0; i < n1; i++) {
+    const rs = todo.slice(i * per, (i + 1) * per);
+    if (!rs.length) { n3++; continue; }
+    tasks.push([1, 'Ricette', rs.map(ri => '<a href="#r-' + R[ri].id + '">' + (RANK[ri] + 1) + '. ' + esc(R[ri].n) + '</a>').join(', ') + ': leggi la ricetta, poi 5 esercizi per ognuna nel portale.']);
+  }
+  for (let i = 0; i < n2; i++) tasks.push([2, 'Riconoscere', 'Una <a href="' + PORTAL + '#simulazione" target="_blank" rel="noopener">simulazione casuale</a>: per ogni quesito il nome della ricetta in 30 secondi, poi risolvi quelli dubbi.']);
+  const pick2 = firsts.length >= n3 ? firsts.slice(firsts.length - n3) : pick;
+  pick2.forEach(sh => tasks.push([3, 'A tempo', 'Il foglio del <a href="' + PORTAL + '#prova-' + esc(sh.id) + '" target="_blank" rel="noopener">' + esc(sh.l) + '</a>, con il timer e i tre giri; poi la causa di ogni errore.']));
+  if (n4 >= 2) tasks.push([4, 'Ripasso', 'I quesiti di <a href="' + PORTAL + '#rivedere" target="_blank" rel="noopener">Da rivedere</a> e il <a href="#kit">kit dei controesempi</a>. Niente argomenti nuovi.']);
+  if (n4 >= 1) tasks.push([4, 'Vigilia', 'Un foglio già fatto, a tempo, solo per il ritmo. Rileggi i <a href="#compito">tre giri</a>, poi chiudi e dormi.']);
+  const list = tasks.slice(0, days);
+  note.textContent = (parseDate(S.exam) ? '' : 'Data d’esempio, fra quattro settimane: metti quella del tuo appello. ')
+    + days + (days === 1 ? ' giorno' : ' giorni') + ' di studio, un compito al giorno.'
+    + (dropped.length ? ' Non entrano le ricette dalla ' + (RANK[dropped[0]] + 1) + ' in poi: valgono meno punti, studiale solo se avanza tempo.' : '');
+  const t0s = iso(t0);
+  $('#days').innerHTML = list.map((tk, i) => {
+    const d = addDays(t0, i), key = iso(d), done = !!S.done[key];
+    return '<li class="day' + (done ? ' done' : '') + (key === t0s ? ' today' : '') + '"><input type="checkbox" aria-label="Fatto il ' + d.getDate() + ' ' + MONL[d.getMonth()] + '" data-d="' + key + '"' + (done ? ' checked' : '') + '><time datetime="' + key + '">' + (key === t0s ? 'Oggi' : WD[d.getDay()]) + '<small>' + d.getDate() + ' ' + MON[d.getMonth()] + '</small></time><span class="tk"><span class="ph p' + tk[0] + '">' + tk[1] + '</span>' + tk[2] + '</span></li>';
+  }).join('') + '<li class="day"><span></span><time datetime="' + iso(ex) + '">' + WD[ex.getDay()] + '<small>' + ex.getDate() + ' ' + MON[ex.getMonth()] + '</small></time><span class="tk"><b>Lo scritto.</b> Tre giri, la regola su quando rispondere, la griglia ricontrollata.</span></li>';
+}
+
+/* ---------- al compito */
+function renderExam() {
+  const P = PTS[S.mode], old = S.mode === 'old';
+  $('#mode-name').textContent = old ? 'Vero/Falso +2 e −1' : 'la nuova modalità, Vero/Falso +1 e −1';
+  const rows = [
+    ['Vero/Falso, e non ne hai idea', old ? ['y', 'Rispondi: anche a caso guadagni in media 0,5'] : ['n', 'In bianco: a caso vale in media 0 e rischi −1']],
+    ['Vero/Falso, e propendi per una risposta', ['y', 'Rispondi']],
+    ['Multipla, e non escludi nessuna opzione', ['n', 'In bianco: a caso vale circa 0']],
+    ['Multipla, ed escludi un’opzione', ['y', 'Rispondi: in media +0,3']],
+    ['Multipla, ed escludi due opzioni', ['y', 'Rispondi: in media +1']]
+  ];
+  $('#ev').innerHTML = '<thead><tr><th>Situazione</th><th>Che cosa fare</th></tr></thead><tbody>' + rows.map(r => '<tr><td>' + r[0] + '</td><td class="' + r[1][0] + '">' + r[1][1] + '</td></tr>').join('') + '</tbody>';
+  let h = '<thead><tr><th scope="col">Multiple giuste</th>';
+  for (let v = 0; v <= 6; v++) h += '<th scope="col">' + v + ' V/F</th>';
+  h += '</tr></thead><tbody>';
+  for (let m = 7; m >= 0; m--) {
+    h += '<tr><th scope="row">' + m + '</th>';
+    for (let v = 0; v <= 6; v++) {
+      const s = m * P.mc[0] + v * P.vf[0];
+      const ok = s >= 16, edge = ok && (m * P.mc[0] + (v - 1) * P.vf[0] < 16 || v === 0) && ((m - 1) * P.mc[0] + v * P.vf[0] < 16 || m === 0);
+      h += '<td class="' + (edge ? 'e' : ok ? 'p' : '') + '">' + s + '</td>';
+    }
+    h += '</tr>';
+  }
+  $('#map').innerHTML = h + '</tbody>';
+}
+function renderStatic() {
+  const A = D.answers;
+  const pctN = Math.round(A.fourNone / A.four * 100);
+  $('#facts').innerHTML = [
+    [A.vfTrue + ' su ' + A.vf, 'Vero/Falso con risposta «Vero». Vero e Falso si dividono quasi a metà: nessuna delle due è la risposta «di default».'],
+    [pctN + '%', 'delle multiple da giugno 2024 in poi ha come risposta «Nessuna delle precedenti» (' + A.fourNone + ' su ' + A.four + '). Se il tuo risultato non è tra le opzioni, ricontrolla il conto prima di sceglierla.'],
+    [A.fiveNone + ' su ' + A.five, 'nei fogli 2023 e d’inizio 2024, con quattro opzioni più «Nessuna»: lì non era quasi mai la risposta giusta.']
+  ].map(f => '<div class="fact"><b>' + f[0] + '</b><p>' + f[1] + '</p></div>').join('');
+  $('#kitb').innerHTML = D.kit.map(k => '<tr><td>' + k[0] + '</td><td>' + k[1] + '</td></tr>').join('');
+  const set10 = new Set(ORDER.slice(0, 10));
+  const P = PTS.old;
+  let pass10 = 0;
+  SH.forEach(sh => { let e = 0; sh.q.forEach(([k, r]) => { if (set10.has(r)) e += P[k][0]; }); if (e >= 16) pass10++; });
+  $('#calm1').textContent = 'Le prime dieci ricette, metà del totale, sarebbero bastate per superare ' + pass10 + ' fogli su ' + SH.length + '. Il compito non chiede tutto il corso: chiede di non sbagliare le cose che tornano sempre.';
+}
+
+function renderAll() { renderPanel(); renderWall(); renderRecipes(); renderPlan(); renderExam(); }
+
+/* ---------- eventi */
+$('#k').addEventListener('input', e => { S.k = +e.target.value; renderPanel(); renderWall(); save(); });
+$('#usemine').addEventListener('click', () => { S.use = S.use === 'mine' ? 'k' : 'mine'; renderPanel(); renderWall(); save(); });
+$('#acc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.acc = +b.dataset.v; renderPanel(); renderWall(); save(); });
+$('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.v; renderPanel(); renderWall(); renderExam(); renderMine(); save(); });
+$('#guess').addEventListener('change', e => { S.guess = e.target.checked; renderWall(); save(); });
+$('#rgrid').addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.r; if (!id) return;
+  const on = e.target.checked;
+  S.mine = S.mine.filter(x => x !== id); if (on) S.mine.push(id);
+  const card = document.getElementById('r-' + id); if (card) card.classList.toggle('on', on);
+  renderMine(); renderPanel(); if (S.use === 'mine') renderWall(); renderPlan(); save();
+});
+$('#exam').addEventListener('change', e => { if (parseDate(e.target.value)) { S.exam = e.target.value; renderPlan(); save(); } });
+$('#days').addEventListener('change', e => {
+  const d = e.target.dataset && e.target.dataset.d; if (!d) return;
+  if (e.target.checked) S.done[d] = 1; else delete S.done[d];
+  e.target.closest('.day').classList.toggle('done', e.target.checked); save();
+});
+
+renderStatic();
+renderAll();
+cloud();
+}
+</script>

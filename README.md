@@ -125,3 +125,22 @@ esercizi/build.py               genera esercizi/dist/ (formule già disegnate in
 
 Dopo una modifica: `python3 esercizi/build.py` dalla radice del repository, poi servi `esercizi/dist/`
 (ad esempio `python3 -m http.server` in quella cartella): i testi sono in `dist/data/*.json`, caricati per capitolo.
+
+## Il piano per lo scritto
+
+`strategia/` è il quarto documento: come prepararsi agli esercizi. Divide i 417 quesiti reali in venti «ricette»
+(gruppi di sezioni che si risolvono con lo stesso procedimento) e le ordina in modo goloso: ogni ricetta è quella che,
+aggiunta alle precedenti, fa superare più fogli con l'85% di risposte giuste. Con le prime dieci si sarebbero superati
+27 fogli su 33 con le regole stampate fino al 2026. La pagina mostra i 33 fogli come barre di punti che si colorano con
+le ricette scelte, il metodo in quattro fasi con un calendario fino alla data dello scritto, la scheda di ogni ricetta
+(riconoscerla, i passi, la trappola, cosa fare se si è bloccati, collegamenti al portale), le regole su quando rispondere
+e il kit dei controesempi. Le spunte si salvano nel browser e, se disponibile, nell'account.
+
+```
+strategia/analisi.py   statistiche dai quesiti reali: frequenze, risposte, ordine delle ricette
+strategia/ricette.py   testi delle ricette e kit dei controesempi
+strategia/page.html    la pagina (i dati entrano al posto di /*DATA*/)
+strategia/build.py     genera strategia/dist/strategia.html (legge anche esercizi/dist per i collegamenti)
+```
+
+Dopo una modifica: `python3 strategia/build.py` dalla radice del repository, dopo `esercizi/build.py`.
