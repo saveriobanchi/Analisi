@@ -1,0 +1,322 @@
+# Strato didattico del capitolo 9. Formato spiegato in studio-05.txt.
+
+@punto 9.1
+breve: **Problema di Cauchy** $y'=f(x,y)$, $y(x_0)=y_0$. Se $f$ e $\partial_yf$ sono continue vicino al dato, c'è un'unica soluzione **locale**. Per le **lineari** con coefficienti continui la soluzione è unica e definita su tutto l'intervallo di continuità; per le non lineari può esplodere in tempo finito. Nelle **autonome** $y'=g(y)$ gli zeri di $g$ sono soluzioni costanti che non si possono attraversare, e il segno di $g$ dà la monotonia.
+
+@caso p250903a02
+t: Esistenza e unicità locale
+liv: 1
+quando: Vero/Falso su esistenza e unicità locale per $y'=y^\alpha$ con dato $y(0)=3$: si controllano le ipotesi di Cauchy vicino al dato.
+~1 Il teorema di Cauchy richiede $f$ e $\partial_yf$ continue in un intorno del dato iniziale $(0,3)$. Qui $f=y^\alpha$ e $\partial_yf=\alpha y^{\alpha-1}$ sono continue per $y>0$, e il dato è $y=3>0$.
+~2 Quindi esiste un'unica soluzione locale, cioè definita in un intorno di $x=0$. È $C^1$ perché $y'=y^\alpha$ è continua.
+ricorda: Cauchy locale: $f$ e $\partial_yf$ continue vicino al dato iniziale ⇒ esistenza e unicità **in un intorno**. Il teorema non dice dove la soluzione sia definita altrove. Controlla le ipotesi nel punto del dato (qui $y=3>0$).
+gem: p250903b02
+
+@caso p250122b05
+t: Monotonia senza risolvere
+liv: 1
+quando: Si chiede se la soluzione di $y'=y^4+4$ è monotona: si legge il segno di $y'$ dall'equazione.
+~1 Il segno di $y'$ si legge dall'equazione: $y'=y^4+4\ge4>0$ per ogni valore di $y$.
+~2 Quindi la soluzione è strettamente crescente sul suo intervallo di definizione. Vale anche se l'intervallo è limitato: cresce così in fretta da esplodere in tempo finito, ma la monotonia non cambia.
+ricorda: Per un'autonoma $y'=g(y)$ il segno di $y'$ si legge direttamente da $g$: $g>0$ soluzione crescente, $g<0$ decrescente. Non serve risolvere. L'esplosione in tempo finito non toglie la monotonia.
+gem: p250122a06
+
+@caso p250205a06
+t: Soluzioni intrappolate tra costanti
+liv: 2
+quando: Un'autonoma con un polinomio a quattro radici e un dato iniziale tra due di esse: si chiede il segno della soluzione.
+~1 Gli zeri del secondo membro danno soluzioni costanti: $y\equiv-4,\,-2,\,2,\,4$ (sostituendo, $y'=0$ e anche il secondo membro vale $0$).
+~2 Il secondo membro è un polinomio: $f$ e $\partial_yf$ sono continue su tutto $\mathbb R$, quindi per ogni dato c'è una sola soluzione e due soluzioni diverse non si toccano mai.
+~3 Il dato $y(0)=3$ sta tra le costanti $2$ e $4$: la soluzione non può attraversarle, quindi $2<y(t)<4$ su tutto il suo dominio, e in particolare $y>0$.
+ricorda: Nelle autonome le soluzioni costanti fanno da pareti: una soluzione che parte tra due di esse resta intrappolata lì (per unicità non può attraversarle). Spesso basta a rispondere, senza integrare: separare le variabili porta a un integrale lungo e inutile.
+gem: p250205b01
+
+@caso p250709a06
+t: L'unicità che manca
+liv: 2
+quando: $y'=2\sqrt y$ con $y(0)=0$: il secondo membro non è derivabile in $y=0$, proprio nel dato iniziale.
+~1 $y\equiv0$ è soluzione: sostituendo si ha $0=2\sqrt0$.
+~2 Una seconda soluzione parte da $0$ e sale: $y=t^2$ per $t\ge0$ e $y=0$ per $t<0$. Per $t\ge0$ si ha $y'=2t=2\sqrt{t^2}$; per $t<0$ entrambi i lati valgono $0$; in $t=0$ la funzione è $C^1$.
+ricorda: Se $\partial_yf$ non è continua nel dato iniziale, l'unicità può mancare: $y'=2\sqrt y$, $y(0)=0$ ha infinite soluzioni ($y\equiv0$ e $(t-c)^2$ per $t\ge c$). Per smentire l'unicità basta esibire due soluzioni.
+gem: p250709b03
+
+@caso p230628f1n02
+t: Dove vive la soluzione di una lineare
+liv: 2
+quando: Lineare del primo ordine con un coefficiente continuo solo su una semiretta ($\ln x$): si chiede l'intervallo di definizione.
+~1 Scritta come $y'-y\sin x=\ln x$, è lineare con coefficienti $-\sin x$ e $\ln x$ continui esattamente su $(0,+\infty)$, che contiene $x_0=2$. Per le lineari la soluzione esiste, è unica ed è definita su tutto $(0,+\infty)$.
+~2 Oltre lo $0$ l'equazione non ha più senso: $\ln x$ non è definito per $x\le0$, quindi non esistono soluzioni su intervalli $(a,+\infty)$ con $a<0$.
+ricorda: Lineare del primo ordine: la soluzione vive su tutto il più grande intervallo, contenente il dato, dove i coefficienti sono continui. È l'intervallo di definizione dell'equazione, non uno più piccolo.
+gem: p230628f4n01
+
+@caso p230906f1n04
+t: Soluzioni che esplodono in tempo finito
+liv: 3
+quando: «Sicuramente» per ogni $g$ continua: si cerca un controesempio in cui la soluzione di $y'=g(y)^2+1$ esplode in tempo finito.
+~1 Per smentire una proprietà «per ogni $g$» basta una $g$: con $g(y)=y$ si ha $y'=1+y^2$, separabile: $\arctan y=t+c$, cioè $y=\tan(t+c)$.
+~2 Ogni soluzione $\tan(t+c)$ vive su un intervallo di lunghezza $\pi$ e tende a $+\infty$ alla fine di esso: nessuna è definita su tutto $\mathbb R$. Le soluzioni sono crescenti ($y'\ge1$) ma non globali: l'esistenza globale è un fatto delle lineari, non di questa equazione.
+ricorda: Le equazioni non lineari possono esplodere in tempo finito ($y'=1+y^2$, $y=\tan t$): l'esistenza globale vale per le lineari, non in generale. «Sicuramente per ogni $g$» si smentisce con un solo esempio.
+gem: p230906f2n04
+
+@punto 9.2
+breve: **Variabili separabili**: $y'=a(x)\,b(y)$ si risolve con $\int\frac{dy}{b(y)}=\int a(x)\,dx+C$ (dove $b\ne0$; gli zeri di $b$ sono soluzioni costanti). Poi si impone il dato iniziale e si ricava $y$, scegliendo con il dato il segno di eventuali radici. Se le opzioni sono già soluzioni, sostituire nell'equazione e nel dato è più rapido che risolvere.
+
+@caso p260114b01
+t: Un'equazione che non si separa
+liv: 1
+quando: Si chiede se $y'=xy^2+5$ è a variabili separabili: il secondo membro è una somma.
+~1 Separabile vuol dire $y'=a(x)\,b(y)$. Se fosse $xy^2+5=a(x)b(y)$, per $x=0$ si avrebbe $a(0)b(y)=5$ per ogni $y$, quindi $b$ costante; ma allora $xy^2+5$ non dipenderebbe da $y$, assurdo.
+~2 L'equazione non è nemmeno lineare (c'è $y^2$): non rientra tra i tipi risolubili con i metodi del corso. Per il quesito basta che non sia separabile.
+ricorda: Separabile ⇔ secondo membro prodotto $a(x)\,b(y)$. Una somma come $xy^2+5$ non si fattorizza: per provarlo si fissa $x$ a un valore comodo ($x=0$) e si guarda se la dipendenza da $y$ può restare.
+gem: p260114a02
+
+@caso p260128x03
+t: Verificare una soluzione
+liv: 1
+quando: Una soluzione proposta per un problema di Cauchy: si sostituisce nel dato iniziale e nell'equazione.
+~1 Dato iniziale: $y(1)=\frac2{3-2}=2$.
+~2 Equazione: $y'=\frac{2\cdot4t}{(3-2t^2)^2}=\frac{8t}{(3-2t^2)^2}$ e $2ty^2=2t\cdot\frac4{(3-2t^2)^2}$: coincidono.
+~3 Per sapere da dove viene: separando $y'=2ty^2$ si ottiene $-\frac1y=t^2+C$; $y(1)=2$ dà $C=-\frac32$, quindi $y=\frac1{\frac32-t^2}=\frac2{3-2t^2}$, definita per $|t|<\sqrt{3/2}$, intervallo che contiene $t=1$.
+ricorda: Verificare una soluzione richiede due controlli: dato iniziale ed equazione. Sostituire è più rapido che risolvere. Segnala anche l'intervallo di definizione: qui $|t|<\sqrt{3/2}$, che contiene $t=1$.
+
+@caso p250611a11
+t: Separabile con un arcotangente
+liv: 2
+quando: Cauchy separabile con $b(y)=2+8y^2$ (sempre positivo) e un secondo membro in $x$ da integrare per parti.
+~1 Separando le variabili: $\int\frac{dy}{2+8y^2}=\frac12\int\frac{dy}{1+(2y)^2}=\frac14\arctan(2y)$.
+~2 Il lato in $x$: $\int xe^{2x}\,dx=\frac{(2x-1)e^{2x}}4$ per parti, quindi $\int(xe^{2x}-2x^2)\,dx=\frac{(2x-1)e^{2x}}4-\frac23x^3+C$.
+~3 Il dato $y(0)=0$ si impone in $x=0$: $0=-\frac14+C$, quindi $C=\frac14$.
+~4 Si moltiplica per $4$: $\arctan(2y)=(2x-1)e^{2x}-\frac83x^3+1$, e si inverte: $y=\frac12\tan\big(2xe^{2x}-e^{2x}-\frac83x^3+1\big)$.
+ricorda: Separabile: $\int\frac{dy}{b(y)}=\int a(x)\,dx+C$, poi $C$ dal dato iniziale. Controllo veloce: la soluzione deve valere $y(0)=0$ in $x=0$, e questo elimina subito le opzioni a cui manca la costante.
+gem: p250611b07
+
+@caso p250709a11
+t: Il segno della radice lo decide il dato
+liv: 2
+quando: $y\,y'\,(e^x+1)=3e^x$ con dato negativo: si porta in forma separata e il segno della radice dipende dal dato.
+~1 Si divide per $e^x+1$: $y\,y'=\frac{3e^x}{e^x+1}$. Integrando: $\frac{y^2}2=3\ln(e^x+1)+C$ (il numeratore è la derivata del denominatore).
+~2 Con $y(0)=-2$: $\frac42=3\ln2+C$, cioè $C=2-3\ln2$.
+~3 Si ricava $y^2=2\big(3\ln(e^x+1)+2-3\ln2\big)$. Siccome $y(0)=-2<0$ si prende la radice negativa.
+ricorda: Quando si estrae una radice per ricavare $y$, il segno si sceglie con il dato iniziale: qui $y(0)<0$ impone la radice negativa. Un integrale $\int\frac{u'}u$ è un logaritmo.
+gem: p250709b13
+
+@caso p260114a12
+t: Controllare le opzioni al posto di risolvere
+liv: 3
+quando: Le opzioni propongono già la soluzione di $y'+4y=y^2$: controllarle è più rapido che risolvere, ma il solo dato iniziale non basta.
+~1 Ogni opzione propone una soluzione per un certo valore di $a$ e, valutata in $0$, restituisce proprio quel valore: il dato iniziale è rispettato da tutte e non permette di scegliere.
+~2 Si sostituisce nell'equazione l'opzione sospetta: con $y=4(3e^{4x}+1)^{-1}$ si ha $y'+4y=\frac{-48e^{4x}+16(3e^{4x}+1)}{(3e^{4x}+1)^2}=\frac{16}{(3e^{4x}+1)^2}=y^2$. È soluzione e, per unicità, è proprio quella del problema.
+~3 Controllo con la soluzione generale: $y'=y(y-4)$ è separabile e dà $y=\frac4{1-Ke^{4x}}$ con $K=1-\frac4a$. Per $a=1$: $K=-3$, cioè $y=\frac4{1+3e^{4x}}$; per $a=2$ invece $K=-1$ e $y=\frac4{1+e^{4x}}$, diversa da quella proposta.
+ricorda: Con le opzioni che propongono la soluzione, sostituire nell'equazione è più rapido che risolvere; il dato iniziale da solo non distingue se tutte lo rispettano. Per unicità, una funzione che risolve equazione e dato è **la** soluzione.
+gem: p260114b07
+
+@punto 9.3
+breve: **Lineari del primo ordine** $y'+a(x)y=b(x)$: con $A'=a$ si moltiplica per $e^{A}$ e si ottiene $\big(e^Ay\big)'=e^Ab$. La soluzione è $y=e^{-A}\big(\int e^Ab\,dx+C\big)$ e vive su tutto l'intervallo, contenente il dato, dove $a$ e $b$ sono continue. La linearità rispetta somme e multipli costanti, mai i prodotti.
+
+@caso p250625a03
+t: Esistenza globale per le lineari
+liv: 1
+quando: Lineare del primo ordine con coefficienti continui su tutto $\mathbb R$: si chiede se esiste una soluzione definita su $\mathbb R$.
+~1 In $y'+e^{-x^2}y=1$ i coefficienti $a(x)=e^{-x^2}$ e $b(x)=1$ sono continui su tutto $\mathbb R$.
+~2 Per una lineare con coefficienti continui su $I$ ogni soluzione è definita su tutto $I$; qui $I=\mathbb R$: non una soltanto, ma tutte le soluzioni sono globali. Non serve risolvere.
+ricorda: Lineare del primo ordine con coefficienti continui su un intervallo $I$ ⇒ tutte le soluzioni sono definite su tutto $I$. Il teorema risponde senza calcoli: guarda solo dove i coefficienti sono continui.
+gem: p250625b04
+
+@caso p250205a04
+t: Linearità e prodotti
+liv: 1
+quando: Prodotto di soluzioni di due equazioni lineari: la linearità vale per somme e multipli, non per prodotti.
+~1 Derivando il prodotto compaiono i termini misti: $(y_fy_g)'+y_fy_g=y_f'y_g+y_fy_g'+y_fy_g$, che non ha motivo di coincidere con $fg$.
+~2 Per smentire basta un esempio semplice: $f=g=0$ e $y_f=y_g=e^{-t}$. Il prodotto è $e^{-2t}$ e $(e^{-2t})'+e^{-2t}=-e^{-2t}\ne0=fg$.
+ricorda: Le equazioni lineari rispettano somme e multipli costanti, mai i prodotti: per smentire una proprietà sui prodotti prova con $f=g=0$ (soluzioni dell'omogenea).
+gem: p250205b04
+
+@caso p251217a10
+t: Fattore integrante $x+1$
+liv: 2
+quando: Lineare con $a(x)=\frac1{x+1}$ e dato in $x=0$: il fattore integrante è $x+1$.
+~1 Il fattore integrante è $e^{\int a}=e^{\ln(x+1)}=x+1$, valido su $x>-1$, l'intervallo che contiene il dato $x=0$. Moltiplicando, il primo membro diventa la derivata di un prodotto: $\big((x+1)y\big)'=x(x+1)$.
+~2 Si integra: $(x+1)y=\frac{x^3}3+\frac{x^2}2+C$ e il dato $y(0)=2$ dà $C=2$.
+~3 Si valuta in $x=1$: $y(1)=\frac12\left(\frac13+\frac12+2\right)=\frac12\cdot\frac{17}6=\frac{17}{12}$.
+ricorda: Lineare $y'+a(x)y=b(x)$: moltiplica per $e^{A(x)}$ con $A'=a$ e il primo membro diventa $\big(e^Ay\big)'$. Poi integra e fissa la costante con il dato iniziale. Scrivi l'intervallo su cui vale (qui $x>-1$).
+gem: p251217b13
+
+@caso p240612a13
+t: Lineare con dato in $t=3$
+liv: 2
+quando: Lineare con dato in $t=3$ e termine noto $\frac1{t(2+t^2)}$ non definito in $0$: la soluzione vive su $t>0$.
+~1 Il fattore integrante è $e^{\int\frac{2t}{2+t^2}dt}=e^{\ln(2+t^2)}=2+t^2$: moltiplicando, il primo membro è $\big((2+t^2)y\big)'$ e il secondo diventa $\frac1t$.
+~2 Si integra su $t>0$ (l'intervallo del dato $t=3$, dove il termine noto è continuo): $(2+t^2)y=\ln t+C$ e $y(3)=0$ dà $C=-\ln3$. Quindi $\bar y(t)=\frac{\ln t-\ln3}{2+t^2}$.
+~3 Si valuta: $\bar y(4)=\frac{\ln4-\ln3}{18}$. Negli altri punti si trovano $\bar y(2)=\frac{\ln2-\ln3}6$ e $\bar y(1)=-\frac{\ln3}3$, che non sono i valori proposti dalle altre opzioni.
+ricorda: Il dato iniziale decide su quale intervallo vive la soluzione: qui $t=3$ sta in $t>0$, dove il termine noto è continuo, e questo permette di scrivere $\ln t$ senza modulo. Se $a=\frac{f'}f$, il fattore integrante è $f$.
+
+@punto 9.4
+breve: **Lineari del second'ordine omogenee** $y''+ay'+by=0$: si risolve la caratteristica $\lambda^2+a\lambda+b=0$. Radici reali distinte: $c_1e^{\lambda_1x}+c_2e^{\lambda_2x}$; radice doppia: $(c_1+c_2x)e^{\lambda x}$; complesse $\alpha\pm i\beta$: $e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$. Le soluzioni formano uno spazio di dimensione $2$ e il problema di Cauchy ($y$ e $y'$ in un punto) ha soluzione unica su $\mathbb R$.
+
+@caso p230712f1n05
+t: Una funzione che risolve due equazioni
+liv: 1
+quando: Una funzione che deve risolvere due equazioni insieme: si risolve la più semplice e si sostituisce nell'altra.
+~1 $y'=y$ ha come soluzioni $y=Ce^x$.
+~2 Sostituendo in $y''+2y'+y=0$ si ottiene $4Ce^x=0$, vero solo per $C=0$. Coerente con la caratteristica $\lambda^2+2\lambda+1=(\lambda+1)^2$, che ha la radice doppia $-1$ e non $1$: $e^x$ non risolve la seconda.
+ricorda: Un sistema di condizioni su una funzione si risolve cominciando dall'equazione più semplice e sostituendo nell'altra. Le soluzioni di $y''+2y'+y=0$ sono $(c_1+c_2x)e^{-x}$: nessun multiplo non nullo di $e^x$ è tra queste.
+gem: p230712f2n04
+
+@caso p240124a01
+t: Radice doppia e $y'=y+e^t$
+liv: 2
+quando: Omogenea del second'ordine con radice doppia e una relazione $\bar y'=\bar y+e^t$: si scrive l'integrale generale e si calcola $y'-y$.
+~1 La caratteristica $\lambda^2-2\lambda+1=(\lambda-1)^2$ ha la radice doppia $1$: $y=(c_1+c_2t)e^t$.
+~2 Derivando: $y'=(c_1+c_2+c_2t)e^t=y+c_2e^t$, quindi la differenza $y'-y$ vale $c_2e^t$.
+~3 Con $c_2=1$ (e $c_1$ qualunque), per esempio $\bar y=te^t$, si ha $\bar y'=\bar y+e^t$: la soluzione esiste.
+ricorda: Radice doppia $\lambda$: $y=(c_1+c_2t)e^{\lambda t}$. Il termine $c_2te^{\lambda t}$ è proprio quello che produce l'$e^{\lambda t}$ in più quando si calcola $y'-\lambda y$.
+gem: p240124b05
+
+@caso p251217a06
+t: Radice doppia negativa
+liv: 2
+quando: Radice doppia negativa con dati iniziali: si chiede una soluzione con limite nullo all'infinito.
+~1 La caratteristica $\lambda^2+2\lambda+1=(\lambda+1)^2$ ha la radice doppia $-1$: $y=(c_1+c_2x)e^{-x}$.
+~2 Dai dati: $y(0)=c_1=1$; $y'=(c_2-c_1-c_2x)e^{-x}$ e $y'(0)=c_2-c_1=-1$ dà $c_2=0$. La soluzione è $\bar y=e^{-x}$.
+~3 Il limite è $e^{-x}\to0$. Esistenza e unicità valgono perché l'equazione è lineare a coefficienti costanti, con soluzione definita su $\mathbb R$.
+ricorda: Con radice reale negativa (anche doppia) tutte le soluzioni tendono a $0$ per $x\to+\infty$: $xe^{-x}\to0$ perché l'esponenziale batte il polinomio. Una lineare a coefficienti costanti ha soluzione unica definita su $\mathbb R$.
+gem: p251217b02
+
+@punto 9.5
+breve: **Non omogenee**: $y=y_O+y_P$. La particolare $y_P$ si cerca per **somiglianza** con il termine noto: $e^{\mu x}p(x)$ dà $x^m\,e^{\mu x}q(x)$ con $q$ dello stesso grado di $p$ e $m$ la molteplicità di $\mu$ come radice della caratteristica ($m=0$ se non lo è; **risonanza** se $m\ge1$). Con seni e coseni si cerca una combinazione di entrambi. Le costanti $c_1,c_2$ si fissano alla fine, sulla soluzione **completa**. Un termine noto somma si spezza per linearità.
+
+@caso p250611a06
+t: Combinazioni di soluzioni: il coefficiente giusto
+liv: 1
+quando: Vero/Falso su combinazioni di soluzioni di $y''+ay'+by=f$: si applica alla combinazione l'operatore lineare $L$.
+~1 $L$ è lineare: $L(\alpha y_O+\beta y_P)=\alpha L(y_O)+\beta L(y_P)=\alpha\cdot0+\beta f=\beta f$.
+~2 La combinazione risolve l'equazione assegnata se e solo se $\beta f=f$, cioè $\beta=1$ (con $f\not\equiv0$): davanti alla particolare il coefficiente è $1$, davanti all'omogenea è libero.
+ricorda: $L(\alpha y_O+\beta y_P)=\beta f$: $\alpha$ è libero, $\beta$ deve valere $1$. Così $y_P-y_O$ è ancora soluzione, mentre $2y_P+2y_O$ risolve l'equazione con termine noto $2f$ e $u-2v$ (con $u$ omogenea e $v$ che risolve il termine noto $f$) quella con termine noto $-2f$.
+gem: p240110a04 p240207a01 p240207b03 p260701x05
+
+@caso p250611b02
+t: Struttura della soluzione generale
+liv: 1
+quando: «La soluzione generale è $\alpha y_O+\beta y_P$»: si confronta con il teorema di struttura.
+~1 L'omogenea di ordine $2$ ha uno spazio di soluzioni di dimensione $2$: servono **due** soluzioni indipendenti, $c_1y_1+c_2y_2$, non una sola moltiplicata per una costante.
+~2 Inoltre il coefficiente di $y_P$ deve essere $1$: con $\beta\ne1$ non si risolve l'equazione assegnata.
+ricorda: Soluzione generale di una non omogenea di ordine $2$: $c_1y_1+c_2y_2+y_P$, con due costanti libere sull'omogenea e coefficiente $1$ sulla particolare.
+
+@caso p240612a05
+t: Una particolare che risolve l'omogenea
+liv: 1
+quando: Una soluzione particolare proposta per $y''-3y'=e^{3t}$: si sostituisce e si riconosce la risonanza.
+~1 Si sostituisce: $y_p=\frac13e^{3t}$ ha $y_p'=e^{3t}$ e $y_p''=3e^{3t}$, quindi $y_p''-3y_p'=0\ne e^{3t}$.
+~2 La ragione: $\lambda^2-3\lambda=0$ ha radici $0$ e $3$, quindi $e^{3t}$ risolve già l'omogenea. C'è risonanza e la particolare va cercata come $Ate^{3t}$ (si trova $A=\frac13$).
+ricorda: Se l'esponente del termine noto è una radice della caratteristica, $e^{\mu t}$ risolve l'omogenea e non può essere la particolare: serve il fattore $t$ (o $t^2$ per radice doppia). Una soluzione proposta si verifica sostituendo.
+
+@caso p250625a12
+t: Polinomio per esponenziale senza risonanza
+liv: 2
+quando: Una soluzione particolare di $y''+y=e^x(x^2-1)$ da scegliere tra opzioni «quasi giuste»: si calcola e si confronta.
+~1 $\mu=1$ non è radice di $\lambda^2+1=0$: niente risonanza, si cerca $y_P=p(x)e^x$ con $p$ di grado $2$. Derivando, $y_P''=(p''+2p'+p)e^x$, quindi $y_P''+y_P=(p''+2p'+2p)e^x$.
+~2 Con $p=ax^2+bx+c$ si ottiene $p''+2p'+2p=2ax^2+(4a+2b)x+(2a+2b+2c)$, da uguagliare a $x^2-1$.
+~3 Confronto dei coefficienti: $2a=1$ dà $a=\frac12$; $4a+2b=0$ dà $b=-1$; $2a+2b+2c=-1$ dà $c=0$. Quindi $y_P=\left(\frac12x^2-x\right)e^x$.
+~4 Nessuna opzione coincide: una ha $-2x$ invece di $-x$ e, sostituita, dà $e^x(x^2-1)-2(x+1)e^x$ e non il termine noto. La risposta è «Nessuna delle precedenti».
+ricorda: Polinomio per esponenziale senza risonanza: $y_P=p(x)e^{\mu x}$ con $p$ dello stesso grado; l'esponenziale si porta fuori con $y_P''=(p''+2\mu p'+\mu^2p)e^{\mu x}$. Non scegliere l'opzione «quasi giusta» senza sostituire.
+gem: p250625b07
+
+@caso p230628f1n06
+t: Termine noto $\cos(ax)$ e risonanza
+liv: 2
+quando: $y''+9y=\cos(ax)$ con un parametro: l'omogenea è fissata e la particolare cambia tra $a=2$ e $a=3$ (risonanza).
+~1 La caratteristica $\lambda^2+9=0$ dà $\lambda=\pm3i$: l'omogenea è $c_1\cos3x+c_2\sin3x$ per ogni $a$. Le opzioni con esponenziali reali hanno l'omogenea sbagliata e cadono subito.
+~2 Per $a=2$ non c'è risonanza ($\pm2i$ non sono radici): $y_p=A\cos2x$ e $-4A+9A=1$ dà $A=\frac15$ (non $\frac25$).
+~3 Per $a=3$ c'è risonanza ($3i$ è radice): $y_p=x(A\cos3x+B\sin3x)$. Sostituendo restano solo i termini $-6A\sin3x+6B\cos3x=\cos3x$, quindi $A=0$ e $B=\frac16$: $y_p=\frac16x\sin3x$.
+ricorda: Con $\cos(ax)$ nel termine noto, se $\pm ia$ è radice della caratteristica c'è risonanza e serve il fattore $x$. Prima di tutto controlla l'omogenea nelle opzioni: spesso ne scarta metà.
+gem: p230628f4n07
+
+@caso p240110a10
+t: Risonanza con la radice nulla
+liv: 2
+quando: Manca il termine in $y$ e il termine noto è un polinomio: $\lambda=0$ è radice e la particolare va moltiplicata per $x$.
+~1 La caratteristica $\lambda^2+4\lambda=\lambda(\lambda+4)$ ha radici $0$ e $-4$: $y_O=c_1+c_2e^{-4x}$.
+~2 Il termine noto $2x$ è un polinomio ($\mu=0$) e $0$ è radice semplice: risonanza, quindi $y_p=x(Ax+B)$. Sostituendo si ottiene $2A+4(2Ax+B)=2x$: $8A=2$ e $2A+4B=0$, da cui $A=\frac14$, $B=-\frac18$.
+~3 Le condizioni sulla soluzione completa $y=c_1+c_2e^{-4x}+\frac{x^2}4-\frac x8$: $y(0)=c_1+c_2=0$ e $y'(0)=-4c_2-\frac18=1$, quindi $c_2=-\frac9{32}$ e $c_1=\frac9{32}$.
+ricorda: Se nell'equazione manca $y$, $\lambda=0$ è radice: un termine noto polinomiale di grado $n$ vuole $y_P$ di grado $n+1$ senza termine costante. Cercare $Ax+B$ dà un sistema impossibile: è il segnale che serve il fattore $x$.
+
+@caso p240207a12
+t: Risonanza doppia
+liv: 2
+quando: $y''-2y'+y=6e^x$: $\lambda=1$ è radice doppia e il termine noto è $e^x$.
+~1 La caratteristica $(\lambda-1)^2$ dà $y_O=(c_1+c_2x)e^x$.
+~2 Con $\mu=1$ radice doppia la particolare è $y_p=Ax^2e^x$. Ponendo $y=u\,e^x$ l'operatore si riduce a $u''e^x$: $u''=2A$, quindi $2A=6$ e $A=3$.
+~3 Sulla soluzione completa $y=(c_1+c_2x+3x^2)e^x$: $y(0)=c_1=1$ e $y'(0)=c_1+c_2=0$, cioè $c_2=-1$.
+~4 $\bar y=(1-x+3x^2)e^x$, quindi $\bar y(1)=3e$.
+ricorda: Radice doppia $\mu$ e termine noto $e^{\mu x}$: $y_P=Ax^2e^{\mu x}$. Il trucco $y=u\,e^{\mu x}$ riduce l'operatore a $u''$ e dà $A$ a vista.
+gem: p240207b10
+
+@caso p260715x12
+t: Dati nulli ma soluzione non nulla
+liv: 2
+quando: $y''-5y'+6y=e^{2t}$ con dati iniziali nulli: la risonanza dice che la soluzione non è identicamente nulla.
+~1 La caratteristica $\lambda^2-5\lambda+6=0$ ha radici $2$ e $3$: $y_O=c_1e^{2t}+c_2e^{3t}$.
+~2 Il termine $e^{2t}$ è risonante ($2$ è radice semplice): $y_P=Ate^{2t}$. Sostituendo, $y_P''-5y_P'+6y_P=-Ae^{2t}$, quindi $A=-1$.
+~3 Dati iniziali sulla soluzione completa $y=c_1e^{2t}+c_2e^{3t}-te^{2t}$: $c_1+c_2=0$ e $2c_1+3c_2-1=0$, quindi $c_2=1$ e $c_1=-1$: $y=e^{3t}-e^{2t}-te^{2t}$.
+ricorda: Dati nulli non vogliono dire soluzione nulla se l'equazione non è omogenea. Le costanti $c_1,c_2$ si fissano sulla soluzione **completa**, particolare inclusa: la sua derivata contribuisce a $y'(0)$.
+
+@caso p260715b13
+t: Risonanza e segno del termine noto
+liv: 2
+quando: $y''+5y'+6y=-e^{-3t}$ con dati nulli: $-3$ è radice e il termine noto è negativo.
+~1 La caratteristica $\lambda^2+5\lambda+6=(\lambda+2)(\lambda+3)$ dà $y_O=c_1e^{-2t}+c_2e^{-3t}$.
+~2 Il termine $-e^{-3t}$ è risonante: $y_P=Ate^{-3t}$. Sostituendo, $y_P''+5y_P'+6y_P=-Ae^{-3t}$; il termine noto è $-e^{-3t}$, quindi $-A=-1$ e $A=1$.
+~3 Dati iniziali sulla soluzione completa $y=c_1e^{-2t}+c_2e^{-3t}+te^{-3t}$: $c_1+c_2=0$ e $-2c_1-3c_2+1=0$, quindi $c_1=-1$ e $c_2=1$.
+~4 $y=-e^{-2t}+e^{-3t}+te^{-3t}$ è l'opposto di una delle opzioni (quella con il segno di $A$ sbagliato); le altre hanno altri difetti. Nessuna coincide: «Nessuna delle precedenti».
+ricorda: Con la risonanza il segno di $A$ nasce dal segno del termine noto: $-Ae^{-3t}=-e^{-3t}$ dà $A=1$. Un'opzione uguale al tuo risultato con il segno cambiato è la trappola classica: controlla il segno con la sostituzione prima di scegliere o di ripiegare su «Nessuna delle precedenti».
+
+@caso p230614f1n07
+t: Risonanza e un limite in $x=0$
+liv: 2
+quando: $2y''-5y'+2y=3e^{2x}$ con un limite per $x\to0$ (non all'infinito): basta il valore della soluzione in $0$, ma la soluzione esplicita lo conferma.
+~1 La caratteristica $2\lambda^2-5\lambda+2=0$ ha radici $2$ e $\frac12$: $y_O=c_1e^{2x}+c_2e^{x/2}$.
+~2 $2$ è radice semplice: $y_P=Axe^{2x}$. Sostituendo (con il coefficiente $2$ davanti a $y''$): $A(8+8x)-5A(1+2x)+2Ax=3A$, quindi $3A=3$ e $A=1$.
+~3 Sulla soluzione completa: $c_1+c_2=1$ e $2c_1+\frac{c_2}2+1=0$, da cui $c_1=-1$ e $c_2=2$: $\bar y=(x-1)e^{2x}+2e^{x/2}$.
+~4 Il limite: $\frac{\bar y(x)}{e^{x/2}}\to\frac{\bar y(0)}1=-1+2=1$. Per $x\to0$ basta la continuità: non servono i comportamenti asintotici.
+ricorda: Il limite per $x\to0$ di funzioni continue è un semplice valore: qui $\bar y(0)=1$ è proprio il dato iniziale. Il limite per $x\to-\infty$ avrebbe richiesto la soluzione esplicita (e varrebbe $2$): non confondere i due limiti.
+
+@caso p230712f1n07
+t: Un parametro nel dato iniziale
+liv: 2
+quando: Un parametro $a$ compare nel dato su $y'$ e si impone un valore in un altro punto: si scrive l'integrale generale e si usano le tre condizioni.
+~1 L'integrale generale è $y=c_1\cos2x+c_2\sin2x+\frac x4$: la caratteristica $\lambda^2+4=0$ dà $\pm2i$ e, per $y''+4y=x$, la particolare è $Ax+B$ con $4A=1$ e $B=0$.
+~2 Le condizioni in $0$: $y(0)=c_1=0$ e $y'(0)=2c_2+\frac14=a$, che lega $a$ a $c_2$.
+~3 La condizione in $\frac\pi4$: $y\big(\frac\pi4\big)=c_2+\frac\pi{16}=-\frac18$ (perché $\cos\frac\pi2=0$ e $\sin\frac\pi2=1$), quindi $c_2=-\frac18-\frac\pi{16}$.
+~4 Si risale al parametro: $a=2c_2+\frac14=-\frac14-\frac\pi8+\frac14=-\frac\pi8$.
+ricorda: Con un parametro nel dato iniziale, scrivi l'integrale generale con le costanti e usa la condizione che non contiene il parametro per fissare una costante; solo alla fine ricavi il parametro.
+gem: p230712f2n08
+
+@caso p250903a10
+t: Una condizione all'infinito al posto di $y'(0)$
+liv: 3
+quando: Al posto del dato su $y'$ c'è una condizione all'infinito: elimina l'esponenziale che cresce.
+~1 La caratteristica $\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)$ dà $y_O=c_1e^{3x}+c_2e^{-x}$.
+~2 Il termine $e^{-x}$ è risonante ($-1$ è radice semplice): $y_P=Axe^{-x}$. Sostituendo, $y_P''-2y_P'-3y_P=-4Ae^{-x}$, quindi $A=-\frac14$.
+~3 Sulla soluzione completa $y=c_1e^{3x}+c_2e^{-x}-\frac14xe^{-x}$: il limite nullo per $x\to+\infty$ impone $c_1=0$ (altrimenti $e^{3x}$ esplode), e $y(0)=c_2=1$.
+ricorda: Una condizione all'infinito sostituisce il dato su $y'$: azzera il coefficiente degli esponenziali che crescono. Resta da fissare la costante dei termini che tendono a $0$ con il dato in un punto.
+gem: p250903b13
+
+@caso p260701x10
+t: Soluzione limitata su una semiretta
+liv: 3
+quando: Quale funzione risolve $y''-y=e^x+\sin2x$ ed è limitata per $x\to-\infty$: si ricava l'integrale generale e si elimina l'esponenziale che esplode.
+~1 La caratteristica $\lambda^2-1=0$ ha radici $\pm1$: $y_O=c_1e^x+c_2e^{-x}$.
+~2 Per il termine $e^x$: $1$ è radice semplice, risonanza, $y_1=Axe^x$. Sostituendo, $y_1''-y_1=2Ae^x$ (i termini in $x$ si cancellano) e quindi $A=\frac12$.
+~3 Per $\sin2x$: $y_2=B\sin2x$ (nell'equazione non c'è $y'$, quindi il coseno non serve): $-4B-B=1$ e $B=-\frac15$.
+~4 La soluzione generale è $c_1e^x+c_2e^{-x}+\frac x2e^x-\frac15\sin2x$. Per $x\to-\infty$ è $e^{-x}$ a esplodere: serve $c_2=0$. Gli altri termini restano limitati (anche $xe^x\to0$), quindi $c_1$ è libero. L'opzione giusta ha $c_2=0$ e il seno con il segno corretto.
+ricorda: Per la limitatezza su una semiretta guarda gli esponenziali: su $(-\infty,0)$ esplode $e^{-x}$, su $(0,+\infty)$ esplode $e^{x}$. Poi controlla il resto: la forma giusta con il segno sbagliato davanti al seno non risolve l'equazione.
+
+@caso p260128x08
+t: Comportamento all'infinito al variare del dato
+liv: 3
+quando: Il limite per $t\to+\infty$ dipende da un parametro $\alpha$ nei dati: si scrive la soluzione con le costanti in funzione di $\alpha$.
+~1 La caratteristica $\lambda^2-3\lambda+2=0$ ha radici $1$ e $2$: $y_O=c_1e^t+c_2e^{2t}$.
+~2 Il termine $t^2$ non è risonante ($0$ non è radice): $y_P=at^2+bt+c$. Sostituendo, $2a-3(2at+b)+2(at^2+bt+c)=t^2$ dà $a=\frac12$, $b=\frac32$, $c=\frac74$.
+~3 Si fissano le costanti: $c_1+c_2+\frac74=\alpha$ e $c_1+2c_2+\frac32=0$. Risolvendo: $c_2=\frac14-\alpha$ e $c_1=2\alpha-2$.
+~4 All'infinito comanda $e^{2t}$ con coefficiente $\frac14-\alpha$. Se $\alpha>\frac14$ è negativo e $y\to-\infty$. Se $\alpha=\frac14$ sparisce $e^{2t}$ ma resta $c_1e^t=-\frac32e^t$, ancora negativo: $y\to-\infty$. Se $\alpha<\frac14$, $y\to+\infty$. Quindi $\alpha\ge\frac14$.
+ricorda: All'infinito domina l'esponenziale con la radice maggiore; se il suo coefficiente si annulla, comanda la successiva. Non dimenticare il caso limite $\alpha=\frac14$, dove il segno si decide sul termine rimasto.
