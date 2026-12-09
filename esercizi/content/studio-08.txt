@@ -1,0 +1,103 @@
+# Strato didattico del capitolo 8. Formato spiegato in studio-05.txt.
+# I punti 8.3, 8.4 e 8.5 non hanno quesiti reali nei 33 fogli: solo la sintesi teorica.
+
+@punto 8.1
+breve: Una **superficie parametrizzata** è $\varphi(u,v)$ su un dominio piano. I vettori $\varphi_u$ e $\varphi_v$ sono tangenti e il **vettore normale** è $\varphi_u\wedge\varphi_v$. Per un grafico $z=f(x,y)$ è $(-f_x,-f_y,1)$. La norma del normale è il fattore di area: $d\sigma=\|\varphi_u\wedge\varphi_v\|\,du\,dv$.
+
+@caso p240612a03
+t: Normale a un grafico
+liv: 1
+quando: Una superficie data come grafico $z=f(x,y)$ e un vettore normale proposto: si calcola il prodotto vettoriale delle derivate.
+~1 La parametrizzazione è $g(x,y)=(x,y,f)$: le derivate parziali $g_x=(1,0,f_x)$ e $g_y=(0,1,f_y)$ sono i due vettori tangenti alla superficie.
+~2 Il prodotto vettoriale dei due tangenti è normale a entrambi: $g_x\wedge g_y=(-f_x,-f_y,1)=(-\nabla f,1)$. La terza componente è positiva, quindi punta verso l'alto.
+ricorda: Normale a un grafico $z=f(x,y)$: $(-f_x,-f_y,1)$, verso l'alto. La sua norma $\sqrt{1+|\nabla f|^2}$ è il fattore dell'elemento d'area. Per una parametrizzazione qualsiasi si usa $\varphi_u\wedge\varphi_v$.
+
+@punto 8.2
+breve: **Integrale di superficie**: $\iint_\Sigma f\,d\sigma=\iint f(\varphi)\,\|\varphi_u\wedge\varphi_v\|\,du\,dv$. Per un grafico $z=g(x,y)$ è $d\sigma=\sqrt{1+|\nabla g|^2}\,dx\,dy$; per un cilindro di raggio $R$ è $R\,d\theta\,dz$; per la sfera unitaria è $\sin\varphi\,d\varphi\,d\theta$. Con $f=1$ si ottiene l'area. Nei quesiti d'esame l'elemento d'area spesso si semplifica con l'integranda.
+
+@caso p260128x11
+t: Integrale su un piano inclinato
+liv: 1
+quando: Una porzione di piano $z=2x+2y$ sopra un mezzo disco: l'elemento d'area è una costante.
+~1 Per un grafico $z=g(x,y)$ si ha $d\sigma=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$. Con $g=2x+2y$ le derivate sono costanti: $\sqrt{1+4+4}=3$, quindi $d\sigma=3\,dx\,dy$.
+~2 Si individua il dominio di proiezione: $x^2+y^2-2y\le0$ si riscrive $x^2+(y-1)^2\le1$, il disco di centro $(0,1)$ e raggio $1$; con $x\ge0$ resta la metà destra.
+~3 Si integra $x$ sul mezzo disco in polari centrate in $(0,1)$: $x=\rho\cos\theta$, $y=1+\rho\sin\theta$, con $\theta\in[-\frac\pi2,\frac\pi2]$ per avere $x\ge0$. L'integrale vale $\int\cos\theta\,d\theta\cdot\int\rho^2\,d\rho=2\cdot\frac13=\frac23$.
+~4 Si moltiplica per il fattore costante: $J=3\cdot\frac23=2$.
+ricorda: Su un piano inclinato $d\sigma=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$ è una costante: l'integrale di superficie è quella costante per l'integrale doppio sul dominio proiettato. Dimenticare il fattore costante è l'errore tipico.
+
+@caso p240612a10
+t: Integrale sul cono
+liv: 1
+quando: Il cono $z=\sqrt{x^2+y^2}$ con un'integranda semplice: l'elemento d'area è costante.
+~1 Per $f=\rho$ si ha $|\nabla f|^2=\frac{x^2+y^2}{x^2+y^2}=1$, quindi $d\sigma=\sqrt{1+1}\,dx\,dy=\sqrt2\,dx\,dy$: il cono ha inclinazione costante e la sua area è $\sqrt2$ volte quella della proiezione.
+~2 Si passa in polari con $x=\rho\cos\theta$: $\iint_Dx^2\,dx\,dy=\int_0^{2\pi}\cos^2\theta\,d\theta\int_0^1\rho^3\,d\rho=\pi\cdot\frac14$, e si moltiplica per $\sqrt2$.
+ricorda: Sul cono $z=\sqrt{x^2+y^2}$ l'elemento d'area è $\sqrt2\,dx\,dy$: la superficie ha area $\sqrt2$ volte quella del disco. Dimenticare il $\sqrt2$ equivale a integrare sul disco piano.
+
+@caso p251217a13
+t: Il paraboloide che cancella la radice
+liv: 2
+quando: Paraboloide $2z=x^2+y^2$ con un fattore $\frac1{\sqrt{1+2z}}$ nell'integranda: il fattore è l'inverso dell'elemento d'area.
+~1 Per $g=\frac{x^2+y^2}2$ si ha $|\nabla g|^2=x^2+y^2=2z$, quindi $d\sigma=\sqrt{1+2z}\,dx\,dy$.
+~2 Moltiplicando per $\frac1{\sqrt{1+2z}}$ la radice si cancella: resta $\iint_D dx\,dy$ sulla proiezione $D$, la mezza corona $1\le x^2+y^2\le9$, $y>0$.
+~3 L'area della mezza corona è $\frac12\pi(9-1)=4\pi$.
+ricorda: Quando l'integranda contiene l'inverso dell'elemento d'area (qui $\frac1{\sqrt{1+2z}}$), l'integrale di superficie si riduce all'area della proiezione. Riconoscere la cancellazione evita tutti i conti in polari.
+gem: p251217b10
+
+@caso p260715b07
+t: Integrale su un cilindro
+liv: 2
+quando: Porzione di cilindro con asse $y$ e raggio $2$: si usa la parametrizzazione angolo-altezza e l'integrale si separa.
+~1 Per il cilindro $x^2+z^2=4$ si pone $(x,z)=(2\cos\theta,2\sin\theta)$ con $y$ come altezza. I due vettori tangenti sono ortogonali, di norme $2$ e $1$, quindi $d\sigma=2\,d\theta\,dy$.
+~2 L'integranda $|x|\,ye^y=|2\cos\theta|\,ye^y$ è il prodotto di una funzione di $\theta$ e una di $y$, e il dominio è il rettangolo $[0,2\pi]\times[0,2]$: l'integrale si separa in due integrali semplici.
+~3 La parte angolare è $4\int_0^{2\pi}|\cos\theta|\,d\theta=4\cdot4=16$: il modulo evita che le due metà si cancellino (senza modulo verrebbe $0$).
+~4 La parte in $y$ si fa per parti: $\int_0^2ye^y\,dy=\big[(y-1)e^y\big]_0^2=e^2+1$. Il prodotto è $16(e^2+1)$.
+ricorda: Sul cilindro di raggio $R$: $d\sigma=R\,d\theta\,dz$. Con $|x|$ nell'integranda tieni il modulo: $\int_0^{2\pi}\cos\theta\,d\theta=0$ ma $\int_0^{2\pi}|\cos\theta|\,d\theta=4$. Dominio rettangolare e integranda a variabili separate ⇒ prodotto di due integrali.
+gem: p260715x08
+
+@caso p250122a11
+t: Area di una porzione di sfera
+liv: 2
+quando: Porzione di sfera unitaria individuata da disequazioni ($x,y,z\ge0$, $x\ge y$): coordinate sferiche e intervalli per $\varphi$ e $\theta$.
+~1 $z\ge0$ è l'emisfero superiore: $\varphi\in[0,\frac\pi2]$. Le condizioni $x,y\ge0$ con $x\ge y$ individuano nel piano $xy$ il settore tra l'asse $x$ e la bisettrice: $\theta\in[0,\frac\pi4]$.
+~2 Sulla sfera di raggio $1$ l'elemento d'area è $\sin\varphi\,d\varphi\,d\theta$ (il fattore $\sin\varphi$ è il raggio del parallelo).
+~3 $A=\int_0^{\pi/4}d\theta\int_0^{\pi/2}\sin\varphi\,d\varphi=\frac\pi4\cdot1$. Controllo geometrico: $x,y,z\ge0$ è un ottavo di sfera (area $\frac\pi2$), dimezzato dalla bisettrice: $\frac\pi4$.
+ricorda: Sfera di raggio $R$: $d\sigma=R^2\sin\varphi\,d\varphi\,d\theta$. Le disequazioni diventano intervalli per $\varphi$ e $\theta$; controlla con la frazione di sfera che la porzione rappresenta. Non calcolare l'area di $D$ (la proiezione) al posto di quella della superficie.
+gem: p250122b10
+
+@caso p260701x11
+t: Integrale su una semisfera tagliata
+liv: 2
+quando: Integranda che dipende solo da $z$ su una semisfera tagliata da un semipiano per l'origine: sferiche, con $\theta$ in un intervallo di ampiezza $\pi$.
+~1 $z\ge0$ dà $\varphi\in[0,\frac\pi2]$. Il semipiano $y\ge-x$ passa per l'origine e taglia la semisfera a metà: $\theta$ varia in un intervallo di ampiezza $\pi$, ad esempio $[-\frac\pi4,\frac{3\pi}4]$.
+~2 Con $z=\cos\varphi$ l'integranda $2z^{3/2}$ non dipende da $\theta$: l'integrale in $\theta$ dà $\pi$, e con $d\sigma=\sin\varphi\,d\varphi\,d\theta$ resta $\pi\int_0^{\pi/2}2\cos^{3/2}\varphi\sin\varphi\,d\varphi$. Con $u=\cos\varphi$ l'integrale vale $2\cdot\frac25=\frac45$, da cui $I=\frac{4\pi}5$.
+ricorda: Se l'integranda è funzione di $z=\cos\varphi$, la sostituzione $u=\cos\varphi$ assorbe il fattore $\sin\varphi$ dell'elemento d'area. Un semipiano per l'origine taglia la sfera in due metà uguali: l'ampiezza di $\theta$ è $\pi$.
+
+@caso p260114a13
+t: L'iperboloide e la radice che si semplifica
+liv: 3
+quando: Iperboloide $z^2=1+x^2+y^2$ con integranda $2z$: il fattore $z$ si semplifica con la radice dell'elemento d'area.
+~1 La superficie è il grafico $z=\sqrt{1+x^2+y^2}$. Con $|\nabla g|^2=\frac{x^2+y^2}{1+x^2+y^2}$ si ottiene, sommando $1$, $d\sigma=\sqrt{\frac{1+2\rho^2}{1+\rho^2}}\,dx\,dy$.
+~2 Il dominio di proiezione si legge da $1\le z\le\sqrt3$: elevando al quadrato $1\le1+\rho^2\le3$, cioè $0\le\rho^2\le2$.
+~3 L'integranda è $2z=2\sqrt{1+\rho^2}$: questa radice cancella il denominatore di $d\sigma$ e resta $2\sqrt{1+2\rho^2}\,dx\,dy$.
+~4 In polari con $\rho\in[0,\sqrt2]$ si ha $I=2\pi\int_0^{\sqrt2}2\sqrt{1+2\rho^2}\,\rho\,d\rho$. La sostituzione $u=1+2\rho^2$ dà $4\pi\left[\frac{(1+2\rho^2)^{3/2}}6\right]_0^{\sqrt2}=\frac{2\pi}3\big(5\sqrt5-1\big)$.
+ricorda: Quando integranda ed elemento d'area contengono la stessa radice, cercala: qui $z$ cancella il denominatore. Dimenticare il fattore $\sqrt{1+|\nabla g|^2}$, cioè trattare $\Sigma$ come piana, è l'errore più comune.
+gem: p260114b08
+
+@caso p250903a13
+t: Grafico di una funzione radiale $1/\rho$
+liv: 3
+quando: Grafico di una funzione radiale, $z=\frac1\rho$, con un fattore $\frac1{z^4}$: la funzione di $z$ diventa una potenza di $\rho$.
+~1 $f=\rho^{-1}$ ha $|\nabla f|=|f'(\rho)|=\rho^{-2}$ (il gradiente di una funzione radiale ha modulo $|f'(\rho)|$), quindi $d\sigma=\sqrt{1+\rho^{-4}}\,dx\,dy$.
+~2 Sulla superficie $\frac1{z^4}=\rho^4$, e moltiplicando per la radice si porta $\rho^2$ dentro: $\rho^4\sqrt{1+\rho^{-4}}=\rho^2\sqrt{\rho^4+1}$.
+~3 In polari il fattore $\rho$ dell'area completa il differenziale: $I=2\pi\int_1^2\rho^3\sqrt{\rho^4+1}\,d\rho$, e con $u=\rho^4+1$ si ottiene $2\pi\left[\frac{(\rho^4+1)^{3/2}}6\right]_1^2=\frac\pi3\big(17^{3/2}-2^{3/2}\big)$.
+ricorda: Per funzioni radiali $z=f(\rho)$: $d\sigma=\sqrt{1+f'(\rho)^2}\,dx\,dy$, e in polari l'integrale diventa $2\pi\int\cdots\rho\,d\rho$. Sostituisci $z=f(\rho)$ nell'integranda prima di semplificare.
+gem: p250903b10
+
+@punto 8.3
+breve: Il **flusso** di $F$ attraverso $\Sigma$ orientata è $\iint_\Sigma F\cdot n\,d\sigma=\iint F(\varphi)\cdot(\varphi_u\wedge\varphi_v)\,du\,dv$: il normale non va normalizzato, perché $d\sigma$ è già dentro $\varphi_u\wedge\varphi_v$. Cambiare l'orientazione cambia il segno. Per un grafico orientato verso l'alto è $\iint F\cdot(-g_x,-g_y,1)\,dx\,dy$. Spesso conviene un teorema (divergenza, Stokes) per evitare il calcolo diretto.
+
+@punto 8.4
+breve: Per un solido $\Omega$ con bordo $\partial\Omega$ orientato verso l'**esterno**, il flusso uscente è $\iint_{\partial\Omega}F\cdot n\,d\sigma=\iiint_\Omega\operatorname{div}F\,dx\,dy\,dz$. Se la superficie non è chiusa si **chiude** con altre facce, il cui flusso si calcola a parte (spesso piatte, con integranda semplice) e poi si sottrae. Con divergenza costante $c$ il flusso uscente è $c\cdot\text{volume}$.
+
+@punto 8.5
+breve: Per una superficie orientata $\Sigma$ con bordo $\partial\Sigma$ orientato coerentemente (regola della mano destra), $\oint_{\partial\Sigma}F\cdot dr=\iint_\Sigma\operatorname{rot}F\cdot n\,d\sigma$. Serve a trasformare il lavoro lungo una curva chiusa in un flusso di rotore, o viceversa. È la versione in 3D di Green: se $\Sigma$ è piana e orizzontale si ritrova $\iint(Q_x-P_y)\,dx\,dy$.
