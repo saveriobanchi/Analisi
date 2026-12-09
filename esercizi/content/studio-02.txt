@@ -1,0 +1,377 @@
+# Strato didattico del capitolo 2. Formato spiegato in studio-05.txt.
+
+@punto 2.1
+breve: La derivata parziale $f_x(x_0,y_0)=\lim_{h\to0}\frac{f(x_0+h,y_0)-f(x_0,y_0)}h$ si calcola derivando rispetto a $x$ e tenendo $y$ costante. Si ricorre alla **definizione** (limite del rapporto incrementale) quando il punto è speciale: l'origine di una funzione definita a tratti, o un punto dove compare un valore assoluto o una radice.
+
+@punto 2.2
+breve: La derivata direzionale lungo il versore $v$ è $\partial_vf(P_0)=\lim_{t\to0}\frac{f(P_0+tv)-f(P_0)}t=g'(0)$, con $g(t)=f(P_0+tv)$. Se $f$ è differenziabile vale $\partial_vf=\nabla f\cdot v$: massima ($\|\nabla f\|$) lungo il gradiente, nulla perpendicolarmente. Il vettore $v$ deve avere norma $1$: se non ce l'ha, si divide per la norma.
+
+@caso p260114a04
+t: Derivata direzionale lungo un asse
+liv: 1
+quando: Una funzione semplice e un versore che coincide con un asse: si chiede il valore della derivata direzionale in un punto.
+~1 $f$ è un polinomio, quindi differenziabile ovunque: vale $\partial_vf=\nabla f\cdot v$. Con funzioni non differenziabili la formula può non valere.
+~2 Il gradiente è $(4x,1)$, in $(1,1)$ vale $(4,1)$. Il prodotto scalare con $(1,0)$ prende la prima componente: $4$. Lungo un asse la derivata direzionale è la derivata parziale.
+ricorda: Se $f$ è differenziabile, $\partial_vf=\nabla f\cdot v$ con $v$ **versore**. Lungo gli assi si riduce alle parziali: $v=(1,0)$ dà $f_x$, $v=(0,1)$ dà $f_y$.
+gem: p260114b06 p260128x01
+
+@caso p260701x07
+t: Derivata direzionale con un versore dato
+liv: 1
+quando: Funzione con esponenziali e un versore scritto esplicitamente: servono il gradiente nel punto e un prodotto scalare.
+~1 Si deriva $xe^{xy}$ come prodotto: $e^{xy}+xy\,e^{xy}$, poi si sottrae la derivata di $ye^x$, cioè $ye^x$. In $(-1,1)$ i termini valgono $e^{-1}-e^{-1}-e^{-1}=-\frac1e$.
+~2 $f_y=x\cdot xe^{xy}-e^x=x^2e^{xy}-e^x$. In $(-1,1)$: $e^{-1}-e^{-1}=0$.
+~3 Il vettore $w=(\frac35,\frac45)$ è già un versore ($\frac9{25}+\frac{16}{25}=1$). Prodotto scalare: la prima componente di $w$ moltiplica $f_x$, la seconda $f_y$, e dà $-\frac3{5e}$. Non compare tra le opzioni: «Nessuna delle precedenti», dopo aver ricontrollato i conti.
+ricorda: Controlla che il vettore dato sia un versore (altrimenti dividilo per la norma) e non scambiare le componenti: $f_x$ va con la prima, $f_y$ con la seconda.
+
+@caso p250611b06
+t: La derivata direzionale è $g'(0)$
+liv: 1
+quando: Si definisce $g(t)=f(P_0+tv)$ e si afferma che la derivata direzionale vale $g'(0)$.
+~1 Il punto $(2+tv_1,3+tv_2)=(2,3)+t\,v$ descrive la retta per $(2,3)$ nella direzione $v$: $g$ è la restrizione di $f$ a quella retta.
+~2 La definizione di derivata direzionale è proprio $\lim_{t\to0}\frac{g(t)-g(0)}t=g'(0)$. Con $f\in C^1$ il limite esiste sempre e vale anche $\nabla f\cdot v$.
+ricorda: $\partial_vf(P_0)=g'(0)$ con $g(t)=f(P_0+tv)$: la derivata direzionale è la derivata della restrizione alla retta. Vale per definizione, anche senza differenziabilità (se il limite esiste).
+gem: p250611a01
+
+@caso p240110a06
+t: Una formula generale e poi i quattro punti
+liv: 2
+quando: Il vettore $w$ non è normalizzato e le opzioni sono i valori in quattro punti diversi: conviene una formula valida in ogni punto.
+~1 Il prodotto dà $f_x=2xe^{xy}+(x^2+y^2)ye^{xy}$ e simmetricamente $f_y$. Raccogliendo $e^{xy}$ i conti restano ordinati.
+~2 Il versore è $\frac{(1,1)}{\sqrt2}$, quindi $\partial_vf=\frac{f_x+f_y}{\sqrt2}$. La somma si fattorizza: $f_x+f_y=e^{xy}(x+y)(2+x^2+y^2)$. Con la formula generale ogni punto è una sostituzione.
+~3 In $(-2,2)$ il fattore $x+y$ vale $0$: derivata nulla. Le opzioni sbagliate sono valori giusti a meno di un fattore (il $\sqrt2$ del versore dimenticato o sostituito con $2$).
+ricorda: Con più punti da provare, scrivi la formula generale della derivata direzionale e poi sostituisci. Non dimenticare di normalizzare $w$.
+
+@caso p230906f1n10
+t: Quale versore dà derivata 1: si provano i quattro
+liv: 2
+quando: Funzione trigonometrica in un punto speciale e quattro versori tra cui scegliere.
+~1 $\partial_x(-9\sin^2x)=-18\sin x\cos x$ e $\partial_x(4\sin x\cos y)=4\cos x\cos y$; per $f_y$ si deriva $4\sin x\cos y$ in $-4\sin x\sin y$ e $\sqrt2\sin^2y$ in $2\sqrt2\sin y\cos y$.
+~2 In $P=(\pi,\frac\pi4)$ vale $\sin\pi=0$: i termini con $\sin x$ spariscono. Resta $f_x=4(-1)\frac{\sqrt2}2=-2\sqrt2$ e $f_y=2\sqrt2\cdot\frac12=\sqrt2$.
+~3 Si calcola $\nabla f\cdot v$ per ciascun versore. Solo con $\left(-\frac1{\sqrt2},-\frac1{\sqrt2}\right)$ si ha $(-2\sqrt2)(-\frac1{\sqrt2})+\sqrt2(-\frac1{\sqrt2})=2-1=1$.
+ricorda: In un punto speciale molti termini si annullano ($\sin\pi=0$): sostituisci subito il punto nel gradiente e poi prova i versori uno per uno.
+gem: p230906f2n08
+
+@caso p230712f2n10
+t: Derivata uguale alla norma del gradiente
+liv: 2
+quando: Si chiede per quale versore la derivata direzionale vale un numero dato, e quel numero è la norma del gradiente.
+~1 Si deriva $(2x^2+3y)^{-1}$: $f_x=-\frac{4x}{(2x^2+3y)^2}$ e $f_y=-\frac3{(2x^2+3y)^2}$. In $(1,-1)$ il denominatore vale $-1$, il suo quadrato $1$: gradiente $(-4,-3)$.
+~2 La derivata direzionale è $\nabla f\cdot v=\|\nabla f\|\cos\varphi$, quindi non supera mai $\|\nabla f\|=5$. Valere $5$ vuol dire $\cos\varphi=1$: $v$ è il versore del gradiente, $\frac{(-4,-3)}5$.
+~3 Controllo: $\left(\frac45,\frac35\right)$ dà $-5$ (direzione opposta); $-\left(\frac35,\frac45\right)$ dà $\frac{12+12}5=\frac{24}5$.
+ricorda: $\partial_vf=\|\nabla f\|\cos\varphi$: massimo $\|\nabla f\|$ lungo il gradiente, minimo $-\|\nabla f\|$ lungo l'opposto, $0$ perpendicolarmente (lungo la curva di livello).
+
+@caso p250205a01
+t: Derivata direzionale e continuità della restrizione
+liv: 2
+quando: Dall'esistenza della derivata direzionale si deduce la continuità di $g(t)=f(P_0+tv)$, non di $f$.
+~1 Per definizione $\partial_vf(P_0)=g'(0)$: dire che la derivata direzionale esiste equivale a dire che $g$ è derivabile in $0$.
+~2 In una variabile derivabile implica continua: $g(t)-g(0)=\frac{g(t)-g(0)}t\cdot t\to g'(0)\cdot0=0$.
+ricorda: $\partial_vf(P_0)$ esiste $\Rightarrow$ $g$ continua in $0$ (una variabile). Ma **non** segue che $f$ sia continua in $P_0$: serve il limite su tutti i punti vicini.
+
+@caso p250205b06
+t: Continuità della restrizione non dà la derivata
+liv: 2
+quando: Dalla continuità di $g(t)=f(p+t\nu)$ si vorrebbe dedurre che esiste $\partial_\nu f(p)$.
+~1 $\partial_\nu f(p)$ esiste se e solo se $g$ è derivabile in $0$: l'enunciato dice «continua $\Rightarrow$ derivabile», falso già in una variabile.
+~2 Controesempio: il cono $f=\sqrt{x^2+y^2}$ in $p=(0,0)$. Qualunque sia il versore $\nu$, $g(t)=\|t\nu\|=|t|$: continua in $0$ ma con un punto angoloso, quindi nessuna derivata direzionale.
+ricorda: Continua non implica derivabile: $|t|$ è il controesempio universale, e il cono $\sqrt{x^2+y^2}$ non ha derivate direzionali nell'origine.
+
+@punto 2.3
+breve: $f$ è differenziabile in $P_0$ se $f(P_0+h)=f(P_0)+\nabla f(P_0)\cdot h+o(\|h\|)$. In pratica si calcola il gradiente (con la definizione, se serve) e poi si mostra che il resto $\frac{f(P_0+h)-f(P_0)-\nabla f(P_0)\cdot h}{\|h\|}$ tende a $0$. Una condizione sufficiente è che le derivate parziali siano continue (teorema del differenziale totale).
+
+@caso p251217b03
+t: Teorema del differenziale totale
+liv: 1
+quando: Un enunciato con derivate parziali continue in un intorno e tesi «differenziabile».
+~1 Il teorema chiede che le parziali esistano in un intorno e siano continue nel punto. Qui sono continue in tutto un intorno: l'ipotesi è soddisfatta, anzi è più forte del necessario. Il teorema dà una condizione **sufficiente**, non necessaria.
+ricorda: Parziali continue (in un intorno) $\Rightarrow$ differenziabile $\Rightarrow$ continua e con tutte le direzionali. Nessuna freccia si inverte.
+
+@caso p240124a07
+t: Funzione radiale con un parametro nell'esponente
+liv: 3
+quando: Funzione che dipende solo da $\rho=\sqrt{x^2+y^2}$, con un parametro $\alpha$ nell'esponente: si chiede per quali $\alpha$ è differenziabile nell'origine.
+~1 Con $1-\cos\rho\sim\frac{\rho^2}2$ e $\sin\rho^2\sim\rho^2$ il numeratore è $\sim\frac12\rho^4$ e il denominatore vale $\rho^\alpha$: $f\sim\frac12\rho^{4-\alpha}$. Tutto dipende da un unico esponente.
+~2 Se $\alpha<3$ l'esponente $4-\alpha$ supera $1$: $f=o(\rho)$. Allora $f$ è continua, le parziali in $0$ valgono $0$ (il rapporto incrementale è $o(1)$) e il resto $f-0-0\cdot x-0\cdot y$ è $o(\rho)$: è la definizione di differenziabilità.
+~3 Se $\alpha\ge3$ l'esponente è $\le1$: già il rapporto incrementale $\frac{f(t,0)}t$ non ha limite ($\alpha=3$: $\frac{|t|}{2t}$ cambia segno) o diverge. Senza $f_x(0,0)$ non c'è differenziabilità.
+ricorda: Per una funzione radiale $f\sim c\rho^k$ con $f(0)=0$: differenziabile in $0$ se $k>1$; con $k=1$ è un cono, non differenziabile; con $k<1$ non è nemmeno derivabile.
+gem: p240124b09
+
+@punto 2.4
+breve: Le implicazioni valide sono: $C^1\Rightarrow$ differenziabile $\Rightarrow$ continua e con tutte le derivate direzionali (quindi derivabile). **Nessuna freccia si inverte**: derivabile non implica continua, tutte le direzionali non implicano differenziabile, differenziabile non implica $C^1$. I valori assoluti vanno trattati a parte: $|g|$ ha uno spigolo dove $g=0$ e $\nabla g\ne0$.
+
+@caso p260114a03
+t: Le classi $C^k$ sono una dentro l'altra
+liv: 1
+quando: Un'affermazione sulle classi di regolarità: ogni classe più regolare è contenuta in quella meno regolare.
+~1 $f\in C^2$ significa che derivate prime e seconde esistono e sono continue. In particolare le derivate prime sono continue: $f\in C^1$.
+~2 $C^1\Rightarrow$ differenziabile (teorema del differenziale totale) e differenziabile $\Rightarrow$ continua. Quindi $C^2\subset C^1\subset C^0$.
+ricorda: Più alto è $k$, più regolare è $f$: $C^2\subset C^1\subset C^0$. E $C^1\Rightarrow$ differenziabile $\Rightarrow$ continua e con tutte le direzionali.
+gem: p260114b04
+
+@caso p250625b06
+t: Differenziabile implica tutte le direzionali
+liv: 1
+quando: «Differenziabile $\Rightarrow$ esistono tutte le derivate direzionali»: è una delle implicazioni vere.
+~1 La differenziabilità dice $f(P_0+tv)=f(P_0)+t\,\nabla f(P_0)\cdot v+o(t)$. Dividendo per $t$ e facendo $t\to0$ resta $\nabla f(P_0)\cdot v$: il limite esiste per ogni $v$ e vale la formula del gradiente.
+ricorda: Differenziabile $\Rightarrow$ continua, derivabile, con tutte le direzionali (e $\partial_vf=\nabla f\cdot v$). Sono le tre implicazioni vere: tutte le altre frecce sono false.
+
+@caso p251217a01
+t: Derivabile non implica continua
+liv: 1
+quando: Dall'esistenza delle derivate parziali (o da «derivabile») si vorrebbe concludere la continuità.
+~1 Le parziali guardano $f$ solo sugli assi. $f=\frac{xy}{x^2+y^2}$ con $f(0,0)=0$ vale $0$ su entrambi gli assi: le due parziali in $(0,0)$ esistono e sono nulle.
+~2 Sulla bisettrice $y=x$ la funzione vale $\frac{x^2}{2x^2}=\frac12$, sugli assi $0$: limiti diversi, il limite in $(0,0)$ non esiste e $f$ non è continua.
+~3 In una variabile derivabile implica continua; in più variabili questa freccia si rompe. Quella che resta vera è «differenziabile $\Rightarrow$ continua».
+ricorda: $\frac{xy}{x^2+y^2}$ è il controesempio di «derivabile $\Rightarrow$ continua»: parziali nulle, ma $\frac12$ sulla diagonale.
+gem: p250611b03
+
+@caso p240124b08
+t: Differenziabilità: condizione sufficiente ma non necessaria
+liv: 2
+quando: Si chiede se la differenziabilità è condizione sufficiente, necessaria, entrambe o nessuna per l'esistenza di una derivata direzionale.
+~1 Sufficiente: se $f$ è differenziabile in $x_0$, ogni derivata direzionale esiste e vale $\nabla f\cdot v$.
+~2 Non necessaria: serve una funzione con una derivata direzionale ma non differenziabile. $\frac{xy}{x^2+y^2}$ ha $f_x(0,0)=0$ (nulla sull'asse $x$) ma non è continua nell'origine, quindi non è differenziabile.
+ricorda: «Sufficiente» vuol dire $A\Rightarrow B$, «necessaria» vuol dire $B\Rightarrow A$. Differenziabile $\Rightarrow$ direzionale esiste (sufficiente), ma non il contrario: per smentirlo basta una funzione che non è neppure continua.
+gem: p240124a12
+
+@caso p240110a01
+t: Valore assoluto per un fattore che non si annulla
+liv: 2
+quando: Una funzione $|y|\,g(x)$ in un punto dell'asse $x$ dove $g\ne0$: il valore assoluto crea uno spigolo.
+~1 Con $x=\frac\pi2$ fissato la funzione vale $|y|\sin\frac\pi2=|y|$, che non è derivabile in $y=0$: manca $f_y(\frac\pi2,0)$.
+~2 Differenziabile implica che esistono le parziali. Se una manca, $f$ non è differenziabile. In generale $|y|\,g(x)$ è differenziabile in $(x_0,0)$ solo se $g(x_0)=0$.
+ricorda: $|y|\,g(x)$ ha uno spigolo lungo tutto l'asse $x$, tranne dove $g=0$. Per vederlo basta fissare $x$ e guardare $|y|$.
+gem: p230614f1n05
+
+@caso p250625a08
+t: Il valore assoluto $|g|$: spigolo solo se $\nabla g\ne0$
+liv: 2
+quando: Funzione $|g(x,y)|$: si decide, punto per punto, se è differenziabile dove $g$ si annulla.
+~1 Con $g=x(y+1)$ il gradiente è $\nabla g=(y+1,x)$. Il valore assoluto di una funzione differenziabile ha uno spigolo nei punti dove $g=0$ e $\nabla g\ne0$.
+~2 In $(0,0)$: $g=0$ e $\nabla g=(1,0)\ne0$. Lungo l'asse $x$ la funzione vale $|t|$: $f_x(0,0)$ non esiste, quindi nemmeno la differenziabilità.
+~3 In $(0,-1)$: $g=0$ e $\nabla g=(0,0)$, lo spigolo sparisce. Verifica: con $h=x$, $k=y+1$ si ha $|f|=|hk|\le\frac{h^2+k^2}2$, quindi $\frac{|f|}{\sqrt{h^2+k^2}}\le\frac{\sqrt{h^2+k^2}}2\to0$: il resto è $o(\rho)$ con gradiente nullo.
+ricorda: $|g|$ in un punto dove $g=0$ è differenziabile se e solo se $\nabla g=0$ lì. Con $\nabla g\ne0$ c'è uno spigolo; con $\nabla g=0$ ($g$ di grado almeno $2$ nel punto) lo spigolo sparisce.
+gem: p250625b12 p260701x04
+
+@caso p250625a05
+t: Continua, derivabile e con tutte le direzionali, ma non differenziabile
+liv: 3
+quando: Si chiede se continuità, derivabilità e tutte le derivate direzionali insieme bastino per la differenziabilità.
+~1 Il controesempio standard è una omogenea di grado $1$ non lineare: $\frac{x^2y}{x^2+y^2}$ con $f(0,0)=0$. Vale $|f|\le|y|\le\rho$, quindi $f\to0$: è continua.
+~2 Su un versore $v=(a,b)$ si ha $f(ta,tb)=t\,a^2b$, quindi $\frac{f(ta,tb)}t=a^2b$ è costante: la derivata direzionale esiste ed è $a^2b$. In particolare $f_x=f_y=0$.
+~3 Se fosse differenziabile varrebbe $\partial_vf=\nabla f\cdot v=0$ per ogni $v$ (gradiente nullo). Ma per $v=\frac{(1,1)}{\sqrt2}$ si ha $a^2b=\frac1{2\sqrt2}\ne0$: contraddizione.
+ricorda: Un'omogenea di grado $1$ non lineare ha tutte le direzionali ma non è differenziabile (la derivata direzionale non è lineare in $v$). Test pronto: confronta $\partial_vf$ con $\nabla f\cdot v$.
+gem: p250611a02
+
+@caso p251217a11
+t: Differenziabilità con una radice sul bordo
+liv: 3
+quando: Funzione con $\sqrt y$ definita su $y\ge0$: si chiede se è differenziabile in $(0,0)$ e in un punto del bordo $(1,0)$.
+~1 Sui due assi la funzione è nulla ($x\sqrt0=0$ e $0\cdot\sqrt y=0$): $f_x(0,0)=f_y(0,0)=0$. Il candidato per il differenziale è il piano $z=0$.
+~2 Differenziabile in $(0,0)$ se $\frac f\rho\to0$. Si maggiora $\frac{|x|\sqrt y}{2\rho}\le\frac{\sqrt y}2\le\frac{\sqrt\rho}2\to0$, usando $|x|\le\rho$, $y\le\rho$ e il denominatore $\ge2$.
+~3 In $(1,0)$ la restrizione a $x=1$ è $\frac{\sqrt y}{3+y^2}$: il rapporto incrementale $\frac{\sqrt y/(3+y^2)}y\sim\frac1{3\sqrt y}\to+\infty$. La derivata parziale in $y$ non esiste: la radice ha tangente verticale.
+ricorda: $\sqrt y$ è derivabile solo per $y>0$. Sul bordo $y=0$ guarda l'ordine di $f$: con $x\sqrt y$ (grado $\frac32>1$) l'origine è differenziabile, ma un punto $(x_0,0)$ con $x_0\ne0$ non lo è.
+gem: p251217b11
+
+@caso p240110a07
+t: Funzione definita a tratti con punto speciale $(1,0)$
+liv: 3
+quando: Il punto eccezionale è $(1,0)$: il denominatore $\sqrt{1+x^2+y^2-2x}$ è la distanza da $(1,0)$.
+~1 Si completa il quadrato: $1-2x+x^2=(x-1)^2$. Con $u=x-1$ e $\rho=\sqrt{u^2+y^2}$ si ragiona come nell'origine. Maggiorando $|f|\le\frac{|y|^3+|u||y|}\rho$ (con $|\sin|y||\le|y|$ e $|\cos|\le1$) si ottiene $\le\rho^2+\rho\to0$: $f$ è continua in $(1,0)$.
+~2 La derivata direzionale lungo $(-\frac1{\sqrt2},\frac1{\sqrt2})$ si calcola dalla definizione: sul punto $u=-\frac t{\sqrt2}$, $y=\frac t{\sqrt2}$ si ha $\rho=|t|$ e il rapporto $\frac ft$ tende a $\frac12$. La derivata esiste e vale $\frac12$.
+~3 Le altre opzioni cadono: in $(1,0)$ le parziali esistono e sono nulle ($f(1+u,0)=0$ e $f(1,y)=y|y|\cos1$ sono derivabili in $0$); in $(0,0)$ la funzione non è differenziabile, perché $f(0,y)=\frac{y^3+\sin|y|}{\sqrt{1+y^2}}$ ha derivate destra e sinistra $+1$ e $-1$.
+ricorda: Sotto radice, completa i quadrati: $1+x^2+y^2-2x=(x-1)^2+y^2$ mostra che il punto speciale è $(1,0)$, non l'origine. Poi trasla e procedi come nell'origine.
+
+@punto 2.5
+breve: Il piano tangente al grafico di $f$ in $P_0=(x_0,y_0)$ è $z=f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)$. Servono tre numeri: il valore e le due parziali nel punto. Esiste solo se $f$ è differenziabile in $P_0$.
+
+@caso p240207a02
+t: L'equazione del piano tangente contiene $z$
+liv: 1
+quando: L'equazione del piano tangente è scritta con $f(x,y)$ al posto di $z$, oppure con $z$: bisogna controllare la forma.
+~1 Il piano tangente è un insieme di punti $(x,y,z)$ dello spazio: la formula corretta è $z=f(x_0,y_0)+\nabla f(x_0,y_0)\cdot(x-x_0,y-y_0)$, con $z$ a sinistra.
+~2 Se a sinistra c'è $f(x,y)$ l'equazione ha solo due variabili: descrive i punti del piano $xy$ in cui $f$ coincide con la sua approssimazione lineare. Con $f=x^2+y^2$ in $(0,0)$ diventa $x^2+y^2=0$: il solo origine.
+ricorda: Piano tangente: $z=f(P_0)+\nabla f(P_0)\cdot(P-P_0)$. Se il testo scrive $f(x,y)=\dots$ al posto di $z$, la formula è sbagliata: le due file dello stesso appello possono differire proprio per questo.
+gem: p240207b05
+
+@caso p230712f1n02
+t: Due grafici con lo stesso piano tangente
+liv: 1
+quando: Due funzioni diverse in un punto dove entrambe hanno valore e gradiente uguali: il piano tangente dipende solo da questi.
+~1 I valori sono entrambi $0$ e i gradienti $\nabla f=(2x,2y)$ e $\nabla g=(2(x+y),2(x+y))$ si annullano entrambi in $(0,0)$.
+~2 Il piano tangente è $z=f(P_0)+\nabla f\cdot(P-P_0)$: per tutte e due $z=0$. Un paraboloide e un «canale» hanno lo stesso piano tangente.
+ricorda: Il piano tangente dipende solo da $f(P_0)$ e da $\nabla f(P_0)$: due funzioni con lo stesso valore e lo stesso gradiente hanno lo stesso piano tangente, anche se i grafici sono diversi.
+gem: p230712f2n05
+
+@caso p230628f1n10
+t: Piano tangente a un grafico con esponenziale
+liv: 2
+quando: Si chiede l'equazione del piano tangente in un punto $(x_0,y_0,f(x_0,y_0))$ per una funzione composta.
+~1 $f(\frac12,1)=1\cdot e^{1/(1/2)}=e^2$: il punto del grafico è $(\frac12,1,e^2)$.
+~2 $f_x=y\,e^{y/x}\cdot\left(-\frac y{x^2}\right)=-\frac{y^2}{x^2}e^{y/x}$ e $f_y=e^{y/x}+y\,e^{y/x}\frac1x=e^{y/x}\left(1+\frac yx\right)$. In $(\frac12,1)$ valgono $-4e^2$ e $3e^2$.
+~3 $z=e^2-4e^2(x-\frac12)+3e^2(y-1)=e^2(1+2-3-4x+3y)=e^2(-4x+3y)$: i termini noti si annullano.
+ricorda: Tre passi: valore $f(P_0)$, gradiente in $P_0$, formula $z=f_0+f_x(x-x_0)+f_y(y-y_0)$. Il piano esiste se $f$ è differenziabile ($C^1$ basta): qui basta $x\ne0$.
+gem: p230628f4n11
+
+@caso p250625a11
+t: Piano tangente dove il seno si annulla
+liv: 2
+quando: Funzione con $\sin(x^2+y^2)$ in un punto dove $x^2+y^2=\pi$: il seno vale $0$ e il coseno $-1$.
+~1 Nel punto $(0,\sqrt\pi)$ si ha $x^2+y^2=\pi$ e $\sin\pi=0$: il termine con il seno sparisce. Il punto del grafico è $(0,\sqrt\pi,0)$.
+~2 $f_x=2xy^3\cos(x^2+y^2)+1$. Con $x=0$ il primo termine sparisce e resta $1$.
+~3 Derivando $y^3\sin(\cdot)$ come prodotto: $3y^2\sin(\cdot)+2y^4\cos(\cdot)$. Con $\sin\pi=0$, $\cos\pi=-1$ e $y^4=\pi^2$ si ottiene $f_y=-2\pi^2$.
+~4 Piano: $z=0+1\cdot x-2\pi^2(y-\sqrt\pi)$.
+ricorda: In punti con $x^2+y^2=\pi$ i valori sono $\sin=0$, $\cos=-1$: l'errore tipico è il segno di $\cos\pi$. Scrivi sempre $z=f_0+f_x(x-x_0)+f_y(y-y_0)$ e sostituisci.
+gem: p250625b08
+
+@caso p240207a06
+t: Quale $z$ porta un punto sul piano tangente
+liv: 2
+quando: Si dà un punto $(1,0,z)$ e si chiede per quale $z$ appartiene al piano tangente in un altro punto.
+~1 $f_x=2x+2y-x^2y^3$ e $f_y=2x-x^3y^2$. In $(0,1)$: $f_x=2$, $f_y=0$ e $f(0,1)=0$, che coincide con il punto dato $p=(0,1,0)$.
+~2 Con valore $0$ e gradiente $(2,0)$ il piano tangente è $z=2x$: non dipende da $y$ perché $f_y=0$.
+~3 Si sostituisce $(x,y)=(1,0)$ nell'equazione: $z=2\cdot1=2$.
+ricorda: Un punto sta sul piano tangente se ne verifica l'equazione: scrivi prima il piano $z=f_0+\nabla f\cdot(P-P_0)$, poi sostituisci le coordinate date.
+gem: p240207b07
+
+@punto 2.6
+breve: Su una funzione definita a tratti ($f(0,0)=0$ e un quoziente altrove) si sale una scala: **continuità** (un limite, di solito con una stima), **derivabilità** (le parziali con la definizione, $\lim\frac{f(t,0)}t$), **differenziabilità** (il resto $\frac{f-\nabla f\cdot h}\rho\to0$). Il grado del quoziente guida la risposta: grado $>1$ differenziabile, grado $1$ continua ma di solito non differenziabile, grado tra $0$ e $1$ continua non derivabile, grado $0$ non continua.
+
+@caso p250709a12
+t: Omogenea di grado 0: non continua
+liv: 1
+quando: Quoziente omogeneo di grado $0$ come $\frac{(x+y)^2}{x^2+y^2}$: se non è costante, non è continuo nell'origine.
+~1 Su $y=-x$ vale $0$, sull'asse $x$ vale $\frac{x^2}{x^2}=1$: valori diversi, il limite non esiste e $f$ non è continua in $(0,0)$, anche se $f(0,0)=1$ coincide con uno dei due.
+~2 Differenziabile implica continua: se non è continua, non è differenziabile.
+~3 La derivabilità è un'altra cosa: $f(t,0)=1=f(0,0)$ per ogni $t$, quindi $f_x(0,0)=0$, e lo stesso per $f_y$. Le parziali esistono nonostante la discontinuità.
+ricorda: Omogenea di grado $0$ e non costante $\Rightarrow$ non continua nell'origine. Le parziali possono esistere lo stesso: continuità e derivabilità sono indipendenti.
+gem: p250709b10
+
+@caso p260715b10
+t: Coseno meno uno: una sola stima basta
+liv: 2
+quando: Numeratore $\cos(\text{quadratica})-1$ di grado $4$ e denominatore di grado $2$: ci si aspetta grado totale $2>1$.
+~1 Con $u=x^2-y^2$ si usa $|1-\cos u|\le\frac{u^2}2$, poi $(x^2-y^2)^2\le(x^2+y^2)^2$ e $4x^2+y^2\ge x^2+y^2$. Risulta $|f|\le\frac{\rho^2}2$.
+~2 Da $|f|\le\frac{\rho^2}2$ segue $\frac{|f(t,0)|}{|t|}\le\frac{|t|}2\to0$: $f_x(0,0)=0$, e lo stesso per $f_y$. Il gradiente è nullo.
+~3 Con gradiente nullo il resto è $f$ stessa: $\frac{|f|}\rho\le\frac\rho2\to0$. Differenziabile.
+ricorda: Una sola stima $|f|\le C\rho^k$ con $k>1$ dimostra tutto: $f$ è continua, ha gradiente nullo ed è differenziabile con piano tangente $z=0$.
+
+@caso p240612a08
+t: Gradi pesati e piano tangente
+liv: 3
+quando: Il denominatore $x^4+2y^2$ mescola potenze diverse e il numeratore $3x^6+y^6$ è una somma: ogni addendo si stima con il pezzo del denominatore che gli somiglia.
+~1 Per $3x^6$ si butta via $2y^2$ (il denominatore è $\ge x^4$): $\le3x^2$. Per $y^6$ si butta via $x^4$ (il denominatore è $\ge2y^2$): $\le\frac{y^4}2$. Quindi $0\le f\le3x^2+\frac{y^4}2$.
+~2 $f(x,0)=\frac{3x^6}{x^4}=3x^2$ ha derivata nulla in $0$; $f(0,y)=\frac{y^6}{2y^2}=\frac{y^4}2$ idem. Il gradiente è $(0,0)$.
+~3 $\frac{|f|}\rho\le\frac{3x^2+y^4/2}\rho\le3\rho+\frac{\rho^3}2\to0$, con $x^2\le\rho^2$ e $y^4\le\rho^4$: il resto è $o(\rho)$.
+~4 Valore $0$ e gradiente $(0,0)$ danno il piano tangente $z=0$.
+ricorda: Con un denominatore a potenze miste, stima ogni addendo del numeratore con l'addendo del denominatore che lo domina: ne esce una somma di potenze di $x$ e di $y$, facile da confrontare con $\rho$.
+
+@caso p260114a08
+t: Omogenea di grado 1 con gradiente nullo
+liv: 2
+quando: Rapporto con numeratore di grado $4$ e denominatore $(x^2+y^2)^{3/2}$ di grado $3$: omogenea di grado $1$.
+~1 In polari $f=\rho\,g(\theta)$ con $g$ limitata: $|f|\le6\rho\to0$. Continua.
+~2 Sugli assi la funzione è nulla ($f(x,0)=0$ e $f(0,y)=0$): le parziali esistono e valgono $0$.
+~3 Con gradiente nullo la differenziabilità richiede $\frac f\rho\to0$. Ma $\frac f\rho=g(\theta)$ dipende solo dall'angolo e a $\theta=\frac\pi4$ vale $\frac32$: non tende a $0$. Non differenziabile.
+ricorda: Omogenea di grado $1$ ($f=\rho\,g(\theta)$): continua, con le direzionali, differenziabile solo se è lineare. Se il gradiente è nullo basta vedere se $g$ non è identicamente nulla.
+gem: p260114b09
+
+@caso p250611a10
+t: Omogenea di grado 1 con gradiente non nullo
+liv: 2
+quando: Come sopra, ma $f(t,0)=t$: il gradiente nell'origine non è nullo e va calcolato, non supposto.
+~1 $|x^5|\le r^5$ e $(x^2+3y^2)^2\ge r^4$: $|f|\le r\to0$. Continua.
+~2 Con la definizione: $f(t,0)=\frac{t^5}{t^4}=t$, quindi $f_x(0,0)=1$; $f(0,t)=0$, $f_y(0,0)=0$. Il gradiente è $(1,0)$: l'opzione «gradiente nullo» è falsa.
+~3 Il candidato piano è $z=h$. Lungo $h=k=t$ si ha $f=\frac{t^5}{16t^4}=\frac t{16}$ e il resto $\frac{f-h}{\sqrt2|t|}=-\frac{15}{16\sqrt2}\frac t{|t|}$ non tende a $0$: non differenziabile.
+ricorda: Non dare per scontato che il gradiente nell'origine sia nullo: calcolalo dalla definizione ($\lim\frac{f(t,0)}t$). Poi controlla il resto $\frac{f-\nabla f\cdot h}\rho$ su una diagonale.
+gem: p250611b13
+
+@caso p250205a09
+t: Continua e derivabile, non differenziabile
+liv: 3
+quando: Numeratore di grado $5$ su denominatore di grado $4$ (una omogenea di grado $1$ nascosta da un seno): probabilmente continua e derivabile ma non differenziabile.
+~1 $|x^2y^3|\le r^5$, $|\sin x^5|\le r^5$ e il denominatore è $\ge4r^4$: $|f|\le\frac{2r^5}{4r^4}=\frac r2\to0$.
+~2 Con la definizione: $f(t,0)=\frac{-\sin t^5}{4t^4}$, quindi $\frac{f(t,0)}t\to-\frac14$ (perché $\sin t^5\sim t^5$). Su $x=0$ la funzione è $0$: $f_y=0$. Gradiente $(-\frac14,0)$.
+~3 Il resto è $f+\frac h4$. Lungo $h=k=t$: $f(t,t)=\frac{t^5-\sin t^5}{25t^4}=O(t^{11})$ e il resto diviso $\rho$ vale $\frac{t/4}{\sqrt2|t|}=\pm\frac1{4\sqrt2}$: non tende a $0$.
+~4 Il resto non tende a $0$: $f$ non è differenziabile. È continua e derivabile.
+ricorda: Scala delle proprietà: continua, poi parziali (con la definizione), poi resto $\frac{f-\nabla f\cdot h}\rho$ su una diagonale. Una omogenea di grado $1$ «nascosta» è quasi sempre continua e derivabile ma non differenziabile.
+gem: p250205b13
+
+@caso p250903a11
+t: Seno del cubo su un quadrato
+liv: 3
+quando: $\sin(x^3)$ sopra $x^2+y^2$: $f\sim\frac{x^3}{x^2+y^2}$ è omogenea di grado $1$, e nessuna opzione dice «continua, derivabile, non differenziabile».
+~1 $|\sin x^3|\le|x|^3$ e $\frac{|x|^3}{x^2+y^2}\le|x|\to0$: continua.
+~2 $\frac{f(t,0)}t=\frac{\sin t^3}{t^3}\to1$, quindi $f_x(0,0)=1$. Su $x=0$ la funzione è nulla: $f_y(0,0)=0$. Esistono entrambe.
+~3 Il candidato è $z=x$. Lungo $y=x$: $f=\frac{\sin x^3}{2x^2}\sim\frac x2$, quindi $f-x\sim-\frac x2$, che diviso per $\rho=\sqrt2|x|$ non tende a $0$. Non differenziabile.
+~4 Le opzioni negano la continuità, affermano la differenziabilità o negano le parziali: tutte false. La risposta è «Nessuna delle precedenti».
+ricorda: Caso grado $1$: continua, derivabile, non differenziabile. Se le opzioni non lo dicono, la risposta è «Nessuna delle precedenti»; prima di sceglierla ricontrolla i conti.
+gem: p250903b11
+
+@caso p260715x10
+t: Esponente frazionario: continua ma non derivabile
+liv: 3
+quando: Numeratore di grado $4$, denominatore $(\cdot)^{3/2}$ di grado $3$ e funzione pari: lungo le rette si comporta come $|t|$.
+~1 Con $u=x^2+y^2=r^2$ vale $|\cos u-1|\le\frac{u^2}2=\frac{r^4}2$, e $4x^2+y^2\ge r^2$ dà un denominatore $\ge r^3$. Quindi $|f|\le\frac r2\to0$: continua.
+~2 $f(t,0)=\frac{\cos t^2-1}{(4t^2)^{3/2}}=\frac{\cos t^2-1}{8|t|^3}\approx-\frac{|t|}{16}$. Il rapporto incrementale è $-\frac{|t|}{16\,t}$: $-\frac1{16}$ da destra e $+\frac1{16}$ da sinistra. Il limite non esiste.
+~3 Senza $f_x$ non esiste il gradiente e non c'è differenziabilità.
+ricorda: Un esponente frazionario nel denominatore ($(\cdot)^{3/2}$) produce un $|t|^3$: la funzione di grado $1$ che ne esce è come $|t|$, continua ma senza parziali. Controlla sempre destra e sinistra.
+gem: p260128x09
+
+@punto 2.7
+breve: **Catena**: $\frac d{dt}f(\gamma(t))=\nabla f(\gamma(t))\cdot\gamma'(t)$. Ogni derivata parziale si moltiplica per la **propria** componente della velocità e le parziali si valutano nel punto $\gamma(t)$. **Schwarz**: se le derivate seconde miste esistono e sono continue, $f_{xy}=f_{yx}$ e l'Hessiana è simmetrica.
+
+@caso p250122a03
+t: Schwarz: $C^2$ dà l'Hessiana simmetrica
+liv: 1
+quando: Un enunciato sull'Hessiana di una funzione $C^2$: è il teorema di Schwarz.
+~1 Schwarz: se le derivate miste esistono vicino a $P_0$ e sono continue in $P_0$ allora $f_{xy}(P_0)=f_{yx}(P_0)$, cioè l'Hessiana è simmetrica.
+~2 $f\in C^2(\mathbb R^2)$ vuol dire che tutte le derivate seconde esistono e sono continue **ovunque**: l'ipotesi di Schwarz vale in ogni punto.
+ricorda: $C^2\Rightarrow$ Hessiana simmetrica ovunque. Quello che serve davvero a Schwarz è la **continuità** delle derivate miste: senza, la simmetria può cadere.
+
+@caso p250903b03
+t: Catena: ogni parziale con la propria velocità
+liv: 1
+quando: Una derivata $\frac d{dt}f(3t,g(t))$ con $g$ generica: si applica la regola della catena.
+~1 La formula corretta moltiplica ogni parziale per la componente corrispondente della velocità $\gamma'(0)=(3,g'(0))$: $3f_x(0,0)+g'(0)f_y(0,0)$. Il testo ha messo $g'(0)$ davanti a entrambe.
+~2 Controesempio rapido: $f=x$ (cioè $f_x=1$, $f_y=0$) e $g\equiv0$. La derivata vale $\frac d{dt}(3t)=3$, la formula del testo dà $(1+0)\cdot0=0$.
+ricorda: Catena: $\frac d{dt}f(x(t),y(t))=f_x\,x'(t)+f_y\,y'(t)$, ogni parziale con la **propria** derivata. Un controesempio con $f=x$ o $f=y$ la smentisce subito.
+gem: p250903a06
+
+@caso p250205b05
+t: Catena: punto e velocità in $t=1$
+liv: 1
+quando: Una curva data come coppia di funzioni di $t$ e un istante $t=1$: servono sia il punto $\gamma(1)$ sia la velocità $\gamma'(1)$.
+~1 $g'(t)=f_x(\gamma(t))\,x'(t)+f_y(\gamma(t))\,y'(t)$: parziali calcolate nel punto della curva, moltiplicate per la velocità.
+~2 $\gamma(1)=(0,2)$ dice dove valutare le parziali; $\gamma'(t)=(2(t-1),3)$ dà $\gamma'(1)=(0,3)$: la prima componente è $0$, non $2$.
+~3 $g'(1)=0\cdot f_x(0,2)+3\,f_y(0,2)$. Il termine con $f_x$ sparisce: l'affermazione con il coefficiente $2$ è falsa, perché in generale $f_x(0,2)\ne0$.
+ricorda: Calcola due cose: il punto $\gamma(t_0)$ (dove valutare $\nabla f$) e la velocità $\gamma'(t_0)$. Errore tipico: derivare $(t-1)^2$ e dimenticare di sostituire $t=1$.
+gem: p250205a03
+
+@caso p240207b02
+t: Catena in $\mathbb R^3$: velocità e posizione
+liv: 2
+quando: Una curva con una coordinata costante, $\gamma(t)=(1,2t,3t^2)$: la formula proposta usa $\gamma(t)$ al posto di $\gamma'(t)$.
+~1 $\gamma'(t)=(0,2,6t)$: la velocità. La prima componente è $0$ perché $x=1$ è costante.
+~2 La catena dà $0\cdot f_x+2f_y+6t\,f_z$. La formula del testo ha coefficienti $(1,2t,3t^2)$, cioè le coordinate di $\gamma$ e non quelle di $\gamma'$.
+~3 Con $f=x$ si vede subito: $f(\gamma(t))=1$ ha derivata $0$, mentre la formula del testo darebbe $f_x=1$.
+ricorda: I coefficienti della catena sono le componenti della **velocità** $\gamma'(t)$, non quelle della posizione $\gamma(t)$. Una coordinata costante dà coefficiente $0$.
+gem: p240207a05
+
+@caso p250903b06
+t: Schwarz per le derivate terze
+liv: 2
+quando: Derivate terze miste scritte con ordini diversi: si riconduce a Schwarz.
+~1 Schwarz dà $f_{xy}=f_{yx}$ per $f\in C^2$. Derivando entrambi i membri rispetto a $y$ (lecito perché $f\in C^3$: le derivate terze esistono e sono continue) si ha $f_{xyy}=f_{yxy}$. Cambia solo l'ordine delle **prime due** derivazioni.
+ricorda: Con $f\in C^3$ l'ordine delle derivazioni non conta: si scambiano due alla volta con Schwarz, anche se davanti o dietro ce ne sono altre.
+gem: p250903a03
+
+@caso p250122b03
+t: Schwarz senza la continuità: il controesempio
+liv: 3
+quando: Schwarz privato dell'ipotesi di continuità: la tesi cade e serve il controesempio classico.
+~1 Schwarz richiede le derivate miste **continue** nel punto. Qui si sa solo che le derivate seconde esistono: manca l'ipotesi di continuità.
+~2 Il controesempio è $f=\frac{xy(x^2-y^2)}{x^2+y^2}$ con $f(0,0)=0$: fuori dall'origine $f_x(0,y)=-y$ e $f_y(x,0)=x$, e in $(0,0)$ le parziali prime sono nulle. Derivando: $f_{xy}(0,0)=-1$ e $f_{yx}(0,0)=+1$.
+~3 Le due miste esistono ma sono diverse: l'Hessiana non è simmetrica. Le derivate miste di questo $f$ non sono continue nell'origine.
+ricorda: Schwarz vale con le miste continue. Senza continuità serve il controesempio $\frac{xy(x^2-y^2)}{x^2+y^2}$, con $f_{xy}(0,0)=-1$ e $f_{yx}(0,0)=1$.
