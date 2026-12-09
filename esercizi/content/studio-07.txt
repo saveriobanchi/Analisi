@@ -1,0 +1,331 @@
+# Strato didattico del capitolo 7. Formato spiegato in studio-05.txt.
+
+@punto 7.1
+breve: Il **lavoro** di $F$ lungo $\gamma$ è $\int_\gamma F\cdot dr=\int_a^bF(\gamma(t))\cdot\gamma'(t)\,dt$ (seconda specie): cambia segno se si inverte il verso. Se $F=\nabla U$ basta $U(\text{fine})-U(\text{inizio})$. Quando un parametro rompe la conservatività, si separa un gradiente e si integra a mano solo il resto, che sulla curva spesso si semplifica.
+
+@caso p250625a10
+t: Gradiente più un resto semplice
+liv: 3
+quando: Un campo con un parametro $\alpha$ e una curva data da due vincoli (come $y=x^2$, $xz=1$): il campo non è conservativo, ma lo diventa tolto un pezzo semplice.
+~1 Si cerca un $U$ che spieghi quasi tutto il campo: $e^{xz}$ compare in ogni componente, quindi si prova $U=e^{xz}(x+y)$. Le sue derivate riproducono $F$ tranne la prima componente, dove al posto di $1$ c'è $\alpha$: resta il pezzo $\big((\alpha-1)e^{xz},0,0\big)$.
+~2 Il gradiente non richiede di parametrizzare: servono solo gli estremi, che si leggono dai vincoli. Per $x=1$ si ha $y=1$, $z=1$; per $x=2$ si ha $y=4$, $z=\frac12$. Quindi $U=6e$ nel punto finale e $U=2e$ in quello iniziale.
+~3 Sulla curva vale $xz=1$, dunque $e^{xz}=e$ è costante, e il resto ha solo la prima componente: il lavoro è $\int(\alpha-1)e\,dx$, con $x$ come parametro.
+~4 Si sommano i due contributi e si raccoglie $e$: $4e+(\alpha-1)e=e(\alpha+3)$.
+ricorda: Quando un parametro rovina la conservatività, non parametrizzare tutto: scrivi $F=\nabla U+R$ con $R$ semplice. Il gradiente si integra con gli estremi, e su una curva definita da vincoli il resto spesso si semplifica (qui $e^{xz}$ costante).
+gem: p250625b09
+
+@punto 7.2
+breve: **Conservativo** vuol dire $F=\nabla U$ per un **potenziale** $U$, definito a meno di una costante. Allora il lavoro dipende solo dagli estremi, $\int_\gamma F\cdot dr=U(\text{fine})-U(\text{inizio})$, e su una curva chiusa vale $0$. Per trovare $U$ si integra una componente e si completa con una funzione delle altre variabili imponendo le altre componenti. Se la curva è illeggibile, è il segnale che bisogna usare il potenziale.
+
+@caso p240124b01
+t: Conservativo, curva chiusa, lavoro nullo
+liv: 1
+quando: Vero/Falso: se $F$ è conservativo il lavoro su una curva chiusa è nullo, oppure il contrapposto (lavoro non nullo, quindi non conservativo).
+~1 Conservativo vuol dire $F=\nabla U$. Il lavoro è allora $U(\text{fine})-U(\text{inizio})$, e su una curva chiusa inizio e fine coincidono: la differenza è $0$, senza alcun calcolo sulla curva.
+ricorda: Conservativo ⇒ lavoro nullo su ogni curva chiusa. Il contrapposto è utilissimo: un lavoro non nullo su **una sola** curva chiusa basta per escludere la conservatività.
+gem: p250903b05
+
+@caso p240124a02
+t: Un solo lavoro nullo non basta
+liv: 1
+quando: «Se il lavoro è nullo lungo una curva chiusa, allora $F$ è conservativo»: il «per ogni curva» è stato sostituito da «per una curva».
+~1 Il teorema dice: conservativo $\iff$ lavoro nullo lungo **tutte** le curve chiuse. L'enunciato ne usa una sola, quindi è una condizione più debole: si sospetta Falso.
+~2 Per smentirlo servono un campo non conservativo e una curva chiusa con lavoro nullo. Il campo $(-y,x,0)$ ha rotore non nullo, quindi non è conservativo; la curva è una circonferenza nel piano $xz$, dove il campo è ortogonale alla velocità: il prodotto scalare $F\cdot\gamma'$ è $0$ in ogni punto.
+ricorda: Per smentire «lavoro nullo su una curva ⇒ conservativo» basta un campo non conservativo (come il campo rotante $(-y,x)$) e una curva chiusa dove il lavoro si annulla per un motivo qualunque: ortogonalità, simmetria, curva percorsa avanti e indietro.
+gem: p251217a02 p250611a04
+
+@caso p250611a12
+t: Riconoscere un potenziale
+liv: 1
+quando: Un campo semplice e opzioni che propongono già un potenziale: basta derivare.
+~1 Si derivano le opzioni una a una: $U=\frac{x^2y}3$ ha $U_x=\frac{2xy}3$ e $U_y=\frac{x^2}3$, esattamente le due componenti di $F$.
+~2 Un potenziale con il coefficiente sbagliato, come $\frac{x^2y}6$, ha gradiente $\frac12F$ e non va bene. Il campo è polinomiale, quindi definito e $C^1$ su tutto $\mathbb R^2$: nessuna restrizione sul dominio.
+ricorda: Verificare un potenziale proposto richiede solo due derivate: se il gradiente coincide con $F$ in ogni punto, $U$ è un potenziale. Un campo polinomiale è conservativo su $\mathbb R^2$ non appena $P_y=Q_x$.
+gem: p250611b12
+
+@caso p230628f1n09
+t: Potenziale di una famiglia di campi
+liv: 1
+quando: Famiglia di campi con un parametro, in cui ogni componente dipende da una sola variabile: il potenziale si scrive a vista.
+~1 Si integra ogni componente nella sua variabile: $\int3ax^2\,dx=ax^3$ e $\int4ay^3\,dy=ay^4$. Si somma e si verifica derivando: $U=ax^3+ay^4+C$.
+~2 Si sostituisce il valore del parametro e si confronta con le opzioni: $a=-3$ dà $-3x^3-3y^4+C$, che con $C=10$ è la prima opzione. Le altre hanno segno o coefficiente sbagliato per il parametro dichiarato.
+ricorda: Con il parametro lasciato letterale il potenziale si scrive una volta sola, poi si sostituisce il valore proposto e si confronta con ogni opzione, segni e coefficienti compresi. Il potenziale è definito a meno di costante: ogni $C$ va bene.
+gem: p230628f4n06
+
+@caso p260715b06
+t: Campo radiale con potenziale
+liv: 1
+quando: Campo radiale $-\frac{(x,y)}{r^3}$ e un'affermazione sulle curve chiuse in un semipiano: si cerca un potenziale funzione di $r$.
+~1 Un campo radiale è il gradiente di una funzione di $r$: qui $U=(x^2+y^2)^{-1/2}$, e le sue derivate sono esattamente le due componenti, perché $\partial_x(x^2+y^2)^{-1/2}=-x(x^2+y^2)^{-3/2}$.
+~2 $F$ è dunque conservativo su tutto il piano bucato, e quindi su ogni suo sottoinsieme. Il lavoro lungo una curva chiusa è $U(\text{fine})-U(\text{inizio})=0$.
+ricorda: Ogni campo radiale $g(r)\,(x,y)$ è il gradiente di una funzione di $r$, anche sul piano bucato. Il campo che gira attorno all'origine, come il vortice $\frac{(-y,x)}{r^2}$, è tutta un'altra cosa: non è conservativo sul piano bucato.
+
+@caso p250625b03
+t: Una caratterizzazione sbagliata dei conservativi
+liv: 2
+quando: Una «caratterizzazione» in cui «il lavoro non dipende dalla curva» è diventato «esiste una curva a lavoro nullo».
+~1 Si prova la condizione su un campo conservativo semplicissimo, $F=(1,0,0)=\nabla x$. Il lavoro da $p$ a $q$ vale $x_q-x_p$ per **ogni** curva: se $x_q\ne x_p$ nessuna curva ha lavoro nullo.
+~2 Quindi un campo conservativo può non soddisfare la condizione: non è necessaria, e l'enunciato con «se e solo se» è falso.
+ricorda: Conservativo $\iff$ il lavoro tra due punti è lo stesso per **ogni** curva che li unisce (indipendenza dal cammino). «Esiste una curva» o «lavoro nullo» sono condizioni diverse, e un campo costante basta per smentirle.
+
+@caso p240612a11
+t: Lavoro su un quarto di circonferenza
+liv: 2
+quando: Lavoro lungo un arco di circonferenza di un campo con esponenziali che si integrano a vista: prima si prova se è conservativo.
+~1 Parametrizzare dà integrali con $e^{3\cos t}$, impossibili a mano. Si controlla invece $\partial_yF_1=5=\partial_xF_2$ su tutto il piano: il campo è irrotazionale e $\mathbb R^2$ non ha buchi.
+~2 Si integra ogni termine nella sua variabile: $4e^{3x}\to\frac43e^{3x}$ e $3e^{4y}\to\frac34e^{4y}$. Il termine misto $5y$ integrato in $x$ dà $5xy$, che derivato in $y$ riproduce il $5x$ della seconda componente.
+~3 Con il potenziale servono solo gli estremi: $t=0$ e $t=\frac\pi2$ danno $(1,0)$ e $(0,1)$. Il percorso intermedio è irrilevante.
+~4 Si prende $U(\text{fine})-U(\text{inizio})$ con ordine: $U(0,1)=\frac43+\frac34e^4$ e $U(1,0)=\frac43e^3+\frac34$.
+ricorda: Se l'integrale lungo la parametrizzazione è impossibile, il testo sta dicendo «è conservativo»: verifica $\partial_yF_1=\partial_xF_2$, trova $U$ e valutalo negli estremi. Attenzione all'ordine: $U(\text{fine})-U(\text{inizio})$.
+
+@caso p230712f1n09
+t: Il potenziale $x^y$
+liv: 2
+quando: Campo con $y\,x^{y-1}$ e $x^y\ln x$: il potenziale non si trova integrando a occhio, ma riconoscendolo come $x^y$.
+~1 Si riconosce lo schema: $x^y=e^{y\ln x}$ ha $\partial_x(x^y)=y\,x^{y-1}$ e $\partial_y(x^y)=x^y\ln x$, esattamente le due componenti. Quindi $U=x^y$, valido per $x>0$, dove sta la curva.
+~2 Si valutano gli estremi: $\gamma(\frac\pi4)=(\frac\pi4,\sin^2\frac\pi4)=(\frac\pi4,\frac12)$ e $\gamma(\frac\pi2)=(\frac\pi2,1)$.
+~3 $U(\frac\pi2,1)=\frac\pi2$ e $U(\frac\pi4,\frac12)=\sqrt{\frac\pi4}=\frac{\sqrt\pi}2$: la differenza è $\frac12(\pi-\sqrt\pi)$.
+ricorda: Un campo con $y\,x^{y-1}$ e $x^y\ln x$ è il gradiente di $x^y=e^{y\ln x}$ (su $x>0$). Riconoscere le derivate di funzioni composte note ($x^y$, $e^{xy}$, $\ln(\cdot)$) fa risparmiare l'integrazione.
+gem: p230712f2n07
+
+@caso p250205a11
+t: Costruire un potenziale in tre variabili
+liv: 2
+quando: Campo in $\mathbb R^3$ con un potenziale di cui si conosce il valore in un punto: si chiede il valore in un altro.
+~1 Si parte dalla prima componente, integrando in $x$ (le altre variabili restano come costanti): ciò che manca è una funzione $\varphi(y,z)$.
+~2 Si impone che $U_y$ sia la seconda componente: il resto vale $\varphi_y=0$, quindi $\varphi$ non dipende da $y$.
+~3 Lo stesso con la terza componente: $\varphi_z=0$, dunque $\varphi$ è una costante $c$.
+~4 La costante si fissa con il dato $U(0,0,0)=1$; poi si valuta nel punto richiesto: $U=x^2y-xe^{yz}+1$ vale $2-1+1=2$ in $(1,2,0)$.
+ricorda: Un potenziale si costruisce a tappe: integri una componente, poi correggi con una funzione delle altre variabili imponendo le altre componenti. È definito a meno di una costante: il dato in un punto serve proprio a fissarla, e dimenticarla è l'errore classico.
+gem: p250205b09
+
+@caso p260128x13
+t: Parametri e potenziale proposto su un semipiano
+liv: 2
+quando: Campo con parametri $(a,b)$ su un semipiano e opzioni che propongono già un potenziale: si cerca la condizione sui parametri, poi si controlla il potenziale.
+~1 Le derivate in croce sono $-\frac{2axy}{(x^2+y^2)^2}$ e $-\frac{2bxy}{(x^2+y^2)^2}$: coincidono se $a=b$. Il semipiano $y>0$ è semplicemente connesso, quindi con $a=b$ il campo è conservativo.
+~2 Integrando $\frac{ax}{x^2+y^2}$ in $x$ si ottiene $\frac a2\ln(x^2+y^2)$ (derivata del logaritmo); la parte $-y^{1/2}$ dipende solo da $y$ e si integra in $-\frac23y^{3/2}$.
+~3 Si confronta con le opzioni: con $a=2$ il potenziale è proprio la seconda; la prima ha il segno di $y^{3/2}$ sbagliato, la terza ha $a\ne b$.
+ricorda: Prima la condizione sui parametri (derivate in croce), poi si controlla l'opzione: con la condizione soddisfatta si guarda il potenziale proposto termine per termine, segni compresi.
+
+@caso p251217a12
+t: Derivare i potenziali proposti
+liv: 2
+quando: Le opzioni sono potenziali già scritti: invece di costruirlo, si deriva ciascuno e si confronta con il campo.
+~1 Si prova l'opzione sospetta: derivando $U=\frac{x^2}{y-x}+x+1$ si ottengono $\frac{y^2}{(x-y)^2}$ rispetto a $x$ e $-\frac{x^2}{(x-y)^2}$ rispetto a $y$, cioè il campo con $\alpha=1$ e $\beta=-1$.
+~2 Le altre opzioni si smentiscono con una sola derivata che non torna: in una di esse, ad esempio, $\partial_yU$ ha numeratore $-y^2+2xy-2x^2$ e non $x^2$.
+~3 In un'altra opzione $\partial_yU=\frac{2x^2}{(x-y)^2}$, che corrisponde a $\beta=2$, mentre la coppia proposta ha $\beta=-2$.
+~4 Controllo indipendente con il rotore: $\partial_yF_1=\frac{2\alpha xy}{(x-y)^3}$ e $\partial_xF_2=-\frac{2\beta xy}{(x-y)^3}$ sono uguali se e solo se $\beta=-\alpha$; $y>x$ è un semipiano, semplicemente connesso. La coppia $(1,-1)$ soddisfa la relazione.
+ricorda: Se il potenziale è già nelle opzioni, derivalo e confrontalo: è più rapido che costruirlo. La condizione $\partial_yF_1=\partial_xF_2$ ti dice subito quali coppie di parametri vale la pena provare.
+gem: p251217b09
+
+@caso p250903a12
+t: Parametri per la conservatività, poi il lavoro
+liv: 2
+quando: Campo con due parametri e curva con parametrizzazione esponenziale: prima per quali parametri è conservativo, poi il lavoro.
+~1 Su $\mathbb R^2$ conservativo equivale a irrotazionale: l'uguaglianza $\alpha x^2+3y^2=6x^2+\beta y^2$ deve valere per ogni $(x,y)$, quindi si confrontano i coefficienti di $x^2$ e di $y^2$: $\alpha=6$ e $\beta=3$.
+~2 Con i parametri trovati si costruisce $U=2x^3y+xy^3+x+2y$ e si verifica derivando: $U_x=6x^2y+y^3+1$, $U_y=2x^3+3xy^2+2$.
+~3 La curva $(e^t\cos t,e^t\sin t)$ è una spirale: non serve parametrizzare, solo gli estremi. Per $t=0$ e $t=\pi$ si ottengono $(1,0)$ e $(-e^\pi,0)$.
+~4 In entrambi gli estremi $y=0$, quindi in $U$ restano solo i termini in $x$: $U(-e^\pi,0)-U(1,0)=-e^\pi-1$.
+ricorda: Un parametro si fissa imponendo $\partial_yF_1=\partial_xF_2$ **per ogni** $(x,y)$: si confrontano i coefficienti di ogni monomio. Poi il lavoro dipende solo dagli estremi, e con $y=0$ agli estremi il calcolo è quasi immediato.
+gem: p250903b09
+
+@caso p250709a10
+t: Una parametrizzazione illeggibile
+liv: 2
+quando: Una parametrizzazione mostruosa (polinomi, $\cos(2\pi t)$, $e^t\sin(\pi t)$) e un campo polinomiale: il segnale che conta solo il potenziale.
+~1 Il campo è polinomiale su $\mathbb R^2$: si controlla che $P_y$ e $Q_x$ siano entrambe $36x^3y^2+12x^2y+35y^6$. $\mathbb R^2$ è semplicemente connesso, quindi $F$ è conservativo.
+~2 Si integra $P$ in $x$ e si completa con una funzione di $y$ imponendo $U_y=Q$: resta $\varphi'(y)=3$.
+~3 Contano solo gli estremi. In $t=1$ i termini oscillanti spariscono ($\cos2\pi=1$, $\sin\pi=0$) e le potenze danno $(2,1)$; in $t=0$ tutto si annulla e resta $(0,0)$.
+~4 $U(2,1)-U(0,0)=48+16+10+3=77$.
+ricorda: Con la curva illeggibile e il campo polinomiale non parametrizzare mai: verifica $P_y=Q_x$, costruisci $U$ e valutalo negli estremi. Agli estremi i termini «brutti» sono spesso moltiplicati per zero.
+gem: p250709b09
+
+@caso p230906f1n12
+t: Due parametri con un legame
+liv: 3
+quando: Campo con due parametri e curva data: il campo è conservativo solo se vale una relazione tra i parametri, e le opzioni la rispettano.
+~1 Si riscrive $F=\left(x+\frac{2\alpha y}{x^2},\,2+\frac\beta x\right)$ e si derivano in croce: $\partial_yF_1=\frac{2\alpha}{x^2}$ e $\partial_xF_2=-\frac\beta{x^2}$. Coincidono se $\beta=-2\alpha$. Il dominio $x>0$, dove sta la curva, è un semipiano semplicemente connesso, quindi la relazione basta.
+~2 Integrando $F_1$ in $x$ si ottiene $\frac{x^2}2-\frac{2\alpha y}x$, e si completa con $2y$ perché $U_y$ valga $2+\frac\beta x$, usando $\beta=-2\alpha$.
+~3 Estremi: $\gamma(0)=(2,0)$ e $\gamma(\frac\pi2)=(1,2)$. Allora $U(1,2)=\frac12-4\alpha+4$ e $U(2,0)=2$, quindi $L=\frac52-4\alpha$.
+~4 Si sostituiscono le coppie date: $\alpha=-\frac12$ dà $L=\frac92$; $\alpha=-1$ darebbe $\frac{13}2$, valore che non compare tra le opzioni.
+ricorda: Con due parametri e una relazione come $\beta=-2\alpha$, controlla subito che le opzioni la rispettino: scarti quelle che non la soddisfano senza calcolare il lavoro. Il lavoro finale si scrive in funzione del parametro rimasto.
+gem: p230906f2n06
+
+@caso p260114a09
+t: Un logaritmo nascosto e una curva impossibile
+liv: 3
+quando: Campo con un denominatore $1+x^2y^4$ e curva con parametrizzazione ingestibile: il potenziale va riconosciuto, non calcolato.
+~1 Il termine $\frac{10xy^4}{1+x^2y^4}$ è la derivata in $x$ di $5\ln(1+x^2y^4)$ (derivata dell'argomento su argomento), e la derivata in $y$ dello stesso termine dà proprio $\frac{20x^2y^3}{1+x^2y^4}$. I pezzi $4x$ e $3$ danno $2x^2$ e $3y$. Il denominatore è $\ge1$, quindi $U=5\ln(1+x^2y^4)+2x^2+3y$ è definito e liscio su tutto $\mathbb R^2$.
+~2 Si valutano solo gli estremi, con cura: in $t=0$ il termine $(3-t)e^{5t^2}$ vale $3$ e non $0$, quindi $\gamma(0)=(0,3)$; in $t=3$ si ha $\gamma(3)=(3,0)$.
+~3 $U(3,0)=0+18+0=18$ e $U(0,3)=0+0+9=9$, quindi $L=18-9=9$.
+ricorda: Un denominatore $1+g(x,y)$ con un numeratore che somiglia a $g_x$ o $g_y$ suggerisce $\ln(1+g)$. Con le curve impossibili, calcola gli estremi con calma: i termini che sembrano nulli spesso non lo sono.
+gem: p260114b13
+
+@punto 7.3
+breve: **Conservativo ⇒ irrotazionale** ($C^1$) vale sempre, perché le derivate miste di $U$ coincidono (Schwarz). **Irrotazionale ⇒ conservativo** vale solo se il dominio è **semplicemente connesso**, cioè se ogni curva chiusa si contrae a un punto. Controesempio classico: il **vortice** $\frac{(-y,x)}{x^2+y^2}$ sul piano bucato, irrotazionale ma con circuitazione $2\pi$. Nel piano la condizione è $\partial_yF_1=\partial_xF_2$; nello spazio è rotore nullo.
+
+@caso p250611b04
+t: Irrotazionale sull'intero piano
+liv: 1
+quando: Su $\mathbb R^2$ un campo $C^1$ irrotazionale: si chiede il lavoro su ogni curva chiusa semplice.
+~1 $\mathbb R^2$ non ha buchi, cioè è semplicemente connesso: lì un campo $C^1$ irrotazionale è conservativo.
+~2 Un conservativo ha lavoro nullo su ogni curva chiusa, perché $U(P)-U(P)=0$. In alternativa, con Green il lavoro è l'integrale di $Q_x-P_y=0$.
+ricorda: Su un dominio semplicemente connesso (piano intero, semipiano, palla) irrotazionale ⇒ conservativo ⇒ lavoro nullo su ogni curva chiusa. È l'ipotesi sul dominio che fa la differenza, non la curva.
+
+@caso p250625a01
+t: Irrotazionale e conservativo non sono la stessa cosa
+liv: 1
+quando: «Irrotazionale se e solo se conservativo» senza alcuna ipotesi sul dominio.
+~1 Una freccia vale sempre: conservativo ⇒ irrotazionale, per il teorema di Schwarz (le derivate miste di $U$ coincidono).
+~2 L'altra freccia richiede il dominio semplicemente connesso. Controesempio: il vortice $\frac{(-y,x,0)}{x^2+y^2}$ sullo spazio privato dell'asse $z$ ha rotore nullo, ma lavoro $2\pi$ lungo una circonferenza attorno all'asse.
+ricorda: «Irrotazionale ⇔ conservativo» è falso in generale. Il controesempio da avere sempre pronto è il vortice, con circuitazione $2\pi$ attorno al buco.
+
+@caso p260715x05
+t: Potenziale di un campo radiale su un semipiano
+liv: 1
+quando: Campo $\frac{(x,y)}{r^3}$ e domanda se ammette potenziale su un semipiano.
+~1 Un campo radiale è il gradiente di una funzione di $r$: $U=-\frac1{\sqrt{x^2+y^2}}$ ha come derivate esattamente le due componenti (la derivata di $-r^{-1}$ in $r$ è $r^{-2}$, e il fattore $\frac xr$ dà $\frac x{r^3}$).
+~2 $U$ è un potenziale su tutto il piano bucato, quindi anche sul semipiano $x>0$. In alternativa: $F$ è irrotazionale e il semipiano è semplicemente connesso.
+ricorda: Prima di discutere buchi e semplice connessione, prova a scrivere un potenziale esplicito: se esiste, la risposta è «sì» su tutto il dominio dove è definito.
+
+@caso p260701x03
+t: Parente del vortice su un semipiano
+liv: 1
+quando: Un campo con $x^2+4y^2$ al denominatore, parente del vortice: sembra non conservativo, ma il dominio è un semipiano.
+~1 Le derivate in croce hanno lo stesso numeratore $x^2-4y^2$ su $(x^2+4y^2)^2$: il campo è irrotazionale ovunque tranne nell'origine.
+~2 Il semipiano $x>0$ non contiene l'origine e non ha buchi: è semplicemente connesso, e $F$ è $C^1$ lì. Quindi $F$ è conservativo, cioè ammette potenziale.
+ricorda: Il vortice non è conservativo sul piano bucato, ma lo è su ogni semipiano che non contiene l'origine (e su ogni dominio semplicemente connesso che la evita). Controlla sempre dove vive il dominio.
+
+@caso p250903a01
+t: Dal lavoro non nullo non segue «non irrotazionale»
+liv: 2
+quando: Dal lavoro non nullo su una curva chiusa si vuole concludere «non irrotazionale»: si confondono due proprietà.
+~1 Un lavoro non nullo su una curva chiusa esclude che il campo sia **conservativo** (un conservativo ha lavoro nullo su ogni curva chiusa).
+~2 Per smentire la conclusione serve un campo irrotazionale non conservativo: il vortice sul piano bucato (aperto e connesso) ha rotore nullo ma lavoro $2\pi$ sulla circonferenza unitaria.
+ricorda: Lavoro non nullo su una curva chiusa ⇒ non conservativo, **non** ⇒ non irrotazionale. Le due nozioni coincidono solo su domini semplicemente connessi: sul piano bucato il vortice le separa.
+
+@caso p251217b06
+t: Lavoro nullo su ogni curva chiusa
+liv: 2
+quando: Si parte dall'ipotesi forte (lavoro nullo su **ogni** curva chiusa) e si chiede di concludere l'irrotazionalità.
+~1 Lavoro nullo su ogni curva chiusa è proprio la caratterizzazione dei campi conservativi: $F$ è conservativo.
+~2 Un conservativo $C^1$ è irrotazionale: $U$ è $C^2$ e per Schwarz $\partial_yF_1=U_{xy}=U_{yx}=\partial_xF_2$. Non servono ipotesi sul dominio, perché è la direzione che vale sempre.
+ricorda: Ordine delle implicazioni: lavoro nullo su ogni curva chiusa ⇔ conservativo ⇒ irrotazionale (sempre); irrotazionale ⇒ conservativo solo su un dominio semplicemente connesso. Parti dalla freccia che vale.
+
+@caso p230614f1n06
+t: Radici e modulo: $\sqrt{b^2}=|b|$
+liv: 2
+quando: Campo con radici e due parametri su un quadrante: la condizione sui parametri nasconde un valore assoluto.
+~1 Prima di derivare si semplifica la seconda componente: $\sqrt{b^2(x-2)}=|b|\sqrt{x-2}$, perché $\sqrt{b^2}=|b|$ e non $b$.
+~2 Si derivano in croce: $\partial_yF_1=\frac a{2\sqrt{x-2}\sqrt{y+3}}$ e $\partial_xF_2=\frac{|b|}{2\sqrt{x-2}\sqrt{y+3}}$.
+~3 Il dominio $\{x>2,\ y>-3\}$ è un quadrante aperto, convesso e quindi semplicemente connesso: la condizione $a=|b|$ è sufficiente. $a=3,\,b=3$ la soddisfa; $a=-2,\,b=-2$ no, perché $a\ne|b|$.
+ricorda: $\sqrt{b^2}=|b|$: con un parametro sotto radice, la condizione sui parametri contiene un modulo. Su un dominio convesso (quadrante, semipiano, palla) l'irrotazionalità basta.
+
+@caso p230712f1n06
+t: Radice di una combinazione lineare
+liv: 2
+quando: Radice di $x-2y$ nelle componenti: la derivata interna dà un fattore che cambia la relazione tra i parametri.
+~1 Con la regola della catena: $\partial_y(x-2y)^{-1/2}$ porta il fattore $-\frac12$ dell'esponente e il fattore $-2$ della derivata interna, quindi $\partial_yF_1=a\,(x-2y)^{-3/2}$; $\partial_xF_2$ ha solo il $-\frac12$ e dà $\frac b2(x-2y)^{-3/2}$.
+~2 Uguagliando si ottiene $a=\frac b2$, cioè $b=2a$. Il dominio $x-2y>0$ è un semipiano convesso, quindi la condizione è sufficiente: solo $a=1$, $b=2$ la rispetta.
+ricorda: Con $(\cdot)^{-1/2}$ e una combinazione lineare all'interno non dimenticare la derivata interna (qui $-2$): è l'errore classico che dà $b=-a$ invece di $b=2a$. I termini che dipendono da una sola variabile (come $\frac1{1+x^2}$ o $4$) non contribuiscono alle derivate in croce.
+gem: p230712f2n11
+
+@caso p260701x13
+t: Quattro parametri su un semipiano
+liv: 2
+quando: Parametri $\alpha,\beta,\gamma,\delta$ su $\{x<0\}$ e opzioni che propongono anche un potenziale: si ricava prima il legame tra i parametri.
+~1 Derivate in croce: $P_y=-\frac{3\beta y^2}{x^2}$ e $Q_x=\frac{\delta y^2}{x^2}$, quindi $\delta=-3\beta$. Il semipiano $x<0$ è semplicemente connesso, perciò la condizione basta.
+~2 Si filtrano le opzioni con $\delta=-3\beta$: due falliscono subito ($\beta=1,\ \delta=-1$ e $\beta=-\frac13,\ \delta=-1$), resta quella con $\beta=-1$, $\delta=3$.
+~3 Si controlla il potenziale proposto: $U=x-\frac{y^3}x+\frac{y^2}2+2$ dà $U_x=1+\frac{y^3}{x^2}$ (con $\alpha=1$, $\beta=-1$) e $U_y=-\frac{3y^2}x+y$ (con $\gamma=1$, $\delta=3$).
+ricorda: Con più parametri si ricava prima la relazione dalle derivate in croce e con quella si scartano le opzioni, senza calcolare nulla di più. Solo l'opzione rimasta si verifica con il potenziale.
+
+@caso p240207a11
+t: Una componente incognita
+liv: 2
+quando: Una componente del campo è una funzione incognita $f\in C^1$: l'irrotazionalità la determina a meno di una funzione di una sola variabile, e un dato la fissa.
+~1 Irrotazionale vuol dire $\partial_xf=\partial_y(e^y-y\sin x)=e^y-\sin x$: l'ipotesi fornisce la derivata parziale di $f$ in $x$.
+~2 Si integra in $x$ trattando $y$ come costante: $f=xe^y+\cos x+h(y)$, dove $h$ è la «costante» che può dipendere da $y$.
+~3 Il dato $f(0,0)=2$ dà $h(0)$: $0+1+h(0)=2$, cioè $h(0)=1$.
+~4 Per $f(\pi,0)$ serve proprio $h(0)$: $\pi+\cos\pi+h(0)=\pi-1+1=\pi$. Di $h$ non serve sapere altro.
+ricorda: Se una componente è incognita, la condizione $Q_x=P_y$ ne dà una derivata: integra, e ricorda che la costante di integrazione è una funzione dell'altra variabile. Il dato iniziale fissa solo il valore che serve.
+gem: p240207b09
+
+@caso p240124a08
+t: Un fattore incognito $g(x)$
+liv: 3
+quando: Un fattore incognito $g(x)$ moltiplica il campo: l'irrotazionalità diventa un'equazione differenziale per $g$.
+~1 Si impone $P_y=Q_x$ con $P=(x^2+y^2+x)g$ e $Q=xyg$: $P_y=2y\,g$ e $Q_x=y\,g+xy\,g'$. Sono uguali per ogni $y$ se $g=xg'$.
+~2 $xg'=g$ è a variabili separabili: $g=Cx$ su $x>0$ e su $x<0$. Con $g\in C^1(\mathbb R)$ la derivata in $0$ deve esistere, e questo impone la stessa costante dai due lati; $g(1)=1$ dà $g(x)=x$, quindi $g(2)=2$.
+ricorda: Un fattore incognito $g(x)$ trasforma $P_y=Q_x$ in un'equazione differenziale in $g$: qui $xg'=g$, a variabili separabili. Con $C^1$ su $\mathbb R$ non si possono scegliere costanti diverse a destra e a sinistra dello zero.
+gem: p240124b07
+
+@caso p240110a12
+t: Quattro parametri con $r^{-2}$ e $r^{-4}$
+liv: 3
+quando: Quattro parametri in un campo con termini $\frac1{r^2}$ e $\frac1{r^4}$ e una domanda «se e solo se»: si calcola tutto e si confrontano funzioni diverse.
+~1 Servono le derivate di $\frac x{r^2}$ e $\frac x{r^4}$ rispetto a $y$ (e di $\frac y{r^2}$, $\frac y{r^4}$ rispetto a $x$): $-\frac{2xy}{r^4}$ e $-\frac{4xy}{r^6}$.
+~2 Le due derivate in croce sono $\partial_yF_1=-\frac{2A_1xy}{r^4}+\frac{4B_1xy}{r^6}$ (il segno meno davanti a $B_1$ nel campo si inverte) e $\partial_xF_2=-\frac{2A_2xy}{r^4}-\frac{4B_2xy}{r^6}$.
+~3 La differenza è $-\frac{2xy}{r^6}\big[(A_1-A_2)r^2-2(B_1+B_2)\big]$: si annulla per ogni punto solo se i coefficienti di $r^2$ e di $1$ sono entrambi nulli, cioè $A_1=A_2$ e $B_1=-B_2$. Nessuna delle condizioni elencate lo dice: «Nessuna delle precedenti».
+ricorda: Funzioni diverse (qui $r^2$ e $1$) sono indipendenti: un'espressione $\alpha r^2+\beta$ nulla in ogni punto impone $\alpha=\beta=0$. Se il tuo risultato non è tra le opzioni, ricontrolla i segni prima di scegliere «Nessuna delle precedenti».
+
+@caso p230712f2n01
+t: Un ellissoide che buca la sfera
+liv: 3
+quando: Dominio descritto da disuguaglianze (una palla meno un ellissoide) e domanda se irrotazionale implica conservativo: bisogna capire se il foro attraversa il solido.
+~1 L'ellissoide tolto ha semiasse $\sqrt8\approx2{,}83$ lungo $z$, maggiore del raggio $2$ della palla: sbuca dai due poli. Resta un solido con un foro passante, come una ciambella: una circonferenza attorno all'asse $z$ non si contrae.
+~2 Per concludere «Falso» serve un controesempio. Sull'asse $z$ servirebbe $\frac{z^2}8\ge1$ con $|z|\le2$, impossibile: su $D$ si ha $x^2+y^2>0$, quindi il campo vortice è definito e irrotazionale. Lungo $x^2+y^2=\frac94$, $z=0$ il suo lavoro è $2\pi\ne0$: non è conservativo.
+ricorda: Con i domini a disequazioni, individua che cosa viene tolto e se il buco **attraversa** il solido da parte a parte (non semplicemente connesso) o resta una cavità interna o aperta da una parte sola (semplicemente connesso). Controesempio standard: il vortice attorno all'asse del foro.
+gem: p230712f1n04
+
+@caso p230614f1n01
+t: Una cavità a coppa
+liv: 3
+quando: Dominio con una disuguaglianza che dipende da $z$ ($\sin z<\rho<2$): si studia la forma strato per strato.
+~1 Si guarda ogni quota $z$: per $z<0$ si ha $\sin z<0\le\rho$, quindi la condizione è solo $\rho<2$, un disco pieno.
+~2 Per $0\le z<1$ si toglie il disco $\rho\le\sin z$ e resta una corona: il buco parte dal solo punto origine a quota $0$ e si allarga salendo; il bordo $z=1$ non fa parte di $D$.
+~3 Il buco è una cavità a coppa scavata dall'alto e non attraversa il solido. Una curva chiusa attorno al buco si abbassa sotto quota $0$, dove gli strati sono dischi pieni, e lì si contrae: $D$ è semplicemente connesso. Un campo $C^1$ irrotazionale è dunque conservativo.
+ricorda: Per la semplice connessione di un dominio a disequazioni, taglia a strati e chiediti se una curva attorno al buco può scendere o salire fino a una quota dove il buco non c'è. Un buco che non attraversa tutto il solido non impedisce la contrazione.
+gem: p230906f1n01 p230906f2n01
+
+@punto 7.4
+breve: **Green**: per un dominio $D$ del piano con bordo $\partial^+D$ orientato in senso antiorario, $\oint_{\partial^+D}F\cdot dr=\iint_D(Q_x-P_y)\,dx\,dy$. Con la **divergenza** al posto del rotore si ottiene il **flusso uscente**: $\oint F\cdot n\,ds=\iint_D(P_x+Q_y)\,dx\,dy$. Si guarda prima l'integrando: spesso è una costante o una funzione dispari, e l'integrale si riduce ad area o simmetria.
+
+@caso p250709b05
+t: Green non è la divergenza
+liv: 1
+quando: La formula di Green scritta con la divergenza al posto del rotore.
+~1 Green lega la circuitazione al **rotore** $Q_x-P_y$; la divergenza $P_x+Q_y$ appartiene alla versione con il flusso.
+~2 Controesempio rapido: $F=(x,0)$ sul disco unitario ha lavoro nullo sul bordo (è un gradiente: $\oint x\,dx=0$), mentre l'integrale della divergenza è l'area, $\pi$.
+ricorda: Due versioni della stessa idea: lavoro (circuitazione) $=\iint(Q_x-P_y)$; flusso uscente $=\iint(P_x+Q_y)$. Se non ricordi quale sia quale, prova con $F=(x,0)$ o $(-y,x)$ sul disco unitario.
+gem: p250709a02
+
+@caso p230628f1n04
+t: Flusso di un campo a divergenza nulla
+liv: 1
+quando: Flusso uscente da un cerchio di un campo lineare semplice, con il cerchio centrato lontano dall'origine.
+~1 $\operatorname{div}(x,-y)=1+(-1)=0$.
+~2 Il flusso uscente è $\iint_D\operatorname{div}F=0$, indipendentemente da dove sta il cerchio: posizione e raggio sono dettagli irrilevanti.
+ricorda: Flusso uscente da un dominio piano $=\iint\operatorname{div}F$: se la divergenza è $0$ il flusso è nullo per **qualsiasi** dominio regolare, senza calcolare nulla sul bordo.
+gem: p230628f4n02
+
+@caso p260715b11
+t: Lavoro lungo un'ellisse con Green
+liv: 2
+quando: Lavoro lungo un'ellisse (curva chiusa) di un campo che sembra un gradiente più qualcosa: con Green conta solo la parte non conservativa.
+~1 Si calcola $Q_x-P_y$. I termini con $e^{xy}$ formano il gradiente di $e^{xy}$, per questo si cancellano: $Q_x-P_y=(e^{xy}+xye^{xy})-(1+e^{xy}+xye^{xy})=-1$. Resta il pezzo $(1+y,0)$, che non è un gradiente.
+~2 Green dà $\iint_E(-1)\,dx\,dy=-\text{area}(E)$. L'ellisse di semiassi $2$ e $1$ ha area $\pi\cdot2\cdot1=2\pi$, quindi il lavoro è $-2\pi$.
+~3 Si controlla il verso: per $t$ crescente $(2\cos t,\sin t)$ gira in senso antiorario, che è l'orientazione positiva di Green. Con il verso opposto il segno cambierebbe.
+ricorda: Su una curva chiusa semplice il lavoro è $\iint(Q_x-P_y)$: se la differenza è una costante $c$ il lavoro è $c\cdot\text{area}$ (l'ellisse di semiassi $a,b$ ha area $\pi ab$). Con il verso orario il segno si inverte.
+gem: p260715x11
+
+@caso p240124a09
+t: Flusso uscente con un parametro
+liv: 2
+quando: Flusso uscente da una regione con bordo a modulo, $|x|+y^2\le1$, e un parametro: l'integrale della divergenza si semplifica per simmetria.
+~1 Flusso uscente $=\iint\operatorname{div}F$, con $\operatorname{div}F=\partial_x(x^2y)+\partial_y(xy^2+\beta y)=2xy+2xy+\beta=4xy+\beta$.
+~2 Il dominio è simmetrico rispetto all'asse $y$ e $4xy$ è dispari in $x$: il suo integrale è $0$. Resta $\beta\cdot\text{area}$.
+~3 L'area si calcola per fette orizzontali: $-1\le y\le1$ e $|x|\le1-y^2$, quindi $\int_{-1}^12(1-y^2)\,dy=\frac83$.
+~4 Si impone $\frac83\beta=16$, cioè $\beta=6$.
+ricorda: Con un dominio simmetrico e un integrando dispari l'integrale doppio è $0$. Un parametro che moltiplica una costante nella divergenza diventa «parametro per area»: l'area si calcola per fette lungo la direzione in cui il dominio è semplice.
+gem: p240124b10
