@@ -18,6 +18,7 @@ Formulas are drawn to SVG here, once: the page needs no math library. Every file
 import html
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -545,11 +546,125 @@ def bind_math(obj, svg_of):
     return walk(obj), table
 
 
+# ---------------------------------------------------------------- study layer (percorsi di studio)
+STUDY_FIELDS = ("breve", "t", "liv", "quando", "ricorda", "gem")
+
+
+def parse_study(path):
+    """content/studio-NN.txt. Per ogni punto (sezione) un 'breve'; per ogni caso (un quesito reale scelto tra i
+    gemelli) titolo, livello, come si riconosce, il perche' di ciascun passo (~N), da ricordare, quesiti gemelli."""
+    puntos, casi = OrderedDict(), OrderedDict()
+    sec = cur = fld = None
+    for n, raw in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+        line, where = raw.rstrip(), f"{path.name}:{n}"
+        if not line.strip() or line.startswith("#"):
+            continue
+        m = re.match(r"^@(punto|caso)\s+(\S+)\s*$", line)
+        if m:
+            if m.group(1) == "punto":
+                if m.group(2) not in SECTIONS:
+                    sys.exit(f"{where}: unknown section {m.group(2)}")
+                sec, cur = m.group(2), {"breve": ""}
+                if sec in puntos:
+                    sys.exit(f"{where}: section {sec} twice")
+                puntos[sec] = cur
+            else:
+                if sec is None:
+                    sys.exit(f"{where}: @caso before any @punto")
+                if m.group(2) in casi:
+                    sys.exit(f"{where}: case {m.group(2)} twice")
+                cur = {"id": m.group(2), "sec": sec, "t": "", "liv": "", "quando": "", "n": {}, "ricorda": "", "gem": "", "where": where}
+                casi[m.group(2)] = cur
+            fld = None
+            continue
+        if cur is None:
+            sys.exit(f"{where}: text before @punto")
+        m = re.match(r"^~(\d+)\s+(.*)$", line)
+        if m:
+            fld = ("n", int(m.group(1)))
+            cur["n"][fld[1]] = m.group(2).strip()
+            continue
+        m = re.match(r"^(\w+):\s*(.*)$", line)
+        if m and m.group(1) in STUDY_FIELDS:
+            fld = m.group(1)
+            cur[fld] = m.group(2).strip()
+            continue
+        if fld is None:
+            sys.exit(f"{where}: cannot read this line: {line[:60]!r}")
+        if isinstance(fld, tuple):
+            cur["n"][fld[1]] += " " + line.strip()
+        else:
+            cur[fld] = (cur[fld] + " " + line.strip()).strip()
+    return puntos, casi
+
+
+def attach_study(exs, lib, puntos, casi):
+    """Link the study layer to the exercises; return (html for each section, order of cases for each section)."""
+    by_id = {d["id"]: d for d in exs}
+    problems = []
+    covered = set()
+    twins_of = {}
+    for cid, c in casi.items():
+        d = by_id.get(cid)
+        if not d or not d.get("p"):
+            problems.append(f"{c['where']}: {cid} is not a real exercise")
+            continue
+        if d["sec"] != c["sec"]:
+            problems.append(f"{c['where']}: {cid} is in section {d['sec']}, not {c['sec']}")
+        if c["liv"] not in ("1", "2", "3"):
+            problems.append(f"{c['where']}: liv must be 1, 2 or 3")
+        for k in ("t", "quando", "ricorda"):
+            if not c[k]:
+                problems.append(f"{c['where']}: {cid} has no '{k}'")
+        bad = [k for k in c["n"] if not 1 <= k <= len(d["st"])]
+        if bad:
+            problems.append(f"{c['where']}: {cid} has {len(d['st'])} steps, notes for {bad}")
+        gem = c["gem"].split()
+        for g in gem:
+            gd = by_id.get(g)
+            if not gd or not gd.get("p") or gd["sec"] != c["sec"] or g in casi or g in covered:
+                problems.append(f"{c['where']}: bad twin {g}")
+        twins_of[cid] = gem
+        covered.add(cid)
+        covered.update(gem)
+    missing = [d["id"] for d in exs if d.get("p") and d["sec"] in puntos and d["id"] not in covered]
+    for sec in puntos:
+        if not puntos[sec]["breve"]:
+            problems.append(f"section {sec}: no 'breve'")
+    if problems:
+        sys.exit("study layer:\n  " + "\n  ".join(problems[:40]))
+    if missing:
+        print(f"study layer: {len(missing)} real exercises of described sections are not covered yet:", ", ".join(missing[:12]), file=sys.stderr)
+        if os.environ.get("STRICT"):
+            sys.exit(1)
+    for cid, c in casi.items():
+        d = by_id[cid]
+        notes = [inline(c["n"][i]) if i in c["n"] else "" for i in range(1, len(d["st"]) + 1)]
+        d["sd"] = {"t": inline(c["t"]), "l": int(c["liv"]), "q": inline(c["quando"]), "n": notes,
+                   "r": inline(c["ricorda"]), "g": twins_of[cid]}
+    html_of = {sec: {"b": inline(p["breve"])} for sec, p in puntos.items()}
+    order = defaultdict(list)
+    for cid, c in casi.items():
+        order[c["sec"]].append([cid] + twins_of[cid])
+    # sections without a direct real question: the real questions that use their theory
+    uses = defaultdict(list)
+    for d in sorted(exs, key=lambda d: (d.get("p", ""), d.get("n", 0)), reverse=True):
+        if d.get("p"):
+            for sec in {lib[k]["sec"] for k in d["th"]}:
+                uses[sec].append(d["id"])
+    out = {}
+    for sec in puntos:
+        out[sec] = {"c": order.get(sec, [])}
+        if not out[sec]["c"]:
+            out[sec]["u"] = uses.get(sec, [])[:8]
+    return html_of, out
+
+
 def main():
     lib = parse_theory(HERE / "content" / "teoria.txt")
     raw = []
     for p in sorted((HERE / "content").glob("*.txt")):
-        if p.name != "teoria.txt":
+        if p.name != "teoria.txt" and not p.name.startswith("studio-"):
             raw += parse_exercises(p)
     raw += load_generators()
     seen = set()
@@ -559,6 +674,16 @@ def main():
             sys.exit(f"duplicate id {e['id']} ({e.get('where')})")
         seen.add(e["id"])
         exs.append(compile_ex(e, lib))
+
+    puntos, casi = OrderedDict(), OrderedDict()
+    for p in sorted((HERE / "content").glob("studio-*.txt")):
+        pu, ca = parse_study(p)
+        for k in pu:
+            if k in puntos:
+                sys.exit(f"section {k} described in two study files")
+        puntos.update(pu)
+        casi.update(ca)
+    pt_html, pt_boot = attach_study(exs, lib, puntos, casi)
 
     data = render_math(MATH.keys)
     svg_of = {}
@@ -578,8 +703,9 @@ def main():
     meta = []
     for ch in sorted(by_ch):
         items = sorted(by_ch[ch], key=lambda d: (d["sec"], 0 if d.get("p") else 1, order[d["k"]], d["id"]))
-        items_b, table = bind_math(items, svg_of)
-        blob = json.dumps({"m": table, "x": items_b}, ensure_ascii=True, separators=(",", ":"))
+        pts = {sec: v for sec, v in pt_html.items() if int(sec.split(".")[0]) == ch}
+        bound, table = bind_math({"x": items, "p": pts}, svg_of)
+        blob = json.dumps({"m": table, "x": bound["x"], "p": bound["p"]}, ensure_ascii=True, separators=(",", ":"))
         (out / f"c{ch:02d}.json").write_text(blob)
         for d in items:
             m = {"i": d["id"], "c": ch, "s": d["sec"], "k": d["k"], "t": d["t"]}
@@ -619,7 +745,7 @@ def main():
     glyphs = ('<svg id="mj-glyphs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" '
               'style="position:absolute;width:0;height:0;overflow:hidden"><defs>' + paths + "</defs></svg>")
     boot = {"chapters": CHAPTERS, "meta": meta, "papers": list(papers.values()), "tok": data["tokens"],
-            "st": SECTIONS, "rules": rules["regole"]}
+            "st": SECTIONS, "rules": rules["regole"], "pt": pt_boot}
     page = (HERE / "page.html").read_text(encoding="utf-8")
     css = (HERE / "style.css").read_text(encoding="utf-8")
     js = (HERE / "app.js").read_text(encoding="utf-8")

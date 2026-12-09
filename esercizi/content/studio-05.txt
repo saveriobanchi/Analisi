@@ -1,0 +1,108 @@
+# Strato didattico del capitolo 5: per ogni punto un «in breve», per ogni caso reale il perché di ogni passo.
+# @punto S.N            sezione
+#   breve:              che cosa si fa e quando, in poche righe
+# @caso <id>            quesito reale scelto tra i gemelli (l'id deve essere di quella sezione)
+#   t: titolo   liv: 1 base, 2 standard, 3 impegnativo   quando: come lo si riconosce
+#   ~N testo            il perché del passo N della correzione
+#   ricorda: ...        la regola da portarsi via
+#   gem: id id          gli altri quesiti reali dello stesso tipo (altra fila, altro appello)
+
+@punto 5.3
+breve: Se nel dominio compare $x^2+y^2$ (un disco, una corona, un settore) o l'integranda dipende da $x^2+y^2$, si passa a coordinate polari: $x=\rho\cos\theta$, $y=\rho\sin\theta$, $dx\,dy=\rho\,d\rho\,d\theta$. Il lavoro è sempre lo stesso in tre mosse: scrivere il dominio in $\rho$ e $\theta$; riscrivere l'integranda e aggiungere il $\rho$ dello jacobiano; separare l'integrale in uno radiale e uno angolare quando l'integranda è un prodotto e il dominio è un rettangolo in $(\rho,\theta)$. Negli appelli cambiano solo il dominio (quale settore) e l'integranda (quale primitiva serve).
+
+@caso p240124a06
+t: Semicorona e integranda omogenea di grado 0
+liv: 1
+quando: Il dominio è una corona tagliata da un asse e l'integranda è un rapporto di polinomi omogenei dello stesso grado: in polari non dipende da $\rho$.
+~1 Le condizioni sul quadrato $1\le x^2+y^2\le4$ diventano $1\le\rho\le2$. La condizione $y\ge0$ vuol dire «sopra l'asse $x$»: $\theta$ da $0$ a $\pi$. Numeratore e denominatore hanno grado 2, quindi il $\rho^2$ si semplifica e resta solo una funzione di $\theta$.
+~2 Poiché l'integranda non dipende da $\rho$, l'integrale è il prodotto di due integrali semplici. Lo jacobiano resta tutto nella parte radiale: $\int_1^2\rho\,d\rho=\frac32$. Nella parte angolare $\int_0^\pi\sin^2\theta\,d\theta$ e $\int_0^\pi\cos^2\theta\,d\theta$ valgono entrambi $\frac\pi2$, da cui $\frac\pi2-2\cdot\frac\pi2=-\frac\pi2$.
+ricorda: Integranda omogenea di grado 0 e dominio a settore di corona: l'integrale è un prodotto $\int\rho\,d\rho\cdot\int(\dots)\,d\theta$. Lo jacobiano $\rho$ non è nell'integranda: va aggiunto a mano.
+gem: p240124b11
+
+@caso p230906f1n08
+t: Settore di corona intorno all'asse $x$
+liv: 1
+quando: Il dominio è una corona con una condizione tra $x$ e $|y|$: due rette simmetriche rispetto all'asse tagliano la corona.
+~1 $x\ge|y|$ significa $x>0$ e $\frac{|y|}x\le1$, cioè $|\tan\theta|\le1$: gli angoli tra $-\frac\pi4$ e $\frac\pi4$, il settore che contiene l'asse $x$. L'integranda $\frac{|y|}x$ è $|\tan\theta|$: il $\rho$ si semplifica.
+~2 Parte radiale: $\int_1^2\rho\,d\rho=\frac32$, dove il $\rho$ è proprio lo jacobiano. Parte angolare: $|\tan\theta|$ è pari, quindi $2\int_0^{\pi/4}\tan\theta\,d\theta=2\,[-\ln\cos\theta]_0^{\pi/4}=2\cdot\frac12\ln2=\ln2$. Il prodotto è $\frac32\ln2$.
+ricorda: $\frac{|y|}x=|\tan\theta|$. Il valore assoluto si elimina raddoppiando l'integrale su metà intervallo (se l'integranda è pari in $\theta$) oppure spezzando dove cambia segno.
+gem: p230906f2n11
+
+@caso p230614f1n12
+t: Valore assoluto nell'integranda e mezzo disco
+liv: 2
+quando: L'integranda contiene un modulo, qui $|xy|$, e il dominio è un disco tagliato da una retta per l'origine.
+~1 Dentro il disco unitario, $y\ge x$ è la metà sopra la bisettrice: $\theta$ da $\frac\pi4$ a $\frac{5\pi}4$, un intervallo lungo $\pi$. L'integranda vale $|xy|\sqrt{x^2+y^2}=\rho^3|\sin\theta\cos\theta|$ e lo jacobiano aggiunge un $\rho$: in totale $\rho^4|\sin\theta\cos\theta|$.
+~2 Il fattore in $\rho$ è l'integrale elementare $\int_0^1\rho^4\,d\rho=\frac15$.
+~3 Qui il modulo conta: $\sin\theta\cos\theta=\frac12\sin2\theta$ cambia segno più volte nell'intervallo. $|\sin2\theta|$ ha periodo $\frac\pi2$ e su ogni periodo vale 1 di integrale; l'intervallo è lungo $\pi$, cioè due periodi, quindi $\frac12\cdot2=1$.
+ricorda: Con un modulo nell'integranda trova dove la funzione cambia segno e spezza l'intervallo. Senza il modulo, qui l'integrale angolare sarebbe $0$: è l'errore tipico.
+
+@caso p260114a10
+t: Settore di corona con $|xy|$ e una radice
+liv: 2
+quando: Corona tagliata da $y\ge|x|$ con integranda $\frac{|xy|}{\sqrt{1+x^2+y^2}}$: il radicale dipende solo da $\rho$.
+~1 $y\ge|x|$ è il settore sopra le due bisettrici: $\theta\in[\frac\pi4,\frac{3\pi}4]$. Il numeratore è $\rho^2|\cos\theta\sin\theta|$ e lo jacobiano aggiunge un $\rho$, quindi dalla parte radiale arriva $\rho^3$.
+~2 Il dominio è un rettangolo in $(\rho,\theta)$ e l'integranda è un prodotto (una funzione di $\theta$ per una di $\rho$): il doppio integrale si scrive come prodotto di due integrali.
+~3 In $[\frac\pi4,\frac{3\pi}4]$ il prodotto $\cos\theta\sin\theta$ cambia segno in $\frac\pi2$. Per simmetria basta raddoppiare l'integrale su $[\frac\pi4,\frac\pi2]$, dove è positivo, e usare $\int\sin\theta\cos\theta\,d\theta=\frac{\sin^2\theta}2$.
+~4 Si pone $u=1+\rho^2$, quindi $du=2\rho\,d\rho$ e $\rho^3d\rho=\rho^2\cdot\rho\,d\rho=(u-1)\frac{du}2$; gli estremi diventano $u=2$ e $u=5$. L'integrale in $u$ è di potenze.
+ricorda: Quando in $\rho$ compare solo $\rho^2$ sotto radice o logaritmo, la sostituzione $u=\rho^2$ (o $u=1+\rho^2$) rende l'integrale radiale elementare.
+gem: p260114b10
+
+@caso p250611a09
+t: Semipiano obliquo: la simmetria che non c'è
+liv: 2
+quando: Mezza corona tagliata da una retta obliqua ($y\ge x$) e un integrando che sembra dispari: si è tentati di rispondere $0$.
+~1 $y\ge x$ è la parte sopra la bisettrice: $\theta\in[\frac\pi4,\frac{5\pi}4]$. La corona dà $1\le\rho\le3$ (le radici dei due quadrati $1$ e $9$).
+~2 $\frac{xy^2}{x^2+y^2}=\frac{\rho^3\cos\theta\sin^2\theta}{\rho^2}=\rho\cos\theta\sin^2\theta$; con lo jacobiano diventa $\rho^2\cos\theta\sin^2\theta$.
+~3 Parte radiale: $\int_1^3\rho^2\,d\rho=\frac{27-1}3=\frac{26}3$.
+~4 Parte angolare: $\cos\theta\sin^2\theta$ è la derivata di $\frac{\sin^3\theta}3$. Con $\sin\frac{5\pi}4=-\frac{\sqrt2}2$ e $\sin\frac\pi4=\frac{\sqrt2}2$ i cubi valgono $\mp\frac{\sqrt2}4$, e la differenza è $-\frac{\sqrt2}6$.
+ricorda: Prima di concludere «è zero per simmetria» controlla che il dominio sia simmetrico rispetto alla stessa retta rispetto a cui l'integranda è dispari. Con una retta di taglio obliqua non lo è.
+gem: p250611b08
+
+@caso p250122a09
+t: Due settori opposti e un logaritmo
+liv: 2
+quando: Corona e $\ln$ di una funzione di $x^2+y^2$, con una condizione $|y|<|x|$ che non è un unico settore.
+~1 $|y|<|x|$ equivale a $|\tan\theta|<1$ e comprende due settori opposti, a destra e a sinistra, ciascuno di ampiezza $\frac\pi2$: in totale $\pi$. L'integranda non dipende da $\theta$, quindi serve solo l'ampiezza complessiva, non i singoli estremi.
+~2 $\ln\big((\rho^2)^2\big)=4\ln\rho$. L'integrale angolare dà l'ampiezza $\pi$ e resta $\pi\int_1^24\rho\ln\rho\,d\rho$, in cui un $\rho$ viene dallo jacobiano.
+~3 Per $\rho\ln\rho$ si integra per parti derivando il logaritmo: $\int\rho\ln\rho\,d\rho=\frac{\rho^2}2\ln\rho-\frac{\rho^2}4$. Tra 1 e 2: $2\ln2-1+\frac14$.
+ricorda: Se l'integranda non dipende da $\theta$, l'integrale angolare è l'ampiezza totale del dominio: conta tutti i settori, non solo il primo. $\rho\ln\rho$ si integra per parti.
+gem: p250122b09
+
+@caso p260715x07
+t: Settore tra due rette e raggi dati come quadrati
+liv: 2
+quando: Settore di corona con $e^2\le x^2+y^2\le e^4$ e due rette per l'origine: le condizioni sul raggio sono sul suo quadrato.
+~1 $x^2+y^2=\rho^2$, quindi $e^2\le\rho^2\le e^4$ dà $e\le\rho\le e^2$: bisogna fare la radice. Le rette $y=\frac x{\sqrt3}$ e $y=x$ formano con l'asse $x$ gli angoli $\frac\pi6$ e $\frac\pi4$ (la tangente è il coefficiente angolare); con $x,y>0$ siamo nel primo quadrante e l'ampiezza è $\frac\pi4-\frac\pi6=\frac\pi{12}$.
+~2 $\ln(\rho^2)=2\ln\rho$ e, con lo jacobiano, resta $2\rho\ln\rho$.
+~3 Per parti: $\int2\rho\ln\rho\,d\rho=\rho^2\ln\rho-\frac{\rho^2}2$ (derivando si ritrova $2\rho\ln\rho$). In $\rho=e^2$ vale $2e^4-\frac{e^4}2$, in $\rho=e$ vale $e^2-\frac{e^2}2$: la differenza è $\frac{e^2}2(3e^2-1)$.
+ricorda: Le condizioni su $x^2+y^2$ riguardano $\rho^2$: estrai la radice per avere gli estremi in $\rho$. La retta $y=mx$ ha angolo $\arctan m$.
+gem: p260715b09
+
+@caso p260128x10
+t: Il $\rho$ dello jacobiano cancella il denominatore
+liv: 3
+quando: L'integranda è $\frac{f(\rho)}\rho$ (qui $\frac{\arcsin\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}}$) e il dominio è un settore di corona.
+~1 $\frac34\le\rho^2\le1$ dà $\frac{\sqrt3}2\le\rho\le1$. $x\ge|y|$ è il settore a destra tra le bisettrici, $\theta\in[-\frac\pi4,\frac\pi4]$, ampiezza $\frac\pi2$.
+~2 Il $\rho$ dello jacobiano semplifica il $\frac1\rho$ dell'integranda e resta $\frac\pi2\int\arcsin\rho\,d\rho$. È un buon segnale: se dopo il cambio di variabile l'integrale sembra impossibile, di solito si è dimenticato lo jacobiano.
+~3 $\arcsin$ si integra per parti con $dv=d\rho$: $\int\arcsin\rho\,d\rho=\rho\arcsin\rho-\int\frac\rho{\sqrt{1-\rho^2}}\,d\rho=\rho\arcsin\rho+\sqrt{1-\rho^2}$. In $1$ vale $\frac\pi2$; in $\frac{\sqrt3}2$, dove $\arcsin=\frac\pi3$, vale $\frac{\sqrt3\pi}6+\frac12$.
+ricorda: Con $\frac{f(\rho)}\rho$ lo jacobiano si semplifica. Funzioni come $\arcsin$, $\arctan$ e $\ln$ si integrano per parti prendendo $dv=d\rho$.
+
+@caso p240612a07
+t: Mezza ellisse: coordinate ellittiche
+liv: 3
+quando: Il dominio è un'ellisse (coefficienti diversi su $x^2$ e $y^2$) e non un cerchio.
+~1 Si riporta l'ellisse a un cerchio con $x=a\rho\cos\theta$, $y=b\rho\sin\theta$, dove $a$ e $b$ sono i semiassi. Da $3x^2+2y^2\le4$ si ha $\frac{x^2}{4/3}+\frac{y^2}2\le1$, quindi $a=\frac2{\sqrt3}$ e $b=\sqrt2$. Lo jacobiano è $ab\,\rho$, non solo $\rho$. La condizione $x\ge0$ dà $\theta\in[-\frac\pi2,\frac\pi2]$.
+~2 L'integranda $x+|y|$ è una somma: si spezza in due integrali con gli stessi estremi, e ognuno si separa in una parte in $\rho$ e una in $\theta$. Nel primo $\int_{-\pi/2}^{\pi/2}\cos\theta\,d\theta=2$.
+~3 Nel secondo il modulo si toglie perché $|\sin\theta|$ è pari: $\int_{-\pi/2}^{\pi/2}|\sin\theta|\,d\theta=2$. Il fattore $\sqrt2\cdot\frac{2\sqrt2}{\sqrt3}=\frac4{\sqrt3}$ moltiplica $\frac13\cdot2$.
+ricorda: Un'ellisse di semiassi $a$ e $b$ si tratta con $x=a\rho\cos\theta$, $y=b\rho\sin\theta$ e jacobiano $ab\,\rho$. Le polari ordinarie, con il raggio che dipende da $\theta$, complicano inutilmente.
+
+@caso p230712f1n08
+t: Tra due iperboli: serve $u=xy$, non le polari
+liv: 3
+quando: Il dominio è delimitato da curve $xy=\text{costante}$ (iperboli) e $xy$ compare anche nell'integranda.
+~1 Con $x$ fissato tra 1 e 2, la condizione $1\le xy\le2$ dice che $y$ va da $\frac1x$ a $\frac2x$. Nell'integrale interno $x$ è una costante, quindi $u=xy$ ha $du=x\,dy$ e gli estremi diventano $1$ e $2$: l'integrale interno non dipende più da $x$ se non per il fattore $\frac1x$.
+~2 $\int_1^2u\ln u\,du$ si fa per parti derivando il logaritmo: $\frac{u^2}2\ln u-\frac{u^2}4$ tra 1 e 2.
+~3 Resta un integrale in $x$ di $\frac1x$, che vale $\ln2$, moltiplicato per il numero trovato prima.
+ricorda: Quando il dominio è tra curve $xy=c$ conviene $u=xy$ nell'integrale interno. Nel caso speculare con $xy<0$ cambia solo il segno del risultato.
+gem: p230712f2n06

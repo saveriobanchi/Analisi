@@ -200,6 +200,6 @@ A: 3
 > In polari $D$ è $0\le\rho\le1$, $\frac\pi4\le\theta\le\frac{5\pi}4$, e gli integrali si separano.
 + **Integranda.** $|xy|\rho=\rho^3|\sin\theta\cos\theta|$; con lo jacobiano diventa $\rho^4|\sin\theta\cos\theta|$ [[polari-int]].
 + **Radiale.** $\int_0^1\rho^4\,d\rho=\frac15$.
-+ **Angolare.** $\int_{\pi/4}^{5\pi/4}|\sin\theta\cos\theta|\,d\theta=\frac12\int_{\pi/4}^{5\pi/4}|\sin2\theta|\,d\theta=\frac12\cdot2=1$: l'intervallo è lungo $\pi$, un periodo intero di $|\sin2\theta|$.
++ **Angolare.** $\int_{\pi/4}^{5\pi/4}|\sin\theta\cos\theta|\,d\theta=\frac12\int_{\pi/4}^{5\pi/4}|\sin2\theta|\,d\theta=\frac12\cdot2=1$: l'intervallo è lungo $\pi$, cioè due periodi di $|\sin2\theta|$ (periodo $\frac\pi2$, integrale 1 su ciascuno).
 = $I=\frac15$: risposta **3**.
 ! Togliere il modulo: $\int\sin\theta\cos\theta$ su quell'intervallo vale 0.

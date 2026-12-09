@@ -62,7 +62,7 @@
 
   /* ---------------------------------------------------------------- stato e salvataggio */
   const KEY = 'a2-esercizi-v1';
-  const DEF = () => ({ v: 1, upd: 0, att: {}, flag: {}, sims: [], open: {}, last: '' });
+  const DEF = () => ({ v: 1, upd: 0, att: {}, flag: {}, sims: [], open: {}, last: '', st: {} });
   let S = DEF();
   try { const r = store.get(KEY); if (r) S = Object.assign(DEF(), JSON.parse(r)); } catch (e) { S = DEF(); }
   function persist() { store.set(KEY, JSON.stringify(S)); }
@@ -91,6 +91,7 @@
     out.open = Object.assign({}, a.open || {}, b.open || {}, newer.open || {});
     const seen = {};
     out.sims = (a.sims || []).concat(b.sims || []).filter(s => !seen[s.t] && (seen[s.t] = 1)).sort((x, y) => x.t - y.t).slice(-200);
+    out.st = Object.assign({}, a.st || {}, b.st || {});                     // casi studiati: l'unione delle due copie
     out.last = newer.last || '';
     return out;
   }
@@ -153,7 +154,7 @@
     const buf = new Uint8Array(n); let o = 0; parts.forEach(p => { buf.set(p, o); o += p.length; });
     return JSON.parse(new TextDecoder().decode(buf));
   }
-  const DATA = { ch: {}, th: null, ex: {} };
+  const DATA = { ch: {}, th: null, ex: {}, pt: {} };
   let bytes = 0;
   function loadTheory() {
     if (!DATA.th) DATA.th = getJSON('data/teoria.json').then(d => fill(d.x, d.m, {})).catch(e => { DATA.th = null; throw e; });
@@ -162,7 +163,7 @@
   function loadChapter(c) {
     if (!DATA.ch[c]) {
       DATA.ch[c] = getJSON('data/c' + String(c).padStart(2, '0') + '.json', n => { bytes += n; paintLoading(); })
-        .then(d => { const cache = {}; d.x.forEach(e => { DATA.ex[e.id] = fill(e, d.m, cache); }); return true; })
+        .then(d => { const cache = {}; d.x.forEach(e => { DATA.ex[e.id] = fill(e, d.m, cache); }); Object.assign(DATA.pt, fill(d.p || {}, d.m, cache)); return true; })
         .catch(e => { DATA.ch[c] = null; throw e; });
     }
     return DATA.ch[c];
@@ -198,6 +199,8 @@
     if ((m = h.match(/^es-([\w-]+)$/)) && META[m[1]]) { setTab(''); return viewExercise(m[1]); }
     if ((m = h.match(/^capitolo-(\d+)$/)) && B.chapters[m[1]]) { setTab('home'); return viewChapter(+m[1]); }
     if (h === 'simulazione') { setTab(EXAM && EXAM.paper ? 'prove' : 'sim'); return viewSim(); }
+    if (h === 'studia') { setTab('studia'); return viewStudia(); }
+    if ((m = h.match(/^punto-(\d+\.\d+)$/)) && hasPt(m[1])) { setTab('studia'); return viewPunto(m[1]); }
     if (h === 'prove') { setTab('prove'); return viewPapers(); }
     if ((m = h.match(/^prova-([\w-]+)$/)) && PAPER[m[1]]) { setTab('prove'); return viewPaper(m[1]); }
     if (h === 'rivedere') { setTab('rivedere'); return viewReview(); }
@@ -229,6 +232,119 @@
   }
   function nextTodo(ids) { return ids.find(id => !S.att[id]) || ids.find(id => status(id) === 'ko') || ids[0]; }
 
+  /* ---------------------------------------------------------------- percorsi di studio: un punto = una sezione */
+  const PT = B.pt || {};
+  const LV = ['', 'Base', 'Standard', 'Impegnativo'];
+  const secSort = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return x[0] - y[0] || x[1] - y[1]; };
+  const SECS = Object.keys(B.st).sort(secSort);
+  const chOf = s => +s.split('.')[0];
+  const hasPt = s => !!PT[s];
+  const casesOf = s => (PT[s] && PT[s].c) || [];                         // [[id, gemelli...], ...] nell'ordine di studio
+  const idsOfPt = s => casesOf(s).reduce((a, g) => a.concat(g), []);
+  const daysOf = ids => new Set(ids.map(id => dayOf(PAPER[META[id].p]))).size;
+  const NDAYS = new Set(B.papers.map(dayOf)).size;
+  const studied = id => !!(S.st && S.st[id]);
+  let PMODE = store.get('a2-pt-mode') === 'ripasso' ? 'ripasso' : 'studio';
+  const secTitle = s => esc(B.st[s] || '');
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+
+  function viewStudia() {
+    NAV++;
+    let h = '<h1>Studia per punto</h1><p class="lead">Ogni punto del corso ha un percorso con i quesiti reali usciti negli scritti, raggruppati per caso e risolti passo per passo, con il perché di ogni passo. Prima leggi in modalità Studio, poi rifai gli stessi quesiti in modalità Ripasso.</p>';
+    CHS.forEach(c => {
+      h += '<section class="sec-block"><h2 class="sec-h"><span class="sn">' + c + '</span><span>' + esc(B.chapters[c]) + '</span><small class="sec-w">in media ' + fmt1(WEIGHT[c]) + ' quesiti per appello</small></h2><ul class="pt-list">';
+      SECS.filter(s => chOf(s) === c && hasPt(s)).forEach(s => {
+        const cs = casesOf(s), ids = idsOfPt(s), done = cs.filter(g => studied(g[0])).length;
+        h += '<li><a class="pt-row" href="#punto-' + s + '"><span class="sn">' + s + '</span><span class="tt">' + secTitle(s) + '</span>'
+          + '<span class="src">' + (cs.length ? plural(cs.length, 'caso', 'casi') + ' · ' + plural(ids.length, 'quesito reale', 'quesiti reali') + ' · in ' + daysOf(ids) + ' appelli' : 'mai chiesto da solo: serve dentro altri quesiti') + '</span>'
+          + (cs.length ? '<span class="bar" aria-hidden="true"><i style="width:' + Math.round(100 * done / cs.length) + '%"></i></span><span class="fr">' + done + '/' + cs.length + '</span>' : '') + '</a></li>';
+      });
+      h += '</ul></section>';
+    });
+    app.innerHTML = h;
+  }
+
+  function viewPunto(sec) {
+    NAV++;
+    const ids = idsOfPt(sec);
+    withData(ids.length ? ids : [BYCH[chOf(sec)][0]], 'Carico il capitolo ' + chOf(sec) + '…', () => renderPunto(sec));
+  }
+  function caseAnswers(e, id, ripasso) {
+    const opts = e.k === 'vf' ? [['V', 'Vero', 'V'], ['F', 'Falso', 'F']] : e.o.map((o, i) => [String(i + 1), o, OPTN[i]]);
+    return '<div class="answers' + (e.k === 'vf' ? ' vf' : '') + (ripasso ? '' : ' done') + '" role="group" aria-label="Risposta">' + opts.map(([v, label, mark]) =>
+      '<button type="button" class="opt' + (!ripasso && String(e.a) === v ? ' right' : '') + '" data-ans="' + v + '" data-q="' + id + '"' + (ripasso ? '' : ' disabled') + '><span class="on">' + mark + '</span><span>' + label + '</span></button>').join('') + '</div>';
+  }
+  function caseSolution(e, id, tw) {
+    const sd = e.sd;
+    let h = e.idea ? '<p class="idea"><b>Come si imposta.</b>' + e.idea + '</p>' : '';
+    h += '<ol class="steps">' + e.st.map((s, i) => '<li>' + s + (sd.n[i] ? '<p class="why"><b>Perché.</b> ' + sd.n[i] + '</p>' : '') + '</li>').join('') + '</ol>'
+      + '<p class="res">' + e.res + '</p>'
+      + '<div class="remember"><b>Da ricordare</b><p>' + sd.r + '</p></div>'
+      + (e.trap ? '<p class="trap"><b>Errore tipico.</b>' + e.trap + '</p>' : '');
+    if (tw.length) h += '<p class="twins"><b>Stesso tipo, altri dati:</b> ' + tw.map(t => '<a href="#es-' + t + '" data-ptctx="' + META[id].s + '">' + esc(srcShort(META[t])) + '</a>').join(', ') + '. Il metodo è identico: provali.</p>';
+    if (e.th.length) h += '<details class="case-th"><summary>Teoria usata in questo caso (' + e.th.length + ')</summary>' + thItems(e.th, TH()) + '</details>';
+    return h;
+  }
+  function caseHTML(g, i) {
+    const id = g[0], e = DATA.ex[id], m = META[id], sd = e.sd, tw = g.slice(1), ripasso = PMODE === 'ripasso', done = studied(id);
+    const pl = ruleOfId(id)[m.k];
+    return '<article class="case' + (done ? ' fatto' : '') + '" id="caso-' + id + '" data-case="' + id + '"><header class="case-h"><span class="cn">' + (i + 1) + '</span><div><h2>' + sd.t + '</h2>'
+      + '<p class="case-meta"><span class="lv lv' + sd.l + '">' + LV[sd.l] + '</span><span>' + KIND[m.k] + (pl ? ' · +' + pl[0] + ' / ' + num(pl[1]) : '') + '</span><span>' + esc(srcShort(m)) + '</span>'
+      + (tw.length ? '<span>' + plural(tw.length + 1, 'quesito', 'quesiti') + ' di questo tipo</span>' : '') + '</p></div>'
+      + '<label class="tick"><input type="checkbox" data-studied="' + id + '"' + (done ? ' checked' : '') + '><span>Fatto</span></label></header>'
+      + '<p class="quando"><b>Come lo riconosci.</b> ' + sd.q + '</p>'
+      + '<div class="q">' + e.q + '</div>' + caseAnswers(e, id, ripasso) + '<div data-verdict></div>'
+      + '<div class="case-sol"' + (ripasso ? ' hidden' : '') + '>' + caseSolution(e, id, tw) + '</div>'
+      + '<div class="row-btns case-act">' + (ripasso ? '<button class="btn" type="button" data-act="pt-show">Mostra la soluzione</button>' : '')
+      + '<a class="btn quiet" href="#es-' + id + '" data-ptctx="' + m.s + '">' + (ripasso ? 'Aprilo come all’esame' : 'Provalo come all’esame') + '</a></div></article>';
+  }
+  function renderPunto(sec) {
+    const c = chOf(sec), cases = casesOf(sec), ids = idsOfPt(sec), th = TH(), pt = DATA.pt[sec] || { b: '' };
+    const list = SECS.filter(hasPt), pos = list.indexOf(sec), prev = list[pos - 1], next = list[pos + 1];
+    const done = cases.filter(g => studied(g[0])).length;
+    const fresh = B.meta.filter(m => m.s === sec && !m.p).length;
+    let h = '<nav class="crumbs"><a href="#studia">Studia</a><span>/</span><a href="#capitolo-' + c + '">Capitolo ' + c + '</a><span>/</span><span>' + sec + '</span></nav>'
+      + '<header class="ch-head pt-head"><span class="num">' + sec + '</span><div><h1>' + secTitle(sec) + '</h1><p>'
+      + (cases.length ? plural(ids.length, 'quesito reale', 'quesiti reali') + ' in ' + plural(cases.length, 'caso', 'casi') + ', usciti in ' + daysOf(ids) + ' appelli su ' + NDAYS + ' · ' + done + ' fatti' : 'Nei fogli d’esame questo punto non è mai stato chiesto da solo: serve dentro altri quesiti, elencati sotto.') + '</p>'
+      + (cases.length ? '<div class="pt-mode"><div class="seg" role="group" aria-label="Modo di lettura"><button type="button" data-pmode="studio" aria-pressed="' + (PMODE === 'studio') + '">Studio</button><button type="button" data-pmode="ripasso" aria-pressed="' + (PMODE === 'ripasso') + '">Ripasso</button></div>'
+        + '<p class="muted small">' + (PMODE === 'studio' ? 'Soluzioni aperte, con il perché di ogni passo.' : 'Rispondi tu: la soluzione si apre dopo la risposta.') + '</p></div>' : '') + '</div></header>'
+      + '<section class="pt-brief"><h2>In breve</h2><p>' + pt.b + '</p></section>';
+    const keys = Object.keys(th).filter(k => th[k].s === sec);
+    if (keys.length) h += '<details class="pt-theory"><summary>Teoria di questo punto <small>' + plural(keys.length, 'enunciato', 'enunciati') + '</small></summary>' + thItems(keys, th) + '</details>';
+    if (cases.length) {
+      h += '<nav class="pt-map" aria-label="I casi"><h2>I casi</h2><ol>' + cases.map((g, i) => {
+        const sd = DATA.ex[g[0]].sd;
+        return '<li class="' + (studied(g[0]) ? 'fatto' : '') + '"><a href="#" data-goto="caso-' + g[0] + '"><span class="cn">' + (i + 1) + '</span><span class="mt">' + sd.t + '</span><span class="lv lv' + sd.l + '">' + LV[sd.l] + '</span><span class="mc">' + g.length + '×</span></a></li>';
+      }).join('') + '</ol><p class="muted small">Il numero a destra dice quante volte il caso è uscito negli scritti. In ordine dal più semplice al più impegnativo.</p></nav>';
+      h += cases.map(caseHTML).join('');
+      h += '<section class="pt-recap" id="riepilogo"><h2>Da ricordare in un minuto</h2><ul>' + cases.map(g => { const e = DATA.ex[g[0]]; return '<li><b>' + e.sd.t + '.</b> ' + e.sd.r + '</li>'; }).join('') + '</ul></section>';
+    } else {
+      const u = (PT[sec].u || []);
+      h += '<section class="pt-use"><h2>Dove serve negli scritti</h2>' + (u.length ? '<ul class="ex-list">' + u.map(id => exRow(id, '')).join('') + '</ul>' : '<p class="empty">Non compare nemmeno dentro altri quesiti reali: è una premessa del corso.</p>') + '</section>';
+    }
+    h += '<p class="pt-more">' + (fresh ? plural(fresh, 'esercizio nuovo', 'esercizi nuovi') + ' su questo punto, scritti per allenarsi oltre gli scritti veri: <a href="#capitolo-' + c + '">nel capitolo ' + c + '</a>.' : '') + '</p>'
+      + '<div class="ex-foot">' + (prev ? '<a class="btn" href="#punto-' + prev + '">' + ICON.left + '<span>' + prev + ' ' + secTitle(prev) + '</span></a>' : '<span></span>') + (next ? '<a class="btn" href="#punto-' + next + '"><span>' + next + ' ' + secTitle(next) + '</span>' + ICON.right + '</a>' : '<a class="btn" href="#studia">Tutti i punti</a>') + '</div>';
+    app.innerHTML = h;
+    CTX = { ids, label: 'Punto ' + sec, back: '#punto-' + sec };
+    markOverflow();
+  }
+  function casePick(cs, v) {
+    const id = cs.dataset.case, e = DATA.ex[id];
+    if (cs.classList.contains('done')) return;
+    cs.classList.add('done');
+    const ok = String(v) === String(e.a), p = ruleOfId(id)[e.k];
+    $$('.opt', cs).forEach(b => {
+      b.disabled = true;
+      if (b.dataset.ans === String(v)) b.classList.add('pick');
+      if (b.dataset.ans === String(e.a)) b.classList.add('right'); else if (b.dataset.ans === String(v)) b.classList.add('wrong');
+    });
+    $('[data-verdict]', cs).innerHTML = '<div class="verdict ' + (ok ? 'ok' : 'ko') + '" role="status">' + (ok ? 'Giusto' : 'Sbagliato') + ' <span>' + (ok ? '+' + p[0] : num(p[1])) + ' punt' + (Math.abs(ok ? p[0] : p[1]) === 1 ? 'o' : 'i') + ' nello scritto · risposta corretta: ' + (e.k === 'vf' ? (e.a === 'V' ? 'Vero' : 'Falso') : e.a) + '</span></div>';
+    record(id, ok, v); save();
+    $('.case-sol', cs).hidden = false;
+    const b = $('[data-act="pt-show"]', cs); if (b) b.hidden = true;
+    markOverflow();
+  }
+
   /* ---------------------------------------------------------------- home */
   function viewHome() {
     NAV++;
@@ -241,7 +357,7 @@
     const last = S.last && META[S.last] ? S.last : null;
     let h = '<div class="home-head"><div><h1>Esercizi di Analisi 2</h1>'
       + '<p class="lead">' + all + ' esercizi nel formato dello scritto: i ' + real + ' quesiti di ' + paperGroups().length + ' appelli reali, dal 2023 al 2026, e ' + (all - real) + ' nuovi dello stesso tipo. Ognuno ha la correzione passo per passo e, a fianco, gli enunciati che usa.</p>'
-      + '<div class="row-btns"><a class="btn primary" href="#simulazione">Simula uno scritto</a><a class="btn" href="#prove">Svolgi un appello reale</a>'
+      + '<div class="row-btns"><a class="btn primary" href="#studia">Studia per punto</a><a class="btn" href="#simulazione">Simula uno scritto</a><a class="btn" href="#prove">Svolgi un appello reale</a>'
       + (last ? '<a class="btn" href="#es-' + last + '">Riprendi da ' + esc(META[last].s) + '</a>' : '<a class="btn" href="#es-' + todo + '">Inizia dal primo esercizio</a>') + '</div></div>'
       + '<div class="tally"><div><b>' + answered.length + '</b><span>svolti su ' + all + '</span></div>'
       + '<div><b>' + (answered.length ? Math.round(100 * right / answered.length) + '%' : '–') + '</b><span>giusti</span></div>'
@@ -254,7 +370,7 @@
         + cellsHTML(BYCH[c] || []) + '<span class="w">' + st.real + ' dagli appelli · in media ' + fmt1(WEIGHT[c]) + ' quesiti per appello</span></div>';
     });
     h += '</section><div class="home-cols"><section><h2>Ultime simulazioni</h2>' + simTable(S.sims.slice(-6).reverse(), true) + '</section>'
-      + '<section><h2>Come usarlo</h2><div class="rules"><p><b>Per capitolo.</b> Apri un capitolo, rispondi, poi leggi la correzione: ogni passo cita l’enunciato che usa, numerato nella colonna della teoria.</p>'
+      + '<section><h2>Come usarlo</h2><div class="rules"><p><b>Studia per punto.</b> Ogni punto del corso ha un percorso con i quesiti reali usciti negli scritti, risolti passo per passo con il perché di ogni passo. In modalità Ripasso li rifai tu.</p><p><b>Per capitolo.</b> Apri un capitolo, rispondi, poi leggi la correzione: ogni passo cita l’enunciato che usa, numerato nella colonna della teoria.</p>'
       + '<p><b>Simulazione.</b> 13 quesiti come nello scritto vero (6 Vero/Falso, 7 multiple), con timer e punteggio +2/−1, +3/−1. Puoi aggiungere la domanda di teoria del formato 2026.</p>'
       + '<p><b>Appelli reali.</b> I ' + B.papers.length + ' fogli degli appelli dal 2023 al 2026, da svolgere esattamente come all’esame: stesso ordine, stesso punteggio e stessa soglia del foglio, con la modalità a scelta per luglio 2026.</p>'
       + '<p><b>Da rivedere.</b> Raccoglie gli esercizi sbagliati e quelli che segni.</p></div></section></div>';
@@ -296,7 +412,9 @@
     if (!ids.length) h += '<p class="empty">Nessun esercizio con questi filtri. Togline uno per vedere il resto del capitolo.</p>';
     const secs = Array.from(new Set(ids.map(id => META[id].s)));
     secs.forEach(s => {
-      h += '<section class="sec-block"><h2 class="sec-h"><span class="sn">' + s + '</span><span>' + esc(B.st[s] || '') + '</span></h2><ul class="ex-list">'
+      const cs = casesOf(s), dn = cs.filter(g => studied(g[0])).length;
+      h += '<section class="sec-block"><h2 class="sec-h"><span class="sn">' + s + '</span><span>' + esc(B.st[s] || '') + '</span>'
+        + (hasPt(s) ? '<a class="sec-go" href="#punto-' + s + '">Studia questo punto' + (cs.length ? '<small>' + dn + '/' + cs.length + '</small>' : '') + '</a>' : '') + '</h2><ul class="ex-list">'
         + ids.filter(id => META[id].s === s).map(id => exRow(id, 'list')).join('') + '</ul></section>';
     });
     app.innerHTML = h;
@@ -323,12 +441,15 @@
     h += '<div data-tail' + (partial ? ' hidden' : '') + '><p class="res">' + e.res + '</p>' + (e.trap ? '<p class="trap"><b>Errore tipico.</b>' + e.trap + '</p>' : '') + '</div>';
     return h + '</section>';
   }
-  function theoryHTML(e, th) {
-    if (!e.th.length) return '<h2>Teoria usata</h2><p class="side-note">Questo esercizio usa solo calcoli diretti.</p>';
-    return '<h2>Teoria usata<small>' + e.th.length + (e.th.length === 1 ? ' enunciato' : ' enunciati') + '</small></h2><ol class="th-list">' + e.th.map((k, i) => {
+  function thItems(keys, th) {
+    return '<ol class="th-list">' + keys.map((k, i) => {
       const t = th[k], sec = MANUAL ? '<a href="' + MANUAL + '#s-' + t.s.replace('.', '-') + '" target="_blank" rel="noopener">§' + t.s + '</a>' : '<a>§' + t.s + '</a>';
       return '<li data-t="' + k + '"><div class="th-h"><b>' + (i + 1) + '</b><span>' + esc(t.n) + '</span>' + sec + '</div><div class="th-body">' + t.h + '</div></li>';
     }).join('') + '</ol>';
+  }
+  function theoryHTML(e, th) {
+    if (!e.th.length) return '<h2>Teoria usata</h2><p class="side-note">Questo esercizio usa solo calcoli diretti.</p>';
+    return '<h2>Teoria usata<small>' + e.th.length + (e.th.length === 1 ? ' enunciato' : ' enunciati') + '</small></h2>' + thItems(e.th, th);
   }
   function sideBefore(e, id) {
     const p = ruleOfId(id)[e.k];
@@ -680,14 +801,27 @@
     if (!t) return;
     if (t.matches('.tc')) {
       ev.preventDefault();
-      const scope = t.closest('.ex-grid') || app;
+      const scope = t.closest('.ex-grid') || t.closest('.case') || app;
+      const dt = $('details.case-th', scope); if (dt) dt.open = true;
       const li = $('.th-list li[data-t="' + t.dataset.t + '"]', scope);
       if (li) { $$('.th-list li.lit', scope).forEach(x => x.classList.remove('lit')); li.classList.add('lit'); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); setTimeout(() => li.classList.remove('lit'), 2600); }
       return;
     }
     if (t.dataset.ctx === 'list' || t.dataset.ctx === 'paper' || t.dataset.ctx === 'review') { /* il contesto e' gia' impostato dalla vista */ }
+    if (t.dataset.ptctx) { const ids = idsOfPt(t.dataset.ptctx); CTX = { ids, label: 'Punto ' + t.dataset.ptctx, back: '#punto-' + t.dataset.ptctx }; return; }
+    if (t.dataset.pmode) { PMODE = t.dataset.pmode; store.set('a2-pt-mode', PMODE); renderPunto(location.hash.slice(7)); return; }
+    if (t.dataset.studied) {
+      const id = t.dataset.studied; S.st = S.st || {};
+      if (t.checked) S.st[id] = 1; else delete S.st[id];
+      save(); const cs = t.closest('.case'); if (cs) cs.classList.toggle('fatto', t.checked);
+      const sec = META[id].s, n = casesOf(sec).filter(g => studied(g[0])).length;
+      const st = $('.pt-head p'); if (st) st.textContent = st.textContent.replace(/\d+ fatti$/, n + ' fatti');
+      $$('.pt-map li').forEach((li, i) => li.classList.toggle('fatto', studied(casesOf(sec)[i][0])));
+      return;
+    }
     if (t.dataset.filter) { F[t.dataset.filter] = t.dataset.v; const c = +location.hash.split('-')[1]; viewChapter(c); return; }
     if (t.dataset.ans) {
+      const cs = t.closest('[data-case]'); if (cs) { casePick(cs, t.dataset.ans); return; }
       if (EXAM && !EXAM.done && t.closest('.eq')) { pickExam_answer(t.dataset.q, t.dataset.ans); return; }
       const main = t.closest('[data-ex]'); if (main) answer(main.dataset.ex, t.dataset.ans);
       return;
@@ -702,6 +836,7 @@
     }
     const act = t.dataset.act;
     if (!act) return;
+    if (act === 'pt-show') { const cs = t.closest('.case'); if (cs) { $('.case-sol', cs).hidden = false; t.hidden = true; markSeen(cs.dataset.case); save(); markOverflow(); } return; }
     const main = $('[data-ex]'), id = main && main.dataset.ex;
     if (act === 'hint' && id) { reveal(id, true); }
     else if (act === 'more') { const nx = $('ol.steps > li.later'); if (nx) nx.classList.remove('later'); if (!$('ol.steps > li.later')) { $('ol.steps').classList.remove('hidden-rest'); $('[data-more]').remove(); $('[data-tail]').hidden = false; } markOverflow(); }
