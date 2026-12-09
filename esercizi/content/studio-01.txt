@@ -1,0 +1,140 @@
+# Strato didattico del capitolo 1: per ogni punto un «in breve», per ogni caso reale il perché di ogni passo.
+# Formato spiegato in studio-05.txt.
+
+@punto 1.1
+breve: In $\mathbb R^2$ la distanza dall'origine è la norma $\|(x,y)\|=\sqrt{x^2+y^2}$ e tutto il capitolo si regge su un'idea: per mostrare che un'espressione tende a $0$ non la si calcola, la si **maggiora** con qualcosa che tende a $0$. Le maggiorazioni che servono sono poche: $|x|,|y|\le\|(x,y)\|$, $2|xy|\le x^2+y^2$, $|\sin u|\le|u|$, $0\le1-\cos u\le\frac{u^2}2$, $\ln(1+t)\le t$.
+
+@punto 1.2
+breve: Un insieme è **aperto** se ogni suo punto ha una palla attorno tutta contenuta nell'insieme, **chiuso** se contiene la propria frontiera, **limitato** se sta in una palla, **compatto** se è chiuso e limitato. Il linguaggio serve per due cose: i punti **interni** sono quelli dove si può applicare Fermat, la frontiera si studia a parte; chiuso e limitato sono le ipotesi di Weierstrass.
+
+@punto 1.3
+breve: Per trovare il dominio si traduce ogni condizione in una regione: radicale pari $\ge0$, logaritmo $>0$, denominatore $\ne0$, e si interseca. Le **curve di livello** $f(x,y)=c$ sono le curve su cui $f$ è costante: servono come immagine per capire dove la funzione cresce e dove ha punti critici.
+
+@punto 1.4
+breve: $\lim_{P\to P_0}f=l$ vuol dire che $f$ è vicina a $l$ in **tutti** i punti vicini a $P_0$, non solo lungo una direzione. Da qui due conseguenze opposte, che negli scritti si confondono sempre: se il limite esiste, ogni restrizione (una retta, una curva) ha lo stesso limite; se solo le **rette** danno lo stesso limite, il limite può non esistere.
+
+@caso p250709a01
+t: Il teorema di restrizione (il verso facile)
+liv: 1
+quando: Un Vero/Falso che parte da «il limite esiste e vale $l$» e conclude qualcosa su una restrizione o su un limite direzionale.
+~1 Il teorema di restrizione ha due ipotesi: il limite di $f$ esiste, e $P_0$ è di accumulazione per l'insieme $C$ su cui si restringe. Nell'enunciato ci sono entrambe e la tesi è proprio «stesso limite $l$»: si può rispondere Vero senza fare conti.
+~2 La ragione è nella definizione: ogni punto di $C$ vicino a $P_0$ è anche un punto del dominio vicino a $P_0$, quindi soddisfa $|f-l|<\varepsilon$. Restringere vuol dire controllare **meno** punti, non di più.
+ricorda: Se il limite esiste, ogni restrizione ha lo stesso limite: è la regola con cui si dimostra che un limite **non** esiste (due restrizioni con limiti diversi). Il verso opposto è falso.
+gem: p250709b04 p260715b01
+
+@caso p240612a01
+t: Limiti lungo le rette: non bastano
+liv: 2
+quando: L'enunciato dice che se lungo ogni retta per $P_0$ il limite è lo stesso, allora $f$ è continua o ha quel limite. Va smontato con un controesempio.
+~1 Per dire Falso serve una funzione con lo stesso limite su tutte le rette ma senza limite. La classica è $\frac{x^2y}{x^4+y^2}$: sulle rette il numeratore ha grado $3$ e il denominatore grado $2$, quindi il quoziente tende a $0$; sugli assi vale $0$.
+~2 Il denominatore $x^4+y^2$ si «equilibra» sulla parabola $y=x^2$: lì numeratore e denominatore hanno lo stesso ordine e il quoziente vale $\frac{x^4}{2x^4}=\frac12$. Due restrizioni con limiti diversi ($0$ sulle rette, $\frac12$ sulla parabola): il limite non esiste e $f$ non è continua.
+ricorda: Tutti i limiti direzionali uguali non danno il limite. Per smontare un'affermazione di questo tipo usa $\frac{x^2y}{x^4+y^2}$ e la parabola $y=x^2$.
+gem: p260715x02
+
+@punto 1.5
+breve: Il limite in un punto con $x^2+y^2$ al denominatore si decide con un confronto di gradi. Se il numeratore ha grado **maggiore** del denominatore il limite è $0$ e lo si dimostra con una stima; se ha grado **uguale** (o minore) di solito il limite non esiste e lo si dimostra con due restrizioni che danno valori diversi. Quando il denominatore mescola potenze diverse ($x^4+y^2$, $|y|^3+|x|$) si danno pesi diversi alle variabili.
+
+@caso p250625a04
+t: Stesso grado: due restrizioni bastano
+liv: 1
+quando: Numeratore $xy$ e denominatore $x^2+y^4$: il termine dominante del denominatore ha grado $2$, come il numeratore.
+~1 Si sceglie come prima restrizione una dove il numeratore si annulla: su $x=0$ la funzione vale $0$ e il limite è $0$.
+~2 Sulla bisettrice $y=x$ il numeratore è $x^2$ e il denominatore $x^2+x^4$: il termine $x^4$ è trascurabile e il quoziente tende a $1$.
+~3 Basta una coppia di restrizioni con limiti diversi ($0$ e $1$) per concludere che il limite non esiste. Sulla curva $x=y^2$ la funzione vale addirittura $\frac1{2y}$, che non è limitata.
+ricorda: Numeratore e denominatore dello stesso grado: prova un asse (limite $0$) e una retta o curva dove il rapporto dei termini dominanti dà un numero diverso. Due valori diversi chiudono il quesito.
+gem: p250625b02
+
+@caso p250611a07
+t: Il limite che non esiste lungo una parabola
+liv: 2
+quando: Denominatore $x^4+y^2$: i due termini si equilibrano su $y=x^2$. Se il numeratore ha lo stesso grado pesato, il limite non esiste.
+~1 Vicino a $0$ vale $\sin y\sim y$, quindi si può sostituire: la funzione si comporta come $\frac{x^2y}{x^4+y^2}$ e si evita di portarsi dietro il seno.
+~2 Con $x\sim t$ e $y\sim t^2$ il denominatore ha grado $4$ e il numeratore $x^2y$ ha grado $2+2=4$: gradi uguali, quindi si sospetta che il limite non esista, e la curva da provare è la parabola $y=x^2$.
+~3 Su $y=0$ la funzione vale $0$. Su $y=x^2$ vale $\frac{x^2\sin(x^2)}{2x^4}=\frac12\frac{\sin(x^2)}{x^2}\to\frac12$.
+~4 Due limiti diversi: il limite non esiste. «Nessuna delle precedenti» è la risposta giusta, perché $\frac12$ è solo il limite lungo la parabola, non della funzione.
+ricorda: Con $x^4+y^2$ usa la parabola $y=kx^2$: la funzione vale $\frac{k}{1+k^2}$, che dipende da $k$. Il valore lungo una curva non è mai il limite se un'altra curva dà un valore diverso.
+gem: p250611b10
+
+@caso p230628f1n08
+t: Un pezzo trascurabile e un pezzo omogeneo di grado 2
+liv: 2
+quando: Il numeratore è somma di due addendi di grado diverso (uno di grado $3$, uno di grado $2$) sopra un denominatore omogeneo di grado $2$.
+~1 Il primo addendo ha grado $3$: si dimostra che tende a $0$ con $\ln(1+t)\le t$, che dà $|y|\ln(1+|xy|)\le|y|\cdot|xy|=|x|y^2$, e con $\frac{y^2}{\rho^2}\le1$. Il quoziente è maggiorato da $|x|\le\rho\to0$.
+~2 Il secondo addendo ha grado $2$, uguale al denominatore: in polari $\frac{\sqrt{|x||y|^3}}{\rho^2}=\sqrt{|\cos\theta|\,|\sin\theta|^3}$, che non dipende da $\rho$ ma dipende da $\theta$. Una funzione che dipende dalla direzione non ammette limite, a meno che sia costante.
+~3 Per confermarlo bastano due restrizioni: su $y=0$ l'espressione vale $0$; su $y=x$ ($x>0$) il primo addendo tende a $0$ e il secondo vale $\frac{x^2}{2x^2}=\frac12$.
+ricorda: Spezza il numeratore per gradi: i pezzi di grado maggiore del denominatore sono trascurabili (si prova con una stima), il pezzo di grado uguale decide, e se dipende dall'angolo il limite non esiste.
+gem: p230628f4n09
+
+@caso p250122a08
+t: Continuità con gradi pesati
+liv: 3
+quando: Funzione definita a tratti con denominatore $|y|^3+2|x|$, che mescola potenze diverse, e domanda sulla continuità nell'origine.
+~1 $f$ è continua in $(0,0)$ se $\lim f=f(0,0)=0$. Basta una restrizione con limite diverso da $0$ (o senza limite) per dire che non lo è.
+~2 Per scegliere la curva si danno pesi alle variabili in modo che $|y|^3$ e $|x|$ abbiano lo stesso ordine: $x\sim t^3$, $y\sim t$. Il numeratore $3y\sqrt{|xy|}$ ha allora grado $1+\frac{3+1}2=3$, uguale al denominatore: sospetto di limite non nullo, curva $x=y^3$.
+~3 Su $x=y^3$ (con $y>0$) il numeratore vale $3y\cdot y^2=3y^3$ e il denominatore $y^3+2y^3=3y^3$: la funzione vale $1$. Sull'asse $x$ ($y=0$) vale $0$.
+~4 Due limiti diversi: il limite non esiste e $f$ non è continua. Le altre opzioni parlavano di differenziabilità, che implica la continuità: cadono tutte.
+ricorda: Se il denominatore mescola $|y|^3$ e $|x|$, scegli i pesi che li rendono uguali ($x=ky^3$) e prova quella curva. Le rette danno sempre $0$ e ingannano.
+gem: p250122b11
+
+@punto 1.6
+breve: Quando il limite esiste, è quasi sempre uno di quattro casi: **limitata per infinitesima** (un fattore sta tra $-1$ e $1$, l'altro tende a $0$), **equivalenza asintotica** ($\sin u\sim u$, $e^u-1\sim u$, ...), **somma di pezzi** (ognuno col suo metodo), **polari** (il valore dipende solo da $\rho$ e si studia $\rho\to0$). Per un limite in $(x_0,y_0)\ne(0,0)$ si trasla con $u=x-x_0$, $v=y-y_0$.
+
+@caso p260128x05
+t: Limitata per infinitesima
+liv: 1
+quando: Il denominatore mescola potenze diverse e il confronto dei gradi non è comodo, ma la funzione è un prodotto di un fattore con modulo $\le1$ e di uno che tende a $0$.
+~1 Il numeratore $|y-3|^3$ è uno dei due addendi non negativi del denominatore: la frazione sta tra $0$ e $1$ in ogni punto diverso da $(1,3)$. Non serve sapere come si comporta: basta che sia limitata.
+~2 Per $y\to3$ si ha $\cos(2\pi y)\to\cos(6\pi)=1$, quindi il secondo fattore tende a $0$. È l'unico fattore da studiare.
+~3 Limitata per infinitesima: $|f|\le1\cdot|\cos(2\pi y)-1|\to0$, per il teorema del confronto.
+ricorda: Se scrivi $f$ come prodotto di un fattore con $|\cdot|\le1$ per un infinitesimo, il limite è $0$: niente polari, niente gradi. Il fattore limitato più comune è «un addendo positivo diviso la somma degli addendi».
+gem: p250611a03 p250611b01
+
+@caso p230614f1n09
+t: Esponenziale, logaritmo e radice
+liv: 2
+quando: Nel numeratore compaiono un'esponenziale e un logaritmo, con $x^2+y^2$ al denominatore: conviene spezzare la frazione in due pezzi.
+~1 Il primo pezzo dipende solo da $\rho^2=x^2+y^2$: con $u=3\rho^2\to0$ vale $\frac{e^u-1}{\rho^2}=3\cdot\frac{e^u-1}{u}\to3$.
+~2 Nel secondo pezzo si usano $\ln(1+t)\le t$ (per $t\ge0$) e $x^2\le\rho^2$: $\left|\frac{\sqrt y\ln(1+x^2)}{\rho^2}\right|\le\frac{\sqrt y\,x^2}{\rho^2}\le\sqrt y\to0$. La maggiorazione non dipende dalla direzione, quindi vale per tutti i punti vicini.
+ricorda: Una somma nel numeratore si spezza in somme di frazioni: ogni pezzo ha il suo metodo (equivalente o stima). Se tutti i limiti esistono, il limite totale è la somma.
+
+@caso p250205a07
+t: Limite in un punto diverso dall'origine
+liv: 2
+quando: Il limite è per $(x,y)\to(1,0)$ e nel denominatore compare $(x-1)^2+y^2$: il punto va portato nell'origine.
+~1 Con $u=x-1$ il punto $(1,0)$ diventa l'origine e $\rho^2=u^2+y^2$. Poiché $\ln x=\ln(1+u)$, la frazione si spezza in $\frac{y^2}{\rho^2}\ln(1+u)+\frac{\sin\rho^2}{\rho^2}$.
+~2 Il primo addendo è un fattore limitato ($0\le\frac{y^2}{\rho^2}\le1$) per un infinitesimo ($\ln(1+u)\to0$): tende a $0$.
+~3 Il secondo addendo dipende solo da $s=\rho^2\to0^+$: $\frac{\sin s}s\to1$, limite notevole.
+~4 Entrambi i limiti esistono, quindi la somma tende a $0+1=1$.
+ricorda: Per un limite in $(x_0,y_0)\ne(0,0)$ trasla con $u=x-x_0$ e $v=y-y_0$: da lì in poi è identico al limite nell'origine.
+gem: p250205b08 p230906f1n11 p230906f2n10
+
+@caso p250122a07
+t: Taylor al secondo ordine e denominatore con moduli
+liv: 3
+quando: Un'esponenziale meno il suo sviluppo al primo ordine, sopra una «norma» scritta con i moduli $2|x|+|y|$: numeratore di grado $2$, denominatore di grado $1$.
+~1 Il numeratore dipende solo da $u=x-y$ e vale $e^u-1-u=\frac{u^2}2+o(u^2)$: grado $2$. Il denominatore $2|x|+|y|$ ha grado $1$. Grado maggiore su grado minore: ci si aspetta limite $0$.
+~2 Serve una stima, non un'equivalenza (le variabili sono due). Per $|u|\le1$ vale $|e^u-1-u|\le u^2$, perché la serie $\frac{u^2}2+\frac{u^3}6+\dots$ è minore di $u^2$. E $|u|=|x-y|\le|x|+|y|$.
+~3 Per il denominatore basta $2|x|+|y|\ge|x|+|y|>0$ fuori dall'origine, quindi $\frac1{2|x|+|y|}\le\frac1{|x|+|y|}$.
+~4 Mettendo insieme: $|f|\le\frac{(|x|+|y|)^2}{|x|+|y|}=|x|+|y|\to0$, per il teorema del confronto.
+ricorda: I moduli nel denominatore non impediscono al limite di esistere: si confronta il denominatore con $|x|+|y|$. Numeratore di grado più alto del denominatore: il limite è $0$ e lo si prova con una maggiorazione.
+gem: p250122b08
+
+@punto 1.7
+breve: **Weierstrass**: una funzione continua su un insieme chiuso e limitato (compatto) non vuoto ha massimo e minimo assoluti. Negli scritti compare in forma di Vero/Falso: bisogna controllare le tre ipotesi (continua, chiuso, limitato) e ricordare che, se ne manca una, il teorema non dice che il massimo non c'è: dice solo che non è garantito.
+
+@caso p251217a04
+t: Weierstrass su un chiuso contenuto in una palla
+liv: 1
+quando: Un insieme chiuso contenuto in una palla e una funzione continua: si chiede se esistono massimo e minimo assoluti.
+~1 In $\mathbb R^2$ «contenuto in una palla» significa limitato. Chiuso e limitato fanno un compatto.
+~2 Weierstrass: una funzione continua su un compatto non vuoto ha massimo e minimo assoluti. L'ipotesi «non vuoto» è sottintesa.
+ricorda: Per Weierstrass servono tre ipotesi: $f$ continua, dominio chiuso, dominio limitato. Con tutte e tre il massimo c'è.
+gem: p251217b05
+
+@caso p240124b02
+t: Weierstrass letto al contrario
+liv: 2
+quando: L'implicazione ha la tesi «non è continua o non è limitato»: è Weierstrass nella forma contronominale.
+~1 «$A\Rightarrow B$» equivale a «non $B\Rightarrow$ non $A$». Weierstrass dice: continua, chiuso e limitato implicano che il massimo c'è. Negando la tesi: se il massimo non c'è, almeno una ipotesi è falsa. Qui «chiuso» è già dato, quindi resta «non continua o non limitato».
+ricorda: Se manca il massimo, almeno una delle tre ipotesi di Weierstrass è falsa. Attenzione al verso: dall'assenza di una ipotesi **non** segue che il massimo non esiste.
+gem: p240124a05
