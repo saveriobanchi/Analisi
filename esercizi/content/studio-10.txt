@@ -1,0 +1,292 @@
+# Strato didattico del capitolo 10. Formato spiegato in studio-05.txt.
+# Il punto 10.5 non ha quesiti reali propri: solo la sintesi teorica.
+
+@punto 10.1
+breve: Una **serie numerica** $\sum a_n$ converge se le somme parziali convergono. **Condizione necessaria**: se converge, $a_n\to0$; se $a_n\not\to0$ la serie non converge e non servono altri criteri. La **geometrica** $\sum q^n$ converge se e solo se $|q|<1$, anche quando $q$ dipende da $x$: l'insieme di convergenza si trova risolvendo $|q(x)|<1$, con il bordo **escluso**. Una geometrica in una funzione di $x$ non è una serie di potenze.
+
+@caso p250903a04
+t: La condizione necessaria usata al contrario
+liv: 1
+quando: «Se $a_n\not\to0$ allora la serie non converge»: è la condizione necessaria letta nel verso del contrapposto.
+~1 La condizione necessaria dice: se $\sum a_n$ converge, allora $a_n\to0$.
+~2 L'affermazione data ne è il contrapposto: se $a_n$ non tende a $0$ (ha un altro limite, oppure non ha limite), la serie non converge. Il contrapposto è sempre vero; è l'inverso ($a_n\to0\Rightarrow$ converge) a essere falso.
+ricorda: $\sum a_n$ converge ⇒ $a_n\to0$. Contrapposto: $a_n\not\to0$ ⇒ la serie non converge (vero). L'inverso è falso: $\frac1n\to0$ ma $\sum\frac1n$ diverge.
+
+@caso p230628f1n05
+t: Segni alterni ma il termine non tende a $0$
+liv: 1
+quando: Serie a segni alterni con un termine che sembra «da Leibniz»: prima di applicarlo si controlla che il modulo tenda a $0$.
+~1 $\frac{n^2+1}{n^2+2}\to1$, quindi $(-1)^n\frac{n^2+1}{n^2+2}$ oscilla vicino a $\pm1$ e non tende a $0$: la condizione necessaria fallisce e la serie non converge.
+ricorda: Con i segni alterni il primo controllo è $a_n\to0$: se il modulo non tende a $0$, Leibniz non si applica e la serie non converge. Leibniz richiede inoltre la monotonia.
+gem: p230628f4n03
+
+@caso p240612a06
+t: Un termine che esplode
+liv: 2
+quando: Serie con $n^{an}$ al numeratore e un esponenziale di $\sqrt n$ al denominatore: il termine esplode, quindi la serie non converge.
+~1 Si passa al logaritmo: $\ln a_n=an\ln n-\frac12\ln n-\sqrt n\ln a$. Con $a>1$ il primo addendo, $an\ln n$, domina gli altri due, quindi $\ln a_n\to+\infty$ e $a_n\to+\infty$.
+~2 Il termine non tende a $0$: la condizione necessaria fallisce e la serie (a termini positivi) diverge.
+ricorda: Per termini con potenze ed esponenziali passa al logaritmo e confronta gli ordini: $n\ln n$ batte $\sqrt n$ e $\ln n$. Se il termine non è infinitesimo la serie diverge: non serve nessun criterio.
+
+@caso p230906f1n05
+t: Una geometrica travestita da serie di potenze
+liv: 2
+quando: $\sum2^k\sin^kx$ sembra una serie di potenze, ma è una geometrica nella ragione $2\sin x$.
+~1 È la geometrica di ragione $q=2\sin x$: converge se e solo se $|2\sin x|<1$, cioè $|\sin x|<\frac12$.
+~2 La condizione $|\sin x|<\frac12$ vale per $x\in\big(k\pi-\frac\pi6,\,k\pi+\frac\pi6\big)$, $k\in\mathbb Z$: infiniti intervalli disgiunti, non un solo intervallo. Inoltre «raggio di convergenza» ha senso solo per le serie di potenze.
+ricorda: Non ogni serie con $x$ è una serie di potenze: se $x$ compare dentro una funzione ($\sin x$, $\frac1x$, $\frac x{x+1}$) è una geometrica o una serie in una variabile composta, e l'insieme di convergenza può non essere un intervallo centrato.
+gem: p230906f2n05
+
+@caso p250709a13
+t: Geometrica con $x$ al denominatore
+liv: 2
+quando: $\sum\frac{3^k}{x^k}$: $x$ sta al denominatore, quindi la serie non è di potenze in $x$ ma geometrica di ragione $\frac3x$.
+~1 La geometrica $\sum\left(\frac3x\right)^k$ converge se e solo se $\left|\frac3x\right|<1$, cioè $|x|>3$ (strettamente).
+~2 L'insieme è $(-\infty,-3)\cup(3,+\infty)$: due semirette. Un'opzione che dimentica la semiretta negativa è sbagliata.
+ricorda: Quando $x$ sta al denominatore si ha una geometrica di ragione $\frac cx$: converge per $|x|>|c|$, cioè **fuori** da un intervallo, non dentro. Non cercare un intervallo centrato in $0$.
+gem: p250709b08
+
+@caso p250205a12
+t: Geometrica con un modulo
+liv: 2
+quando: Geometrica con un modulo e un parametro: si impone che la ragione stia in $[0,1)$.
+~1 La ragione è $q=\frac12\left|\frac x{x-1}\right|\ge0$ e la serie converge se e solo se $q<1$, cioè $|x|<2|x-1|$.
+~2 Si eleva al quadrato (i due lati sono non negativi): $x^2<4(x-1)^2$, cioè $3x^2-8x+4>0$, cioè $(3x-2)(x-2)>0$: $x<\frac23$ oppure $x>2$.
+~3 Agli estremi $x=\frac23$ e $x=2$ la ragione vale $1$ e i termini valgono $1$: la serie non converge, coerentemente con le disuguaglianze strette.
+ricorda: Geometrica con ragione in modulo: $|q(x)|<1$, e per elevare al quadrato basta che entrambi i lati siano non negativi. Sul bordo $|q|=1$ il termine non tende a $0$: la geometrica non converge mai lì.
+gem: p250205b12
+
+@caso p251217a08
+t: Ragione razionale e bordo escluso
+liv: 3
+quando: Geometrica con ragione $q(x)=\frac{4x}{2+x^2}$ e risposta «Nessuna delle precedenti»: si risolve $|q|<1$ e si guarda il bordo.
+~1 $\sum q^n$ converge se e solo se $|q|<1$; per $|q|=1$ il termine non tende a $0$ e la serie non converge.
+~2 Poiché $2+x^2>0$, $\frac{4|x|}{2+x^2}<1\iff x^2-4|x|+2>0$, che con $t=|x|$ dà $|x|<2-\sqrt2$ oppure $|x|>2+\sqrt2$ (radici di $t^2-4t+2$: $t=2\pm\sqrt2$).
+~3 L'insieme è $(-\infty,-2-\sqrt2)\cup(-2+\sqrt2,\,2-\sqrt2)\cup(2+\sqrt2,+\infty)$, con l'intervallo centrale **aperto**.
+~4 Si confronta con le opzioni: una include gli estremi $\pm(2-\sqrt2)$, dove $|q|=1$ e la serie non converge; le altre sbagliano gli intervalli. Nessuna è giusta.
+ricorda: Con una ragione razionale in $x$ risolvi $|q(x)|<1$ con una disequazione in $|x|$ ed **escludi** i punti con $|q|=1$. L'opzione «quasi giusta» che include il bordo è la trappola tipica.
+gem: p251217b07
+
+@punto 10.2
+breve: **Termini positivi**: criteri del confronto, del confronto asintotico ($a_n\sim b_n$), della radice e del rapporto, e confronto con un integrale. Serie campione: $\sum\frac1{n^p}$ converge se e solo se $p>1$; $\sum\frac1{n(\ln n)^p}$ converge se e solo se $p>1$. Essere più piccolo di una serie divergente non dice nulla; essere più piccolo di una serie convergente sì.
+
+@caso p250709a04
+t: Confronto con $o$ piccolo
+liv: 1
+quando: $a_n=o(b_n)$ con $\sum b_n$ convergente: si usa che $a_n\le b_n$ definitivamente.
+~1 $a_n=o(b_n)$ vuol dire $\frac{a_n}{b_n}\to0$: da un certo $n$ in poi $\frac{a_n}{b_n}\le1$, cioè $a_n\le b_n$.
+~2 Con termini non negativi e $\sum b_n$ convergente, il criterio del confronto dà la convergenza di $\sum a_n$. I primi termini non contano.
+ricorda: Confronto: $0\le a_n\le b_n$ definitivamente e $\sum b_n<\infty$ ⇒ $\sum a_n<\infty$. Con $a_n=o(b_n)$ la disuguaglianza vale definitivamente. Funziona in una sola direzione: essere più piccolo di una serie divergente non dice nulla.
+gem: p250709b06
+
+@caso p240110a03
+t: $\sum\frac1{n\ln n}$ diverge
+liv: 3
+quando: $\frac1{n\ln n}$ tende a $0$ appena più in fretta di $\frac1n$: non basta confrontare con l'armonica, serve un integrale.
+~1 $\frac1{x\ln x}$ è decrescente per $x\ge2$, quindi $\frac1{n\ln n}\ge\int_n^{n+1}\frac{dx}{x\ln x}$. Sommando da $2$ a $N$: $\sum_{n=2}^N\frac1{n\ln n}\ge\int_2^{N+1}\frac{dx}{x\ln x}=\ln\ln(N+1)-\ln\ln2\to+\infty$.
+~2 Le somme parziali divergono: la serie, a termini positivi, diverge. (Cresce come $\ln\ln N$, lentissimamente, ma senza limite.)
+ricorda: $\sum\frac1{n\ln n}$ diverge (confronto con $\int\frac{dx}{x\ln x}=\ln\ln x$). Più in generale $\sum\frac1{n(\ln n)^p}$ converge se e solo se $p>1$. Essere più piccolo di $\frac1n$ non basta a concludere che converge.
+
+@punto 10.3
+breve: **Convergenza assoluta**: $\sum|a_n|$ converge ⇒ $\sum a_n$ converge. **Leibniz**: se $b_n\ge0$ è **decrescente** e tende a $0$, $\sum(-1)^nb_n$ converge. Una serie può convergere semplicemente (Leibniz) senza convergere assolutamente (esempio: $\sum\frac{(-1)^n}n$). La convergenza assoluta si studia con i criteri dei termini positivi su $|a_n|$.
+
+@caso p250205b02
+t: Segni alterni con un parametro nell'esponente
+liv: 1
+quando: Segni alterni con un parametro nell'esponente: Leibniz vale quando l'esponente è positivo.
+~1 Per $\alpha<2$ si ha $2-\alpha>0$, quindi $b_n=\frac1{n^{2-\alpha}}$ è decrescente e tende a $0$: sono le ipotesi di Leibniz.
+~2 Ogni $\alpha\in(-3,2)$ soddisfa $\alpha<2$: la serie converge. (Per $\alpha\ge2$ non convergerebbe, ma l'affermazione non lo chiede.)
+ricorda: $\sum\frac{(-1)^n}{n^p}$ converge (semplicemente) per $p>0$ e converge assolutamente solo per $p>1$. Controlla per quali valori del parametro si chiede la convergenza: l'affermazione può riguardare un intervallo più piccolo di quello in cui vale.
+gem: p250205a05
+
+@caso p250903b04
+t: Leibniz senza monotonia
+liv: 2
+quando: «$a_n\ge0$ infinitesima ⇒ $\sum(-1)^na_n$ converge»: manca l'ipotesi di monotonia di Leibniz.
+~1 Leibniz chiede tre cose: $a_n\ge0$, **decrescente** e infinitesima. L'enunciato dimentica la monotonia, quindi si cerca un controesempio non monotono.
+~2 Con $a_n=\frac1n$ per $n$ pari e $a_n=\frac1{n^2}$ per $n$ dispari (positiva e infinitesima, non monotona) la serie è $\sum_{n\text{ pari}}\frac1n-\sum_{n\text{ dispari}}\frac1{n^2}$: la prima parte diverge (è metà dell'armonica), la seconda converge, quindi la serie diverge.
+ricorda: Leibniz richiede la monotonia: senza, la serie può divergere. Controesempio tipico: alterna un termine grande e uno piccolo ($\frac1n$ sui pari, $\frac1{n^2}$ sui dispari). Una parte divergente e una convergente danno una serie divergente.
+
+@caso p250625a07
+t: Convergenza semplice ma non assoluta
+liv: 2
+quando: Segni alterni con $\frac1{\log(\text{polinomio})}$: Leibniz per la convergenza, confronto con $\frac1n$ per la convergenza assoluta.
+~1 $n^2-5n+10$ ha discriminante negativo, quindi è sempre positivo; vale $4$ per $n=2,3$ e cresce da lì in poi, quindi il logaritmo è positivo e il termine è ben definito.
+~2 Leibniz: $b_n=\frac1{\log(n^2-5n+10)}$ tende a $0$ ed è decrescente per $n\ge3$, quindi la serie converge.
+~3 Assoluta: $b_n\sim\frac1{2\log n}$ e $\log n<n$, quindi $b_n\ge\frac1{2n}$ definitivamente: per confronto $\sum b_n$ diverge come l'armonica. La convergenza è solo semplice.
+ricorda: Convergenza semplice ma non assoluta: Leibniz sul termine con segno, confronto sul modulo. $\frac1{\log n}$ decresce troppo lentamente: è più grande di $\frac1n$, quindi $\sum\frac1{\log n}$ diverge. Non concludere «converge assolutamente perché il logaritmo cresce».
+gem: p250625b11
+
+@punto 10.4
+breve: **Serie di potenze** $\sum a_n(x-x_0)^n$: centro $x_0$ e **raggio** $R$ (radice: $\frac1R=\lim\sqrt[n]{|a_n|}$; rapporto: $\frac1R=\lim\frac{|a_{n+1}|}{|a_n|}$). Converge assolutamente per $|x-x_0|<R$ e non converge per $|x-x_0|>R$; gli **estremi** $x_0\pm R$ si studiano uno per uno con i criteri delle serie numeriche. Se la serie è in una variabile composta ($t=3x+2$, $t=\frac1{x-3}$, ...) si risolve in $t$ e si torna a $x$.
+
+@caso p260701x02
+t: Il raggio non dice nulla sugli estremi
+liv: 1
+quando: «Raggio finito $R>0$ ⇒ converge in $\pm R$»: il raggio non dice nulla sugli estremi.
+~1 Controesempio: $\sum x^n$ ha $R=1$, ma in $x=1$ e in $x=-1$ i termini non tendono a $0$ e la serie non converge.
+ricorda: Il raggio garantisce solo l'interno $|x-x_0|<R$ (e la non convergenza all'esterno). Gli estremi si decidono caso per caso: possono convergere entrambi, uno solo o nessuno. Esempi tipici: $\sum x^n$ (nessuno), $\sum\frac{x^n}n$ (solo $-1$), $\sum\frac{x^n}{n^2}$ (entrambi).
+
+@caso p260715b03
+t: Convergenza in un punto e punti più vicini al centro
+liv: 1
+quando: Una serie con centro $2$ che converge in $x=5$: si chiede la convergenza assoluta in $x=-\frac12$.
+~1 Si confrontano le distanze dal centro: $|5-2|=3$ e $\left|-\frac12-2\right|=\frac52<3$.
+~2 Il teorema (Abel): se la serie converge in un punto a distanza $d$ dal centro, converge assolutamente in tutti i punti a distanza minore di $d$. Il punto $-\frac12$ è più vicino al centro, quindi la convergenza è anche assoluta.
+ricorda: Convergenza in un punto a distanza $d$ dal centro ⇒ convergenza assoluta in tutti i punti a distanza **minore** di $d$, da entrambi i lati. Per i punti alla stessa distanza (come il simmetrico) non si può concludere nulla.
+gem: p250122b06 p250122a02 p260715x04
+
+@caso p251217a03
+t: La convergenza in $x_1$ non arriva al simmetrico
+liv: 1
+quando: «Se converge in $x_1$ allora converge in tutto $[-|x_1|,|x_1|]$»: il simmetrico $-x_1$ è alla stessa distanza e non è coperto.
+~1 Si sa che $R\ge|x_1|$ e che la serie converge assolutamente per $|x|<|x_1|$. Sul bordo $|x|=|x_1|$ non si sa nulla.
+~2 Controesempio: $\sum\frac{x^n}n$ converge in $x_1=-1$ (Leibniz) ma in $x=1=|x_1|$ diventa l'armonica e diverge. L'intervallo chiuso non è garantito.
+ricorda: La convergenza in $x_1$ si propaga ai punti strettamente più vicini al centro, non a quelli alla stessa distanza (il simmetrico incluso). Controesempio da tenere pronto: $\sum\frac{x^n}n$ ($-1$ sì, $+1$ no).
+gem: p251217b04
+
+@caso p250709a05
+t: Convergenza in $x=0$ e serie dei coefficienti
+liv: 2
+quando: Serie $\sum a_k(x-1)^k$ che converge per $x=0$: si chiede se converge $\sum a_k$, cioè la serie in $x=2$.
+~1 $x=0$ dista $1$ dal centro: quindi $R\ge1$.
+~2 Il punto $x=2$ dista anch'esso $1$: sta sul bordo dell'intervallo garantito, dove non si può dire nulla.
+~3 Controesempio con $a_k=\frac1k$: in $x=0$ si ha $\sum\frac{(-1)^k}k$, che converge per Leibniz; ma $\sum a_k=\sum\frac1k$ diverge. Con $a_k=\frac{(-1)^k}k$ il controesempio non andrebbe: in $x=0$ darebbe $\sum\frac1k$, che non converge.
+ricorda: Per smentire una proprietà su una serie di potenze serve un controesempio che rispetti **tutte** le ipotesi: verifica che la serie converga davvero nel punto dato prima di usarlo.
+gem: p250709b02
+
+@caso p250625b05
+t: Il comportamento agli estremi
+liv: 2
+quando: $\sum\frac{(x-3)^n}{\sqrt{n^2+2}}$ e un'affermazione sulla convergenza su tutto $[2,4]$: bisogna guardare tutti e due gli estremi.
+~1 Centro $3$, raggio $1$. In $x=4$ la serie è $\sum\frac1{\sqrt{n^2+2}}$ e $\frac1{\sqrt{n^2+2}}\sim\frac1n$: per confronto asintotico diverge.
+~2 In $x=2$ si ha $\sum\frac{(-1)^n}{\sqrt{n^2+2}}$, che converge per Leibniz. Ma basta un estremo che non converga per rendere falsa l'affermazione «per ogni $x\in[2,4]$».
+ricorda: Per affermare la convergenza su un intervallo chiuso servono **tutti e due** gli estremi. Situazione tipica: un estremo converge (segni alterni, Leibniz) e l'altro diverge (armonica).
+gem: p250625a02
+
+@caso p230614f1n10
+t: Centro $1$, raggio ed estremi
+liv: 2
+quando: Serie centrata in $1$ con $\frac1{n2^n}$: raggio dalla radice, poi i due estremi.
+~1 $a_n=\frac1{n2^n}$ e $\sqrt[n]{a_n}\to\frac12$ (perché $\sqrt[n]n\to1$): $R=2$. Il centro è $1$, quindi la serie converge per $|x-1|<2$, cioè $-1<x<3$.
+~2 Estremi: in $x=3$ si ha $\sum\frac1n$, che diverge; in $x=-1$ si ha $\sum\frac{(-1)^n}n$, che converge per Leibniz.
+~3 Con questi dati le opzioni si smistano: cadono quelle che sbagliano il raggio, quella che nega la convergenza in un punto interno (come $x=-\frac12$) e quella che la afferma in $x=3$; resta la convergenza in $x=-1$. (Il termine con $n=0$ non è definito: la somma va letta da $n=1$.)
+ricorda: Raggio: $\frac1R=\lim\sqrt[n]{|a_n|}$; i fattori polinomiali in $n$ non contano ($\sqrt[n]n\to1$). Poi si studiano gli estremi a mano: qui uno diverge (armonica) e l'altro converge (Leibniz).
+
+@caso p240612a12
+t: Un insieme di convergenza semiaperto
+liv: 2
+quando: $\sum\frac{(x+1)^n}{2^n(2n+1)}$: centro $-1$, raggio dal rapporto, poi i due estremi.
+~1 $a_n=\frac1{2^n(2n+1)}$ e $\frac{a_{n+1}}{a_n}=\frac{2n+1}{2(2n+3)}\to\frac12$: $R=2$, quindi l'intervallo aperto è $(-3,1)$.
+~2 In $x=1$: $\sum\frac{2^n}{2^n(2n+1)}=\sum\frac1{2n+1}$, che si comporta come $\frac1{2n}$ e diverge (confronto asintotico).
+~3 In $x=-3$: $\sum\frac{(-1)^n}{2n+1}$, che converge per Leibniz. L'insieme di convergenza è $[-3,1)$.
+ricorda: Schema fisso: centro, raggio (rapporto o radice), poi i due estremi uno per uno. Con $\frac1{2n+1}$ agli estremi: diverge se non ci sono segni alterni, converge con Leibniz.
+
+@caso p260715x09
+t: Convergenza assoluta anche agli estremi
+liv: 2
+quando: $\sum\frac{(x-4)^n}{\sqrt n\,(n+1)}$: i coefficienti si comportano come $\frac1{n^{3/2}}$ e sul bordo la serie converge assolutamente.
+~1 $\frac{|a_{n+1}|}{|a_n|}=\sqrt{\frac n{n+1}}\cdot\frac{n+1}{n+2}\to1$: $R=1$, intervallo $(3,5)$.
+~2 In $x=3$ e $x=5$ il modulo del termine è $\frac1{\sqrt n(n+1)}\sim\frac1{n^{3/2}}$: serie convergente ($\frac32>1$), quindi c'è convergenza assoluta in entrambi.
+~3 Fuori da $[3,5]$ ($|x-4|>1$) la serie non converge: $[3,5]$ è il più ampio insieme di convergenza assoluta.
+ricorda: Se i coefficienti sono $\sim\frac1{n^p}$ con $p>1$ il bordo converge assolutamente da entrambe le parti: l'insieme è l'intervallo **chiuso**. Con $p\le1$ si guarda se i segni alternano.
+gem: p260715b08
+
+@caso p260701x09
+t: Un logaritmo che vale $\frac1{n^2}$
+liv: 2
+quando: Serie con $\ln\!\left(1+\frac1{n^2}\right)\frac{x^n}{2^n}$: il logaritmo si comporta come $\frac1{n^2}$.
+~1 $a_n=\frac{\ln(1+1/n^2)}{2^n}$ e $\sqrt[n]{a_n}\to\frac12$, perché $\sqrt[n]{\ln(1+1/n^2)}\to1$: $R=2$.
+~2 In $x=\pm2$ il modulo del termine è $\ln\left(1+\frac1{n^2}\right)\sim\frac1{n^2}$: convergenza assoluta in entrambi gli estremi, quindi su $[-2,2]$.
+ricorda: $\ln(1+u)\sim u$ per $u\to0$: $\ln\left(1+\frac1{n^2}\right)\sim\frac1{n^2}$. Un fattore che si comporta come $\frac1{n^2}$ non cambia il raggio ma rende sommabili gli estremi.
+
+@caso p230628f4n10
+t: Il raggio con il limite notevole di $e$
+liv: 2
+quando: Coefficiente $\left(1+\frac1n\right)^{n^2}$: l'esponente $n^2$ suggerisce il criterio della radice e il limite notevole di $e$.
+~1 $\sqrt[n]{\left(1+\frac1n\right)^{n^2}}=\left(1+\frac1n\right)^n\to e$, quindi $R=\frac1e$.
+~2 Con centro $1$ la serie converge assolutamente per $|x-1|<\frac1e$, cioè in $\left(1-\frac1e,\,1+\frac1e\right)$. Agli estremi non converge: $\left(1+\frac1n\right)^{n^2}e^{-n}\to e^{-1/2}\ne0$.
+~3 Con raggio $\frac1e$ e centro $1$ le altre opzioni cadono: una ha il centro sbagliato, le altre il raggio sbagliato.
+ricorda: Un esponente $n$ o $n^2$ sul coefficiente chiama il criterio della radice. Limiti notevoli: $\left(1+\frac1n\right)^n\to e$ e $\left(1+\frac an\right)^n\to e^a$. Agli estremi $|a_n|R^n\to e^{-1/2}\ne0$: il termine non è infinitesimo.
+
+@caso p250903a08
+t: Raggio con termini dominanti
+liv: 2
+quando: Numeratore e denominatore sono somme di esponenziali: il raggio si ricava dai termini dominanti.
+~1 Al numeratore $\sqrt n\,2^n+3^n\sim3^n$ e al denominatore $n^34^n+7^n\sim7^n$, perché $\frac{\sqrt n\,2^n}{3^n}\to0$ e $\frac{n^34^n}{7^n}\to0$: una potenza di $n$ non batte un esponenziale di base maggiore.
+~2 Quindi $|a_n|\sim\left(\frac37\right)^n$ e $\sqrt[n]{|a_n|}\to\frac37$: il raggio è $R=\frac73$.
+ricorda: In una somma di esponenziali domina la base più grande, e un fattore polinomiale non cambia la base. Il raggio è l'**inverso** del limite della radice: $R=\frac73$, non $\frac37$. Non confrontare le basi «piccole».
+gem: p250903b07
+
+@caso p250122a12
+t: Portare il fattore $\frac1{3^n}$ nel coefficiente
+liv: 2
+quando: Serie con $\left(\frac{x-2}3\right)^n$ e coefficienti somma di esponenziali: il $\frac13$ va dentro il coefficiente prima di leggere raggio e centro.
+~1 $\left(\frac{x-2}3\right)^n=\frac{(x-2)^n}{3^n}$: il centro è $x_0=2$ e il coefficiente è $a_n=\frac{n^5+3^n}{(4^n+n)\,3^n}$.
+~2 Termini dominanti: $3^n$ al numeratore e $4^n$ al denominatore, quindi $a_n\sim\frac{3^n}{4^n\,3^n}=\frac1{4^n}$, $\sqrt[n]{a_n}\to\frac14$ e $R=4$: l'intervallo aperto è $(-2,6)$.
+~3 Estremi: per $x=6$ il termine è $a_n4^n\to1$ e non tende a $0$, quindi non converge. Lo stesso per $x=-2$, dove il modulo tende a $1$. L'insieme di convergenza è $(-2,6)$ e nessuna opzione lo descrive.
+ricorda: Prima di leggere il raggio porta la serie nella forma $\sum a_n(x-x_0)^n$: il fattore $\frac1{3^n}$ entra nel coefficiente. Leggere il raggio da $\frac{x-2}3$ e rispondere $R=3$ è l'errore tipico. Agli estremi, se $|a_n|R^n\to1$ il termine non è infinitesimo e non c'è convergenza.
+gem: p250122b07
+
+@caso p230712f1n11
+t: Serie in $t=3x+2$
+liv: 3
+quando: Serie in $(3x+2)^n$ con $\frac1{n^{2/3}}$: si risolve in $t=3x+2$ e si torna a $x$.
+~1 In $t$: $\sum\frac{t^n}{n^{2/3}}$ converge per $|t|<1$; in $t=1$ è $\sum\frac1{n^{2/3}}$, che diverge ($\frac23\le1$); in $t=-1$ converge per Leibniz.
+~2 Si torna a $x$: $(3x+2)^n=3^n\left(x+\frac23\right)^n$, quindi centro $-\frac23$ e raggio $\frac13$. L'insieme $t\in[-1,1)$ diventa $x\in\left[-1,-\frac13\right)$.
+~3 In $x=-\frac13$ ($t=1$) la serie non converge: è vera l'opzione che lo dice; le altre sbagliano raggio e centro o includono $x=-\frac13$.
+ricorda: Serie in $t=ax+b$: risolvi in $t$ (raggio e due estremi) e poi $x=\frac{t-b}a$. Il centro in $x$ è $-\frac ba$ e il raggio è $\frac Ra$; gli estremi corrispondono agli estremi in $t$ (con il verso invertito se $a<0$).
+gem: p230712f2n09
+
+@caso p230628f1n12
+t: Serie in $t=\frac1{x-3}$
+liv: 3
+quando: Serie con $\frac1{(x-3)^n}$: con $t=\frac1{x-3}$ è una serie di potenze in $t$, e l'insieme in $x$ è l'esterno di un intervallo.
+~1 In $t$: $\sum\frac{\sqrt n}{1+n^2}t^n$ ha raggio $1$. Per $|t|=1$ il modulo del termine è $\frac{\sqrt n}{1+n^2}\sim\frac1{n^{3/2}}$: converge assolutamente. Quindi converge se e solo se $|t|\le1$.
+~2 Si torna a $x$: $\frac1{|x-3|}\le1\iff|x-3|\ge1\iff x\le2$ oppure $x\ge4$.
+~3 L'insieme è l'unione di due semirette: una descrizione con un solo intervallo cade. $x=3{,}5$ dà $|t|=2$ e anche $x=\frac52$ dà $|t|=2$: le opzioni che li includono sono false.
+ricorda: Con $(x-x_0)^{-n}$ la serie converge **fuori** da un intervallo ($|x-x_0|\ge$ qualcosa, bordi inclusi se convergono). Per controllare le opzioni usa un punto di prova dentro e uno fuori.
+
+@caso p230906f1n09
+t: Serie in $t=x^2+2x$
+liv: 3
+quando: Serie in $(x^2+2x)^n$: con $t=x^2+2x$ è una serie di potenze in $t$, poi si risolve $|x^2+2x|\le1$.
+~1 In $t$: $a_n=\frac1{\sqrt{n^2+n^{5/2}}}\sim\frac1{n^{5/4}}$, quindi $R=1$, e per $|t|=1$ converge assolutamente perché $\frac54>1$. Converge se e solo se $|t|\le1$.
+~2 In $x$: $x^2+2x=(x+1)^2-1$. La condizione $\ge-1$ è sempre vera; $\le1$ dà $(x+1)^2\le2$, cioè $x\in\left[-1-\sqrt2,\,-1+\sqrt2\right]$.
+~3 L'intervallo è chiuso (il bordo converge): le opzioni con intervalli aperti sono false; un'altra ha il centro sbagliato (il centro è $-1$).
+ricorda: Con $t=x^2+2x$ si completa il quadrato: $t=(x+1)^2-1$. La condizione $|t|\le1$ si spezza in due disuguaglianze e una delle due può essere sempre vera. Il bordo converge perché $\frac54>1$.
+gem: p230906f2n07
+
+@caso p240207a09
+t: Serie in $t=\frac{3x}{x+1}$
+liv: 3
+quando: Serie in $\left(\frac{3x}{x+1}\right)^n$ con $\frac1n$: con $t=\frac{3x}{x+1}$ converge per $t\in[-1,1)$, e la difficoltà è tornare a $x$.
+~1 In $t$: $\sum\frac{t^n}n$ ha raggio $1$; in $t=1$ è l'armonica (diverge), in $t=-1$ converge per Leibniz: converge per $t\in[-1,1)$.
+~2 Si torna a $x$ **senza moltiplicare per $x+1$** (il segno non è noto): $\frac{3x}{x+1}\ge-1\iff\frac{4x+1}{x+1}\ge0\iff x<-1$ oppure $x\ge-\frac14$; $\frac{3x}{x+1}<1\iff\frac{2x-1}{x+1}<0\iff-1<x<\frac12$.
+~3 Intersezione: $x\in\left[-\frac14,\frac12\right)$.
+ricorda: Disequazioni con denominatore variabile: porta tutto a un lato e studia il segno del rapporto, mai moltiplicare per $x+1$ senza discuterne il segno. Gli estremi in $t$ si traducono in estremi in $x$ (chiuso o aperto compresi).
+gem: p240207b12
+
+@caso p260114a11
+t: Serie in $t=\frac{x-1}{x+2}$ con un logaritmo
+liv: 3
+quando: Serie in $\left(\frac{x-1}{x+2}\right)^n$ con $\frac{\ln n}{n^{4/3}}$: con $t=\frac{x-1}{x+2}$ il bordo converge e va incluso.
+~1 In $t$ i coefficienti sono $c_n=\frac{\ln n}{n^{4/3}}$ e $\frac{c_{n+1}}{c_n}\to1$: raggio $R=1$.
+~2 Bordo $|t|=1$: $\sum\frac{\ln n}{n^{4/3}}$ converge, perché $\ln n\le n^{1/6}$ per $n$ grande e quindi il termine è $\le\frac1{n^{7/6}}$. La serie converge assolutamente per $|t|\le1$ e non converge per $|t|>1$.
+~3 Si torna a $x$: $\left|\frac{x-1}{x+2}\right|\le1\iff(x-1)^2\le(x+2)^2\iff-2x+1\le4x+4\iff x\ge-\frac12$.
+~4 Per $-2<x<-\frac12$ si ha $|t|>1$ e il termine non tende a $0$: niente convergenza. Le opzioni che indicano proprio quella zona, o intervalli come $[-1,0]$ con convergenza totale, sono false.
+ricorda: Non dimenticare il bordo $|t|=1$: qui converge, quindi $x=-\frac12$ è incluso. Un logaritmo nei coefficienti non cambia il raggio ($\sqrt[n]{\ln n}\to1$) ma incide sul bordo: ogni potenza di $n$ batte $\ln n$.
+gem: p260114b12
+
+@caso p260128x12
+t: Raggio con $n^2$ nell'esponente e bordo fine
+liv: 3
+quando: Serie con $\left(\frac{n+4}n\right)^{n^2}$ a denominatore: criterio della radice, e agli estremi serve uno sviluppo più fine del limite notevole.
+~1 La radice $n$-esima del termine è $\frac{3|x|}{n^{4/n}\left(1+\frac4n\right)^n}\to\frac{3|x|}{e^4}$, quindi $R=\frac{e^4}3$.
+~2 Le opzioni che contengono punti con $|x|>R$ sono false: lì la serie non converge.
+~3 Agli estremi $3|x|=e^4$: $\left(1+\frac4n\right)^{n^2}=e^{n^2\ln(1+4/n)}=e^{4n-8+o(1)}$, quindi $|a_n|=\frac{e^{4n}}{n^4\,e^{4n-8+o(1)}}\sim\frac{e^8}{n^4}$, che è sommabile.
+~4 Il modulo del termine è lo stesso nei due estremi, quindi convergono entrambi: l'insieme di convergenza assoluta è $\left[-\frac{e^4}3,\frac{e^4}3\right]$, chiuso da entrambe le parti.
+ricorda: Quando il raggio viene da un limite del tipo $\left(1+\frac an\right)^n$, sul bordo serve la correzione al secondo ordine: $n^2\ln\left(1+\frac an\right)=an-\frac{a^2}2+o(1)$. Se il modulo del termine agli estremi è lo stesso, i due estremi si comportano allo stesso modo in valore assoluto.
+
+@punto 10.5
+breve: **Sviluppi di Taylor** per $x\to0$: $e^x=1+x+\frac{x^2}2+\frac{x^3}6+\cdots$, $\sin x=x-\frac{x^3}6+\cdots$, $\cos x=1-\frac{x^2}2+\frac{x^4}{24}-\cdots$, $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots$, $\frac1{1-x}=\sum x^n$, $(1+x)^\alpha=1+\alpha x+\binom\alpha2x^2+\cdots$. Servono per i limiti (confronto di ordini) e per riconoscere la somma di una serie di potenze.
