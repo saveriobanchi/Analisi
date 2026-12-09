@@ -1,0 +1,148 @@
+# Strato didattico del capitolo 6. Formato spiegato in studio-05.txt.
+
+@punto 6.1
+breve: Una **curva parametrica** è $\gamma:[a,b]\to\mathbb R^n$. Il **sostegno** è l'immagine (il disegno); la curva comprende anche il verso. **Semplice** vuol dire iniettiva (al più gli estremi coincidono), **chiusa** vuol dire $\gamma(a)=\gamma(b)$. La **tangente** in $\gamma(t_0)$ ha direzione $\gamma'(t_0)$.
+
+@caso p240612a02
+t: Parametrizzazione di un segmento
+liv: 1
+quando: Una parametrizzazione affine $\gamma(t)=(t,3t-4)$ di un segmento: si controllano gli estremi e l'iniettività.
+~1 Le componenti sono affini in $t$: il sostegno sta sulla retta $y=3x-4$ e $\gamma$ è iniettiva (la prima componente è proprio $t$).
+~2 Gli estremi sono $\gamma(2)=(2,2)$ e $\gamma(3)=(3,5)$: coincidono con quelli dichiarati, quindi $\gamma$ parametrizza il segmento.
+ricorda: Una parametrizzazione affine $P+t\,v$ descrive un segmento: controlla gli estremi $\gamma(a)$ e $\gamma(b)$ e l'iniettività. Il verso va da $\gamma(a)$ a $\gamma(b)$.
+
+@caso p251217a05
+t: Stesso sostegno, verso diverso
+liv: 1
+quando: Due curve con lo stesso sostegno: si chiede se hanno lo stesso punto finale.
+~1 Il sostegno è il disegno; la curva è il disegno più il verso con cui lo si percorre. $\gamma(t)=(t,0)$ e $\delta(t)=(1-t,0)$ descrivono lo stesso segmento, ma $\gamma(1)=(1,0)$ e $\delta(1)=(0,0)$: versi opposti.
+ricorda: Stesso sostegno non vuol dire stessa curva: serve anche lo stesso verso. Il verso cambia il punto finale e il segno degli integrali di seconda specie, non quello degli integrali di prima specie.
+gem: p251217b01
+
+@caso p230628f1n01
+t: Una curva che dipende da $t^2$ non è semplice
+liv: 2
+quando: Una parametrizzazione in $t^2$ su un intervallo simmetrico: $t$ e $-t$ danno lo stesso punto.
+~1 $\gamma(-t)=\gamma(t)$ perché $t$ compare solo attraverso $t^2$: ad esempio $\gamma(\pm\sqrt{\pi/2})=(1,0)$. La curva passa due volte per gli stessi punti, e non solo agli estremi: non è semplice.
+ricorda: Semplice vuol dire iniettiva (al più gli estremi coincidono). Se $\gamma$ dipende da $t$ solo tramite $t^2$ (o un'altra funzione pari) su un intervallo simmetrico, ripassa su se stessa: non è semplice.
+gem: p230628f4n05
+
+@caso p230712f1n12
+t: Retta tangente a una curva piana
+liv: 2
+quando: Retta tangente a una curva parametrica in un istante: servono il punto e la direzione $\gamma'$.
+~1 $\gamma(1)=(1\cdot e,\ 1-1)=(e,0)$.
+~2 $\gamma'(t)=\big((1+t)e^t,\ 2t\big)$, quindi $\gamma'(1)=(2e,2)$ e la pendenza è $\frac2{2e}=\frac1e$.
+~3 Retta per $(e,0)$ con pendenza $\frac1e$: $y=\frac1e(x-e)=\frac xe-1$.
+ricorda: La retta tangente passa per $\gamma(t_0)$ con direzione $\gamma'(t_0)$: pendenza $\frac{y'(t_0)}{x'(t_0)}$ se $x'(t_0)\ne0$.
+
+@punto 6.2
+breve: **Lunghezza**: $\ell=\int_a^b\|\gamma'(t)\|\,dt$. Per un grafico $y=f(x)$ è $\int\sqrt{1+f'(x)^2}\,dx$. Sotto radice va **sempre la velocità**, mai la posizione. Quando $\|\gamma'\|^2$ si semplifica (bisezione, identità trigonometriche) il conto si riduce a un integrale elementare.
+
+@caso p260114a05
+t: Lunghezza di un segmento parametrizzato
+liv: 1
+quando: Lunghezza di una curva a velocità costante: velocità per durata.
+~1 $\gamma'(t)=(2,1)$, quindi $\|\gamma'\|=\sqrt{4+1}=\sqrt5$.
+~2 $\ell=\int_0^2\sqrt5\,dt=2\sqrt5$. Controllo con la geometria: il segmento va da $(0,0)$ a $(4,2)$, di lunghezza $\sqrt{16+4}=2\sqrt5$.
+ricorda: Lunghezza $=\int\|\gamma'(t)\|\,dt$. Per un segmento parametrizzato linearmente basta la distanza tra gli estremi: è un ottimo controllo.
+gem: p260114b05
+
+@caso p260715b04
+t: Lunghezza di un grafico
+liv: 1
+quando: Formula per la lunghezza del grafico di $f$: bisogna controllare che sotto radice ci sia $1+f'^2$.
+~1 $\gamma(t)=(t,f(t))$ ha velocità $\gamma'(t)=(1,f'(t))$, quindi $\|\gamma'\|=\sqrt{1+f'(t)^2}$.
+~2 La lunghezza è $\int_a^b\sqrt{1+f'(t)^2}\,dt$: la formula con $f(t)^2$ al posto di $1$ è sbagliata.
+~3 Controesempio: $f=2$ su $[0,1]$ è un segmento orizzontale lungo $1$, mentre la formula proposta darebbe $\int_0^1\sqrt4\,dt=2$.
+ricorda: Sotto radice va la norma della velocità $\gamma'$, mai le componenti di $\gamma$: per un grafico $\sqrt{1+f'(t)^2}$. Il controllo con $f$ costante smaschera la formula sbagliata.
+gem: p260715x01 p260128x04
+
+@caso p240110a09
+t: Lunghezza di un arco di cicloide
+liv: 2
+quando: Cicloide $(2t-\sin2t,\ 1-\cos2t)$: la norma della velocità si semplifica con $1-\cos2t=2\sin^2t$.
+~1 $\gamma'=(2-2\cos2t,\ 2\sin2t)$ e $\|\gamma'\|^2=4(1-\cos2t)^2+4\sin^22t=8(1-\cos2t)=16\sin^2t$, usando $1-\cos2t=2\sin^2t$.
+~2 Su $[0,\frac\pi4]$ si ha $\sin t\ge0$, quindi la radice è $4\sin t$ senza modulo. Su un intervallo più lungo servirebbe $|\sin t|$.
+~3 $L=\int_0^{\pi/4}4\sin t\,dt=4\left[1-\cos\frac\pi4\right]=4-2\sqrt2$.
+ricorda: Quando $\|\gamma'\|^2$ contiene $1-\cos$ o $1+\cos$ usa le formule di bisezione: la radice si toglie. Attenzione al valore assoluto: $\sqrt{\sin^2t}=|\sin t|$.
+
+@punto 6.3
+breve: **Integrale di prima specie**: $\int_\gamma f\,ds=\int_a^bf(\gamma(t))\,\|\gamma'(t)\|\,dt$. Non dipende dal verso di percorrenza. Con $f=1$ dà la lunghezza, con $f=\delta$ la massa di un filo. Il baricentro è $x_G=\frac{\int x\,\delta\,ds}{\int\delta\,ds}$ e, con densità costante, non dipende da $\delta$.
+
+@caso p260701x01
+t: Prima specie: il verso non conta
+liv: 1
+quando: Un integrale con $ds$ (prima specie) e due curve con lo stesso sostegno ma versi opposti: si chiede se il valore cambia segno.
+~1 $\int f\,ds$ pesa la lunghezza d'arco, sempre positiva: $ds=\|\gamma'\|\,dt\ge0$. Invertire il verso non cambia il valore.
+~2 Il segno cambia per il lavoro $\int F\cdot dr$ (seconda specie), non per $\int f\,ds$. Con $f=1$ i due versi danno entrambi la lunghezza.
+ricorda: La prima specie ($ds$) non vede il verso; la seconda specie ($F\cdot dr$) cambia segno se si inverte il verso. Controllo rapido con $f\equiv1$: dà la lunghezza, positiva.
+gem: p230614f1n03
+
+@caso p230906f1n02
+t: Prima specie con integranda di segno noto
+liv: 2
+quando: Integrale di prima specie con integranda di cui si legge il segno: conviene guardare il segno prima di calcolare.
+~1 Sulla curva $\gamma'=(1,\cos t)$ e $xy=t\sin t$, quindi $\int_\gamma xy\,ds=\int_{-1}^1t\sin t\sqrt{1+\cos^2t}\,dt$.
+~2 $t\sin t\ge0$ su $[-1,1]$ (i due fattori hanno sempre lo stesso segno) e vale $0$ solo in $t=0$: l'integrale è positivo. Essendo pari, non c'è cancellazione tra le due metà.
+ricorda: Prima di calcolare guarda segno e parità dell'integranda sulla curva: $t\sin t$ è pari (nessuna cancellazione), $t\cos t$ sarebbe dispari (integrale $0$).
+gem: p230906f2n02
+
+@caso p250122a13
+t: Spirale: la distanza dall'origine è $2t$
+liv: 2
+quando: Spirale $(2t\cos t,2t\sin t)$: la distanza dall'origine è $2t$ e i termini misti nella velocità si cancellano.
+~1 $\sqrt{x^2+y^2}=\sqrt{4t^2}=2t$ perché $t\ge0$: l'integranda sulla curva è semplicissima.
+~2 $\gamma'=(2\cos t-2t\sin t,\ 2\sin t+2t\cos t)$: sommando i quadrati i termini misti si cancellano e restano $4\cos^2t+4\sin^2t+4t^2(\sin^2t+\cos^2t)=4(1+t^2)$. Quindi $\|\gamma'\|=2\sqrt{1+t^2}$.
+~3 $I=\int_0^{2\pi}2t\cdot2\sqrt{1+t^2}\,dt$: con $u=1+t^2$ diventa $2\int\sqrt u\,du=\frac43u^{3/2}$, da cui $\frac43\left[(1+4\pi^2)^{3/2}-1\right]$.
+ricorda: Prima specie: $I=\int f(\gamma(t))\,\|\gamma'(t)\|\,dt$. Non dimenticare il fattore $\|\gamma'\|$: è l'errore più comune. Su una spirale controlla che i termini misti si cancellino.
+gem: p250122b13
+
+@caso p240207a07
+t: Spirale logaritmica
+liv: 2
+quando: Spirale logaritmica $(e^t\cos t,e^t\sin t)$: la norma della posizione e quella della velocità sono proporzionali a $e^t$.
+~1 $\gamma'=e^t(\cos t-\sin t,\ \sin t+\cos t)$ e $\|\gamma'\|^2=e^{2t}\left[(\cos t-\sin t)^2+(\sin t+\cos t)^2\right]=2e^{2t}$, quindi $\|\gamma'\|=\sqrt2\,e^t$.
+~2 $f(\gamma(t))=\sqrt{x^2+y^2}=e^t$.
+~3 $I=\int_0^{\pi/2}e^t\cdot\sqrt2\,e^t\,dt=\sqrt2\cdot\frac{e^\pi-1}2=\frac{e^\pi-1}{\sqrt2}$.
+ricorda: Sulle spirali $\gamma=r(t)(\cos t,\sin t)$ vale $\|\gamma'\|^2=r'^2+r^2$: qui $r=e^t$ dà $2e^{2t}$. Il fattore $e^t$ dell'integranda e quello della velocità si moltiplicano in $e^{2t}$.
+gem: p240207b06
+
+@caso p250205b10
+t: Baricentro di un filo semicircolare
+liv: 2
+quando: Baricentro di un filo a densità costante: il baricentro non dipende dalla densità.
+~1 Si parametrizza la semicirconferenza a destra dell'asse $y$: $\gamma(t)=(2\cos t,2\sin t)$ con $t\in[-\frac\pi2,\frac\pi2]$ e $\|\gamma'\|=2$, costante.
+~2 Lunghezza $L=2\pi$ (metà di $4\pi$). Momento $\int_\Gamma x\,ds=\int2\cos t\cdot2\,dt=8$.
+~3 $x_\Gamma=\frac{\int x\,ds}L=\frac8{2\pi}=\frac4\pi$, cioè $\frac{2R}\pi$ con $R=2$. La densità $2$ si semplifica tra massa e momento.
+ricorda: Baricentro di una curva omogenea: $x_G=\frac{\int x\,ds}{\text{lunghezza}}$. Per una semicirconferenza di raggio $R$ sta a $\frac{2R}\pi$ dal diametro (diverso da $\frac{4R}{3\pi}$ del semidisco).
+gem: p250205a13
+
+@caso p240124b06
+t: Quale raggio dà il baricentro assegnato
+liv: 2
+quando: Per quali raggio e densità il baricentro della semicirconferenza è un punto dato: la densità costante non conta.
+~1 $\gamma(t)=(R\cos t,R\sin t)$ con $t\in[-\frac\pi2,\frac\pi2]$, $ds=R\,dt$, lunghezza $\pi R$.
+~2 $y_G=0$ per simmetria. $x_G=\frac1{\pi R}\int R\cos t\cdot R\,dt=\frac{2R}\pi$: non dipende da $c$.
+~3 $\frac{2R}\pi=1$ dà $R=\frac\pi2$, con $c$ qualunque: tra le opzioni si sceglie quella con $R=\frac\pi2$.
+ricorda: Con densità costante il baricentro non dipende dalla densità: cerca solo la condizione sul raggio. Semicirconferenza: $x_G=\frac{2R}\pi$.
+gem: p240124a11
+
+@caso p230906f1n07
+t: Un segmento parametrizzato con $\sin t$
+liv: 2
+quando: Una parametrizzazione non lineare ($\sin t$) di un segmento: la distribuzione di massa può non essere uniforme in $t$, ma lo è sul sostegno.
+~1 Con $s=\sin t$ la curva è $(1-s,2s)$ con $s\in[-1,1]$: il segmento da $(2,-2)$ a $(0,2)$, percorso una sola volta perché $\sin t$ è crescente su $[-\frac\pi2,\frac\pi2]$.
+~2 $\|\gamma'\|\,dt=\sqrt5\cos t\,dt=\sqrt5\,ds$: nella variabile $s$ l'elemento di lunghezza è costante, cioè il filo è omogeneo. $x_G=\frac{\int(1-s)\sqrt5\,ds}{2\sqrt5}=1$ e $y_G=\frac{\int2s\sqrt5\,ds}{2\sqrt5}=0$.
+ricorda: Il baricentro di un segmento omogeneo è il suo punto medio, qui $(1,0)$. Una parametrizzazione non lineare può ingannare, ma la prima specie usa $ds$ e il sostegno resta un segmento.
+gem: p230906f2n09
+
+@caso p230614f1n11
+t: Un filo percorso due volte
+liv: 3
+quando: Filo che ripassa due volte sullo stesso arco: la massa raddoppia, ma il baricentro (un rapporto) non cambia.
+~1 $\gamma'(t)=2t(\cos t^2,-\sin t^2)$ e $\|\gamma'\|=2|t|$: il modulo serve perché $t$ è anche negativo.
+~2 Massa $m=\int_{-\sqrt\pi}^{\sqrt\pi}2|t|\,dt=2\pi$: il doppio della lunghezza $\pi$ della semicirconferenza, perché la si percorre due volte.
+~3 Momenti: $\int x\,ds=\int\sin(t^2)\,2|t|\,dt=2\int_0^\pi\sin s\,ds=4$ (con $s=t^2$ e la simmetria), e $\int y\,ds=2\int_0^\pi\cos s\,ds=0$.
+~4 Baricentro $=\frac{\text{momento}}{\text{massa}}=\left(\frac4{2\pi},0\right)=\left(\frac2\pi,0\right)$, lo stesso della semicirconferenza percorsa una volta.
+ricorda: Percorrere il filo due volte raddoppia massa e momenti: il rapporto, cioè il baricentro, resta uguale. Con $t^2$ usa $s=t^2$ e ricorda il modulo $|t|$ nella velocità.
