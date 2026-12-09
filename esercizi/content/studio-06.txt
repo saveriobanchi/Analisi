@@ -31,8 +31,8 @@ gem: p230628f4n05
 t: Retta tangente a una curva piana
 liv: 2
 quando: Retta tangente a una curva parametrica in un istante: servono il punto e la direzione $\gamma'$.
-~1 $\gamma(1)=(1\cdot e,\ 1-1)=(e,0)$.
-~2 $\gamma'(t)=\big((1+t)e^t,\ 2t\big)$, quindi $\gamma'(1)=(2e,2)$ e la pendenza è $\frac2{2e}=\frac1e$.
+~1 Una retta tangente è determinata da un punto e da una direzione. Il punto si ottiene sostituendo $t=1$ nella curva: $1\cdot e^1=e$ e $1^2-1=0$.
+~2 La direzione della tangente è il vettore velocità $\gamma'(t)$: si deriva ogni componente (per $te^t$ serve la regola del prodotto). In $t=1$ vale $(2e,2)$, e la pendenza è il rapporto fra seconda e prima componente: $\frac2{2e}=\frac1e$.
 ~3 Retta per $(e,0)$ con pendenza $\frac1e$: $y=\frac1e(x-e)=\frac xe-1$.
 ricorda: La retta tangente passa per $\gamma(t_0)$ con direzione $\gamma'(t_0)$: pendenza $\frac{y'(t_0)}{x'(t_0)}$ se $x'(t_0)\ne0$.
 
@@ -43,7 +43,7 @@ breve: **Lunghezza**: $\ell=\int_a^b\|\gamma'(t)\|\,dt$. Per un grafico $y=f(x)$
 t: Lunghezza di un segmento parametrizzato
 liv: 1
 quando: Lunghezza di una curva a velocità costante: velocità per durata.
-~1 $\gamma'(t)=(2,1)$, quindi $\|\gamma'\|=\sqrt{4+1}=\sqrt5$.
+~1 La lunghezza di una curva è $\int\|\gamma'\|\,dt$, quindi serve la velocità. Le componenti sono lineari in $t$, quindi $\gamma'=(2,1)$ è costante e $\|\gamma'\|=\sqrt{4+1}=\sqrt5$. La curva è un segmento e la lunghezza è $\sqrt5$ per la lunghezza dell'intervallo, cioè $2\sqrt5$, non $2\sqrt3$.
 ~2 $\ell=\int_0^2\sqrt5\,dt=2\sqrt5$. Controllo con la geometria: il segmento va da $(0,0)$ a $(4,2)$, di lunghezza $\sqrt{16+4}=2\sqrt5$.
 ricorda: Lunghezza $=\int\|\gamma'(t)\|\,dt$. Per un segmento parametrizzato linearmente basta la distanza tra gli estremi: è un ottimo controllo.
 gem: p260114b05
@@ -52,9 +52,9 @@ gem: p260114b05
 t: Lunghezza di un grafico
 liv: 1
 quando: Formula per la lunghezza del grafico di $f$: bisogna controllare che sotto radice ci sia $1+f'^2$.
-~1 $\gamma(t)=(t,f(t))$ ha velocità $\gamma'(t)=(1,f'(t))$, quindi $\|\gamma'\|=\sqrt{1+f'(t)^2}$.
+~1 La lunghezza di una curva è $\int\|\gamma'\|\,dt$, quindi sotto radice vanno le componenti della velocità, non quelle della curva. Per $\gamma(t)=(t,f(t))$ la prima componente derivata vale $1$ e la seconda $f'(t)$, e così $\|\gamma'\|=\sqrt{1+f'(t)^2}$: nella formula giusta non compare $f(t)$.
 ~2 La lunghezza è $\int_a^b\sqrt{1+f'(t)^2}\,dt$: la formula con $f(t)^2$ al posto di $1$ è sbagliata.
-~3 Controesempio: $f=2$ su $[0,1]$ è un segmento orizzontale lungo $1$, mentre la formula proposta darebbe $\int_0^1\sqrt4\,dt=2$.
+~3 Per dimostrare che una formula è falsa basta un controesempio, e conviene sceglierlo dove la risposta si vede senza calcoli. Il grafico di $f=2$ su $[0,1]$ è un segmento orizzontale da $(0,2)$ a $(1,2)$, lungo $1$. La formula proposta, con $f^2+f'^2=4$, darebbe $\int_0^1\sqrt4\,dt=2\ne1$.
 ricorda: Sotto radice va la norma della velocità $\gamma'$, mai le componenti di $\gamma$: per un grafico $\sqrt{1+f'(t)^2}$. Il controllo con $f$ costante smaschera la formula sbagliata.
 gem: p260715x01 p260128x04
 
@@ -62,9 +62,9 @@ gem: p260715x01 p260128x04
 t: Lunghezza di un arco di cicloide
 liv: 2
 quando: Cicloide $(2t-\sin2t,\ 1-\cos2t)$: la norma della velocità si semplifica con $1-\cos2t=2\sin^2t$.
-~1 $\gamma'=(2-2\cos2t,\ 2\sin2t)$ e $\|\gamma'\|^2=4(1-\cos2t)^2+4\sin^22t=8(1-\cos2t)=16\sin^2t$, usando $1-\cos2t=2\sin^2t$.
+~1 La lunghezza di una curva è $\int\|\gamma'\|\,dt$, quindi serve la norma della velocità. Si deriva ogni componente e si calcola $\|\gamma'\|^2$. L'identità $1-\cos2t=2\sin^2t$ trasforma $8(1-\cos2t)$ in $16\sin^2t$, un quadrato perfetto, e così la radice è semplice.
 ~2 Su $[0,\frac\pi4]$ si ha $\sin t\ge0$, quindi la radice è $4\sin t$ senza modulo. Su un intervallo più lungo servirebbe $|\sin t|$.
-~3 $L=\int_0^{\pi/4}4\sin t\,dt=4\left[1-\cos\frac\pi4\right]=4-2\sqrt2$.
+~3 Con $\|\gamma'\|=4\sin t$ (positivo per $t\in\left[0,\frac\pi4\right]$, quindi non serve il modulo) l'integrale è elementare: una primitiva di $4\sin t$ è $-4\cos t$, valutata fra $0$ e $\frac\pi4$ dà $4\left(1-\frac{\sqrt2}2\right)$.
 ricorda: Quando $\|\gamma'\|^2$ contiene $1-\cos$ o $1+\cos$ usa le formule di bisezione: la radice si toglie. Attenzione al valore assoluto: $\sqrt{\sin^2t}=|\sin t|$.
 
 @punto 6.3
@@ -102,9 +102,9 @@ gem: p250122b13
 t: Spirale logaritmica
 liv: 2
 quando: Spirale logaritmica $(e^t\cos t,e^t\sin t)$: la norma della posizione e quella della velocità sono proporzionali a $e^t$.
-~1 $\gamma'=e^t(\cos t-\sin t,\ \sin t+\cos t)$ e $\|\gamma'\|^2=e^{2t}\left[(\cos t-\sin t)^2+(\sin t+\cos t)^2\right]=2e^{2t}$, quindi $\|\gamma'\|=\sqrt2\,e^t$.
-~2 $f(\gamma(t))=\sqrt{x^2+y^2}=e^t$.
-~3 $I=\int_0^{\pi/2}e^t\cdot\sqrt2\,e^t\,dt=\sqrt2\cdot\frac{e^\pi-1}2=\frac{e^\pi-1}{\sqrt2}$.
+~1 L'integrale di linea di prima specie è $\int f(\gamma(t))\,\|\gamma'(t)\|\,dt$, quindi serve la norma della velocità. Si deriva $e^t(\cos t,\sin t)$ con la regola del prodotto. Nel quadrato della norma i termini misti si cancellano e, con $\cos^2t+\sin^2t=1$, resta $2e^{2t}$.
+~2 Si sostituisce la curva nella funzione. $f=\sqrt{x^2+y^2}$ è la distanza dall'origine, e sulla spirale $x^2+y^2=e^{2t}\left(\cos^2t+\sin^2t\right)=e^{2t}$, quindi $f(\gamma(t))=e^t$ (positivo, per cui la radice non cambia segno).
+~3 Si moltiplicano integranda e velocità: $e^t\cdot\sqrt2\,e^t=\sqrt2\,e^{2t}$. Una primitiva di $e^{2t}$ è $\frac{e^{2t}}2$, e valutata fra $0$ e $\frac\pi2$ dà $\frac{e^\pi-1}2$.
 ricorda: Sulle spirali $\gamma=r(t)(\cos t,\sin t)$ vale $\|\gamma'\|^2=r'^2+r^2$: qui $r=e^t$ dà $2e^{2t}$. Il fattore $e^t$ dell'integranda e quello della velocità si moltiplicano in $e^{2t}$.
 gem: p240207b06
 
@@ -122,7 +122,7 @@ gem: p250205a13
 t: Quale raggio dà il baricentro assegnato
 liv: 2
 quando: Per quali raggio e densità il baricentro della semicirconferenza è un punto dato: la densità costante non conta.
-~1 $\gamma(t)=(R\cos t,R\sin t)$ con $t\in[-\frac\pi2,\frac\pi2]$, $ds=R\,dt$, lunghezza $\pi R$.
+~1 Per il baricentro di un filo servono la parametrizzazione e l'elemento d'arco. La semicirconferenza nel semipiano $x>0$ si percorre con $t\in\left[-\frac\pi2,\frac\pi2\right]$. Poiché $\|\gamma'\|=R$, vale $ds=R\,dt$ e la lunghezza è $\pi R$: un angolo $\pi$ per il raggio $R$.
 ~2 $y_G=0$ per simmetria. $x_G=\frac1{\pi R}\int R\cos t\cdot R\,dt=\frac{2R}\pi$: non dipende da $c$.
 ~3 $\frac{2R}\pi=1$ dà $R=\frac\pi2$, con $c$ qualunque: tra le opzioni si sceglie quella con $R=\frac\pi2$.
 ricorda: Con densità costante il baricentro non dipende dalla densità: cerca solo la condizione sul raggio. Semicirconferenza: $x_G=\frac{2R}\pi$.
@@ -144,5 +144,5 @@ quando: Filo che ripassa due volte sullo stesso arco: la massa raddoppia, ma il 
 ~1 $\gamma'(t)=2t(\cos t^2,-\sin t^2)$ e $\|\gamma'\|=2|t|$: il modulo serve perché $t$ è anche negativo.
 ~2 Massa $m=\int_{-\sqrt\pi}^{\sqrt\pi}2|t|\,dt=2\pi$: il doppio della lunghezza $\pi$ della semicirconferenza, perché la si percorre due volte.
 ~3 Momenti: $\int x\,ds=\int\sin(t^2)\,2|t|\,dt=2\int_0^\pi\sin s\,ds=4$ (con $s=t^2$ e la simmetria), e $\int y\,ds=2\int_0^\pi\cos s\,ds=0$.
-~4 Baricentro $=\frac{\text{momento}}{\text{massa}}=\left(\frac4{2\pi},0\right)=\left(\frac2\pi,0\right)$, lo stesso della semicirconferenza percorsa una volta.
+~4 Il baricentro è momento diviso massa. Qui il parametro percorre due volte la stessa semicirconferenza: sia il momento sia la massa risultano doppi e nel rapporto il raddoppio si semplifica. Resta $\frac2\pi$, il baricentro della sola semicirconferenza; la coordinata $y$ è $0$ perché la curva è simmetrica rispetto all'asse $y$.
 ricorda: Percorrere il filo due volte raddoppia massa e momenti: il rapporto, cioè il baricentro, resta uguale. Con $t^2$ usa $s=t^2$ e ricorda il modulo $|t|$ nella velocità.

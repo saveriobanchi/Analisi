@@ -26,7 +26,7 @@ t: Normale rispetto a un solo asse
 liv: 2
 quando: Dominio scritto per $x$ con un modulo, e domanda sulla normalità rispetto a entrambi gli assi.
 ~1 Rispetto all'asse $x$ è normale per come è scritto: $-1\le x\le1$ e $x^2\le y\le|x|$, con $x^2\le|x|$ per $|x|\le1$.
-~2 Fissato $y\in(0,1)$ le condizioni sono $|x|\ge y$ e $x^2\le y$, cioè $y\le|x|\le\sqrt y$: la sezione è $[-\sqrt y,-y]\cup[y,\sqrt y]$, due intervalli separati. Non è della forma $\alpha(y)\le x\le\beta(y)$.
+~2 Un dominio è normale rispetto all'asse $y$ se, fissato $y$, la sezione è un solo intervallo $\alpha(y)\le x\le\beta(y)$. Qui le condizioni diventano $y\le|x|\le\sqrt y$: il valore assoluto spezza la sezione in un intervallo a sinistra e uno a destra dell'origine, separati dal tratto $(-y,y)$ che resta fuori. Due intervalli non sono un intervallo: il dominio non è normale rispetto a $y$.
 ricorda: Un dominio scritto come normale rispetto a $x$ può non esserlo rispetto a $y$: per saperlo fissa l'altra variabile e guarda se la sezione è un intervallo solo. Con $|x|$ la sezione spesso si spezza in due pezzi simmetrici.
 
 @caso p240207a04
@@ -35,7 +35,7 @@ liv: 2
 quando: Dominio tra due sinusoidi: normale per come è scritto, ma la sezione orizzontale potrebbe spezzarsi.
 ~1 $-\sin x-1\le\sin x+1$ equivale a $\sin x\ge-1$, sempre vero: l'insieme è ben definito ed è normale rispetto all'asse $x$.
 ~2 Fissato $y$, le due disuguaglianze diventano $\sin x\ge y-1$ e $\sin x\ge-y-1$, cioè $\sin x\ge|y|-1$.
-~3 Con $y=\frac12$: $\sin x\ge-\frac12$ su $[-\pi,\pi]$ dà $x\in\left[-\pi,-\frac{5\pi}6\right]\cup\left[-\frac\pi6,\pi\right]$, due intervalli separati. Non è normale rispetto a $y$.
+~3 Per mostrare che $A$ non è normale rispetto a $y$ basta un solo valore di $y$ per cui la sezione non è un intervallo. Con $y=\frac12$ la condizione diventa $\sin x\ge-\frac12$, e il seno scende sotto $-\frac12$ nell'intervallo centrale $\left(-\frac{5\pi}6,-\frac\pi6\right)$, che viene escluso: restano due intervalli staccati. Una sezione fatta di due pezzi impedisce la forma $\alpha(y)\le x\le\beta(y)$.
 ricorda: Per smentire la normalità rispetto a $y$ basta un valore di $y$ la cui sezione sia spezzata: trovalo risolvendo la disuguaglianza in $x$ per un $y$ comodo.
 gem: p240207b01
 
@@ -44,8 +44,8 @@ t: Integrale su un triangolo
 liv: 1
 quando: Un triangolo con un vertice nell'origine e un polinomio da integrare: basta scegliere come descrivere il dominio.
 ~1 I lati sono $x=0$, $y=2$ e la retta per $(0,0)$ e $(1,2)$, $y=2x$, cioè $x=\frac y2$. Rispetto a $y$ il dominio è $0\le y\le2$, $0\le x\le\frac y2$: l'estremo interno dipende da $y$ in modo lineare.
-~2 Integrale in $x$: $\int_0^{y/2}x^3y^2\,dx=y^2\cdot\frac{(y/2)^4}4=\frac{y^6}{64}$.
-~3 Integrale in $y$: $\int_0^2\frac{y^6}{64}\,dy=\frac{2^7}{7\cdot64}=\frac27$.
+~2 Il dominio è normale rispetto a $y$: fissato $y$, la variabile $x$ va da $0$ a $\frac y2$. Si integra prima in $x$ con $y$ costante, quindi $y^2$ esce dall'integrale e $\int x^3\,dx=\frac{x^4}4$. Valutando in $\frac y2$ si ottiene $\frac{(y/2)^4}4=\frac{y^4}{64}$, che moltiplicato per $y^2$ dà $\frac{y^6}{64}$.
+~3 L'integrale interno ha lasciato una funzione di sola $y$, che si integra fra gli estremi di $y$: una primitiva di $\frac{y^6}{64}$ è $\frac{y^7}{7\cdot64}$, e in $y=2$ vale $\frac{128}{448}=\frac27$.
 ricorda: Triangolo: scrivi le equazioni dei tre lati e scegli l'asse rispetto al quale il dominio è un solo intervallo. Gli estremi interni sono le due rette; l'ordine giusto è quello che dà estremi interni semplici.
 gem: p250625a09 p260128x02
 
@@ -62,7 +62,7 @@ gem: p251217b12
 t: Scambiare l'ordine: quale estremo sta sotto
 liv: 2
 quando: Un'uguaglianza tra integrali iterati con gli estremi già scritti: si controlla quale funzione sta sotto.
-~1 Per $0\le x\le1$: $y\le x$ equivale a $x\ge y$ e $x^2\le y$ equivale a $x\le\sqrt y$. Quindi $D=\{0\le y\le1,\ y\le x\le\sqrt y\}$.
+~1 Per scambiare l'ordine di integrazione bisogna descrivere $D$ come dominio normale rispetto a $y$, cioè risolvere le disuguaglianze per $x$. Con $0\le x\le1$ le due condizioni si invertono mantenendo il verso: $y\le x$ dà $x\ge y$, e $x^2\le y$ dà $x\le\sqrt y$. L'integrale corretto va quindi da $y$ a $\sqrt y$; nella formula proposta gli estremi sono scambiati.
 ~2 L'integrale corretto è $\int_0^1\int_y^{\sqrt y}f\,dx\,dy$. Quello proposto ha gli estremi interni scambiati ($\sqrt y$ in basso e $y$ in alto): vale l'opposto, ed è sbagliato perché $\sqrt y>y$ su $(0,1)$.
 ricorda: Scambiare l'ordine: disegna il dominio e riscrivilo. Negli estremi interni il più piccolo va in basso: tra $0$ e $1$ si ha $\sqrt y>y$ e $x^2<x$.
 
@@ -72,7 +72,7 @@ liv: 2
 quando: Dominio tra una parabola e un cerchio: prima si trovano le intersezioni.
 ~1 $y=x^2$ nel cerchio $x^2+y^2=2$ dà $y+y^2=2$, cioè $y=1$ (l'altra radice $-2$ non è accettabile perché $y\ge x^2\ge0$) e $x=\pm1$.
 ~2 Normale rispetto a $x$: $-1\le x\le1$ e $x^2\le y\le\sqrt{2-x^2}$ (arco superiore del cerchio). $\int_{x^2}^{\sqrt{2-x^2}}3y\,dy=\frac32\left[(2-x^2)-x^4\right]$: il quadrato della radice la fa sparire.
-~3 $\frac32\int_{-1}^1(2-x^2-x^4)\,dx=\frac32\left(4-\frac23-\frac25\right)=\frac32\cdot\frac{44}{15}=\frac{22}5$.
+~3 L'integrale interno ha lasciato un polinomio in $x$, che si integra termine a termine fra $-1$ e $1$: $\int_{-1}^1 2\,dx=4$, $\int_{-1}^1 x^2\,dx=\frac23$, $\int_{-1}^1 x^4\,dx=\frac25$. Poi $4-\frac23-\frac25=\frac{44}{15}$ e moltiplicando per il $\frac32$ davanti si ottiene $\frac{22}5$.
 ricorda: Tra due curve: le intersezioni danno gli estremi dell'integrale esterno, poi decidi quale curva sta sopra. Integrando $y$ la radice $\sqrt{2-x^2}$ si elide al quadrato.
 gem: p240207b11
 
@@ -91,8 +91,8 @@ t: Dominio simmetrico e integranda pari
 liv: 2
 quando: Dominio con $|x|$ simmetrico rispetto all'asse $y$ e integranda pari in $x$.
 ~1 $D$ ha due pezzi, $x\in[1,2]$ e $x\in[-2,-1]$, uno lo specchio dell'altro, e $\frac{|x|}{y^2}$ è pari in $x$: $I=2\int_1^2x\int_{x^2/2}^{x^2}\frac{dy}{y^2}\,dx$ (nel pezzo di destra $|x|=x$).
-~2 $\int_{x^2/2}^{x^2}y^{-2}\,dy=\frac2{x^2}-\frac1{x^2}=\frac1{x^2}$.
-~3 $I=2\int_1^2x\cdot\frac1{x^2}\,dx=2\int_1^2\frac{dx}x=2\ln2$.
+~2 Si integra prima in $y$ perché il dominio è scritto come $\frac{x^2}2\le y\le x^2$: gli estremi dell'integrale interno dipendono solo da $x$. Una primitiva di $y^{-2}$ è $-\frac1y$, e valutata fra i due estremi dà $-\frac1{x^2}+\frac2{x^2}=\frac1{x^2}$.
+~3 Dopo l'integrale interno la funzione diventa $\frac{|x|}{x^2}=\frac1{|x|}$. Il dominio $1\le|x|\le2$ è simmetrico e la funzione è pari: basta calcolare su $[1,2]$ e raddoppiare. L'integrale di $\frac1x$ è $\ln x$, da cui $2\ln2$.
 ricorda: Dominio simmetrico e integranda pari nella stessa variabile: calcola metà e raddoppia. Se l'integranda fosse dispari rispetto a quella simmetria l'integrale sarebbe $0$.
 gem: p230628f4n08
 
@@ -101,8 +101,8 @@ t: Moduli in $y$ e doppia simmetria
 liv: 2
 quando: Dominio con $|y|$ normale rispetto a $y$: simmetrico rispetto all'asse $x$ e integranda pari in $y$.
 ~1 $|y|\le\sqrt{|y|}$ richiede $|y|\le1$. Il dominio è simmetrico rispetto all'asse $x$ e $\frac x{1+|y|}$ è pari in $y$: $I=2\int_0^1\frac1{1+y}\int_y^{\sqrt y}x\,dx\,dy$.
-~2 $\int_y^{\sqrt y}x\,dx=\frac{y-y^2}2$.
-~3 $I=\int_0^1\frac{y-y^2}{1+y}\,dy$. Dividendo, $\frac{y-y^2}{1+y}=-y+2-\frac2{1+y}$, quindi $I=-\frac12+2-2\ln2=\frac32-\ln4$.
+~2 Fissato $y\in[0,1]$, $x$ varia fra $y$ e $\sqrt y$, quindi si integra prima in $x$. Il fattore $\frac1{1+|y|}$ non dipende da $x$ e resta fuori. Una primitiva di $x$ è $\frac{x^2}2$, e valutata fra $y$ e $\sqrt y$ dà $\frac{y-y^2}2$.
+~3 Il dominio e la funzione sono simmetrici in $y$ (compare solo $|y|$): si calcola per $y\in[0,1]$ e si raddoppia, e il $2$ cancella il $\frac12$ trovato. La frazione si semplifica con una divisione fra polinomi: $\frac{y-y^2}{1+y}=-y+2-\frac2{1+y}$. Integrando fra $0$ e $1$ si ottiene $-\frac12+2-2\ln2$.
 ricorda: Con $|y|$ nel dominio e integranda pari: restringi a $y\ge0$ e raddoppia. Una frazione con numeratore di grado maggiore o uguale al denominatore si divide: ne esce un logaritmo.
 
 @caso p250205b07
@@ -162,8 +162,9 @@ liv: 2
 quando: Mezza corona tagliata da una retta obliqua ($y\ge x$) e un integrando che sembra dispari: si è tentati di rispondere $0$.
 ~1 $y\ge x$ è la parte sopra la bisettrice: $\theta\in[\frac\pi4,\frac{5\pi}4]$. La corona dà $1\le\rho\le3$ (le radici dei due quadrati $1$ e $9$).
 ~2 $\frac{xy^2}{x^2+y^2}=\frac{\rho^3\cos\theta\sin^2\theta}{\rho^2}=\rho\cos\theta\sin^2\theta$; con lo jacobiano diventa $\rho^2\cos\theta\sin^2\theta$.
-~3 Parte radiale: $\int_1^3\rho^2\,d\rho=\frac{27-1}3=\frac{26}3$.
+~3 Dopo il passaggio a polari il dominio è il rettangolo $[1,3]\times\left[\frac\pi4,\frac{5\pi}4\right]$ nelle variabili $(\rho,\theta)$ e l'integrando è un prodotto, quindi l'integrale doppio è il prodotto di due integrali semplici. Qui si calcola quello in $\rho$: $\left[\frac{\rho^3}3\right]_1^3=\frac{27-1}3=\frac{26}3$.
 ~4 Parte angolare: $\cos\theta\sin^2\theta$ è la derivata di $\frac{\sin^3\theta}3$. Con $\sin\frac{5\pi}4=-\frac{\sqrt2}2$ e $\sin\frac\pi4=\frac{\sqrt2}2$ i cubi valgono $\mp\frac{\sqrt2}4$, e la differenza è $-\frac{\sqrt2}6$.
+~5 Per il prodotto di integrali si moltiplicano i due risultati: $\frac{26}3\cdot\left(-\frac{\sqrt2}6\right)=-\frac{13\sqrt2}9$. Il segno negativo è plausibile: nell'intervallo $\left[\frac\pi4,\frac{5\pi}4\right]$ la parte con $\cos\theta<0$ è più ampia e pesa più di quella con $\cos\theta>0$.
 ricorda: Prima di concludere «è zero per simmetria» controlla che il dominio sia simmetrico rispetto alla stessa retta rispetto a cui l'integranda è dispari. Con una retta di taglio obliqua non lo è.
 gem: p250611b08
 
@@ -174,6 +175,7 @@ quando: Corona e $\ln$ di una funzione di $x^2+y^2$, con una condizione $|y|<|x|
 ~1 $|y|<|x|$ equivale a $|\tan\theta|<1$ e comprende due settori opposti, a destra e a sinistra, ciascuno di ampiezza $\frac\pi2$: in totale $\pi$. L'integranda non dipende da $\theta$, quindi serve solo l'ampiezza complessiva, non i singoli estremi.
 ~2 $\ln\big((\rho^2)^2\big)=4\ln\rho$. L'integrale angolare dà l'ampiezza $\pi$ e resta $\pi\int_1^24\rho\ln\rho\,d\rho$, in cui un $\rho$ viene dallo jacobiano.
 ~3 Per $\rho\ln\rho$ si integra per parti derivando il logaritmo: $\int\rho\ln\rho\,d\rho=\frac{\rho^2}2\ln\rho-\frac{\rho^2}4$. Tra 1 e 2: $2\ln2-1+\frac14$.
+~4 Il $4$ e l'ampiezza $\pi$ stanno fuori dall'integrale in $\rho$, e si moltiplicano per il suo valore: $\pi\cdot4\cdot\left(2\ln2-\frac34\right)=\pi(8\ln2-3)$. Il segno è giusto: $\rho\ln\rho\ge0$ per $\rho\ge1$, e $8\ln2\approx5{,}5>3$ dà un risultato positivo.
 ricorda: Se l'integranda non dipende da $\theta$, l'integrale angolare è l'ampiezza totale del dominio: conta tutti i settori, non solo il primo. $\rho\ln\rho$ si integra per parti.
 gem: p250122b09
 
@@ -184,6 +186,7 @@ quando: Settore di corona con $e^2\le x^2+y^2\le e^4$ e due rette per l'origine:
 ~1 $x^2+y^2=\rho^2$, quindi $e^2\le\rho^2\le e^4$ dà $e\le\rho\le e^2$: bisogna fare la radice. Le rette $y=\frac x{\sqrt3}$ e $y=x$ formano con l'asse $x$ gli angoli $\frac\pi6$ e $\frac\pi4$ (la tangente è il coefficiente angolare); con $x,y>0$ siamo nel primo quadrante e l'ampiezza è $\frac\pi4-\frac\pi6=\frac\pi{12}$.
 ~2 $\ln(\rho^2)=2\ln\rho$ e, con lo jacobiano, resta $2\rho\ln\rho$.
 ~3 Per parti: $\int2\rho\ln\rho\,d\rho=\rho^2\ln\rho-\frac{\rho^2}2$ (derivando si ritrova $2\rho\ln\rho$). In $\rho=e^2$ vale $2e^4-\frac{e^4}2$, in $\rho=e$ vale $e^2-\frac{e^2}2$: la differenza è $\frac{e^2}2(3e^2-1)$.
+~4 Il risultato è l'ampiezza angolare $\frac\pi{12}$ per l'integrale radiale: $\frac\pi{12}\cdot\frac{e^2}2(3e^2-1)=\frac{\pi e^2}{24}(3e^2-1)$. Un controllo di segno: sul dominio $\rho\ge e$, quindi $\ln(x^2+y^2)=2\ln\rho\ge2>0$ e l'integrale deve essere positivo, come il risultato.
 ricorda: Le condizioni su $x^2+y^2$ riguardano $\rho^2$: estrai la radice per avere gli estremi in $\rho$. La retta $y=mx$ ha angolo $\arctan m$.
 gem: p260715b09
 
@@ -194,6 +197,7 @@ quando: L'integranda è $\frac{f(\rho)}\rho$ (qui $\frac{\arcsin\sqrt{x^2+y^2}}{
 ~1 $\frac34\le\rho^2\le1$ dà $\frac{\sqrt3}2\le\rho\le1$. $x\ge|y|$ è il settore a destra tra le bisettrici, $\theta\in[-\frac\pi4,\frac\pi4]$, ampiezza $\frac\pi2$.
 ~2 Il $\rho$ dello jacobiano semplifica il $\frac1\rho$ dell'integranda e resta $\frac\pi2\int\arcsin\rho\,d\rho$. È un buon segnale: se dopo il cambio di variabile l'integrale sembra impossibile, di solito si è dimenticato lo jacobiano.
 ~3 $\arcsin$ si integra per parti con $dv=d\rho$: $\int\arcsin\rho\,d\rho=\rho\arcsin\rho-\int\frac\rho{\sqrt{1-\rho^2}}\,d\rho=\rho\arcsin\rho+\sqrt{1-\rho^2}$. In $1$ vale $\frac\pi2$; in $\frac{\sqrt3}2$, dove $\arcsin=\frac\pi3$, vale $\frac{\sqrt3\pi}6+\frac12$.
+~4 Il fattore $\frac\pi2$ è l'ampiezza del settore e si moltiplica per il risultato dell'integrale in $\rho$. Per confrontare con le opzioni conviene il denominatore comune: $\frac\pi2-\frac{\sqrt3\pi}6-\frac12=\frac{3\pi-\sqrt3\pi-3}6$, e moltiplicando per $\frac\pi2$ si ottiene $\frac\pi{12}\left(3\pi-\sqrt3\pi-3\right)$.
 ricorda: Con $\frac{f(\rho)}\rho$ lo jacobiano si semplifica. Funzioni come $\arcsin$, $\arctan$ e $\ln$ si integrano per parti prendendo $dv=d\rho$.
 
 @caso p240612a07
@@ -277,7 +281,7 @@ gem: p260114b02
 t: $\cos(xy)$ sul semidisco: la simmetria non annulla
 liv: 2
 quando: $\cos(xy)$ su un semidisco: la funzione è pari e la simmetria non annulla nulla; si guarda il segno.
-~1 Su $D$ vale $|xy|\le\frac{x^2+y^2}2\le\frac12$, quindi $\cos(xy)\ge\cos\frac12>0$.
+~1 Per dire che l'integrale non è $0$ basta mostrare che la funzione ha segno costante. Da $2|xy|\le x^2+y^2$ segue $|xy|\le\frac{x^2+y^2}2\le\frac12$ su $D$, e $\frac12<\frac\pi2$, quindi il coseno resta positivo: $\cos(xy)\ge\cos\frac12>0$. Una funzione positiva integrata su un insieme di area positiva non può dare $0$.
 ~2 L'integrale di una funzione strettamente positiva su un insieme di area $\frac\pi2$ è positivo: $I\ge\frac\pi2\cos\frac12>0$. Non può valere $0$.
 ricorda: Prima di concludere «zero per simmetria» controlla la parità: $\cos(xy)$ è pari in $x$ e in $y$, quindi la simmetria non annulla niente. Una funzione di segno costante ha integrale non nullo.
 gem: p230712f1n01
@@ -288,7 +292,7 @@ liv: 2
 quando: Baricentro di una lamina omogenea: la densità costante si semplifica.
 ~1 Area: metà del disco di raggio $2$, cioè $\frac12\pi\cdot4=2\pi$.
 ~2 Momento $\iint_Dx\,dx\,dy$ in polari con $\theta\in[-\frac\pi2,\frac\pi2]$: $\int\cos\theta\,d\theta\cdot\int_0^2\rho^2\,d\rho=2\cdot\frac83=\frac{16}3$ (lo jacobiano $\rho$ moltiplicato per $x=\rho\cos\theta$ dà $\rho^2$).
-~3 $x_D=\frac{\text{momento}}{\text{area}}=\frac{16/3}{2\pi}=\frac8{3\pi}$, cioè $\frac{4R}{3\pi}$ con $R=2$.
+~3 Il baricentro è il momento diviso l'area, cioè il valore medio di $x$ sul dominio: la densità $\delta$ si semplifica, perché compare sia nel momento sia nella massa. Il risultato $\frac8{3\pi}\approx0{,}85$ è plausibile: sta fra $0$ e il raggio $2$ ed è positivo, perché il semidisco giace a destra dell'asse $y$. Coincide con la formula nota $\frac{4R}{3\pi}$ del semidisco, utile come controllo.
 ricorda: Baricentro con densità costante: $x_D=\frac{\iint x}{\text{area}}$ e $y_D=\frac{\iint y}{\text{area}}$; la densità si semplifica. Il baricentro del semidisco di raggio $R$ sta a $\frac{4R}{3\pi}$ dal diametro.
 gem: p250611b11
 
@@ -298,6 +302,6 @@ liv: 2
 quando: Dominio e integranda con $|x|$: simmetrici rispetto all'asse $y$, si calcola per $x\ge0$ e si raddoppia.
 ~1 Le curve si incontrano per $x^2-4=2-|x|$, cioè $|x|^2+|x|-6=0$, che dà $|x|=2$ (l'altra soluzione, $|x|=-3$, è negativa).
 ~2 Per $0\le x\le2$ si ha $x^2-4\le y\le2-x$ e il segmento in $y$ ha lunghezza $(2-x)-(x^2-4)=6-x-x^2$. Su $x\ge0$ il modulo sparisce: $|x|=x$.
-~3 $\int_0^2x(6-x-x^2)\,dx=\left[3x^2-\frac{x^3}3-\frac{x^4}4\right]_0^2=12-\frac83-4=\frac{16}3$.
+~3 Si integra la funzione $x$ per la lunghezza della sezione verticale, $6-x-x^2$: il fattore $x$ viene da $|x|=x$ nella metà destra. Una primitiva di $6x-x^2-x^3$ è $3x^2-\frac{x^3}3-\frac{x^4}4$, e in $x=2$ vale $12-\frac83-4=\frac{16}3$.
 ~4 Il dominio e la funzione $|x|$ sono simmetrici rispetto all'asse $y$: la metà sinistra dà lo stesso contributo, quindi $I=2\cdot\frac{16}3=\frac{32}3$.
 ricorda: Con $|x|$ nel dominio e nell'integranda calcola su $x\ge0$, dove il modulo si scioglie, e raddoppia. Dimenticare il raddoppio è l'errore tipico: il valore giusto $\frac{32}3$ e quello dimezzato compaiono entrambi tra le opzioni.

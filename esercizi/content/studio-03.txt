@@ -24,7 +24,7 @@ ricorda: Relativo è locale: il raggio può essere piccolo quanto serve. Assolut
 t: Fermat: gradiente non nullo, nessun estremo
 liv: 1
 quando: Un punto in cui il gradiente non è nullo, e si chiede se può essere di massimo o minimo.
-~1 $\nabla f=(\cos(x+y),\cos(x+y))$, che in $(0,0)$ vale $(1,1)\ne(0,0)$.
+~1 Un massimo o minimo locale in un punto interno richiede che il gradiente si annulli (Fermat). Quindi, se $\nabla f\ne0$, il punto non può essere né massimo né minimo: non serve l'Hessiana. Qui $\nabla f(0,0)=(\cos0,\cos0)=(1,1)\ne0$, e la funzione cresce lungo la direzione $(1,1)$.
 ~2 Fermat: in un punto interno, se $f$ è derivabile ed è un estremo (anche solo relativo), il gradiente è nullo. Qui il punto è interno ($\mathbb R^2$ è aperto) e il gradiente non è nullo: non è né massimo né minimo.
 ricorda: Gradiente $\ne0$ in un punto interno significa nessun estremo locale: è la forma di Fermat che esclude i candidati senza altri conti.
 gem: p250625b01
@@ -58,7 +58,7 @@ gem: p230628f4n04
 t: Composta con una funzione crescente
 liv: 2
 quando: $f=h(xy)$ con $h$ strettamente crescente: gli estremi di $f$ sono quelli di $xy$.
-~1 $h(u)=u+\sin u$ ha $h'(u)=1+\cos u\ge0$, nulla solo in punti isolati: $h$ è strettamente crescente.
+~1 La funzione è $h(xy)$ con $h(u)=u+\sin u$. Se $h$ è strettamente crescente, i massimi di $f$ sarebbero quelli di $xy$, che non ne ha. Per la crescenza basta il segno della derivata: $1+\cos u\ge0$ e si annulla solo in punti isolati, quindi $h$ non è mai piatta su un intervallo.
 ~2 $xy$ non ha massimi relativi: in ogni intorno di $(x_0,y_0)\ne(0,0)$ ci si sposta lungo $\nabla(xy)=(y_0,x_0)\ne0$ e il valore cresce; nell'origine i punti $(t,t)$ danno $t^2>0$.
 ~3 Una funzione strettamente crescente conserva l'ordine: se $xy$ cresce, cresce anche $h(xy)$. Quindi in ogni intorno di ogni punto ci sono valori più grandi: nessun massimo relativo.
 ricorda: Composta con una funzione strettamente crescente gli estremi non cambiano di posto: basta studiare l'argomento ($xy$, $x^2+y^2$, ...).
@@ -80,7 +80,7 @@ quando: Prodotto di un'esponenziale per un polinomio: l'esponenziale non si annu
 ~1 Si deriva il prodotto: $f_x=e^{2x-2y}[2(x^2+y^2-3)+2x]$ e $f_y=e^{2x-2y}[-2(x^2+y^2-3)+2y]$. Il $-2$ davanti al secondo addendo viene dalla derivata dell'esponente rispetto a $y$.
 ~2 $e^{2x-2y}>0$: si divide per $2e^{2x-2y}$ e il sistema diventa polinomiale.
 ~3 Sommando le due equazioni il termine $x^2+y^2-3$ sparisce e resta $x+y=0$. Con $y=-x$ la prima diventa $2x^2+x-3=0$, di radici $1$ e $-\frac32$.
-~4 I punti sono $(1,-1)$ e $(-\frac32,\frac32)$.
+~4 Le due radici di $2x^2+x-3=(2x+3)(x-1)$ sono $x=1$ e $x=-\frac32$, e con $y=-x$ danno i due punti critici. Non ce ne sono altri: l'esponenziale non si annulla mai e il sistema è stato risolto senza perdere soluzioni.
 ricorda: Con $e^{g}\cdot p$ semplifica l'esponenziale (mai nullo) e risolvi il sistema polinomiale: sommare o sottrarre le equazioni elimina il termine comune.
 gem: p250709b11
 
@@ -198,8 +198,8 @@ t: $xy+\sin(xy)$: la sella nell'origine
 liv: 2
 quando: Funzione $xy+\sin(xy)$: l'origine è critica e vicino a essa la funzione si comporta come $2xy$.
 ~1 $\nabla f=(1+\cos xy)(y,x)$ si annulla in $(0,0)$ (e anche sulle iperboli dove $\cos xy=-1$).
-~2 In $(0,0)$ si ha $f_{xx}=f_{yy}=0$ e $f_{xy}=2$: $\det H=-4<0$, sella.
-~3 Senza Hessiana: $f=h(xy)$ con $h(u)=u+\sin u$ crescente e $h(0)=0$, quindi $f$ ha il segno di $xy$: positivo nel primo quadrante, negativo nel secondo.
+~2 Il candidato è l'origine, dove il gradiente si annulla, e nei punti critici decide l'Hessiana: se $\det H<0$ è una sella. Derivando due volte, $f_{xx}=-y^2\sin(xy)$ e $f_{yy}=-x^2\sin(xy)$ si annullano in $(0,0)$, mentre $f_{xy}=1+\cos(xy)-xy\sin(xy)$ vale $2$. Quindi $\det H=0\cdot0-2^2=-4<0$.
+~3 Questo secondo ragionamento evita l'Hessiana. Se $h$ è crescente con $h(0)=0$, allora $h(u)$ ha lo stesso segno di $u$, e $f=h(xy)$ ha il segno di $xy$: positivo nel primo quadrante, negativo nel secondo. Vicino all'origine $f$ cambia segno, e lì vale $0$: è proprio il comportamento di una sella.
 ricorda: Se $f=h(xy)$ con $h$ crescente e $h(0)=0$, il segno di $f-f(0)$ è quello di $xy$: sella nell'origine. L'Hessiana conferma: $\det=-4$.
 
 @caso p230712f1n10
@@ -230,16 +230,16 @@ liv: 2
 quando: Funzione con $\ln(x+y)$: il dominio $x+y>0$ taglia via parte dei punti critici.
 ~1 $f_x=2y+1-\frac1{x+y}$ e $f_y=2x+1-\frac1{x+y}$. Sottraendo le due equazioni resta $2y-2x=0$, cioè $x=y$.
 ~2 Con $x=y$: $2x+1=\frac1{2x}$, cioè $4x^2+2x-1=0$, $x=\frac{-1\pm\sqrt5}4$. Il dominio richiede $x+y=2x>0$: resta solo la radice positiva. L'altro valore è fuori dal dominio.
-~3 Con $s=x+y$: $f_{xx}=f_{yy}=\frac1{s^2}$ e $f_{xy}=2+\frac1{s^2}$, quindi $\det H=\frac1{s^4}-\left(2+\frac1{s^2}\right)^2=-4-\frac4{s^2}<0$: sella.
+~3 Il tipo di punto critico si decide con l'Hessiana, e qui il segno non dipende dal punto: con $s=x+y$ il determinante vale $\frac1{s^4}-\left(2+\frac1{s^2}\right)^2=-4-\frac4{s^2}$, negativo per ogni $s$. Quindi ogni punto critico è una sella: non ci sono né massimi né minimi.
 ricorda: Con un logaritmo scrivi subito il dominio e scarta i punti critici che ne escono. Se le due equazioni hanno una parte in comune (qui $\frac1{x+y}$), sottraile: sparisce il termine difficile.
 
 @caso p260128x07
 t: Punti critici e assenza di estremi assoluti
 liv: 3
 quando: Polinomio con un termine cubico in $y$: i punti critici vengono da un sistema semplice e un'opzione parla di estremi assoluti.
-~1 $f_x=2x-6y+3=0$ dà $x=3y-\frac32$. Sostituendo in $f_y=3y^2-6x+6=0$ si ha $3y^2-18y+15=0$, cioè $y=1$ oppure $y=5$. Punti $(\frac32,1)$ e $(\frac{27}2,5)$.
+~1 Per i punti critici si impone $\nabla f=0$. Conviene risolvere prima l'equazione lineare $f_x=0$ per $x$ in funzione di $y$, cioè $x=3y-\frac32$, e sostituirla in $f_y=3y^2-6x+6$: resta un'equazione di secondo grado in una sola variabile, $3y^2-18y+15=3(y-1)(y-5)=0$. Dai due valori di $y$ si risale alle $x$.
 ~2 $H=\begin{pmatrix}2&-6\\-6&6y\end{pmatrix}$, con $\det H=12y-36$: dipende solo da $y$.
-~3 Per $y=1$: $\det=-24<0$, sella. Per $y=5$: $\det=24>0$ e $f_{xx}=2>0$, minimo relativo.
+~3 Il segno del determinante dell'Hessiana decide la natura di ciascun punto: negativo per una sella, positivo con $f_{xx}>0$ per un minimo relativo. Qui $f_{xx}=2$, $f_{yy}=6y$, $f_{xy}=-6$, quindi $\det H=12y-36$ cambia segno tra $y=1$ ($-24$) e $y=5$ ($24$): per questo i due punti hanno natura diversa.
 ~4 Un minimo relativo non è assoluto: $f(0,y)=y^3+6y-10\to-\infty$ per $y\to-\infty$, quindi $f$ non è limitata inferiormente e non ha minimo assoluto.
 ricorda: Un termine cubico come $y^3$ rende $f$ illimitata: nessun estremo assoluto. I punti critici danno solo estremi relativi. Per l'assoluto usa una restrizione che va all'infinito.
 
@@ -279,7 +279,7 @@ t: Funzione della distanza: punta o no
 liv: 2
 quando: Funzione di $\rho=\sqrt{x^2+y^2}$: la radice potrebbe creare una punta nell'origine, ma dipende dalla funzione.
 ~1 $\cos\sqrt u=1-\frac u2+\frac{u^2}{24}-\dots$ è una serie nella variabile $u=x^2+y^2$ (solo potenze intere di $u$): $f$ è $C^\infty$ anche nell'origine, dove $f\approx1-\frac{\rho^2}2$ ha un massimo relativo liscio.
-~2 Fuori dall'origine $\rho$ è $C^\infty$, quindi lo è anche $f$. Gli altri estremi stanno sulle circonferenze $\rho=k\pi$ e sono punti di differenziabilità.
+~2 Per escludere altri punti si controlla la regolarità. Fuori dall'origine $\rho=\sqrt{x^2+y^2}$ è una composizione di funzioni $C^\infty$ (la radice dà problemi solo dove l'argomento si annulla), e lo è anche $f$. Gli altri estremi relativi stanno sulle circonferenze $\rho=k\pi$, dove $f$ è differenziabile: l'unico punto problematico è l'origine.
 ricorda: $g(\rho)$ è liscia nell'origine se $g$ è pari in $\rho$ ($\cos\rho$, $\rho^2$); ha una punta se compare una potenza dispari di $\rho$ ($\sin\rho\approx\rho$, il cono). Un estremo con punta non è differenziabile.
 gem: p230906f1n03
 
@@ -287,7 +287,7 @@ gem: p230906f1n03
 t: Una retta di punti critici
 liv: 3
 quando: Un fattore al quadrato ($x^2$) rende critica un'intera retta, e lì l'Hessiana è degenere.
-~1 $f_x=xy(3x+2y+4)$ e $f_y=x^2(x+2y+2)$ si annullano entrambe per $x=0$: **ogni** punto $(0,y_0)$ è critico. Fuori dalla retta ci sono $(-2,0)$ e $(-1,-\frac12)$.
+~1 I punti critici sono le soluzioni di $\nabla f=0$. In entrambe le derivate compare $x$ come fattore ($f_x$ contiene $x\,y$ e $f_y$ contiene $x^2$), quindi $x=0$ le annulla per ogni $y$: tutta la retta $x=0$ è fatta di punti critici, non isolati. Fuori dalla retta si semplificano i fattori e restano due punti.
 ~2 In $(-2,0)$: $H=\begin{pmatrix}0&4\\4&8\end{pmatrix}$ con $\det=-16<0$: sella, non un minimo.
 ~3 Sulla retta $x=0$: $H=\begin{pmatrix}2y(y+2)&0\\0&0\end{pmatrix}$, con determinante sempre $0$: il test non classifica.
 ~4 Si guarda il segno: $f=x^2\cdot y(x+y+2)$ e $x^2\ge0$. Vicino a $(0,0)$ il segno di $f$ è quello di $y$, che cambia: sella. Lo stesso in $(0,-2)$, dove il segno è quello di $-(x+y+2)$. Sulla retta ci sono selle.
@@ -322,7 +322,7 @@ quando: Somma di quadrati con valori assoluti: $f\ge0$ e un punto che annulla og
 ~1 In $(-1,1)$ i tre quadrati valgono $(1-1)^2+(1-1)^2+(2-2)^2=0$. Siccome $f\ge0$ ovunque, è un minimo assoluto.
 ~2 In $(-\frac53,-\frac13)$ si ha $x<0$, $y<0$ e $x-y=-\frac43<0$: vicino al punto i moduli si sciolgono con segno fisso, $|x|=-x$, $|y|=-y$, $|x-y|=y-x$, e $f=(x+1)^2+(y+1)^2+(y-x-2)^2$.
 ~3 Con i moduli sciolti $f$ è un polinomio: $f_x=2(x+1)-2(y-x-2)$ e $f_y=2(y+1)+2(y-x-2)$. Il sistema $2x-y=-3$, $2y-x=1$ ha soluzione $(-\frac53,-\frac13)$: il punto è critico.
-~4 $H=\begin{pmatrix}4&-2\\-2&4\end{pmatrix}$, $\det=12>0$ e $f_{xx}>0$: minimo relativo.
+~4 Nel punto critico decide l'Hessiana, calcolata sulla $f$ senza moduli: $f=(x+1)^2+(y+1)^2+(y-x-2)^2$ dà $f_{xx}=4$, $f_{yy}=4$, $f_{xy}=-2$. È lecito perché in $\left(-\frac53,-\frac13\right)$ gli argomenti dei moduli sono tutti negativi, non nulli, e rimangono tali in un intorno. Con $\det H=16-4=12>0$ e $f_{xx}>0$ il punto è un minimo relativo.
 ricorda: Con più valori assoluti, nel punto candidato fissa il segno di ogni argomento: vicino al punto $f$ diventa un polinomio e si usano gradiente e Hessiana. Somma di quadrati significa che gli zeri sono minimi assoluti.
 gem: p250625b10
 
@@ -344,7 +344,7 @@ liv: 2
 quando: Funzione polinomiale su un triangolo: metodo dei compatti, punti critici interni, ogni lato e confronto dei valori.
 ~1 Interno: $f_x=-2x+y=0$ e $f_y=2y+x-1=0$ danno $y=2x$ e $5x=1$, cioè $(\frac15,\frac25)$ con $f=-\frac15$. È una sella ($\det H=-4-1<0$), ma va comunque tenuto tra i candidati.
 ~2 Lato $y=0$: $f=-x^2$ su $[0,3]$, da $0$ a $-9$ (valore minimo in $(3,0)$).
-~3 Lato $x=0$: $f=y^2-y$ su $[0,3]$: minimo $-\frac14$ in $y=\frac12$, massimo $6$ in $(0,3)$.
+~3 Su ciascun lato del triangolo si sostituisce l'equazione del lato in $f$ e si ottiene una funzione di una sola variabile da studiare sull'intervallo. Per $x=0$ si ha $f=y^2-y$ su $[0,3]$: una parabola con vertice in $y=\frac12$, dove vale $-\frac14$ (minimo). Agli estremi $f(0)=0$ e $f(3)=6$, quindi il massimo sul lato è $6$ in $(0,3)$.
 ~4 Lato $x+y=3$: con $y=3-x$ si ha $f=-x^2-2x+6$, decrescente su $[0,3]$ da $6$ a $-9$.
 ~5 Si confrontano tutti i candidati: massimo $6$ in $(0,3)$, minimo $-9$ in $(3,0)$, entrambi sulla frontiera.
 ricorda: Estremi assoluti su un compatto: (1) punti critici interni; (2) ogni lato come funzione di una variabile, con i vertici; (3) confronta tutti i valori. Il punto critico interno non è automaticamente un estremo.

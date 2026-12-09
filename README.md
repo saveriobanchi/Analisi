@@ -182,3 +182,29 @@ strategia/build.py     genera strategia/dist/strategia.html (legge esercizi/dist
 ```
 
 Dopo una modifica: `python3 strategia/build.py` dalla radice del repository, dopo `esercizi/build.py`.
+
+## Il manuale definitivo
+
+`manuale/` è il quinto documento e riunisce in una pagina sola gli altri: la teoria del manuale (52 sezioni in dieci
+capitoli), i casi reali svolti del portale (239 casi, che coprono i 417 quesiti dei 33 fogli) e l'analisi di che cosa
+chiede l'esame. Ogni sezione si studia a passi: **Teoria**, **Da sapere** (gli enunciati esatti che i quesiti richiamano),
+**All'esame** (come si presenta nei fogli veri, con un caso svolto per ogni tipologia, il «perché» di ogni passo, la
+trappola e la teoria usata). Per ogni sezione indica quanto spesso è stata chiesta nei 19 fogli (fondamentale, frequente,
+occasionale, base) e le dodici sezioni mai chieste da sole hanno solo la teoria.
+
+La pagina «Esame» raccoglie le regole di punteggio e di soglia, il calcolatore dei punti, la mappa dei 16 punti del
+programma e la tabella su quando rispondere. Ci sono poi il formulario, il kit dei controesempi, le domande aperte e una
+ricerca su tutto. I progressi (teoria letta, enunciati, casi svolti o da rivedere, modo Studio/Ripasso, tema) restano nel
+browser (`localStorage`) e, quando la pagina è aperta da claude.ai, anche nell'account, con unione dei due stati.
+
+```
+manuale/analisi_def.py  statistiche per sezione (fondamentale / frequente / occasionale / base)
+manuale/content/        pagina «Esame» (esame.md) e kit dei controesempi (kit.md)
+manuale/page.html       struttura della pagina (barra, indice, area principale, finestra)
+manuale/style.css       stile, sopra quello di guida/
+manuale/app.js          viste, stato, salvataggio, ricerca (i dati entrano al posto di /*@DATA@*/)
+manuale/build.py        genera manuale/dist/manuale.html (riusa guida/, esercizi/dist e strategia/analisi.py)
+```
+
+Dopo una modifica: `python3 manuale/build.py` dalla radice, dopo `esercizi/build.py` (che legge `studio-NN.txt`) e
+dopo `strategia/build.py` se sono cambiati i casi.

@@ -37,7 +37,7 @@ ricorda: Sul cono $z=\sqrt{x^2+y^2}$ l'elemento d'area è $\sqrt2\,dx\,dy$: la s
 t: Il paraboloide che cancella la radice
 liv: 2
 quando: Paraboloide $2z=x^2+y^2$ con un fattore $\frac1{\sqrt{1+2z}}$ nell'integranda: il fattore è l'inverso dell'elemento d'area.
-~1 Per $g=\frac{x^2+y^2}2$ si ha $|\nabla g|^2=x^2+y^2=2z$, quindi $d\sigma=\sqrt{1+2z}\,dx\,dy$.
+~1 La superficie è il grafico $z=g(x,y)$ con $g=\frac{x^2+y^2}2$, e per un grafico $d\sigma=\sqrt{1+|\nabla g|^2}\,dx\,dy$. Qui $\nabla g=(x,y)$, quindi $|\nabla g|^2=x^2+y^2=2z$. L'elemento d'area è proprio l'inverso della funzione da integrare: nell'integrale i due fattori si cancellano e resta l'area del dominio piano.
 ~2 Moltiplicando per $\frac1{\sqrt{1+2z}}$ la radice si cancella: resta $\iint_D dx\,dy$ sulla proiezione $D$, la mezza corona $1\le x^2+y^2\le9$, $y>0$.
 ~3 L'area della mezza corona è $\frac12\pi(9-1)=4\pi$.
 ricorda: Quando l'integranda contiene l'inverso dell'elemento d'area (qui $\frac1{\sqrt{1+2z}}$), l'integrale di superficie si riduce all'area della proiezione. Riconoscere la cancellazione evita tutti i conti in polari.

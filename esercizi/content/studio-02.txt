@@ -20,7 +20,7 @@ t: Derivata direzionale con un versore dato
 liv: 1
 quando: Funzione con esponenziali e un versore scritto esplicitamente: servono il gradiente nel punto e un prodotto scalare.
 ~1 Si deriva $xe^{xy}$ come prodotto: $e^{xy}+xy\,e^{xy}$, poi si sottrae la derivata di $ye^x$, cioè $ye^x$. In $(-1,1)$ i termini valgono $e^{-1}-e^{-1}-e^{-1}=-\frac1e$.
-~2 $f_y=x\cdot xe^{xy}-e^x=x^2e^{xy}-e^x$. In $(-1,1)$: $e^{-1}-e^{-1}=0$.
+~2 La derivata direzionale richiede il gradiente, $\partial_wf=\nabla f\cdot w$, quindi serve anche $f_y$. Derivando in $y$ la $x$ è costante: la derivata dell'esponente $xy$ in $y$ è $x$, che moltiplica il $x$ già presente e dà $x^2e^{xy}$; il secondo termine dà $-e^x$. In $(-1,1)$ i due addendi sono uguali, $e^{-1}-e^{-1}=0$.
 ~3 Il vettore $w=(\frac35,\frac45)$ è già un versore ($\frac9{25}+\frac{16}{25}=1$). Prodotto scalare: la prima componente di $w$ moltiplica $f_x$, la seconda $f_y$, e dà $-\frac3{5e}$. Non compare tra le opzioni: «Nessuna delle precedenti», dopo aver ricontrollato i conti.
 ricorda: Controlla che il vettore dato sia un versore (altrimenti dividilo per la norma) e non scambiare le componenti: $f_x$ va con la prima, $f_y$ con la seconda.
 
@@ -46,7 +46,7 @@ ricorda: Con più punti da provare, scrivi la formula generale della derivata di
 t: Quale versore dà derivata 1: si provano i quattro
 liv: 2
 quando: Funzione trigonometrica in un punto speciale e quattro versori tra cui scegliere.
-~1 $\partial_x(-9\sin^2x)=-18\sin x\cos x$ e $\partial_x(4\sin x\cos y)=4\cos x\cos y$; per $f_y$ si deriva $4\sin x\cos y$ in $-4\sin x\sin y$ e $\sqrt2\sin^2y$ in $2\sqrt2\sin y\cos y$.
+~1 Per la derivata direzionale serve il gradiente, perché $\partial_{\bar v}f=\nabla f\cdot\bar v$. Derivando in $x$ la $y$ è una costante; $\sin^2x$ si deriva con la regola della catena: $-9\sin^2x$ diventa $-18\sin x\cos x$. In $y$ si fa lo stesso tenendo $x$ fisso.
 ~2 In $P=(\pi,\frac\pi4)$ vale $\sin\pi=0$: i termini con $\sin x$ spariscono. Resta $f_x=4(-1)\frac{\sqrt2}2=-2\sqrt2$ e $f_y=2\sqrt2\cdot\frac12=\sqrt2$.
 ~3 Si calcola $\nabla f\cdot v$ per ciascun versore. Solo con $\left(-\frac1{\sqrt2},-\frac1{\sqrt2}\right)$ si ha $(-2\sqrt2)(-\frac1{\sqrt2})+\sqrt2(-\frac1{\sqrt2})=2-1=1$.
 ricorda: In un punto speciale molti termini si annullano ($\sin\pi=0$): sostituisci subito il punto nel gradiente e poi prova i versori uno per uno.
@@ -209,7 +209,7 @@ t: Piano tangente a un grafico con esponenziale
 liv: 2
 quando: Si chiede l'equazione del piano tangente in un punto $(x_0,y_0,f(x_0,y_0))$ per una funzione composta.
 ~1 $f(\frac12,1)=1\cdot e^{1/(1/2)}=e^2$: il punto del grafico è $(\frac12,1,e^2)$.
-~2 $f_x=y\,e^{y/x}\cdot\left(-\frac y{x^2}\right)=-\frac{y^2}{x^2}e^{y/x}$ e $f_y=e^{y/x}+y\,e^{y/x}\frac1x=e^{y/x}\left(1+\frac yx\right)$. In $(\frac12,1)$ valgono $-4e^2$ e $3e^2$.
+~2 Il piano tangente richiede le due derivate parziali nel punto. In $f_x$ la variabile $x$ compare solo nell'esponente $\frac yx=y\,x^{-1}$, e la sua derivata è $-\frac y{x^2}$. In $f_y$ la $y$ compare sia davanti sia nell'esponente, quindi serve la regola del prodotto. Poi si sostituisce $(\frac12,1)$.
 ~3 $z=e^2-4e^2(x-\frac12)+3e^2(y-1)=e^2(1+2-3-4x+3y)=e^2(-4x+3y)$: i termini noti si annullano.
 ricorda: Tre passi: valore $f(P_0)$, gradiente in $P_0$, formula $z=f_0+f_x(x-x_0)+f_y(y-y_0)$. Il piano esiste se $f$ è differenziabile ($C^1$ basta): qui basta $x\ne0$.
 gem: p230628f4n11
@@ -221,7 +221,7 @@ quando: Funzione con $\sin(x^2+y^2)$ in un punto dove $x^2+y^2=\pi$: il seno val
 ~1 Nel punto $(0,\sqrt\pi)$ si ha $x^2+y^2=\pi$ e $\sin\pi=0$: il termine con il seno sparisce. Il punto del grafico è $(0,\sqrt\pi,0)$.
 ~2 $f_x=2xy^3\cos(x^2+y^2)+1$. Con $x=0$ il primo termine sparisce e resta $1$.
 ~3 Derivando $y^3\sin(\cdot)$ come prodotto: $3y^2\sin(\cdot)+2y^4\cos(\cdot)$. Con $\sin\pi=0$, $\cos\pi=-1$ e $y^4=\pi^2$ si ottiene $f_y=-2\pi^2$.
-~4 Piano: $z=0+1\cdot x-2\pi^2(y-\sqrt\pi)$.
+~4 Il piano tangente al grafico nel punto $(x_0,y_0)$ ha equazione $z=f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)$. Si sostituiscono il valore $0$ e le derivate $1$ e $-2\pi^2$ con $(x_0,y_0)=(0,\sqrt\pi)$. Il segno meno davanti a $2\pi^2$ viene da $\cos\pi=-1$.
 ricorda: In punti con $x^2+y^2=\pi$ i valori sono $\sin=0$, $\cos=-1$: l'errore tipico è il segno di $\cos\pi$. Scrivi sempre $z=f_0+f_x(x-x_0)+f_y(y-y_0)$ e sostituisci.
 gem: p250625b08
 
@@ -263,7 +263,7 @@ liv: 3
 quando: Il denominatore $x^4+2y^2$ mescola potenze diverse e il numeratore $3x^6+y^6$ è una somma: ogni addendo si stima con il pezzo del denominatore che gli somiglia.
 ~1 Per $3x^6$ si butta via $2y^2$ (il denominatore è $\ge x^4$): $\le3x^2$. Per $y^6$ si butta via $x^4$ (il denominatore è $\ge2y^2$): $\le\frac{y^4}2$. Quindi $0\le f\le3x^2+\frac{y^4}2$.
 ~2 $f(x,0)=\frac{3x^6}{x^4}=3x^2$ ha derivata nulla in $0$; $f(0,y)=\frac{y^6}{2y^2}=\frac{y^4}2$ idem. Il gradiente è $(0,0)$.
-~3 $\frac{|f|}\rho\le\frac{3x^2+y^4/2}\rho\le3\rho+\frac{\rho^3}2\to0$, con $x^2\le\rho^2$ e $y^4\le\rho^4$: il resto è $o(\rho)$.
+~3 Con gradiente nullo il piano tangente candidato è $z=0$, e il resto della definizione di differenziabilità è $f$ diviso $\rho=\sqrt{x^2+y^2}$: deve tendere a $0$. Si usa la stima dei passi precedenti, con $x^2\le\rho^2$ e $y^4\le\rho^4$: $\frac{|f|}\rho\le\frac{3\rho^2+\rho^4/2}\rho=3\rho+\frac{\rho^3}2\to0$. Per confronto il resto tende a $0$ e $f$ è differenziabile in $(0,0)$.
 ~4 Valore $0$ e gradiente $(0,0)$ danno il piano tangente $z=0$.
 ricorda: Con un denominatore a potenze miste, stima ogni addendo del numeratore con l'addendo del denominatore che lo domina: ne esce una somma di potenze di $x$ e di $y$, facile da confrontare con $\rho$.
 
@@ -281,7 +281,7 @@ gem: p260114b09
 t: Omogenea di grado 1 con gradiente non nullo
 liv: 2
 quando: Come sopra, ma $f(t,0)=t$: il gradiente nell'origine non è nullo e va calcolato, non supposto.
-~1 $|x^5|\le r^5$ e $(x^2+3y^2)^2\ge r^4$: $|f|\le r\to0$. Continua.
+~1 Per la continuità in $(0,0)$ si cerca una stima dall'alto di $|f|$ che tenda a $0$. Il numeratore è al più $r^5$; nel denominatore $3y^2\ge y^2$, quindi $x^2+3y^2\ge r^2$ e $(x^2+3y^2)^2\ge r^4$. Allora $|f|\le\frac{r^5}{r^4}=r\to0=f(0,0)$.
 ~2 Con la definizione: $f(t,0)=\frac{t^5}{t^4}=t$, quindi $f_x(0,0)=1$; $f(0,t)=0$, $f_y(0,0)=0$. Il gradiente è $(1,0)$: l'opzione «gradiente nullo» è falsa.
 ~3 Il candidato piano è $z=h$. Lungo $h=k=t$ si ha $f=\frac{t^5}{16t^4}=\frac t{16}$ e il resto $\frac{f-h}{\sqrt2|t|}=-\frac{15}{16\sqrt2}\frac t{|t|}$ non tende a $0$: non differenziabile.
 ricorda: Non dare per scontato che il gradiente nell'origine sia nullo: calcolalo dalla definizione ($\lim\frac{f(t,0)}t$). Poi controlla il resto $\frac{f-\nabla f\cdot h}\rho$ su una diagonale.
@@ -291,10 +291,10 @@ gem: p250611b13
 t: Continua e derivabile, non differenziabile
 liv: 3
 quando: Numeratore di grado $5$ su denominatore di grado $4$ (una omogenea di grado $1$ nascosta da un seno): probabilmente continua e derivabile ma non differenziabile.
-~1 $|x^2y^3|\le r^5$, $|\sin x^5|\le r^5$ e il denominatore è $\ge4r^4$: $|f|\le\frac{2r^5}{4r^4}=\frac r2\to0$.
+~1 Per la continuità bisogna mostrare $|f|\to0$ con una stima dall'alto, quindi si maggiora il numeratore e si minora il denominatore. Il numeratore è al più $2r^5$; il denominatore, con $2x^2+3y^2\ge2r^2$, è almeno $4r^4$. Il grado $5$ al numeratore contro il grado $4$ al denominatore lascia un fattore $r$ in più e il quoziente tende a $0$.
 ~2 Con la definizione: $f(t,0)=\frac{-\sin t^5}{4t^4}$, quindi $\frac{f(t,0)}t\to-\frac14$ (perché $\sin t^5\sim t^5$). Su $x=0$ la funzione è $0$: $f_y=0$. Gradiente $(-\frac14,0)$.
 ~3 Il resto è $f+\frac h4$. Lungo $h=k=t$: $f(t,t)=\frac{t^5-\sin t^5}{25t^4}=O(t^{11})$ e il resto diviso $\rho$ vale $\frac{t/4}{\sqrt2|t|}=\pm\frac1{4\sqrt2}$: non tende a $0$.
-~4 Il resto non tende a $0$: $f$ non è differenziabile. È continua e derivabile.
+~4 La differenziabilità richiede che il resto tenda a $0$ in ogni direzione, e qui tende a un valore diverso da zero lungo la diagonale. Quindi $f$ non è differenziabile, pur essendo continua e avendo le derivate parziali: l'esistenza delle parziali non basta per la differenziabilità.
 ricorda: Scala delle proprietà: continua, poi parziali (con la definizione), poi resto $\frac{f-\nabla f\cdot h}\rho$ su una diagonale. Una omogenea di grado $1$ «nascosta» è quasi sempre continua e derivabile ma non differenziabile.
 gem: p250205b13
 
@@ -302,7 +302,7 @@ gem: p250205b13
 t: Seno del cubo su un quadrato
 liv: 3
 quando: $\sin(x^3)$ sopra $x^2+y^2$: $f\sim\frac{x^3}{x^2+y^2}$ è omogenea di grado $1$, e nessuna opzione dice «continua, derivabile, non differenziabile».
-~1 $|\sin x^3|\le|x|^3$ e $\frac{|x|^3}{x^2+y^2}\le|x|\to0$: continua.
+~1 Per la continuità in $(0,0)$ bisogna mostrare $|f|\to0$ con una stima dall'alto. Si usa $|\sin t|\le|t|$ per togliere il seno, poi $x^2+y^2\ge x^2$, perché dividere per un numero maggiore dà un valore minore: $\frac{|x|^3}{x^2+y^2}\le\frac{|x|^3}{x^2}=|x|$. Per confronto $|f|\le|x|\to0$.
 ~2 $\frac{f(t,0)}t=\frac{\sin t^3}{t^3}\to1$, quindi $f_x(0,0)=1$. Su $x=0$ la funzione è nulla: $f_y(0,0)=0$. Esistono entrambe.
 ~3 Il candidato è $z=x$. Lungo $y=x$: $f=\frac{\sin x^3}{2x^2}\sim\frac x2$, quindi $f-x\sim-\frac x2$, che diviso per $\rho=\sqrt2|x|$ non tende a $0$. Non differenziabile.
 ~4 Le opzioni negano la continuità, affermano la differenziabilità o negano le parziali: tutte false. La risposta è «Nessuna delle precedenti».
@@ -327,7 +327,7 @@ t: Schwarz: $C^2$ dà l'Hessiana simmetrica
 liv: 1
 quando: Un enunciato sull'Hessiana di una funzione $C^2$: è il teorema di Schwarz.
 ~1 Schwarz: se le derivate miste esistono vicino a $P_0$ e sono continue in $P_0$ allora $f_{xy}(P_0)=f_{yx}(P_0)$, cioè l'Hessiana è simmetrica.
-~2 $f\in C^2(\mathbb R^2)$ vuol dire che tutte le derivate seconde esistono e sono continue **ovunque**: l'ipotesi di Schwarz vale in ogni punto.
+~2 Il teorema di Schwarz chiede che le derivate seconde miste esistano vicino al punto e siano continue nel punto. La classe $C^2(\mathbb R^2)$ assicura che le derivate seconde siano continue in ogni punto del piano, quindi la condizione vale ovunque. Perciò $f_{xy}=f_{yx}$ dappertutto e l'Hessiana è simmetrica: l'affermazione è vera.
 ricorda: $C^2\Rightarrow$ Hessiana simmetrica ovunque. Quello che serve davvero a Schwarz è la **continuità** delle derivate miste: senza, la simmetria può cadere.
 
 @caso p250903b03

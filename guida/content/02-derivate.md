@@ -108,11 +108,7 @@ La differenza con Analisi 1 è proprio qui: in una variabile «derivabile» impl
 | continua con tutte le direzionali $\Rightarrow$ differenziabile | $\dfrac{x^2y}{x^2+y^2}$ | $\frac{\partial f}{\partial v}=v_1^2v_2$, mentre $\nabla f\cdot v=0$ |
 | differenziabile $\Rightarrow$ $C^1$ | $(x^2+y^2)\sin\dfrac{1}{\sqrt{x^2+y^2}}$ | $\lvert f\rvert\le r^2$ dà la differenziabilità, ma $f_x$ oscilla vicino all'origine |
 
-Un caso che compare spesso nei Vero/Falso è il valore assoluto di una funzione differenziabile $g$. Se $g(x_0)
-eq0$, vicino a $x_0$ la funzione $|g|$ coincide con $g$ oppure con $-g$, ed è differenziabile. Se $g(x_0)=0$ ma $
-abla g(x_0)
-eq0$, $|g|$ non è differenziabile: lungo ogni direzione in cui $g$ cresce, $|g|$ ha uno spigolo come $|t|$, e la derivata direzionale non esiste. Se infine $g(x_0)=0$ e $
-abla g(x_0)=0$, allora $|g|$ è differenziabile con gradiente nullo, perché $|g(x)|=o(\|x-x_0\|)$. Così $|x+y|$ non è differenziabile nell'origine, mentre $|xy|$ lo è.
+Un caso che compare spesso nei Vero/Falso è il valore assoluto di una funzione differenziabile $g$. Se $g(x_0)\neq0$, vicino a $x_0$ la funzione $|g|$ coincide con $g$ oppure con $-g$, ed è differenziabile. Se $g(x_0)=0$ ma $\nabla g(x_0)\neq0$, $|g|$ non è differenziabile: lungo ogni direzione in cui $g$ cresce, $|g|$ ha uno spigolo come $|t|$, e la derivata direzionale non esiste. Se infine $g(x_0)=0$ e $\nabla g(x_0)=0$, allora $|g|$ è differenziabile con gradiente nullo, perché $|g(x)|=o(\|x-x_0\|)$. Così $|x+y|$ non è differenziabile nell'origine, mentre $|xy|$ lo è.
 
 ## 2.5 Piano tangente
 

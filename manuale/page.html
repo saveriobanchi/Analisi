@@ -1,0 +1,51 @@
+<title>Manuale di Analisi 2</title>
+<meta name="description" content="Il manuale definitivo di Analisi Matematica 2: teoria per ogni sezione, i quesiti veri dello scritto svolti passo per passo, e i tuoi progressi sempre salvati.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Schibsted+Grotesk:wght@400..800&display=swap">
+<style>/*@CSS@*/</style>
+<!--@GLYPHS@-->
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="bar" id="bar">
+  <button class="bar-btn" id="tocOpen" type="button" aria-controls="toc" aria-expanded="false">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span>Indice</span>
+  </button>
+  <a class="bar-where" id="where" href="#/">Manuale di Analisi 2</a>
+  <button class="bar-btn theme" type="button" data-theme-toggle aria-label="Cambia tema">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" class="half"/></svg>
+  </button>
+  <div class="bar-prog" aria-hidden="true"><i id="prog"></i></div>
+</div>
+<div class="shell">
+  <nav class="side" id="toc" aria-label="Indice del manuale">
+    <div class="side-in">
+      <div class="side-head">
+        <a href="#/" class="brand">Analisi 2<br><span>il manuale</span></a>
+        <button class="bar-btn close" id="tocClose" type="button" aria-label="Chiudi l'indice">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </div>
+      <form class="search" id="searchf" role="search"><input type="search" id="q" placeholder="Cerca nel manuale" aria-label="Cerca nel manuale" autocomplete="off" enterkeyhint="search"></form>
+      <ul class="nav-top" id="navTop"></ul>
+      <ol class="toc" id="nav"></ol>
+      <ul class="nav-tools" id="navTools"></ul>
+      <div class="side-foot">
+        <p class="sync" id="sync" role="status"></p>
+        <div class="foot-row">
+          <button class="ghost" type="button" data-theme-toggle><span data-theme-label>Tema: automatico</span></button>
+          <button class="ghost danger" type="button" id="reset">Azzera progressi</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dlg-h"><div><b id="dlgT"></b><small id="dlgS"></small></div><button type="button" class="btn sm" id="dlgX" aria-label="Chiudi">Chiudi</button></div>
+  <div class="dlg-b" id="dlgB"></div>
+  <div class="dlg-f"><a class="btn sm" id="dlgGo" href="#/">Apri la sezione</a></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>/*@JS@*/</script>
