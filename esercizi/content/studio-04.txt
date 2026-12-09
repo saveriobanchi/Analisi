@@ -1,0 +1,55 @@
+# Strato didattico del capitolo 4. Formato spiegato in studio-05.txt.
+
+@punto 4.1
+breve: La **matrice jacobiana** di $F:\mathbb R^n\to\mathbb R^m$ ha per righe i gradienti delle componenti: l'elemento $(i,j)$ è $\frac{\partial F_i}{\partial x_j}$. Per $n=m$ il suo determinante è il fattore che moltiplica area o volume quando si cambiano le variabili: serve per la catena (4.2) e per gli integrali con cambio di variabili (5.3).
+
+@punto 4.2
+breve: Con le matrici la catena è $J_{F\circ G}=J_F(G)\,J_G$. Per $g(u(x,y),v(x,y))$ vale $g_x=g_u u_x+g_v v_x$ e $g_y=g_u u_y+g_v v_y$: ogni derivata parziale si moltiplica per la derivata della **propria** variabile intermedia e le parziali di $g$ si valutano nel punto $(u,v)$.
+
+@punto 4.3
+breve: **Polari** $x=\rho\cos\theta$, $y=\rho\sin\theta$, con jacobiano $\rho$. **Ellittiche** $x=a\rho\cos\theta$, $y=b\rho\sin\theta$, con jacobiano $ab\rho$. Si usano quando compare $x^2+y^2$ (polari) oppure $\frac{x^2}{a^2}+\frac{y^2}{b^2}$ (ellittiche): il dominio diventa un rettangolo in $(\rho,\theta)$ e l'integrale si separa.
+
+@caso p250122a04
+t: Coordinate ellittiche e jacobiano $ab\rho$
+liv: 2
+quando: Un'ellisse al posto del cerchio: l'esponente è $\frac{x^2}9+\frac{y^2}4$ e si confronta l'integrale con quello sul cerchio.
+~1 Con $x=3\rho\cos\theta$, $y=2\rho\sin\theta$ l'esponente $\frac{x^2}9+\frac{y^2}4$ diventa $\rho^2$ e la corona ellittica $E_2\setminus E_1$ diventa $1\le\rho\le2$. Lo jacobiano è $|\det J|=6\rho$.
+~2 Con le polari ordinarie sulla corona di cerchi l'integrale ha gli stessi estremi e la stessa integranda $e^{\rho^2}$, ma jacobiano $\rho$.
+~3 Quindi il primo integrale è $6$ volte il secondo: $\lambda=ab=6$.
+ricorda: Ellisse di semiassi $a,b$: $x=a\rho\cos\theta$, $y=b\rho\sin\theta$, jacobiano $ab\rho$. L'integrale si moltiplica per $ab$ rispetto al cerchio; dimenticare il $ab$ è l'errore tipico.
+gem: p250122b02
+
+@punto 4.4
+breve: **Cilindriche** $x=\rho\cos\theta$, $y=\rho\sin\theta$, $z=z$: jacobiano $\rho$. **Sferiche** $x=r\sin\varphi\cos\theta$, $y=r\sin\varphi\sin\theta$, $z=r\cos\varphi$, con $r\ge0$, $\varphi\in[0,\pi]$: jacobiano $r^2\sin\varphi$. Le cilindriche si usano per cilindri e per solidi di rotazione intorno all'asse $z$, le sferiche per sfere e coni (5.5).
+
+@punto 4.5
+breve: $\nabla f$ trasforma uno scalare in un vettore, $\operatorname{div}F$ un vettore in uno scalare, $\operatorname{rot}F$ un vettore in un vettore (in $\mathbb R^3$). Le due identità da sapere sono $\operatorname{rot}(\nabla f)=0$ e $\operatorname{div}(\operatorname{rot}F)=0$, entrambe conseguenza di Schwarz. Un campo piano $F=(P,Q)$ è irrotazionale se $Q_x-P_y=0$ in ogni punto.
+
+@caso p240207b04
+t: Rotore di un gradiente
+liv: 1
+quando: Rotore (o un'altra combinazione) di un gradiente: ogni componente è una differenza di derivate miste.
+~1 $\operatorname{rot}\nabla f=(f_{zy}-f_{yz},\ f_{xz}-f_{zx},\ f_{yx}-f_{xy})$: ogni componente è la differenza di due derivate miste.
+~2 Per $f\in C^2$ le derivate miste coincidono (Schwarz): tutte le componenti sono nulle.
+ricorda: $\operatorname{rot}(\nabla f)=0$ per $f\in C^2$, e $\operatorname{div}(\operatorname{rot}F)=0$ per $F\in C^2$: sono le due identità da sapere, entrambe sono Schwarz.
+gem: p240207a03
+
+@caso p250122a05
+t: Scalari e vettori negli operatori
+liv: 1
+quando: Un'espressione che combina operatori e prodotti: si chiede di che tipo (scalare o vettore) è il risultato.
+~1 $\nabla f$ è un vettore; la divergenza di un vettore è uno scalare: $\operatorname{div}\nabla f=\Delta f$.
+~2 $x\cdot\nabla f$ è il prodotto scalare di due vettori di $\mathbb R^3$: uno scalare.
+~3 La differenza di due scalari è uno scalare: $\Phi$ ha valori reali, $\Phi:\mathbb R^3\to\mathbb R$.
+ricorda: Controlla il tipo di ogni pezzo: $\nabla$ (scalare in vettore), $\operatorname{div}$ (vettore in scalare), $\operatorname{rot}$ (vettore in vettore, in $\mathbb R^3$), il prodotto scalare dà uno scalare, il prodotto vettoriale un vettore.
+gem: p250122b01
+
+@caso p250709a09
+t: Campo con parametri: irrotazionale ovunque
+liv: 2
+quando: Campo piano con coefficienti incogniti $A,B,C,D$: irrotazionale vuol dire $Q_x-P_y=0$ in ogni punto.
+~1 $P_y$ con la derivata del quoziente: $\frac{B(x^2+y^2)-2y(Ax+By)}{(x^2+y^2)^2}=\frac{B(x^2-y^2)-2Axy}{(x^2+y^2)^2}$.
+~2 Allo stesso modo $Q_x=\frac{C(y^2-x^2)-2Dxy}{(x^2+y^2)^2}$.
+~3 $Q_x-P_y=\frac{(B+C)(y^2-x^2)+2(A-D)xy}{(x^2+y^2)^2}$ deve essere nulla in **ogni** punto: i polinomi $y^2-x^2$ e $xy$ sono indipendenti, quindi si annullano i due coefficienti, $B+C=0$ e $A-D=0$.
+ricorda: Per l'irrotazionalità non basta un punto: la condizione vale ovunque, quindi si annullano i coefficienti dei monomi indipendenti. Qui $A=D$ e $B=-C$.
+gem: p250709b07

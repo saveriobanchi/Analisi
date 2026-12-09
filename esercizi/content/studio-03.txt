@@ -1,0 +1,351 @@
+# Strato didattico del capitolo 3. Formato spiegato in studio-05.txt.
+
+@punto 3.1
+breve: I candidati a estremo di una funzione derivabile sono i **punti critici** ($\nabla f=0$). **Fermat**: un estremo interno in cui $f$ è derivabile è critico; il viceversa è falso, un punto critico può essere una sella. Se $f$ ha spigoli o cuspidi, gli estremi possono stare dove il gradiente non esiste. Per decidere la natura di un punto servono l'Hessiana (3.3) o un confronto diretto dei valori.
+
+@caso p250611a05
+t: Definizione di massimo relativo
+liv: 1
+quando: Una definizione di massimo relativo in cui bisogna controllare il verso della disuguaglianza e se è stretta o debole.
+~1 Massimo relativo: esiste un raggio $r$ tale che $f(P)\le f(P_0)$ per ogni punto $P$ della palla. Disuguaglianza **debole** e verso $\le$.
+~2 Due errori: il verso $>$ è il contrario di quello giusto, e una disuguaglianza stretta per **ogni** $P$ della palla è impossibile, perché $P=P_0$ darebbe $f(P_0)>f(P_0)$.
+ricorda: Massimo relativo: $\exists\,r>0$ con $f(P)\le f(P_0)$ per ogni $P\in B_r(P_0)$. Minimo: $\ge$. Disuguaglianza debole, perché in $P_0$ vale l'uguaglianza.
+gem: p250611b05
+
+@caso p240124b04
+t: «Relativo» vuol dire che esiste un raggio
+liv: 1
+quando: Un enunciato che sostituisce «esiste un raggio $r$» con «per ogni raggio $r$» nella definizione di minimo relativo.
+~1 Nella definizione $r$ è **esistenziale**: basta una palla abbastanza piccola. Con «per ogni $r$» il punto sarebbe un minimo assoluto.
+~2 Controesempio: $f=x^3-3x+y^2$ ha un minimo relativo in $(1,0)$ ($f_x=3x^2-3=0$, $f_{xx}=6>0$, $f_y=2y=0$) con valore $-2$, ma $f(-3,0)=-27+9=-18<-2$. La palla $B_5(1,0)$ contiene $(-3,0)$ e lì la disuguaglianza è falsa.
+ricorda: Relativo è locale: il raggio può essere piccolo quanto serve. Assoluto vale su tutto il dominio. Cambiare il quantificatore (esiste $r$ o per ogni $r$) trasforma l'uno nell'altro.
+
+@caso p250625a06
+t: Fermat: gradiente non nullo, nessun estremo
+liv: 1
+quando: Un punto in cui il gradiente non è nullo, e si chiede se può essere di massimo o minimo.
+~1 $\nabla f=(\cos(x+y),\cos(x+y))$, che in $(0,0)$ vale $(1,1)\ne(0,0)$.
+~2 Fermat: in un punto interno, se $f$ è derivabile ed è un estremo (anche solo relativo), il gradiente è nullo. Qui il punto è interno ($\mathbb R^2$ è aperto) e il gradiente non è nullo: non è né massimo né minimo.
+ricorda: Gradiente $\ne0$ in un punto interno significa nessun estremo locale: è la forma di Fermat che esclude i candidati senza altri conti.
+gem: p250625b01
+
+@caso p240124a04
+t: Fermat senza la derivabilità
+liv: 1
+quando: «Se $x_0$ è un minimo relativo allora $\nabla f(x_0)$ esiste ed è nullo»: Fermat citato senza l'ipotesi di derivabilità.
+~1 Fermat dice: **se** $f$ è derivabile in $x_0$ ed è un estremo, allora il gradiente è nullo. La derivabilità è un'ipotesi, non una conseguenza. Controesempio: $|x|+|y|$ ha minimo assoluto in $(0,0)$ ma $f(t,0)=|t|$ non è derivabile: il gradiente non esiste.
+ricorda: Gli estremi possono stare dove $f$ non è derivabile (spigoli, cuspidi, valori assoluti). I candidati sono i punti critici **e** i punti di non derivabilità.
+
+@caso p250122a01
+t: Un punto critico non è sempre un estremo
+liv: 1
+quando: «Se il punto è critico allora è di massimo o di minimo»: Fermat letto al contrario.
+~1 Fermat va in un verso solo: estremo interno $\Rightarrow$ critico. Il viceversa è falso: un punto critico può essere una sella.
+~2 Controesempio: $x^2-y^2$ ha gradiente $(2x,-2y)$ nullo nell'origine, ma $f(t,0)=t^2>0$ e $f(0,t)=-t^2<0$: in ogni intorno ci sono valori sopra e sotto $f(0,0)=0$. È una sella.
+ricorda: Critico non vuol dire estremo. Estremo interno $\Rightarrow$ critico (Fermat), non il viceversa: per decidere serve l'Hessiana o un confronto diretto.
+gem: p250122b04
+
+@caso p230628f1n03
+t: Un minimo lungo un'intera iperbole
+liv: 2
+quando: La funzione dipende solo da $u=xy$: il minimo si cerca nella variabile $u$ e poi si traduce in un insieme di punti.
+~1 $x^2y^2-2xy=u^2-2u=(u-1)^2-1\ge-1$, con uguaglianza se e solo se $u=xy=1$.
+~2 Il minimo assoluto $-1$ è assunto su tutta l'iperbole $xy=1$: infiniti punti ($(1,1)$, $(-1,-1)$, $(2,\frac12)$, ...). «Esattamente due» è falso.
+ricorda: Se $f=h(xy)$ o $f=h(x^2+y^2)$, gli estremi di $f$ si leggono da quelli di $h$ e i punti sono intere curve (iperboli, circonferenze), infiniti e non isolati.
+gem: p230628f4n04
+
+@caso p230712f1n03
+t: Composta con una funzione crescente
+liv: 2
+quando: $f=h(xy)$ con $h$ strettamente crescente: gli estremi di $f$ sono quelli di $xy$.
+~1 $h(u)=u+\sin u$ ha $h'(u)=1+\cos u\ge0$, nulla solo in punti isolati: $h$ è strettamente crescente.
+~2 $xy$ non ha massimi relativi: in ogni intorno di $(x_0,y_0)\ne(0,0)$ ci si sposta lungo $\nabla(xy)=(y_0,x_0)\ne0$ e il valore cresce; nell'origine i punti $(t,t)$ danno $t^2>0$.
+~3 Una funzione strettamente crescente conserva l'ordine: se $xy$ cresce, cresce anche $h(xy)$. Quindi in ogni intorno di ogni punto ci sono valori più grandi: nessun massimo relativo.
+ricorda: Composta con una funzione strettamente crescente gli estremi non cambiano di posto: basta studiare l'argomento ($xy$, $x^2+y^2$, ...).
+
+@caso p230628f4n12
+t: Punti critici di un prodotto $g(x)h(y)$
+liv: 2
+quando: $f=g(x)\,h(y)$ prodotto di una funzione di $x$ per una di $y$: i punti critici si cercano dalle derivate dei due fattori.
+~1 $f_x=g'(x)h(y)$ e $f_y=g(x)h'(y)$. Un candidato deve annullare **entrambe**.
+~2 In $(2,1)$ si annullano insieme $g'(2)=0$ e $h'(1)=0$: allora $f_x=f_y=0$ senza guardare i valori di $g$ e $h$.
+~3 Gli altri candidati non vanno: $(-\sqrt2,0)$ annulla $f_x$ (perché $h(0)=0$) ma non $f_y=g(-\sqrt2)\,h'(0)=(-12)(-3)=36$. In $(\pm\sqrt3,-2\sqrt2)$ non si annullano né $g'$ né $h$.
+ricorda: Per $f=g(x)h(y)$ vale $f_x=g'h$ e $f_y=gh'$. Controlla ogni candidato su **entrambe** le equazioni: annullare $f_x$ non basta.
+gem: p230628f1n11
+
+@caso p250709a08
+t: Punti critici con un'esponenziale
+liv: 2
+quando: Prodotto di un'esponenziale per un polinomio: l'esponenziale non si annulla mai e si semplifica.
+~1 Si deriva il prodotto: $f_x=e^{2x-2y}[2(x^2+y^2-3)+2x]$ e $f_y=e^{2x-2y}[-2(x^2+y^2-3)+2y]$. Il $-2$ davanti al secondo addendo viene dalla derivata dell'esponente rispetto a $y$.
+~2 $e^{2x-2y}>0$: si divide per $2e^{2x-2y}$ e il sistema diventa polinomiale.
+~3 Sommando le due equazioni il termine $x^2+y^2-3$ sparisce e resta $x+y=0$. Con $y=-x$ la prima diventa $2x^2+x-3=0$, di radici $1$ e $-\frac32$.
+~4 I punti sono $(1,-1)$ e $(-\frac32,\frac32)$.
+ricorda: Con $e^{g}\cdot p$ semplifica l'esponenziale (mai nullo) e risolvi il sistema polinomiale: sommare o sottrarre le equazioni elimina il termine comune.
+gem: p250709b11
+
+@caso p240124a10
+t: Radice sesta: «critico» richiede il gradiente
+liv: 3
+quando: Radice con esponenti frazionari, $f=1+|x|^{1/3}|y|^{2/3}$: non è derivabile sugli assi, e «critico» vuol dire gradiente esistente e nullo.
+~1 Fuori dagli assi $f_x=\frac13\operatorname{sgn}(x)|x|^{-2/3}|y|^{2/3}$ non si annulla mai: è prodotto di fattori non nulli.
+~2 Sugli assi (origine esclusa) $f$ ha una cuspide: in $(x_0,0)$ la funzione di $y$ è $1+|x_0|^{1/3}|y|^{2/3}$, non derivabile in $y=0$. Il gradiente non esiste: non sono punti critici, anche se $f$ vi ha un minimo.
+~3 Nell'origine $f(x,0)=f(0,y)=1$: le due parziali esistono e sono nulle. È l'unico punto critico (ed è un minimo assoluto, perché $f\ge1$).
+ricorda: Punto critico: il gradiente **esiste** ed è nullo. Nei punti di non derivabilità (cuspidi, valori assoluti) il gradiente non esiste: non sono critici, anche se sono estremi.
+gem: p240124b12
+
+@punto 3.2
+breve: Per una matrice simmetrica $\begin{pmatrix}a&b\\b&c\end{pmatrix}$ conta il determinante $ac-b^2$. $\det<0$: indefinita (sella). $\det>0$: definita, positiva se $a>0$ e negativa se $a<0$. $\det=0$: semidefinita, il test non basta. Il termine fuori diagonale $b$ entra al **quadrato**: il suo segno non conta.
+
+@caso p250709a03
+t: Segno di una matrice simmetrica
+liv: 1
+quando: Una matrice simmetrica $2\times2$ con segni negativi fuori diagonale: si chiede se è definita negativa.
+~1 $\det=1\cdot2-(-1)^2=1>0$ e $a_{11}=1>0$. I termini fuori diagonale entrano nel determinante al quadrato.
+~2 Criterio $2\times2$: $\det>0$ e $a_{11}>0$ danno definita positiva; $\det>0$ e $a_{11}<0$ definita negativa; $\det<0$ indefinita.
+ricorda: Matrice simmetrica $2\times2$: $\det<0$ indefinita; $\det>0$ definita, con il segno di $a_{11}$. Il segno degli elementi fuori diagonale non conta, conta il loro quadrato.
+gem: p250709b01
+
+@caso p250205a02
+t: Matrice con parametro: serve il modulo
+liv: 2
+quando: Una matrice con un parametro $b$ fuori diagonale e una condizione proposta su $b$ perché sia definita positiva.
+~1 Con $a_{11}=4>0$ la matrice è definita positiva se e solo se $\det A=36-b^2>0$.
+~2 $36-b^2>0\iff|b|<6$: il parametro compare al quadrato, quindi la condizione è sul modulo, $-6<b<6$.
+~3 Con $b=-7$ si ha $b<6$ ma $\det A=36-49<0$: indefinita. La condizione «$a_{12}<6$» è sbagliata.
+ricorda: $a_{12}$ entra nel determinante al quadrato: la condizione per essere definita positiva è $|a_{12}|<\sqrt{a_{11}a_{22}}$, qui $|b|<6$.
+gem: p250205b03
+
+@caso p250903a07
+t: Forma quadratica con parametro
+liv: 2
+quando: Forma quadratica $\frac12(x^2+y^2)+\alpha xy$ con un parametro: si chiede la natura dell'origine per certi valori di $\alpha$.
+~1 L'Hessiana di una forma quadratica è costante: $H=\begin{pmatrix}1&\alpha\\\alpha&1\end{pmatrix}$, con $\det H=1-\alpha^2$.
+~2 Per $|\alpha|>1$ il determinante è negativo: forma indefinita, quindi sella. Verifica diretta: sulla retta $y=-\operatorname{sgn}(\alpha)\,x$ si ha $f=(1-|\alpha|)x^2<0$, mentre su $y=\operatorname{sgn}(\alpha)\,x$ si ha $f=(1+|\alpha|)x^2>0$.
+ricorda: Per una forma quadratica l'origine è l'unico punto critico e la sua natura è data dalla matrice: $\det<0$ sella, $\det>0$ minimo o massimo secondo il segno di $a_{11}$.
+gem: p250903b08
+
+@punto 3.3
+breve: **Test dell'Hessiana** in un punto critico: $\det H>0$ e $f_{xx}>0$ minimo; $\det H>0$ e $f_{xx}<0$ massimo; $\det H<0$ sella; $\det H=0$ il test non decide. In pratica: (1) si risolve $\nabla f=0$ (spesso un sistema che si fattorizza, o con un'esponenziale che si semplifica); (2) si calcola $H$ in ogni punto trovato; (3) si classifica.
+
+@caso p240612a04
+t: Derivate seconde di segno opposto
+liv: 1
+quando: Punto critico con $f_{xx}>0$ e $f_{yy}<0$: si chiede se è una sella senza conoscere $f_{xy}$.
+~1 $\det H=f_{xx}f_{yy}-f_{xy}^2=-2-f_{xy}^2$: il termine $-f_{xy}^2\le0$ non può cambiare il segno, quindi il determinante è negativo qualunque sia $f_{xy}$.
+~2 In un punto critico $\det H<0$ vuol dire forma indefinita: sella.
+ricorda: $f_{xx}f_{yy}<0$ implica $\det H<0$ e quindi sella, sempre. Con $f_{xx}f_{yy}>0$ invece non basta: bisogna confrontare con $f_{xy}^2$.
+
+@caso p250903a05
+t: L'Hessiana in un minimo è semidefinita positiva
+liv: 1
+quando: Si chiede che tipo di matrice è l'Hessiana in un minimo locale: spesso si scambiano positiva e negativa.
+~1 Condizione necessaria: in un minimo locale interno di una funzione $C^2$ l'Hessiana è semidefinita **positiva** (in un massimo, negativa). La definita positiva è sufficiente, non necessaria.
+~2 Controesempio al segno negativo: $x^2+y^2$ ha un minimo in $(0,0)$ con $H=2I$, definita positiva, non semidefinita negativa.
+ricorda: Minimo implica $H\succeq0$ (semidefinita positiva), massimo implica $H\preceq0$. Il viceversa vale solo nel caso definito: $H\succ0$ implica minimo; nei casi semidefiniti serve un'altra analisi.
+gem: p250903b01
+
+@caso p260114a01
+t: Forma quadratica con termine misto grande
+liv: 1
+quando: Forma quadratica con coefficienti positivi su $x^2$ e $y^2$ ma con un termine misto: il segno non si legge dai soli quadrati.
+~1 Senza termini lineari, il gradiente $(2x+4y,\,4y+4x)$ si annulla nell'origine: è critica.
+~2 $H=\begin{pmatrix}2&4\\4&4\end{pmatrix}$ e $\det H=8-16=-8<0$: il termine misto pesa $4^2=16$ contro $2\cdot4=8$.
+~3 $\det<0$: indefinita, sella. Conferma: sulla retta $y=-x$ vale $f=x^2+2x^2-4x^2=-x^2<0$, mentre su $y=0$ vale $x^2>0$.
+ricorda: Per $ax^2+2bxy+cy^2$ il segno dipende da $ac-b^2$, non da $a$ e $c$ soli. Se $b^2>ac$ la forma è indefinita.
+gem: p260114b03
+
+@caso p250611a08
+t: Nell'origine conta solo la parte di grado 2
+liv: 1
+quando: Un polinomio con una parte quadratica e termini di grado maggiore: nell'origine l'Hessiana vede solo la parte quadratica.
+~1 Le derivate prime si annullano in $(0,0)$ perché ogni termine ha grado almeno $2$: l'origine è critica.
+~2 L'Hessiana in $(0,0)$ è la matrice della parte di grado $2$, $\begin{pmatrix}2&1\\1&2\end{pmatrix}$: il termine $-3x^2y^2$ ha derivate seconde nulle nell'origine. $\det=3>0$ e $f_{xx}>0$.
+~3 Hessiana definita positiva in un punto critico: minimo relativo (stretto).
+ricorda: Nell'origine l'Hessiana dipende solo dai termini di grado $2$: quelli di grado $\ge3$ non contano. Se $\det H=0$ questa scorciatoia non basta più.
+gem: p250611b09
+
+@caso p260715x06
+t: Riconoscere una sella dal segno
+liv: 2
+quando: Prodotto di un fattore vicino a una costante e di una differenza di quadrati: il segno si legge senza l'Hessiana.
+~1 Vicino a $(1,0)$ il fattore $x^2$ vale circa $1$ e non cambia segno: il segno di $f$ è quello di $(x-1)^2-y^2$, positivo su $y=0$ (dove vale $(x-1)^2$) e negativo su $x=1$ (dove vale $-y^2$). Quindi $f-f(1,0)$ cambia segno in ogni intorno: sella.
+~2 Conferma con l'Hessiana: il punto è critico e $H=\begin{pmatrix}2&0\\0&-2\end{pmatrix}$, con $\det=-4<0$.
+ricorda: Un fattore che vicino al punto non si annulla e non cambia segno si può «congelare»: il segno di $f$ è quello dell'altro fattore. Se questo è del tipo $u^2-v^2$ in coordinate locali, è una sella.
+gem: p260715b05
+
+@caso p230906f1n06
+t: Cubica con un termine misto
+liv: 2
+quando: Polinomio con un termine cubico misto: il sistema dei punti critici si fattorizza e ogni punto si classifica con l'Hessiana.
+~1 $f_x=2x-3y^2=0$ e $f_y=2y(1-3x)=0$. La seconda dà $y=0$ oppure $x=\frac13$: con $y=0$ la prima dà $x=0$, con $x=\frac13$ dà $y^2=\frac29$.
+~2 $f_{xx}=2$, $f_{yy}=2-6x$, $f_{xy}=-6y$. In $(0,0)$ vale $H=2I$: minimo. In $(\frac13,\pm\frac{\sqrt2}3)$: $f_{yy}=0$ e $f_{xy}=\mp2\sqrt2$, quindi $\det=-8<0$: due selle.
+~3 Le opzioni sbagliate scambiano il minimo per una sella, oppure dicono sella un solo punto dei due: anche $(\frac13,-\frac{\sqrt2}3)$ è una sella.
+ricorda: Quando una derivata si fattorizza ($2y(1-3x)$) il sistema si spezza in casi: considerali tutti, senza dimenticare quello con $y=0$. Poi Hessiana in ogni punto.
+gem: p230906f2n12
+
+@caso p230614f1n08
+t: Una cubica con sostituzione
+liv: 2
+quando: Cubica con termine misto: il sistema non si fattorizza, si sostituisce una variabile nell'altra.
+~1 Dalla prima equazione $-3x^2+2y=0$ si ha $y=\frac32x^2$; nella seconda $3y^2+2x=\frac{27}4x^4+2x=x\left(\frac{27}4x^3+2\right)=0$: $x=0$ oppure $x^3=-\frac8{27}$, cioè $x=-\frac23$ e $y=\frac23$.
+~2 In $(0,0)$: $H=\begin{pmatrix}0&2\\2&0\end{pmatrix}$, $\det=-4$: sella. In $(-\frac23,\frac23)$: $f_{xx}=-6x=4$, $f_{yy}=6y=4$, $f_{xy}=2$, quindi $\det=12>0$ e $f_{xx}>0$: minimo relativo.
+~3 Il punto $(\frac23,-\frac23)$ non è critico: $f_x=-\frac43-\frac43\ne0$.
+ricorda: Se un'equazione dà $y$ in funzione di $x$ ($y=\frac32x^2$) sostituisci nell'altra e raccogli: il fattore $x$ comune dà la soluzione banale, l'altro il punto non banale.
+
+@caso p230712f2n02
+t: $xy+\sin(xy)$: la sella nell'origine
+liv: 2
+quando: Funzione $xy+\sin(xy)$: l'origine è critica e vicino a essa la funzione si comporta come $2xy$.
+~1 $\nabla f=(1+\cos xy)(y,x)$ si annulla in $(0,0)$ (e anche sulle iperboli dove $\cos xy=-1$).
+~2 In $(0,0)$ si ha $f_{xx}=f_{yy}=0$ e $f_{xy}=2$: $\det H=-4<0$, sella.
+~3 Senza Hessiana: $f=h(xy)$ con $h(u)=u+\sin u$ crescente e $h(0)=0$, quindi $f$ ha il segno di $xy$: positivo nel primo quadrante, negativo nel secondo.
+ricorda: Se $f=h(xy)$ con $h$ crescente e $h(0)=0$, il segno di $f-f(0)$ è quello di $xy$: sella nell'origine. L'Hessiana conferma: $\det=-4$.
+
+@caso p230712f1n10
+t: Esponenziale per una forma quadratica
+liv: 2
+quando: Esponenziale per una forma quadratica: l'esponenziale non si annulla mai e si semplifica.
+~1 La derivata dell'esponente $y-x$ è $-1$ rispetto a $x$ e $+1$ rispetto a $y$: $f_x=e^{y-x}(2x^2-4x-y^2)$ e $f_y=e^{y-x}(y^2-2x^2+2y)$.
+~2 Sommando le due parentesi spariscono le potenze: $-4x+2y=0$, $y=2x$. Nella prima $2x^2-4x-4x^2=-2x^2-4x=0$: $x=0$ o $x=-2$. Punti $(0,0)$ e $(-2,-4)$.
+~3 In $(0,0)$ l'Hessiana è $\begin{pmatrix}-4&0\\0&2\end{pmatrix}$, con determinante negativo: sella. In $(-2,-4)$ si ha $f_{xx}<0$ e $\det=8e^{-4}>0$: massimo relativo.
+~4 $(-4,-2)$ non è critico e $(0,0)$ è una sella: resta solo l'affermazione sul massimo in $(-2,-4)$.
+ricorda: Con un'esponenziale per un polinomio semplifica l'esponenziale (mai nullo) e lavora con le parentesi: sommando le equazioni sparisce il termine comune.
+gem: p230712f2n12
+
+@caso p251217a07
+t: Esponenziale in una sola variabile
+liv: 3
+quando: $f=e^{-2y}q$ con $q$ quadratica: la derivata in $y$ ha un termine in più, che viene dall'esponenziale.
+~1 $f_x=e^{-2y}(4x-3y)$ e $f_y=e^{-2y}(q_y-2q)=e^{-2y}(-3x+2y-2q)$: il $-2q$ viene dalla derivata dell'esponenziale.
+~2 Da $f_x=0$ si ha $y=\frac43x$. In $f_y=0$ i termini si combinano in $-\frac x3+\frac49x^2=0$: $x=0$ oppure $x=\frac34$. Punti $(0,0)$ e $(\frac34,1)$.
+~3 Vicino all'origine l'esponenziale vale circa $1$ e $f\approx q$: l'Hessiana è quella di $q$, $\begin{pmatrix}4&-3\\-3&2\end{pmatrix}$, con determinante $8-9<0$: sella.
+~4 Nei punti critici valgono $q_x=0$ e $q_y=2q$, e l'Hessiana si semplifica: $f_{xx}=4e^{-2y}$, $f_{xy}=-3e^{-2y}$, $f_{yy}=e^{-2y}(2-4q)$. In $(\frac34,1)$ è $q=-\frac18$ e $H=e^{-2}\begin{pmatrix}4&-3\\-3&\frac52\end{pmatrix}$, con $\det>0$ e $f_{xx}>0$: minimo locale.
+ricorda: Con $e^{-2y}q$ la derivata in $y$ ha due termini: dimenticare il $-2q$ è l'errore tipico. Nei punti critici l'Hessiana si semplifica perché $q_x=0$ e $q_y=2q$.
+gem: p251217b08
+
+@caso p240110a11
+t: Un logaritmo e il dominio
+liv: 2
+quando: Funzione con $\ln(x+y)$: il dominio $x+y>0$ taglia via parte dei punti critici.
+~1 $f_x=2y+1-\frac1{x+y}$ e $f_y=2x+1-\frac1{x+y}$. Sottraendo le due equazioni resta $2y-2x=0$, cioè $x=y$.
+~2 Con $x=y$: $2x+1=\frac1{2x}$, cioè $4x^2+2x-1=0$, $x=\frac{-1\pm\sqrt5}4$. Il dominio richiede $x+y=2x>0$: resta solo la radice positiva. L'altro valore è fuori dal dominio.
+~3 Con $s=x+y$: $f_{xx}=f_{yy}=\frac1{s^2}$ e $f_{xy}=2+\frac1{s^2}$, quindi $\det H=\frac1{s^4}-\left(2+\frac1{s^2}\right)^2=-4-\frac4{s^2}<0$: sella.
+ricorda: Con un logaritmo scrivi subito il dominio e scarta i punti critici che ne escono. Se le due equazioni hanno una parte in comune (qui $\frac1{x+y}$), sottraile: sparisce il termine difficile.
+
+@caso p260128x07
+t: Punti critici e assenza di estremi assoluti
+liv: 3
+quando: Polinomio con un termine cubico in $y$: i punti critici vengono da un sistema semplice e un'opzione parla di estremi assoluti.
+~1 $f_x=2x-6y+3=0$ dà $x=3y-\frac32$. Sostituendo in $f_y=3y^2-6x+6=0$ si ha $3y^2-18y+15=0$, cioè $y=1$ oppure $y=5$. Punti $(\frac32,1)$ e $(\frac{27}2,5)$.
+~2 $H=\begin{pmatrix}2&-6\\-6&6y\end{pmatrix}$, con $\det H=12y-36$: dipende solo da $y$.
+~3 Per $y=1$: $\det=-24<0$, sella. Per $y=5$: $\det=24>0$ e $f_{xx}=2>0$, minimo relativo.
+~4 Un minimo relativo non è assoluto: $f(0,y)=y^3+6y-10\to-\infty$ per $y\to-\infty$, quindi $f$ non è limitata inferiormente e non ha minimo assoluto.
+ricorda: Un termine cubico come $y^3$ rende $f$ illimitata: nessun estremo assoluto. I punti critici danno solo estremi relativi. Per l'assoluto usa una restrizione che va all'infinito.
+
+@caso p260701x12
+t: Punti critici e limitatezza
+liv: 3
+quando: Funzione con un termine misto $-xy^2$: la limitatezza si decide con restrizioni a rette, i punti critici con l'Hessiana.
+~1 $f_x=2x-y^2=0$ e $f_y=2y(2-x)=0$. Se $y=0$ allora $x=0$; se $x=2$ allora $y^2=4$, quindi $y=\pm2$. Punti $(0,0)$, $(2,2)$, $(2,-2)$.
+~2 $H=\begin{pmatrix}2&-2y\\-2y&4-2x\end{pmatrix}$. In $(0,0)$ vale $\begin{pmatrix}2&0\\0&4\end{pmatrix}$: minimo. In $(2,\pm2)$ si ha $4-2x=0$ e $\det=-16<0$: selle. Un minimo e due selle.
+~3 $f(x,0)=x^2\to+\infty$: illimitata superiormente. $f(3,y)=9+2y^2-3y^2=9-y^2\to-\infty$: illimitata inferiormente.
+ricorda: Per dire «illimitata» basta una restrizione che va a $\pm\infty$. Il minimo locale nell'origine non è assoluto.
+
+@punto 3.4
+breve: Quando l'Hessiana è degenere ($\det H=0$) o la funzione non è derivabile (valori assoluti, radici) il test non serve: si studia il **segno di $f-f(P_0)$** vicino al punto, con un quadrato nascosto, un fattore «congelato» o una restrizione. Con un valore assoluto si scioglie il modulo con il segno che l'argomento ha nel punto; sugli assi, dove il modulo cambia, si controlla con la definizione se le parziali esistono.
+
+@caso p260128x06
+t: Hessiana degenere e una restrizione
+liv: 2
+quando: Hessiana con determinante $0$: il test non classifica, ma una restrizione può comunque escludere un tipo.
+~1 $H=\begin{pmatrix}0&0\\0&3\end{pmatrix}$ ha $\det=0$: il test dell'Hessiana non decide.
+~2 Si restringe alla direzione in cui la forma è positiva, l'asse $y$: $\varphi(t)=g(0,t)$ ha $\varphi'(0)=g_y(0,0)=0$ e $\varphi''(0)=g_{yy}(0,0)=3>0$, quindi $t=0$ è un minimo stretto di $\varphi$.
+~3 Per $t\ne0$ piccolo $g(0,t)>g(0,0)$: in ogni palla ci sono valori maggiori del valore nel centro, quindi non è un massimo relativo (potrebbe essere un minimo o una sella).
+ricorda: Con $\det H=0$ il test tace, ma una restrizione basta per **escludere**: se lungo una direzione $f$ cresce non è un massimo, se decresce non è un minimo.
+
+@caso p260114a07
+t: Un quadrato nascosto
+liv: 1
+quando: Un polinomio che sembra richiedere l'Hessiana ma è un quadrato: $x^2+2xy^2+y^4$.
+~1 $x^2+2x\,y^2+(y^2)^2=(x+y^2)^2$: il doppio prodotto $2\cdot x\cdot y^2$ è proprio quello che serve.
+~2 Un quadrato è $\ge0$, quindi il minimo, se assunto, vale $0$.
+~3 $f=0$ se e solo se $x+y^2=0$: tutta la parabola $x=-y^2$ è fatta di minimi assoluti. Altre curve come $x^2+y=0$ non annullano $f$ (in $(1,-1)$ vale $4$).
+ricorda: Prima dell'Hessiana cerca un quadrato (o una somma di quadrati): se $f=(\dots)^2$ il minimo è $0$ su tutta la curva $(\dots)=0$. In quei punti l'Hessiana è degenere e il test non direbbe nulla.
+gem: p260114b11
+
+@caso p230906f2n03
+t: Funzione della distanza: punta o no
+liv: 2
+quando: Funzione di $\rho=\sqrt{x^2+y^2}$: la radice potrebbe creare una punta nell'origine, ma dipende dalla funzione.
+~1 $\cos\sqrt u=1-\frac u2+\frac{u^2}{24}-\dots$ è una serie nella variabile $u=x^2+y^2$ (solo potenze intere di $u$): $f$ è $C^\infty$ anche nell'origine, dove $f\approx1-\frac{\rho^2}2$ ha un massimo relativo liscio.
+~2 Fuori dall'origine $\rho$ è $C^\infty$, quindi lo è anche $f$. Gli altri estremi stanno sulle circonferenze $\rho=k\pi$ e sono punti di differenziabilità.
+ricorda: $g(\rho)$ è liscia nell'origine se $g$ è pari in $\rho$ ($\cos\rho$, $\rho^2$); ha una punta se compare una potenza dispari di $\rho$ ($\sin\rho\approx\rho$, il cono). Un estremo con punta non è differenziabile.
+gem: p230906f1n03
+
+@caso p250122a10
+t: Una retta di punti critici
+liv: 3
+quando: Un fattore al quadrato ($x^2$) rende critica un'intera retta, e lì l'Hessiana è degenere.
+~1 $f_x=xy(3x+2y+4)$ e $f_y=x^2(x+2y+2)$ si annullano entrambe per $x=0$: **ogni** punto $(0,y_0)$ è critico. Fuori dalla retta ci sono $(-2,0)$ e $(-1,-\frac12)$.
+~2 In $(-2,0)$: $H=\begin{pmatrix}0&4\\4&8\end{pmatrix}$ con $\det=-16<0$: sella, non un minimo.
+~3 Sulla retta $x=0$: $H=\begin{pmatrix}2y(y+2)&0\\0&0\end{pmatrix}$, con determinante sempre $0$: il test non classifica.
+~4 Si guarda il segno: $f=x^2\cdot y(x+y+2)$ e $x^2\ge0$. Vicino a $(0,0)$ il segno di $f$ è quello di $y$, che cambia: sella. Lo stesso in $(0,-2)$, dove il segno è quello di $-(x+y+2)$. Sulla retta ci sono selle.
+ricorda: Con $\det H=0$ guarda il segno di $f-f(P_0)$. Se $f=x^2\,g(x,y)$, vicino alla retta $x=0$ il segno è quello di $g$: dove $g$ cambia segno ci sono selle.
+gem: p250122b12
+
+@caso p240207a08
+t: Valore assoluto per un fattore che cambia segno
+liv: 2
+quando: Prodotto di $|xy|$ per un fattore lineare: $f$ può non essere derivabile sugli assi, ma in $(1,0)$ si calcola con le restrizioni.
+~1 $f(x,0)=0$ per ogni $x$, quindi $f_x(1,0)=0$. $f(1,y)=y|y|$ è derivabile in $y=0$ con derivata $0$. Il gradiente è $(0,0)$: il punto è critico.
+~2 $|xy|\ge0$ non cambia il segno ma si annulla sull'asse $x$; il fattore $x+y-1$ cambia segno attraverso la retta $x+y=1$, che passa per $(1,0)$. Sopra la retta $f>0$, sotto $f<0$: $f(1+\varepsilon,\varepsilon)=2\varepsilon^2(1+\varepsilon)>0$ e $f(1-\varepsilon,-\varepsilon)=-2\varepsilon^2(1-\varepsilon)<0$.
+~3 In ogni intorno $f$ assume valori maggiori e minori di $f(1,0)=0$: non è né un massimo né un minimo.
+ricorda: $|g|$ per un fattore che cambia segno: il segno di $f$ è quello del fattore, dove $g\ne0$. Il punto è critico e non estremo se il fattore cambia segno proprio lì.
+gem: p240207b08
+
+@caso p250205a08
+t: Contare i punti critici con un valore assoluto
+liv: 3
+quando: Funzione con $|xy|$ di cui si contano i punti critici: fuori dagli assi si scioglie il modulo, sugli assi si controlla l'esistenza delle parziali.
+~1 Dove $xy>0$ si ha $f=xy(x+y-2)$, dove $xy<0$ si ha $f=-xy(x+y-2)$: in entrambi i casi il sistema si riduce a $y(2x+y-2)=0$, $x(x+2y-2)=0$, che con $x,y\ne0$ dà $2x+y=2$ e $x+2y=2$, cioè $(\frac23,\frac23)$. Cade in $xy>0$: accettabile.
+~2 Sull'asse $x$, in $(a,0)$: $f(x,0)=0$ dà $f_x=0$. Per $f_y$: $f(a,t)=|a|\,|t|\,(a+t-2)$ e il rapporto $\frac{f(a,t)}t$ ha limite solo se $|a|(a-2)=0$, cioè $a=0$ o $a=2$. Restano $(0,0)$ e $(2,0)$, entrambi con gradiente nullo.
+~3 Per simmetria tra $x$ e $y$, sull'asse $y$ restano $(0,0)$ e $(0,2)$.
+~4 Punti critici: $(0,0)$, $(2,0)$, $(0,2)$, $(\frac23,\frac23)$. Sono quattro.
+ricorda: Con un valore assoluto i punti critici possono stare sugli assi, dove il modulo cambia: lì si controlla con la definizione se le parziali esistono. Studiare solo $xy>0$ fa perdere punti.
+gem: p250205b11
+
+@caso p250625a13
+t: Somma di quadrati con valori assoluti
+liv: 3
+quando: Somma di quadrati con valori assoluti: $f\ge0$ e un punto che annulla ogni quadrato è un minimo assoluto.
+~1 In $(-1,1)$ i tre quadrati valgono $(1-1)^2+(1-1)^2+(2-2)^2=0$. Siccome $f\ge0$ ovunque, è un minimo assoluto.
+~2 In $(-\frac53,-\frac13)$ si ha $x<0$, $y<0$ e $x-y=-\frac43<0$: vicino al punto i moduli si sciolgono con segno fisso, $|x|=-x$, $|y|=-y$, $|x-y|=y-x$, e $f=(x+1)^2+(y+1)^2+(y-x-2)^2$.
+~3 Con i moduli sciolti $f$ è un polinomio: $f_x=2(x+1)-2(y-x-2)$ e $f_y=2(y+1)+2(y-x-2)$. Il sistema $2x-y=-3$, $2y-x=1$ ha soluzione $(-\frac53,-\frac13)$: il punto è critico.
+~4 $H=\begin{pmatrix}4&-2\\-2&4\end{pmatrix}$, $\det=12>0$ e $f_{xx}>0$: minimo relativo.
+ricorda: Con più valori assoluti, nel punto candidato fissa il segno di ogni argomento: vicino al punto $f$ diventa un polinomio e si usano gradiente e Hessiana. Somma di quadrati significa che gli zeri sono minimi assoluti.
+gem: p250625b10
+
+@punto 3.5
+breve: Su un **compatto** (chiuso e limitato) una funzione continua ha massimo e minimo assoluti (Weierstrass). Metodo: punti critici interni; ogni lato o tratto di frontiera come funzione di una variabile (compresi i vertici); poi si **confrontano tutti i valori**. Prima di derivare cerca un quadrato nascosto: spesso il minimo si vede subito.
+
+@caso p240612a09
+t: Un quadrato con le radici
+liv: 2
+quando: $x+y-2\sqrt{xy}$ su un quadrato: dietro le radici c'è un quadrato perfetto.
+~1 Con $x,y\ge0$: $x+y-2\sqrt{xy}=(\sqrt x-\sqrt y)^2\ge0$. Valori negativi non ne assume.
+~2 $f=0$ esattamente quando $x=y$: il minimo $0$ è assunto su tutta la diagonale, anche nei punti interni come $(\frac12,\frac12)$. Quindi non è vero che il minimo sta solo sul bordo.
+~3 $E$ è compatto e $f$ continua: Weierstrass garantisce il massimo. Poiché $\sqrt{xy}\ge\min(x,y)$, si ha $f\le\max(x,y)-\min(x,y)\le1$, e in $(1,0)$ vale $1$: il massimo è $1$, non $\frac12$.
+ricorda: Prima di derivare cerca un quadrato: qui gli zeri formano un segmento. Con $\sqrt{xy}$ il gradiente non esiste sugli assi: una maggiorazione diretta come $\sqrt{xy}\ge\min(x,y)$ è più sicura delle derivate.
+
+@caso p260715b12
+t: Estremi assoluti su un triangolo
+liv: 2
+quando: Funzione polinomiale su un triangolo: metodo dei compatti, punti critici interni, ogni lato e confronto dei valori.
+~1 Interno: $f_x=-2x+y=0$ e $f_y=2y+x-1=0$ danno $y=2x$ e $5x=1$, cioè $(\frac15,\frac25)$ con $f=-\frac15$. È una sella ($\det H=-4-1<0$), ma va comunque tenuto tra i candidati.
+~2 Lato $y=0$: $f=-x^2$ su $[0,3]$, da $0$ a $-9$ (valore minimo in $(3,0)$).
+~3 Lato $x=0$: $f=y^2-y$ su $[0,3]$: minimo $-\frac14$ in $y=\frac12$, massimo $6$ in $(0,3)$.
+~4 Lato $x+y=3$: con $y=3-x$ si ha $f=-x^2-2x+6$, decrescente su $[0,3]$ da $6$ a $-9$.
+~5 Si confrontano tutti i candidati: massimo $6$ in $(0,3)$, minimo $-9$ in $(3,0)$, entrambi sulla frontiera.
+ricorda: Estremi assoluti su un compatto: (1) punti critici interni; (2) ogni lato come funzione di una variabile, con i vertici; (3) confronta tutti i valori. Il punto critico interno non è automaticamente un estremo.
+gem: p260715x13
