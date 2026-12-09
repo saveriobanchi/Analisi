@@ -128,6 +128,13 @@ input[type=range]{width:100%;accent-color:var(--pen);height:28px}
 .unb b{color:var(--pen)}
 .rc footer{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:14px}
 .rc footer .lk{display:flex;flex-wrap:wrap;gap:4px 16px}
+.perc{margin-top:1em;padding-top:2px}
+.perc p{font-size:15px}
+.perc ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.perc a{display:flex;flex-wrap:wrap;gap:1px 10px;justify-content:space-between;align-items:baseline;padding:8px 11px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink)}
+.perc a:hover,.perc a:focus-visible{border-color:var(--pen);color:var(--pen)}
+.perc a b{font-weight:600;font-size:15px}
+.perc a span{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 .know{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;padding:6px 12px 6px 8px;border-radius:8px;border:1px solid var(--rule)}
 .know input{width:20px;height:20px;margin:0;accent-color:var(--pen)}
 .rc.on .know{border-color:var(--pen);color:var(--pen)}
@@ -215,7 +222,7 @@ td.n{color:var(--mut)}
       <h2 id="met-h">Il metodo, in quattro fasi</h2>
       <p class="sub">Prima si imparano le ricette una alla volta, poi si impara a riconoscerle mescolate, poi si prova il compito vero a tempo. Ogni fase ha un segnale chiaro per passare alla successiva.</p>
       <ol class="phases">
-        <li><span class="n">1</span><h3>Le ricette, una alla volta</h3><p>Leggi la ricetta qui sotto, poi nel portale fai gli esercizi «Nuovo» di quella sezione e i quesiti degli appelli 2023 e 2024. Prima senza tempo, guardando la soluzione solo dopo aver risposto.</p><p class="exit">Passi alla ricetta dopo quando ne fai 4 su 5 di fila senza aprire la correzione. Allora spunta «La so fare».</p></li>
+        <li><span class="n">1</span><h3>Le ricette, una alla volta</h3><p>Leggi la ricetta qui sotto, poi apri nel portale il percorso delle sue sezioni: i quesiti reali dello scritto, raggruppati per caso e svolti passo per passo. Prima in modalità «Studio», con la soluzione aperta, per capire il perché di ogni passo; poi in «Ripasso», provando tu e guardando la soluzione dopo. Per allenarti ancora ci sono gli esercizi «Nuovo» della stessa sezione.</p><p class="exit">Passi alla ricetta dopo quando ne fai 4 su 5 di fila senza aprire la correzione. Allora spunta «La so fare».</p></li>
         <li><span class="n">2</span><h3>Riconoscere il tipo</h3><p>Apri una simulazione casuale nel portale. Per ogni quesito scrivi solo il nome della ricetta, in 30 secondi; poi risolvi soltanto quelli su cui hai esitato. È l'abilità che al compito fa passare la paura: sapere subito che cosa ti stanno chiedendo.</p><p class="exit">Passi oltre quando riconosci 12 quesiti su 13.</p></li>
         <li><span class="n">3</span><h3>Fogli veri, a tempo</h3><p>Un appello al giorno dalla sezione «Appelli reali», con il timer e i tre giri descritti più in basso. Tieni per questa fase i fogli dal 2025 in poi, che non hai ancora visto. Dopo la correzione, per ogni errore scrivi la causa: non sapevo la ricetta, errore di conto, letto male, tempo.</p><p class="exit">Sei pronto quando superi 20 punti in tre fogli di fila.</p></li>
         <li><span class="n">4</span><h3>Gli ultimi due giorni</h3><p>Niente argomenti nuovi. Rifai i quesiti di «Da rivedere» e rileggi il kit dei controesempi. Il giorno prima un solo foglio già fatto, a tempo, per il ritmo; poi basta.</p><p class="exit">Al compito porti tre cose: le ricette, i tre giri, la regola su quando rispondere.</p></li>
@@ -283,7 +290,7 @@ td.n{color:var(--mut)}
 
 <footer class="band foot">
   <div class="wrap">
-    <p>Dati: i 417 quesiti dei 33 fogli reali (19 appelli, da giugno 2023 a luglio 2026) trascritti nel portale degli esercizi. Le simulazioni contano le ricette che sai come giuste e lasciano in bianco le altre; i fogli del 2023 hanno 12 quesiti, quindi un massimo più basso.</p>
+    <p>Dati: i 417 quesiti dei 33 fogli reali (19 prove: 18 appelli, da giugno 2023 a luglio 2026, più il foglio d'esempio del docente di gennaio 2026) trascritti nel portale degli esercizi. Le simulazioni contano le ricette che sai come giuste e lasciano in bianco le altre; i fogli del 2023 hanno 12 quesiti, quindi un massimo più basso.</p>
     <p>Esercizi: <a href="https://claude.ai/artifact/6wdv2iHeqEXoFAPd8o5tWR" target="_blank" rel="noopener">portale degli esercizi</a>. Teoria: <a href="https://claude.ai/artifact/XjNgLLo2xher9ULaa5Td55" target="_blank" rel="noopener">manuale</a>.</p>
   </div>
 </footer>
@@ -403,9 +410,20 @@ function renderPanel() {
 /* ---------- ricette */
 function freqText(r) {
   const p = r.per;
-  const how = p >= 0.85 ? 'circa un quesito per appello' : p >= 0.75 ? 'quasi un quesito per appello' : p >= 0.6 ? 'circa due quesiti ogni tre appelli' : p >= 0.4 ? 'circa un quesito ogni due appelli' : 'circa un quesito ogni cinque appelli';
+  const how = p >= 0.85 ? 'circa un quesito per prova' : p >= 0.75 ? 'quasi un quesito per prova' : p >= 0.6 ? 'circa due quesiti ogni tre prove' : p >= 0.4 ? 'circa un quesito ogni due prove' : 'circa un quesito ogni cinque prove';
   const kinds = [r.vf ? r.vf + ' Vero/Falso' : '', r.mc ? r.mc + (r.mc === 1 ? ' multipla' : ' multiple') : ''].filter(Boolean).join(' e ');
-  return 'In ' + r.app + ' appelli su ' + D.days + ', ' + how + '. Nei fogli: ' + kinds + '.';
+  return 'In ' + r.app + ' prove su ' + D.days + ', ' + how + '. Nei fogli: ' + kinds + '.';
+}
+function percHTML(r) {
+  const rows = r.perc.map(x => {
+    const what = x.c ? x.c + (x.c === 1 ? ' caso' : ' casi') + ' · ' + x.r + (x.r === 1 ? ' quesito reale' : ' quesiti reali')
+      : x.u ? 'teoria · ' + x.u + (x.u === 1 ? ' quesito la usa' : ' quesiti la usano') : 'solo teoria';
+    return '<li><a href="' + PORTAL + '#punto-' + esc(x.s) + '" target="_blank" rel="noopener"><b>' + esc(x.s) + ' ' + esc(x.n) + '</b><span>' + what + '</span></a></li>';
+  }).join('');
+  const lead = r.nCase
+    ? 'I quesiti degli scritti su questo tema, raggruppati per caso e svolti passo per passo con il perché di ogni passo. «Studio» tiene aperte le soluzioni; «Ripasso» ti fa provare prima.'
+    : 'Per questo tema il portale ha la sintesi della teoria e i quesiti degli scritti che la usano.';
+  return '<div class="perc"><h4>Studia con i quesiti reali</h4><p>' + lead + '</p><ul>' + rows + '</ul></div>';
 }
 function renderRecipes() {
   const mine = mineSet();
@@ -422,6 +440,7 @@ function renderRecipes() {
       + '<h4>La ricetta</h4><ol>' + r.passi.map(x => '<li>' + x + '</li>').join('') + '</ol>'
       + '<p class="trap"><b>La trappola.</b> ' + r.trap + '</p>'
       + '<p class="unb"><b>Se sei bloccato.</b> ' + r.sblocco + '</p>'
+      + percHTML(r)
       + '<footer><span class="lk">' + links + '</span><label class="know"><input type="checkbox" data-r="' + r.id + '"' + (on ? ' checked' : '') + '> La so fare</label></footer></article>';
   }).join('');
   renderMine();
@@ -465,7 +484,7 @@ function renderPlan() {
   for (let i = 0; i < n1; i++) {
     const rs = todo.slice(i * per, (i + 1) * per);
     if (!rs.length) { n3++; continue; }
-    tasks.push([1, 'Ricette', rs.map(ri => '<a href="#r-' + R[ri].id + '">' + (RANK[ri] + 1) + '. ' + esc(R[ri].n) + '</a>').join(', ') + ': leggi la ricetta, poi 5 esercizi per ognuna nel portale.']);
+    tasks.push([1, 'Ricette', rs.map(ri => '<a href="#r-' + R[ri].id + '">' + (RANK[ri] + 1) + '. ' + esc(R[ri].n) + '</a>').join(', ') + ': leggi la ricetta, poi il percorso nel portale (' + rs.map(ri => R[ri].perc.map(x => '<a href="' + PORTAL + '#punto-' + esc(x.s) + '" target="_blank" rel="noopener">' + esc(x.s) + '</a>').join(' ')).join(' ') + '): prima «Studio», poi «Ripasso».']);
   }
   for (let i = 0; i < n2; i++) tasks.push([2, 'Riconoscere', 'Una <a href="' + PORTAL + '#simulazione" target="_blank" rel="noopener">simulazione casuale</a>: per ogni quesito il nome della ricetta in 30 secondi, poi risolvi quelli dubbi.']);
   const pick2 = firsts.length >= n3 ? firsts.slice(firsts.length - n3) : pick;

@@ -106,11 +106,39 @@ Dopo una modifica: `python3 guida/build.py` dalla radice del repository (`python
 ## Il portale degli esercizi
 
 `esercizi/` è il terzo documento: 989 esercizi nel formato dello scritto (Vero/Falso, risposta multipla, domande di
-teoria aperte), cioè i 417 quesiti dei 33 fogli reali (19 appelli, da giugno 2023 a luglio 2026) e 572 esercizi nuovi
-dello stesso tipo. Ognuno ha la correzione passo per passo e cita gli enunciati che usa. Si studia per capitolo, si
-simula uno scritto casuale con timer e punteggio, e nella sezione «Appelli reali» si svolge ogni foglio esattamente com'era:
-stesso ordine, regole e soglia stampate (che cambiano tra 2023, 2024, 2025 e la nuova modalità di luglio 2026),
-svolgimenti richiesti dal foglio, poi la correzione completa. Gli errori finiscono in «Da rivedere».
+teoria aperte), cioè i 417 quesiti dei 33 fogli reali (19 prove: 18 appelli, da giugno 2023 a luglio 2026, più il foglio
+d'esempio del docente di gennaio 2026) e 572 esercizi nuovi dello stesso tipo. Ognuno ha la correzione passo per passo e
+cita gli enunciati che usa. Si studia per capitolo, si simula uno scritto casuale con timer e punteggio, e nella sezione
+«Appelli reali» si svolge ogni foglio esattamente com'era: stesso ordine, regole e soglia stampate (che cambiano tra 2023,
+2024, 2025 e la nuova modalità di luglio 2026), svolgimenti richiesti dal foglio, poi la correzione completa. Gli errori
+finiscono in «Da rivedere».
+
+### Percorso di studio per punto
+
+Ognuno dei 52 punti (1.1 … 10.5) ha un **percorso**: tutti e soli i quesiti reali di quel punto, raggruppati per caso
+(i quesiti gemelli delle file A e B diventano un caso solo) e ordinati da Base a Impegnativo. Ogni caso dice come
+riconoscerlo, svolge i passaggi con il «perché» di ciascuno e chiude con «Da ricordare». Due modi: **Studio** (soluzioni
+aperte, per leggere) e **Ripasso** (si prova prima, poi si scopre). I punti senza quesiti reali diretti (8.3, 8.4, 8.5 e
+10.5) mostrano la teoria e dove serve negli scritti. Si arriva dal pulsante «Studia per punto» della home (`#studia`),
+dal collegamento «Studia questo punto» in ogni capitolo, e dalle schede del piano (`#punto-N.M`).
+
+I testi sono in `esercizi/content/studio-NN.txt` (uno per capitolo):
+
+```
+@punto 7.2
+breve: due righe su cosa si studia in questo punto
+@caso p250625a10          # id di un quesito reale già in content/
+t: titolo del caso
+liv: 3                    # 1 base, 2 standard, 3 impegnativo
+quando: come lo si riconosce
+~1 perché il primo passo (+) dello svolgimento esistente ...   # ~N annota il passo N
+ricorda: la cosa da portarsi via
+gem: p250625b09           # quesiti gemelli, separati da spazio
+```
+
+I casi compaiono nell'ordine del file. La build controlla id, sezioni, indici delle note e gemelli; con
+`STRICT=1 python3 esercizi/build.py` è un errore se un quesito reale non compare in nessun caso (oggi sono tutti
+coperti: 239 casi per 417 quesiti).
 
 ```
 esercizi/content/teoria.txt     enunciati citabili ([[chiave]] negli svolgimenti)
@@ -118,6 +146,7 @@ esercizi/content/reali-NN.txt   quesiti delle prime 13 prove raccolte (2025–20
 esercizi/content/appello-*.txt  quesiti degli altri fogli, un file per appello, nell'ordine del foglio
 esercizi/content/prove.json     regole di punteggio e soglia stampate su ogni foglio, svolgimenti richiesti
 esercizi/content/aperte.txt     domande di teoria aperte con risposta modello e punti di controllo
+esercizi/content/studio-NN.txt  percorso di studio: casi, note sui passaggi, «da ricordare» (uno per capitolo)
 esercizi/gen/gNN_*.py           generatori degli esercizi nuovi: risposte calcolate e controllate con SymPy
 esercizi/page.html, app.js, style.css   l'applicazione
 esercizi/build.py               genera esercizi/dist/ (formule già disegnate in SVG con tools/math.js)
@@ -133,8 +162,9 @@ Dopo una modifica: `python3 esercizi/build.py` dalla radice del repository, poi 
 aggiunta alle precedenti, fa superare più fogli con l'85% di risposte giuste. Con le prime dieci si sarebbero superati
 27 fogli su 33 con le regole stampate fino al 2026. La pagina mostra i 33 fogli come barre di punti che si colorano con
 le ricette scelte, il metodo in quattro fasi con un calendario fino alla data dello scritto, la scheda di ogni ricetta
-(riconoscerla, i passi, la trappola, cosa fare se si è bloccati, collegamenti al portale), le regole su quando rispondere
-e il kit dei controesempi. Le spunte si salvano nel browser e, se disponibile, nell'account.
+(riconoscerla, i passi, la trappola, cosa fare se si è bloccati, collegamenti al portale e, per ogni sezione della
+ricetta, al suo percorso di studio con il numero di casi e di quesiti reali), le regole su quando rispondere
+e il kit dei controesempi. Le 33 barre sono 19 prove: 18 appelli più il foglio d'esempio del docente. Le spunte si salvano nel browser e, se disponibile, nell'account.
 
 ```
 strategia/analisi.py   statistiche dai quesiti reali: frequenze, risposte, ordine delle ricette

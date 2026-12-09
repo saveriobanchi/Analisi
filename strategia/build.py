@@ -20,9 +20,22 @@ def portal_meta():
     return json.loads(m.group(1))
 
 
+def portal_sections():
+    """Nome di ogni punto e numero di casi guidati (percorso di studio) letti dal portale."""
+    html = (ROOT / "esercizi" / "dist" / "esercizi.html").read_text(encoding="utf-8")
+    dec = json.JSONDecoder()
+    names, _ = dec.raw_decode(html[html.index('"st":') + 5:])
+    paths, _ = dec.raw_decode(html[html.index('"pt":') + 5:])
+    return names, {k: (len(v["c"]), len(v.get("u", []))) for k, v in paths.items()}
+
+
 def main():
     d = analisi.compute()
     meta = portal_meta()
+    names, ncase = portal_sections()
+    real_by_sec = {}
+    for q in analisi.load():
+        real_by_sec[q["sec"]] = real_by_sec.get(q["sec"], 0) + 1
     real = {q["id"] for sh in d["sheets"] for q in [{"id": x[2]} for x in sh["q"]]}
     ids = {e["i"] for e in meta}
     missing = real - ids
@@ -41,12 +54,14 @@ def main():
         olds = sorted((sh["id"], n, x[2]) for sh in d["sheets"] for n, x in enumerate(sh["q"])
                       if x[1] == i and sh["id"] < "2025")
         old = olds[0][2] if olds else None
+        perc = [{"s": sec, "n": names[sec], "c": ncase[sec][0], "u": ncase[sec][1], "r": real_by_sec.get(sec, 0)} for sec in secs]
         txt = ricette.TEXT[st["id"]]
         assert len(txt["passi"]) >= 3, st["id"]
         recipes.append({
             **{k: st[k] for k in ("id", "n", "app", "per", "vf", "mc")},
             "ch": int(secs[0].split(".")[0]),
             "gen": new[0]["i"] if new else None, "nGen": len(new),
+            "perc": perc, "nCase": sum(x["c"] for x in perc), "nReal": sum(x["r"] for x in perc),
             "old": old, "oldL": sheet_of[old]["l"].replace(", fila ", ", fila ") if old else "",
             "seg": txt["seg"], "passi": txt["passi"], "trap": txt["trap"], "sblocco": txt["sblocco"],
         })
