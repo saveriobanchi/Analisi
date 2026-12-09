@@ -7,6 +7,114 @@
 #   ricorda: ...        la regola da portarsi via
 #   gem: id id          gli altri quesiti reali dello stesso tipo (altra fila, altro appello)
 
+@punto 5.1
+breve: **Fubini** sul rettangolo $[a,b]\times[c,d]$: l'integrale doppio di una funzione continua si calcola come integrale iterato, in uno qualunque dei due ordini. Se l'integranda è un prodotto $g(x)\,h(y)$, l'integrale è il prodotto dei due integrali semplici.
+
+@punto 5.2
+breve: Un dominio è **normale rispetto all'asse $x$** se si scrive $a\le x\le b$, $\alpha(x)\le y\le\beta(x)$ (ogni retta verticale lo taglia in un solo segmento), **rispetto all'asse $y$** se $c\le y\le d$, $\gamma(y)\le x\le\delta(y)$. Si integra prima nella variabile i cui estremi dipendono dall'altra. Si sceglie l'ordine che dà estremi semplici e primitive elementari; con domini simmetrici e integranda pari o dispari si usa la simmetria.
+
+@caso p230614f1n02
+t: Un poligono con due punte
+liv: 1
+quando: Un poligono dato dai vertici in ordine: si chiede se è normale rispetto a un asse.
+~1 Si disegna. I vertici in ordine mostrano che in alto ci sono due punte, in $(1,2)$ e in $(3,2)$, separate da una rientranza con fondo in $(2,1)$.
+~2 Normale rispetto all'asse $y$ vuol dire che ogni retta orizzontale taglia $P$ in un solo segmento. A quota $y=\frac32$ i lati incontrati danno $x=\frac34$, $\frac32$, $\frac52$, $3$: la sezione è $\left[\frac34,\frac32\right]\cup\left[\frac52,3\right]$, due segmenti. Non è normale rispetto a $y$.
+ricorda: Normale rispetto a $y$: ogni retta orizzontale taglia il dominio in un solo intervallo $\alpha(y)\le x\le\beta(y)$. Una rientranza, un buco o due punte spezzano la sezione: disegna e taglia con una retta.
+
+@caso p240110a02
+t: Normale rispetto a un solo asse
+liv: 2
+quando: Dominio scritto per $x$ con un modulo, e domanda sulla normalità rispetto a entrambi gli assi.
+~1 Rispetto all'asse $x$ è normale per come è scritto: $-1\le x\le1$ e $x^2\le y\le|x|$, con $x^2\le|x|$ per $|x|\le1$.
+~2 Fissato $y\in(0,1)$ le condizioni sono $|x|\ge y$ e $x^2\le y$, cioè $y\le|x|\le\sqrt y$: la sezione è $[-\sqrt y,-y]\cup[y,\sqrt y]$, due intervalli separati. Non è della forma $\alpha(y)\le x\le\beta(y)$.
+ricorda: Un dominio scritto come normale rispetto a $x$ può non esserlo rispetto a $y$: per saperlo fissa l'altra variabile e guarda se la sezione è un intervallo solo. Con $|x|$ la sezione spesso si spezza in due pezzi simmetrici.
+
+@caso p240207a04
+t: Dominio tra due sinusoidi
+liv: 2
+quando: Dominio tra due sinusoidi: normale per come è scritto, ma la sezione orizzontale potrebbe spezzarsi.
+~1 $-\sin x-1\le\sin x+1$ equivale a $\sin x\ge-1$, sempre vero: l'insieme è ben definito ed è normale rispetto all'asse $x$.
+~2 Fissato $y$, le due disuguaglianze diventano $\sin x\ge y-1$ e $\sin x\ge-y-1$, cioè $\sin x\ge|y|-1$.
+~3 Con $y=\frac12$: $\sin x\ge-\frac12$ su $[-\pi,\pi]$ dà $x\in\left[-\pi,-\frac{5\pi}6\right]\cup\left[-\frac\pi6,\pi\right]$, due intervalli separati. Non è normale rispetto a $y$.
+ricorda: Per smentire la normalità rispetto a $y$ basta un valore di $y$ la cui sezione sia spezzata: trovalo risolvendo la disuguaglianza in $x$ per un $y$ comodo.
+gem: p240207b01
+
+@caso p250625b13
+t: Integrale su un triangolo
+liv: 1
+quando: Un triangolo con un vertice nell'origine e un polinomio da integrare: basta scegliere come descrivere il dominio.
+~1 I lati sono $x=0$, $y=2$ e la retta per $(0,0)$ e $(1,2)$, $y=2x$, cioè $x=\frac y2$. Rispetto a $y$ il dominio è $0\le y\le2$, $0\le x\le\frac y2$: l'estremo interno dipende da $y$ in modo lineare.
+~2 Integrale in $x$: $\int_0^{y/2}x^3y^2\,dx=y^2\cdot\frac{(y/2)^4}4=\frac{y^6}{64}$.
+~3 Integrale in $y$: $\int_0^2\frac{y^6}{64}\,dy=\frac{2^7}{7\cdot64}=\frac27$.
+ricorda: Triangolo: scrivi le equazioni dei tre lati e scegli l'asse rispetto al quale il dominio è un solo intervallo. Gli estremi interni sono le due rette; l'ordine giusto è quello che dà estremi interni semplici.
+gem: p250625a09 p260128x02
+
+@caso p251217a09
+t: Dominio già scritto per $y$
+liv: 1
+quando: Il dominio è già scritto come normale rispetto a $y$: si integra prima in $x$.
+~1 $\int_{\sin y}^14x\,dx=2(1-\sin^2y)=2\cos^2y$: nell'integrale in $x$ il fattore $\sin y$ è una costante.
+~2 $\int_{\pi/4}^{3\pi/4}2\cos^2y\sin y\,dy$: con $u=\cos y$ è $-2\int u^2\,du=-\frac23\cos^3y$. Agli estremi $\cos\frac{3\pi}4=-\frac{\sqrt2}2$ e $\cos\frac\pi4=\frac{\sqrt2}2$: il risultato è $\frac{\sqrt2}3$.
+ricorda: Se il dominio è scritto per $y$ ($c\le y\le d$, $\gamma(y)\le x\le\delta(y)$) integra prima in $x$ con $y$ costante e poi in $y$: segui l'ordine in cui è scritto il dominio.
+gem: p251217b12
+
+@caso p260701x06
+t: Scambiare l'ordine: quale estremo sta sotto
+liv: 2
+quando: Un'uguaglianza tra integrali iterati con gli estremi già scritti: si controlla quale funzione sta sotto.
+~1 Per $0\le x\le1$: $y\le x$ equivale a $x\ge y$ e $x^2\le y$ equivale a $x\le\sqrt y$. Quindi $D=\{0\le y\le1,\ y\le x\le\sqrt y\}$.
+~2 L'integrale corretto è $\int_0^1\int_y^{\sqrt y}f\,dx\,dy$. Quello proposto ha gli estremi interni scambiati ($\sqrt y$ in basso e $y$ in alto): vale l'opposto, ed è sbagliato perché $\sqrt y>y$ su $(0,1)$.
+ricorda: Scambiare l'ordine: disegna il dominio e riscrivilo. Negli estremi interni il più piccolo va in basso: tra $0$ e $1$ si ha $\sqrt y>y$ e $x^2<x$.
+
+@caso p240207a10
+t: Dominio tra una parabola e un cerchio
+liv: 2
+quando: Dominio tra una parabola e un cerchio: prima si trovano le intersezioni.
+~1 $y=x^2$ nel cerchio $x^2+y^2=2$ dà $y+y^2=2$, cioè $y=1$ (l'altra radice $-2$ non è accettabile perché $y\ge x^2\ge0$) e $x=\pm1$.
+~2 Normale rispetto a $x$: $-1\le x\le1$ e $x^2\le y\le\sqrt{2-x^2}$ (arco superiore del cerchio). $\int_{x^2}^{\sqrt{2-x^2}}3y\,dy=\frac32\left[(2-x^2)-x^4\right]$: il quadrato della radice la fa sparire.
+~3 $\frac32\int_{-1}^1(2-x^2-x^4)\,dx=\frac32\left(4-\frac23-\frac25\right)=\frac32\cdot\frac{44}{15}=\frac{22}5$.
+ricorda: Tra due curve: le intersezioni danno gli estremi dell'integrale esterno, poi decidi quale curva sta sopra. Integrando $y$ la radice $\sqrt{2-x^2}$ si elide al quadrato.
+gem: p240207b11
+
+@caso p250903a09
+t: Quarto di cerchio senza polari
+liv: 2
+quando: Quarto di cerchio con integranda $y\,e^x$: in polari comparirebbe $e^{\rho\cos\theta}$, meglio le coordinate cartesiane.
+~1 Normale rispetto a $x$: $-1\le x\le0$ e $0\le y\le\sqrt{1-x^2}$. Conviene integrare prima in $y$ perché $y$ compare solo come fattore.
+~2 $\int_0^{\sqrt{1-x^2}}y\,dy=\frac{1-x^2}2$: la radice sparisce al quadrato.
+~3 Per $\int e^x(1-x^2)\,dx$ si integra per parti due volte; una primitiva è $-e^x(x-1)^2$ (derivandola si ottiene $e^x(1-x^2)$). Quindi $I=\frac12\left[-e^x(x-1)^2\right]_{-1}^0=\frac12\left(-1+\frac4e\right)=\frac2e-\frac12$.
+ricorda: Non usare le polari solo perché c'è un cerchio: se l'integranda ha $e^x$ o $\sin x$ conviene Fubini. Le polari servono quando compare $x^2+y^2$.
+gem: p250903b12
+
+@caso p230628f1n07
+t: Dominio simmetrico e integranda pari
+liv: 2
+quando: Dominio con $|x|$ simmetrico rispetto all'asse $y$ e integranda pari in $x$.
+~1 $D$ ha due pezzi, $x\in[1,2]$ e $x\in[-2,-1]$, uno lo specchio dell'altro, e $\frac{|x|}{y^2}$ è pari in $x$: $I=2\int_1^2x\int_{x^2/2}^{x^2}\frac{dy}{y^2}\,dx$ (nel pezzo di destra $|x|=x$).
+~2 $\int_{x^2/2}^{x^2}y^{-2}\,dy=\frac2{x^2}-\frac1{x^2}=\frac1{x^2}$.
+~3 $I=2\int_1^2x\cdot\frac1{x^2}\,dx=2\int_1^2\frac{dx}x=2\ln2$.
+ricorda: Dominio simmetrico e integranda pari nella stessa variabile: calcola metà e raddoppia. Se l'integranda fosse dispari rispetto a quella simmetria l'integrale sarebbe $0$.
+gem: p230628f4n08
+
+@caso p240110a08
+t: Moduli in $y$ e doppia simmetria
+liv: 2
+quando: Dominio con $|y|$ normale rispetto a $y$: simmetrico rispetto all'asse $x$ e integranda pari in $y$.
+~1 $|y|\le\sqrt{|y|}$ richiede $|y|\le1$. Il dominio è simmetrico rispetto all'asse $x$ e $\frac x{1+|y|}$ è pari in $y$: $I=2\int_0^1\frac1{1+y}\int_y^{\sqrt y}x\,dx\,dy$.
+~2 $\int_y^{\sqrt y}x\,dx=\frac{y-y^2}2$.
+~3 $I=\int_0^1\frac{y-y^2}{1+y}\,dy$. Dividendo, $\frac{y-y^2}{1+y}=-y+2-\frac2{1+y}$, quindi $I=-\frac12+2-2\ln2=\frac32-\ln4$.
+ricorda: Con $|y|$ nel dominio e integranda pari: restringi a $y\ge0$ e raddoppia. Una frazione con numeratore di grado maggiore o uguale al denominatore si divide: ne esce un logaritmo.
+
+@caso p250205b07
+t: Scegliere l'ordine di integrazione
+liv: 3
+quando: Integranda che dipende solo da $y$ e non ha primitiva elementare ($e^{(y/2-1)^2}$): l'ordine va scelto di conseguenza.
+~1 Il lato obliquo passa per $(-1,0)$ e $(0,2)$: $y=2x+2$, cioè $x=\frac y2-1$. Rispetto a $y$: $0\le y\le2$ e $\frac y2-1\le x\le0$.
+~2 Integrando prima in $x$ la funzione non dipende da $x$: l'integrale interno è la lunghezza del segmento, $1-\frac y2$, per $e^{(\frac y2-1)^2}$.
+~3 Con $u=\frac y2-1$ si ha $dy=2\,du$ e $1-\frac y2=-u$: l'integrale diventa $-2\int_{-1}^0u\,e^{u^2}\,du=-\left[e^{u^2}\right]_{-1}^0=e-1$. Nell'altro ordine servirebbe una primitiva di $e^{(\dots)^2}$, che non è elementare.
+ricorda: Se l'integranda dipende da una sola variabile e in quella non ha primitiva, integra prima nell'altra: l'integrale interno è una lunghezza e resta la sostituzione $u=$ argomento dell'esponenziale.
+gem: p250709a07 p250709b12 p250205a10
+
 @punto 5.3
 breve: Se nel dominio compare $x^2+y^2$ (un disco, una corona, un settore) o l'integranda dipende da $x^2+y^2$, si passa a coordinate polari: $x=\rho\cos\theta$, $y=\rho\sin\theta$, $dx\,dy=\rho\,d\rho\,d\theta$. Il lavoro è sempre lo stesso in tre mosse: scrivere il dominio in $\rho$ e $\theta$; riscrivere l'integranda e aggiungere il $\rho$ dello jacobiano; separare l'integrale in uno radiale e uno angolare quando l'integranda è un prodotto e il dominio è un rettangolo in $(\rho,\theta)$. Negli appelli cambiano solo il dominio (quale settore) e l'integranda (quale primitiva serve).
 
@@ -106,3 +214,90 @@ quando: Il dominio è delimitato da curve $xy=\text{costante}$ (iperboli) e $xy$
 ~3 Resta un integrale in $x$ di $\frac1x$, che vale $\ln2$, moltiplicato per il numero trovato prima.
 ricorda: Quando il dominio è tra curve $xy=c$ conviene $u=xy$ nell'integrale interno. Nel caso speculare con $xy<0$ cambia solo il segno del risultato.
 gem: p230712f2n06
+
+@punto 5.4
+breve: Integrali tripli **per fili**: $\iint_{\text{ombra}}\left(\int_{z_1(x,y)}^{z_2(x,y)}f\,dz\right)dx\,dy$, dove l'ombra è la proiezione del solido sul piano e gli estremi del filo sono le due superfici. **Per strati**: $\int_a^b\left(\iint_{S_z}f\,dx\,dy\right)dz$, con $S_z$ la sezione a quota $z$: comoda per solidi di rotazione e per integrande che dipendono solo da $z$.
+
+@caso p260715x03
+t: Integrale triplo per fili su un cono
+liv: 1
+quando: Solido con asse lungo $y$ (un cono) descritto come $\sqrt{x^2+z^2}\le y\le2$: si integra per fili paralleli all'asse $y$.
+~1 Fissato $(x,z)$, la variabile $y$ percorre il filo che va da $\sqrt{x^2+z^2}$ a $2$: il cono sta sopra la sua punta e sotto il piano $y=2$.
+~2 Il filo esiste solo se $\sqrt{x^2+z^2}\le2$, cioè $x^2+z^2\le4$: è l'ombra di $E$ sul piano $xz$, un disco di raggio $2$.
+ricorda: Integrali per fili: $\iint_{\text{ombra}}\left(\int_{y_{\min}}^{y_{\max}}f\,dy\right)dx\,dz$. Servono gli estremi del filo, che sono funzioni delle altre due variabili, e l'ombra, cioè dove gli estremi sono ordinati.
+
+@caso p260715b02
+t: Estremi del filo sbagliati
+liv: 2
+quando: La stessa formula con l'estremo inferiore $0$ al posto di $\sqrt{x^2+z^2}$.
+~1 Per fili paralleli all'asse $y$ il filo di $E$ va da $y=\sqrt{x^2+z^2}$ a $y=2$: l'estremo inferiore dipende da $(x,z)$ e non è $0$.
+~2 Con l'estremo $0$ la formula integra sul cilindro $\{x^2+z^2\le4,\ 0\le y\le2\}$, che contiene $E$ strettamente.
+~3 Controesempio con $f=1$: il volume di $E$ (un cono di raggio $2$ e altezza $2$) è $\frac13\pi\cdot4\cdot2=\frac{8\pi}3$, mentre il cilindro ha volume $8\pi$.
+ricorda: Per smentire una formula di integrazione prova con $f=1$: dà il volume del solido e lo confronti con quello noto.
+
+@punto 5.5
+breve: Con le **cilindriche** ($dV=\rho\,d\rho\,d\theta\,dz$) e le **sferiche** ($dV=r^2\sin\varphi\,dr\,d\varphi\,d\theta$) un cilindro o una sfera diventano scatole in coordinate: gli integrali si separano. L'integranda $x^2+y^2$ suggerisce le cilindriche, $x^2+y^2+z^2$ le sferiche.
+
+@caso p240124a03
+t: Integrale di $x^2+y^2+z^2$ sulla palla
+liv: 2
+quando: Integrale di $x^2+y^2+z^2$ sulla palla unitaria: l'integranda è $r^2$, quindi coordinate sferiche.
+~1 In sferiche l'integranda è $r^2$ e lo jacobiano $r^2\sin\varphi$: $\int_0^{2\pi}d\theta\int_0^\pi\sin\varphi\,d\varphi\int_0^1r^4\,dr=2\pi\cdot2\cdot\frac15=\frac{4\pi}5$.
+ricorda: Palla e $x^2+y^2+z^2=r^2$: sferiche, integrale separabile $2\pi\cdot2\cdot\int r^{k+2}dr$. Il valore $\frac\pi2$ proposto è invece $\int(x^2+y^2)$ sul cilindro unitario di altezza $1$.
+gem: p240124b03
+
+@punto 5.6
+breve: **Simmetrie**: dominio simmetrico rispetto a $x\mapsto-x$ e integranda dispari in $x$ danno integrale $0$; con integranda pari si calcola metà e si raddoppia. **Masse e baricentro**: $M=\iint\delta$, $x_G=\frac1M\iint x\,\delta$; con densità costante $\delta$ si semplifica e il baricentro è il centroide.
+
+@caso p230614f1n04
+t: Funzione dispari su un dominio simmetrico
+liv: 1
+quando: Una funzione dispari in $x$ su un dominio simmetrico rispetto all'asse $y$.
+~1 $R=[-1,1]\times[0,1]$ è simmetrico rispetto a $x\mapsto-x$ e $f(x,y)=x$ è dispari in $x$: $\int_{-1}^1x\,dx=0$, quindi tutto l'integrale è $0$.
+ricorda: Dominio simmetrico rispetto a $x\mapsto-x$ e integranda dispari in $x$: integrale $0$. Verifica sempre **entrambe** le condizioni, dominio e integranda.
+
+@caso p240110a05
+t: Disco non centrato nell'origine
+liv: 1
+quando: Dominio dato da una disequazione con $x^2+y^2-2x$: è un disco spostato e va riscritto.
+~1 $x^2-2x+y^2\le0\iff(x-1)^2+y^2\le1$: il disco di centro $(1,0)$ e raggio $1$. Scambiando $y\mapsto-y$ il disco non cambia: è simmetrico rispetto all'asse $x$.
+~2 $xy^3$ cambia segno con $y\mapsto-y$: è dispari in $y$. I contributi di $y>0$ e $y<0$ si cancellano, anche se il disco non è centrato nell'origine.
+ricorda: La simmetria che conta è quella rispetto a una variabile: dominio simmetrico in $y$ (un disco con il centro sull'asse $x$) e integranda dispari in $y$ danno $0$. Il centro in $(1,0)$ non rovina la simmetria in $y$; la rovinerebbe in $x$.
+
+@caso p260114a06
+t: Il disco è simmetrico rispetto a $y=x$
+liv: 1
+quando: Un integrale con $x^2$ e uno con $y^2$ sullo stesso disco: si chiede se sono uguali.
+~1 Il cambio $(x,y)\mapsto(y,x)$ manda il disco in sé (simmetria rispetto alla bisettrice $y=x$) e ha jacobiano di modulo $1$: quindi $\iint_Dx^2=\iint_Dy^2$.
+~2 Verifica in polari: $\iint_Dx^2=\int_0^{2\pi}\cos^2\theta\,d\theta\cdot\int_0^1\rho^3\,d\rho=\pi\cdot\frac14$, e con $\sin^2\theta$ si ottiene lo stesso valore: $\frac\pi4$ ciascuno.
+ricorda: Su un disco (o su un dominio simmetrico rispetto a $y=x$) vale $\iint x^2=\iint y^2$. Ne segue $\iint(x^2+y^2)=2\iint x^2$, comodo per i momenti d'inerzia.
+gem: p260114b02
+
+@caso p230712f2n03
+t: $\cos(xy)$ sul semidisco: la simmetria non annulla
+liv: 2
+quando: $\cos(xy)$ su un semidisco: la funzione è pari e la simmetria non annulla nulla; si guarda il segno.
+~1 Su $D$ vale $|xy|\le\frac{x^2+y^2}2\le\frac12$, quindi $\cos(xy)\ge\cos\frac12>0$.
+~2 L'integrale di una funzione strettamente positiva su un insieme di area $\frac\pi2$ è positivo: $I\ge\frac\pi2\cos\frac12>0$. Non può valere $0$.
+ricorda: Prima di concludere «zero per simmetria» controlla la parità: $\cos(xy)$ è pari in $x$ e in $y$, quindi la simmetria non annulla niente. Una funzione di segno costante ha integrale non nullo.
+gem: p230712f1n01
+
+@caso p250611a13
+t: Baricentro di un semidisco
+liv: 2
+quando: Baricentro di una lamina omogenea: la densità costante si semplifica.
+~1 Area: metà del disco di raggio $2$, cioè $\frac12\pi\cdot4=2\pi$.
+~2 Momento $\iint_Dx\,dx\,dy$ in polari con $\theta\in[-\frac\pi2,\frac\pi2]$: $\int\cos\theta\,d\theta\cdot\int_0^2\rho^2\,d\rho=2\cdot\frac83=\frac{16}3$ (lo jacobiano $\rho$ moltiplicato per $x=\rho\cos\theta$ dà $\rho^2$).
+~3 $x_D=\frac{\text{momento}}{\text{area}}=\frac{16/3}{2\pi}=\frac8{3\pi}$, cioè $\frac{4R}{3\pi}$ con $R=2$.
+ricorda: Baricentro con densità costante: $x_D=\frac{\iint x}{\text{area}}$ e $y_D=\frac{\iint y}{\text{area}}$; la densità si semplifica. Il baricentro del semidisco di raggio $R$ sta a $\frac{4R}{3\pi}$ dal diametro.
+gem: p250611b11
+
+@caso p260701x08
+t: Integrale con $|x|$: calcola metà e raddoppia
+liv: 2
+quando: Dominio e integranda con $|x|$: simmetrici rispetto all'asse $y$, si calcola per $x\ge0$ e si raddoppia.
+~1 Le curve si incontrano per $x^2-4=2-|x|$, cioè $|x|^2+|x|-6=0$, che dà $|x|=2$ (l'altra soluzione, $|x|=-3$, è negativa).
+~2 Per $0\le x\le2$ si ha $x^2-4\le y\le2-x$ e il segmento in $y$ ha lunghezza $(2-x)-(x^2-4)=6-x-x^2$. Su $x\ge0$ il modulo sparisce: $|x|=x$.
+~3 $\int_0^2x(6-x-x^2)\,dx=\left[3x^2-\frac{x^3}3-\frac{x^4}4\right]_0^2=12-\frac83-4=\frac{16}3$.
+~4 Il dominio e la funzione $|x|$ sono simmetrici rispetto all'asse $y$: la metà sinistra dà lo stesso contributo, quindi $I=2\cdot\frac{16}3=\frac{32}3$.
+ricorda: Con $|x|$ nel dominio e nell'integranda calcola su $x\ge0$, dove il modulo si scioglie, e raddoppia. Dimenticare il raddoppio è l'errore tipico: il valore giusto $\frac{32}3$ e quello dimezzato compaiono entrambi tra le opzioni.
