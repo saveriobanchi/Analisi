@@ -120,7 +120,8 @@ Ognuno dei 52 punti (1.1 … 10.5) ha un **percorso**: tutti e soli i quesiti re
 riconoscerlo, svolge i passaggi con il «perché» di ciascuno e chiude con «Da ricordare». Due modi: **Studio** (soluzioni
 aperte, per leggere) e **Ripasso** (si prova prima, poi si scopre). I punti senza quesiti reali diretti (8.3, 8.4, 8.5 e
 10.5) mostrano la teoria e dove serve negli scritti. Si arriva dal pulsante «Studia per punto» della home (`#studia`),
-dal collegamento «Studia questo punto» in ogni capitolo, e dalle schede del piano (`#punto-N.M`).
+e dal collegamento «Studia questo punto» in ogni capitolo. Gli stessi casi, con le stesse soluzioni, sono anche dentro
+le schede del piano.
 
 I testi sono in `esercizi/content/studio-NN.txt` (uno per capitolo):
 
@@ -161,16 +162,23 @@ Dopo una modifica: `python3 esercizi/build.py` dalla radice del repository, poi 
 (gruppi di sezioni che si risolvono con lo stesso procedimento) e le ordina in modo goloso: ogni ricetta è quella che,
 aggiunta alle precedenti, fa superare più fogli con l'85% di risposte giuste. Con le prime dieci si sarebbero superati
 27 fogli su 33 con le regole stampate fino al 2026. La pagina mostra i 33 fogli come barre di punti che si colorano con
-le ricette scelte, il metodo in quattro fasi con un calendario fino alla data dello scritto, la scheda di ogni ricetta
-(riconoscerla, i passi, la trappola, cosa fare se si è bloccati, collegamenti al portale e, per ogni sezione della
-ricetta, al suo percorso di studio con il numero di casi e di quesiti reali), le regole su quando rispondere
-e il kit dei controesempi. Le 33 barre sono 19 prove: 18 appelli più il foglio d'esempio del docente. Le spunte si salvano nel browser e, se disponibile, nell'account.
+le ricette scelte (ogni casella porta al caso svolto), il metodo in quattro fasi con un calendario fino alla data dello
+scritto, le regole su quando rispondere e il kit dei controesempi.
+
+Ogni ricetta è una scheda che si apre: in alto il tipo di quesito (come riconoscerlo, i passi, la trappola, cosa fare se
+si è bloccati), sotto **tutti i casi reali** di quel tipo, svolti passo per passo con il «perché» di ogni passo, il
+risultato, «Da ricordare», l'errore tipico e la teoria usata. Due modi: **Studio** (soluzioni aperte) e **Ripasso** (si
+sceglie la risposta, poi si apre la soluzione); la spunta «Rifatto» conta i casi ripassati. I casi non sono riscritti:
+`casi.py` li legge da `esercizi/dist` (quindi da `studio-NN.txt`), rinumera le formule già disegnate in una tabella
+unica e porta nella pagina solo i glifi usati (la pagina pesa circa 2,4 MB). Il portale resta per le simulazioni a tempo,
+i fogli interi e «Da rivedere». Le spunte si salvano nel browser e, se disponibile, nell'account.
 
 ```
 strategia/analisi.py   statistiche dai quesiti reali: frequenze, risposte, ordine delle ricette
 strategia/ricette.py   testi delle ricette e kit dei controesempi
+strategia/casi.py      casi svolti letti dal portale, con formule e glifi deduplicati
 strategia/page.html    la pagina (i dati entrano al posto di /*DATA*/)
-strategia/build.py     genera strategia/dist/strategia.html (legge anche esercizi/dist per i collegamenti)
+strategia/build.py     genera strategia/dist/strategia.html (legge esercizi/dist per i casi svolti)
 ```
 
 Dopo una modifica: `python3 strategia/build.py` dalla radice del repository, dopo `esercizi/build.py`.

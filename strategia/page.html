@@ -9,7 +9,7 @@
    COLOUR white paper, near-black ink, biro blue leading, correction red for the threshold; night: navy paper
    TYPE Instrument Sans for everything, STIX Two Text italic for formulas (as in the exercise portal)
    LAYOUT laptop: blue title band, then the wall of sheets left and the controls right; phone: title, number, wall, controls */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1320);--ink:light-dark(#15171c,#e8ebf3);--mut:light-dark(#596073,#9aa3b6);--rule:light-dark(#d6dbe6,#2b3346);--soft:light-dark(#f3f5fa,#161b2a);--pen:light-dark(#1f3fbf,#8ea8ff);--pen2:light-dark(#6d84de,#5a73c9);--pens:light-dark(#e4e9fb,#1c2647);--red:light-dark(#cf2e1c,#ff7d6b);--reds:light-dark(#fdeae6,#3a1f1c);--band:light-dark(#1f3fbf,#16224d);--bandink:#ffffff}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1320);--ink:light-dark(#15171c,#e8ebf3);--mut:light-dark(#596073,#9aa3b6);--rule:light-dark(#d6dbe6,#2b3346);--soft:light-dark(#f3f5fa,#161b2a);--pen:light-dark(#1f3fbf,#8ea8ff);--pen2:light-dark(#6d84de,#5a73c9);--pens:light-dark(#e4e9fb,#1c2647);--red:light-dark(#cf2e1c,#ff7d6b);--reds:light-dark(#fdeae6,#3a1f1c);--grn:light-dark(#18794e,#6fd3a0);--grns:light-dark(#e3f5ec,#173326);--band:light-dark(#1f3fbf,#16224d);--bandink:#ffffff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -111,33 +111,121 @@ input[type=range]{width:100%;accent-color:var(--pen);height:28px}
 .rhead p{margin:0}
 .mine{font-size:15px;padding:8px 12px;border-radius:8px;background:var(--pens);color:var(--ink)}
 .mine b{color:var(--pen)}
-.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.rc{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;background:var(--bg)}
+.rgrid{display:grid;gap:14px}
+.rc{border:1px solid var(--rule);border-radius:14px;background:var(--bg);scroll-margin-top:12px}
 .rc.on{border-color:var(--pen);box-shadow:inset 4px 0 0 var(--pen)}
-.rc header{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;align-items:start}
+.rc>summary{list-style:none;display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:4px 14px;align-items:start;padding:16px 20px;cursor:pointer;border-radius:14px}
+.rc>summary::-webkit-details-marker{display:none}
+.rc>summary::after{content:"";grid-column:3;grid-row:1;width:9px;height:9px;margin:10px 0 0 4px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg)}
+.rc[open]>summary::after{transform:rotate(-135deg);margin-top:15px}
+.rc>summary:hover h3{color:var(--pen)}
 .rk{width:36px;height:36px;border-radius:50%;border:2px solid var(--pen);color:var(--pen);display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums}
 .rc.on .rk{background:var(--pen);color:var(--bg)}
+.rh h3{transition:color .15s}
 .freq{margin:.35em 0 0;font-size:14px;color:var(--mut)}
 .fbar{display:flex;gap:2px;margin-top:8px}
 .fbar i{flex:1;height:6px;border-radius:2px;background:var(--rule)}
 .fbar i.y{background:var(--pen)}
-.rc ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
-.rc p{margin:0}
+.rsum{margin:.6em 0 0;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rsum b{color:var(--pen)}
+.rbody{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:18px 20px 22px;border-top:1px solid var(--rule)}
+.rtype p{margin:0}
+.rtype ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.rtype h4:first-child{margin-top:0}
 .trap,.unb{margin-top:.8em!important;font-size:15px}
 .trap b{color:var(--red)}
 .unb b{color:var(--pen)}
-.rc footer{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-size:14px}
-.rc footer .lk{display:flex;flex-wrap:wrap;gap:4px 16px}
-.perc{margin-top:1em;padding-top:2px}
-.perc p{font-size:15px}
-.perc ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
-.perc a{display:flex;flex-wrap:wrap;gap:1px 10px;justify-content:space-between;align-items:baseline;padding:8px 11px;border:1px solid var(--rule);border-radius:8px;text-decoration:none;color:var(--ink)}
-.perc a:hover,.perc a:focus-visible{border-color:var(--pen);color:var(--pen)}
-.perc a b{font-weight:600;font-size:15px}
-.perc a span{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
-.know{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;padding:6px 12px 6px 8px;border-radius:8px;border:1px solid var(--rule)}
+.know{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-weight:600;cursor:pointer;padding:6px 12px 6px 8px;border-radius:8px;border:1px solid var(--rule)}
 .know input{width:20px;height:20px;margin:0;accent-color:var(--pen)}
 .rc.on .know{border-color:var(--pen);color:var(--pen)}
+/* esercizi svolti dentro la ricetta */
+.rex-h{display:grid;gap:8px}
+.rex-h h4{margin:0;font-size:17px;color:var(--ink)}
+.rex-h h4 small{font-size:14px;font-weight:400;color:var(--mut);margin-left:6px}
+.rex-ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.rex-ctl .btn{min-height:34px;font-weight:500}
+.rex-hint{margin:0;font-size:14px;color:var(--mut)}
+.ssec{margin:22px 0 4px;font-size:16px;color:var(--ink);font-weight:700}
+.ssec span{display:inline-block;min-width:2.3em;color:var(--pen);font-variant-numeric:tabular-nums}
+.sbrief{margin:0 0 6px;font-size:15px;color:var(--mut)}
+.snone{margin:6px 0 0;font-size:14px;color:var(--mut);font-style:italic}
+.cs{border:1px solid var(--rule);border-radius:12px;background:var(--bg);margin-top:10px;scroll-margin-top:12px}
+.cs[open]{border-color:var(--pen2)}
+.cs>summary{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-areas:"n t" "n m";gap:2px 12px;padding:11px 14px;cursor:pointer;border-radius:12px}
+.cs>summary::-webkit-details-marker{display:none}
+.cs>summary:hover .ct{color:var(--pen)}
+.cn{grid-area:n;align-self:start;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--pen);color:var(--pen);display:grid;place-items:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.cs.fatto .cn{background:var(--pen);color:var(--bg)}
+.ct{grid-area:t;font-weight:600;line-height:1.35}
+.cm{grid-area:m;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:13px;color:var(--mut)}
+.lv{font-size:12px;font-weight:700;padding:1px 7px;border-radius:5px;white-space:nowrap}
+.lv1{background:var(--grns);color:var(--grn)}
+.lv2{background:var(--pens);color:var(--pen)}
+.lv3{background:var(--reds);color:var(--red)}
+.cb{padding:2px 16px 16px;border-top:1px solid var(--rule)}
+.quando{margin:14px 0 4px;padding-left:12px;border-left:3px solid var(--pen);font-size:15px;color:var(--mut)}
+.quando b{color:var(--ink);font-weight:600}
+.srcl{margin:12px 0 0;font-size:13px;color:var(--mut)}
+.q{font:19px/1.65 "STIX Two Text",Georgia,serif;margin-top:4px}
+.q p{margin:.4em 0}
+.answers{display:grid;gap:8px;margin-top:14px}
+.answers.vf{grid-template-columns:repeat(2,minmax(0,9rem))}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%;padding:8px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font:18px/1.5 "STIX Two Text",Georgia,serif}
+.opt:hover:not(:disabled){border-color:var(--pen)}
+.opt:disabled{cursor:default}
+.opt .on{width:30px;height:30px;border-radius:6px;border:1.5px solid var(--mut);display:grid;place-items:center;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;color:var(--mut)}
+.answers.vf .opt{grid-template-columns:30px auto;justify-content:start;font:600 16px/1.3 "Instrument Sans",system-ui,sans-serif}
+.opt.pick{border-color:var(--pen);background:var(--pens)}
+.opt.right{border-color:var(--grn);background:var(--grns)}
+.opt.right .on{border-color:var(--grn);background:var(--grn);color:var(--bg)}
+.opt.wrong{border-color:var(--red);background:var(--reds)}
+.opt.wrong .on{border-color:var(--red);background:var(--red);color:var(--bg)}
+.verdict{margin-top:12px;padding:9px 12px;border-radius:10px;font-weight:600;font-size:15px}
+.verdict[hidden]{display:none}
+.verdict.ok{background:var(--grns);color:var(--grn)}
+.verdict.ko{background:var(--reds);color:var(--red)}
+.sol{margin-top:18px;border-top:2px solid var(--red);padding-top:4px;font:17.5px/1.65 "STIX Two Text",Georgia,serif}
+.sol[hidden]{display:none}
+.idea{margin:12px 0 0;padding:10px 14px;background:var(--soft);border-radius:10px}
+.idea b,.etrap b,.twins b{font:600 14px/1 "Instrument Sans",system-ui,sans-serif;margin-right:4px}
+.steps{margin:14px 0 0;padding:0;list-style:none;counter-reset:st;display:grid;gap:14px}
+.steps>li{counter-increment:st;position:relative;padding-left:36px}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 13px/25px "Instrument Sans",system-ui,sans-serif;text-align:center}
+.steps p{margin:0}
+.why{margin:6px 0 0!important;padding:7px 12px;border-left:3px solid var(--pen);background:var(--pens);border-radius:0 8px 8px 0;font:15px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--ink)}
+.why b{color:var(--pen);font-weight:600;margin-right:4px}
+.res{margin:16px 0 0;padding:10px 14px;border:1.5px solid var(--ink);border-radius:10px}
+.res::before{content:"Risultato";display:block;font:600 13px/1 "Instrument Sans",system-ui,sans-serif;color:var(--mut);margin-bottom:6px}
+.remember{margin:14px 0 0;padding:10px 14px;background:var(--pens);border-left:4px solid var(--pen);border-radius:0 10px 10px 0}
+.remember b{display:block;font:600 13px/1 "Instrument Sans",system-ui,sans-serif;color:var(--pen);margin-bottom:6px}
+.remember p{margin:0}
+.etrap{margin:14px 0 0;padding-left:12px;border-left:3px solid var(--red)}
+.etrap b{color:var(--red)}
+.twins{margin:14px 0 0;font-size:15px;color:var(--mut)}
+.twins b{color:var(--ink)}
+.cth{margin-top:14px;border-top:1px solid var(--rule)}
+.cth>summary{cursor:pointer;padding:10px 0;font:600 14px/1.3 "Instrument Sans",system-ui,sans-serif;color:var(--pen)}
+.thl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.thl li{border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.th-h{display:flex;gap:8px;align-items:baseline;font:600 14px/1.3 "Instrument Sans",system-ui,sans-serif}
+.th-h b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:12px}
+.th-h em{margin-left:auto;font-style:normal;font-weight:400;color:var(--mut)}
+.th-body{margin-top:6px;font-size:17px;line-height:1.6}
+.th-body p{margin:.3em 0}
+.tc{display:inline-flex;align-items:baseline;gap:4px;padding:0 6px 1px 3px;border-radius:5px;background:var(--pens);color:var(--ink);font:600 13px/1.4 "Instrument Sans",system-ui,sans-serif;white-space:nowrap}
+.tc b{display:inline-grid;place-items:center;min-width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px;line-height:1;transform:translateY(1px)}
+.cact{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px}
+.cact .btn{min-height:36px}
+.rdone{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;cursor:pointer}
+.rdone input{width:20px;height:20px;margin:0;accent-color:var(--pen)}
+.mx{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:0 .04em;scrollbar-width:thin;-webkit-overflow-scrolling:touch;vertical-align:middle}
+.mx>svg{display:block;overflow:visible}
+.nb{white-space:nowrap}
+.mxd{display:block;margin:.55rem 0;padding:.25rem 0;text-align:center;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.mxd>svg{overflow:visible;max-width:none;display:inline-block}
+.mx.more,.mxd.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.opt .mxd{margin:.1rem 0;text-align:left}
+.why .mxd{text-align:left}
 /* exam */
 .exam .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
 .rounds{margin:0;padding:0;list-style:none;display:grid;gap:12px}
@@ -165,12 +253,14 @@ td.n{color:var(--mut)}
 .calm p{margin:0}
 .foot{font-size:13px;color:var(--mut);border-top:1px solid var(--rule)}
 .foot p{margin:0 0 .4em;max-width:90ch}
-@media(max-width:1000px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static;order:-1;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:16px 28px}.rgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static;order:-1;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:16px 28px}}
+@media(min-width:1100px){.rbody{grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:32px}.rtype{align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain;padding-right:6px}}
 @media(max-width:860px){.method .wrap,.exam .wrap{grid-template-columns:minmax(0,1fr)}.calm .wrap{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.sync{order:3}.row,.wall,.wall-h{--lw:96px}.days{max-height:none}.row,.wall-h{grid-template-columns:var(--lw) minmax(0,1fr) 36px;gap:6px}.trk{height:12px}.day{grid-template-columns:22px 64px minmax(0,1fr)}.rc{padding:16px}table{font-size:14px}th,td{padding:6px 5px}.rounds li{grid-template-columns:60px minmax(0,1fr)}}
+@media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.sync{order:3}.row,.wall,.wall-h{--lw:96px}.days{max-height:none}.row,.wall-h{grid-template-columns:var(--lw) minmax(0,1fr) 36px;gap:6px}.trk{height:12px}.day{grid-template-columns:22px 64px minmax(0,1fr)}.rc>summary{padding:14px 14px;gap:4px 10px}.rbody{padding:16px 14px 18px}.cb{padding:2px 12px 14px}.q{font-size:18px}table{font-size:14px}th,td{padding:6px 5px}.rounds li{grid-template-columns:60px minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.c{transition:background-color .25s}.tick{transition:left .25s}}
 </style>
 
+<!--@GLYPHS@-->
 <header class="band top">
   <div class="wrap">
     <h1>Il piano per superare lo scritto</h1>
@@ -183,7 +273,7 @@ td.n{color:var(--mut)}
   <div class="wrap">
     <div>
       <h2 id="hero-h" style="font-size:20px;margin-bottom:.2em">I 33 fogli veri, rifatti con le ricette che sai</h2>
-      <p class="sub" style="margin-bottom:14px;font-size:15px">Ogni riga è un foglio d'esame dal 2023 al 2026. Ogni casella è un quesito, larga quanto i punti che vale: diventa blu se è di una ricetta che sai fare. La linea rossa è la soglia dei 16 punti. Tocca una casella per aprire quel quesito nel portale.</p>
+      <p class="sub" style="margin-bottom:14px;font-size:15px">Ogni riga è un foglio d'esame dal 2023 al 2026. Ogni casella è un quesito, larga quanto i punti che vale: diventa blu se è di una ricetta che sai fare. La linea rossa è la soglia dei 16 punti. Tocca una casella per andare al caso svolto nella ricetta.</p>
       <div class="wall" id="wall"></div>
     </div>
     <aside class="panel" aria-label="Simulazione">
@@ -222,7 +312,7 @@ td.n{color:var(--mut)}
       <h2 id="met-h">Il metodo, in quattro fasi</h2>
       <p class="sub">Prima si imparano le ricette una alla volta, poi si impara a riconoscerle mescolate, poi si prova il compito vero a tempo. Ogni fase ha un segnale chiaro per passare alla successiva.</p>
       <ol class="phases">
-        <li><span class="n">1</span><h3>Le ricette, una alla volta</h3><p>Leggi la ricetta qui sotto, poi apri nel portale il percorso delle sue sezioni: i quesiti reali dello scritto, raggruppati per caso e svolti passo per passo. Prima in modalità «Studio», con la soluzione aperta, per capire il perché di ogni passo; poi in «Ripasso», provando tu e guardando la soluzione dopo. Per allenarti ancora ci sono gli esercizi «Nuovo» della stessa sezione.</p><p class="exit">Passi alla ricetta dopo quando ne fai 4 su 5 di fila senza aprire la correzione. Allora spunta «La so fare».</p></li>
+        <li><span class="n">1</span><h3>Le ricette, una alla volta</h3><p>Apri una ricetta qui sotto: in alto come si riconosce il quesito e i passi, sotto gli esercizi svolti dei suoi casi, presi dai fogli veri e ordinati dal più semplice al più impegnativo. Prima in modalità «Studio», con la soluzione aperta e il perché di ogni passo; poi in «Ripasso», provando tu e guardando la soluzione dopo. Spunta «Rifatto» sui casi che ti riescono.</p><p class="exit">Passi alla ricetta dopo quando ne fai 4 su 5 di fila senza aprire la correzione. Allora spunta «La so fare».</p></li>
         <li><span class="n">2</span><h3>Riconoscere il tipo</h3><p>Apri una simulazione casuale nel portale. Per ogni quesito scrivi solo il nome della ricetta, in 30 secondi; poi risolvi soltanto quelli su cui hai esitato. È l'abilità che al compito fa passare la paura: sapere subito che cosa ti stanno chiedendo.</p><p class="exit">Passi oltre quando riconosci 12 quesiti su 13.</p></li>
         <li><span class="n">3</span><h3>Fogli veri, a tempo</h3><p>Un appello al giorno dalla sezione «Appelli reali», con il timer e i tre giri descritti più in basso. Tieni per questa fase i fogli dal 2025 in poi, che non hai ancora visto. Dopo la correzione, per ogni errore scrivi la causa: non sapevo la ricetta, errore di conto, letto male, tempo.</p><p class="exit">Sei pronto quando superi 20 punti in tre fogli di fila.</p></li>
         <li><span class="n">4</span><h3>Gli ultimi due giorni</h3><p>Niente argomenti nuovi. Rifai i quesiti di «Da rivedere» e rileggi il kit dei controesempi. Il giorno prima un solo foglio già fatto, a tempo, per il ritmo; poi basta.</p><p class="exit">Al compito porti tre cose: le ricette, i tre giri, la regola su quando rispondere.</p></li>
@@ -242,7 +332,7 @@ td.n{color:var(--mut)}
   <div class="wrap">
     <div class="rhead">
       <div><h2 id="ric-h">Le venti ricette, in ordine di priorità</h2>
-      <p class="sub" style="margin:0">L'ordine viene dai 33 fogli: ogni ricetta è quella che, aggiunta alle precedenti, fa superare più fogli. Le prime dieci valgono più di metà dei punti di ogni appello.</p></div>
+      <p class="sub" style="margin:0">L'ordine viene dai 33 fogli: ogni ricetta è quella che, aggiunta alle precedenti, fa superare più fogli. Le prime dieci valgono più di metà dei punti di ogni appello. Apri una ricetta: in alto il tipo di quesito, sotto gli esercizi svolti.</p></div>
       <p class="mine" id="mine" role="status"></p>
     </div>
     <div class="rgrid" id="rgrid"></div>
@@ -298,7 +388,7 @@ td.n{color:var(--mut)}
 <script>
 {
 const D = /*DATA*/null;
-const PORTAL = 'https://claude.ai/artifact/6wdv2iHeqEXoFAPd8o5tWR';
+const PORTAL = 'https://claude.ai/artifact/6wdv2iHeqEXoFAPd8o5tWR';  // simulazioni a tempo, fogli interi e «Da rivedere» restano nel portale
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const R = D.recipes, ORDER = D.order, SH = D.sheets, NR = R.length;
@@ -312,7 +402,7 @@ const fmt = x => (Math.round(x * 10) / 10).toString().replace('.', ',').replace(
 
 /* ---------- stato: in questo browser e, se disponibile, nell'account */
 const KEY = 'analisi2-strategia';
-let S = { mine: [], k: 10, use: 'k', acc: 1, mode: 'old', guess: false, exam: '', done: {}, upd: 0 };
+let S = { mine: [], k: 10, use: 'k', acc: 1, mode: 'old', guess: false, exam: '', done: {}, cd: {}, pm: 'studio', upd: 0 };
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') S = Object.assign(S, s); } catch (e) { /* niente memoria locale */ }
 const CLOUD = { db: null, path: '', timer: 0 };
 function save() {
@@ -375,7 +465,7 @@ function renderWall() {
     if (y !== year) { year = y; h += '<div class="yr">' + y + '</div>'; }
     const cells = s.cells.slice().sort((a, b) => (b.known - a.known) || (a.n - b.n));
     h += '<div class="row' + (ok ? ' ok' : '') + '"><span class="lab"><a href="' + PORTAL + '#prova-' + esc(sh.id) + '" target="_blank" rel="noopener" title="Apri il foglio del ' + esc(sh.l) + ' nel portale">' + esc(sheetLabel(sh)) + '</a></span><div class="trk">'
-      + cells.map(c => '<a class="c ' + c.k + (c.known ? ' k' : '') + (!c.known && S.guess && c.k === 'vf' && S.mode === 'old' ? ' g' : '') + '" style="width:' + (c.p / 33 * 100) + '%" href="' + PORTAL + '#es-' + esc(c.id) + '" target="_blank" rel="noopener" title="n. ' + c.n + ': ' + esc(R[c.r].n) + (c.known ? '' : ' (non ancora)') + '" aria-label="Quesito ' + c.n + ', ' + esc(R[c.r].n) + '"></a>').join('')
+      + cells.map(c => '<a class="c ' + c.k + (c.known ? ' k' : '') + (!c.known && S.guess && c.k === 'vf' && S.mode === 'old' ? ' g' : '') + '" style="width:' + (c.p / 33 * 100) + '%" href="#c-' + esc(c.id) + '" data-j="' + esc(c.id) + '" title="n. ' + c.n + ': ' + esc(R[c.r].n) + (c.known ? '' : ' (non ancora)') + ' · vai al caso svolto" aria-label="Quesito ' + c.n + ', ' + esc(R[c.r].n) + ': vai al caso svolto"></a>').join('')
       + (Math.abs(s.e - s.base) > 1e-9 ? '<span class="tick" style="left:' + (Math.max(0, s.e) / 33 * 100) + '%" title="punteggio atteso"></span>' : '')
       + '</div><span class="sc">' + fmt(s.e) + '</span></div>';
   });
@@ -414,35 +504,112 @@ function freqText(r) {
   const kinds = [r.vf ? r.vf + ' Vero/Falso' : '', r.mc ? r.mc + (r.mc === 1 ? ' multipla' : ' multiple') : ''].filter(Boolean).join(' e ');
   return 'In ' + r.app + ' prove su ' + D.days + ', ' + how + '. Nei fogli: ' + kinds + '.';
 }
-function percHTML(r) {
-  const rows = r.perc.map(x => {
-    const what = x.c ? x.c + (x.c === 1 ? ' caso' : ' casi') + ' · ' + x.r + (x.r === 1 ? ' quesito reale' : ' quesiti reali')
-      : x.u ? 'teoria · ' + x.u + (x.u === 1 ? ' quesito la usa' : ' quesiti la usano') : 'solo teoria';
-    return '<li><a href="' + PORTAL + '#punto-' + esc(x.s) + '" target="_blank" rel="noopener"><b>' + esc(x.s) + ' ' + esc(x.n) + '</b><span>' + what + '</span></a></li>';
-  }).join('');
-  const lead = r.nCase
-    ? 'I quesiti degli scritti su questo tema, raggruppati per caso e svolti passo per passo con il perché di ogni passo. «Studio» tiene aperte le soluzioni; «Ripasso» ti fa provare prima.'
-    : 'Per questo tema il portale ha la sintesi della teoria e i quesiti degli scritti che la usano.';
-  return '<div class="perc"><h4>Studia con i quesiti reali</h4><p>' + lead + '</p><ul>' + rows + '</ul></div>';
+/* ---------- formule e casi svolti (dal portale degli esercizi, già disegnati) */
+const FM = D.fm, TOK = D.tok, TH = D.th;
+const expand = x => x.replace(/[~[\]{}|]/g, c => TOK[c]);
+const mathSpan = m => m[0] === 'd' ? '<span class="mxd">' + expand(m[1]) + '</span>' : '<span class="mx" style="vertical-align:' + m[1] + '">' + expand(m[2]) + '</span>';
+const FC = {};
+const fx = x => x ? x.replace(/<!--m(\d+)-->/g, (_, i) => FC[i] || (FC[i] = mathSpan(FM[i]))) : '';
+const LVL = ['', 'Base', 'Standard', 'Impegnativo'], KIND = { vf: 'Vero o falso', mc: 'Risposta multipla' };
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+const CASES = {}, CASE = {};   // id caso -> caso; id di un quesito reale (anche gemello) -> [indice ricetta, id caso]
+R.forEach((r, ri) => r.sec.forEach(sc => sc.c.forEach(c => { CASES[c.i] = c; CASE[c.i] = [ri, c.i]; c.ti.forEach(t => { CASE[t] = [ri, c.i]; }); })));
+const doneIn = r => r.sec.reduce((a, sc) => a + sc.c.filter(c => S.cd[c.i]).length, 0);
+
+function ansHTML(c, rip) {
+  const opts = c.k === 'vf' ? [['V', 'Vero', 'V'], ['F', 'Falso', 'F']] : c.o.map((o, i) => [String(i + 1), fx(o), String(i + 1)]);
+  return '<div class="answers' + (c.k === 'vf' ? ' vf' : '') + (rip ? '' : ' done') + '" role="group" aria-label="Risposta">' + opts.map(([v, label, mark]) =>
+    '<button type="button" class="opt' + (!rip && String(c.a) === v ? ' right' : '') + '" data-ans="' + v + '"' + (rip ? '' : ' disabled') + '><span class="on">' + mark + '</span><span>' + label + '</span></button>').join('') + '</div>';
+}
+function solHTML(c) {
+  let h = c.idea ? '<p class="idea"><b>Come si imposta.</b> ' + fx(c.idea) + '</p>' : '';
+  h += '<ol class="steps">' + c.st.map((x, i) => '<li>' + fx(x) + (c.n[i] ? '<p class="why"><b>Perché.</b> ' + fx(c.n[i]) + '</p>' : '') + '</li>').join('') + '</ol>'
+    + '<p class="res">' + fx(c.res) + '</p>'
+    + '<div class="remember"><b>Da ricordare</b><p>' + fx(c.r) + '</p></div>'
+    + (c.trap ? '<p class="etrap"><b>Errore tipico.</b> ' + fx(c.trap) + '</p>' : '');
+  if (c.tw.length) h += '<p class="twins"><b>Stesso tipo, altri dati:</b> uscito anche ' + c.tw.map(esc).join('; ') + '. Il metodo è identico.</p>';
+  if (c.th.length) h += '<details class="cth"><summary>Teoria usata in questo caso (' + c.th.length + ')</summary><ol class="thl">' + c.th.map((k, i) => {
+    const t = TH[k];
+    return '<li><div class="th-h"><b>' + (i + 1) + '</b><span>' + esc(t.n) + '</span><em>§' + esc(t.s) + '</em></div><div class="th-body">' + fx(t.h) + '</div></li>';
+  }).join('') + '</ol></details>';
+  return h;
+}
+function caseHTML(c, n, rip, open) {
+  const done = !!S.cd[c.i], nq = c.ti.length + 1;
+  return '<details class="cs' + (done ? ' fatto' : '') + '" id="c-' + c.i + '" data-c="' + c.i + '"' + (open ? ' open' : '') + '><summary><span class="cn">' + n + '</span><span class="ct">' + fx(c.t) + '</span>'
+    + '<span class="cm"><span class="lv lv' + c.l + '">' + LVL[c.l] + '</span><span>' + KIND[c.k] + '</span><span>' + plural(nq, 'quesito reale', 'quesiti reali') + '</span></span></summary>'
+    + '<div class="cb"><p class="quando"><b>Come lo riconosci.</b> ' + fx(c.w) + '</p>'
+    + '<p class="srcl">Quesito reale · ' + esc(c.src.charAt(0).toUpperCase() + c.src.slice(1)) + '</p><div class="q">' + fx(c.q) + '</div>' + ansHTML(c, rip) + '<div class="verdict" data-verdict hidden></div>'
+    + '<div class="sol"' + (rip ? ' hidden' : '') + '>' + solHTML(c) + '</div>'
+    + '<div class="cact">' + (rip ? '<button type="button" class="btn" data-show>Mostra la soluzione</button>' : '') + '<label class="rdone"><input type="checkbox" data-cd="' + c.i + '"' + (done ? ' checked' : '') + '> Rifatto</label></div></div></details>';
+}
+function exHTML(r, keep) {
+  const rip = S.pm === 'ripasso';
+  let n = 0;
+  const head = '<div class="rex-h"><h4>Esercizi svolti<small>' + plural(r.nCase, 'caso', 'casi') + ' · ' + plural(r.nReal, 'quesito reale', 'quesiti reali') + ' dei fogli</small></h4>'
+    + '<div class="rex-ctl"><div class="seg" role="group" aria-label="Modo di lettura"><button type="button" data-pm="studio" aria-pressed="' + !rip + '">Studio</button><button type="button" data-pm="ripasso" aria-pressed="' + rip + '">Ripasso</button></div>'
+    + '<button type="button" class="btn" data-all="open">Apri tutti</button><button type="button" class="btn" data-all="close">Chiudi tutti</button></div>'
+    + '<p class="rex-hint">' + (rip ? 'Scegli tu la risposta: la soluzione si apre dopo, con il perché di ogni passo. Spunta «Rifatto» quando il caso ti riesce.' : 'Soluzioni già aperte, con il perché di ogni passo. Leggile una volta, poi passa a «Ripasso».') + ' I casi vanno dal più semplice al più impegnativo.</p></div>';
+  return head + r.sec.map(sc => '<h4 class="ssec"><span>' + esc(sc.s) + '</span>' + esc(sc.n) + '</h4><p class="sbrief">' + fx(sc.b) + '</p>'
+    + (sc.c.length ? sc.c.map(c => caseHTML(c, ++n, rip, keep ? keep.has(c.i) : n === 1)).join('')
+      : '<p class="snone">Nei 33 fogli nessun quesito chiede questo punto da solo: la teoria serve dentro altri quesiti.</p>')).join('');
+}
+function markOverflow(root) {
+  requestAnimationFrame(() => (root || document).querySelectorAll('.mx,.mxd').forEach(el => {
+    const over = el.scrollWidth > el.clientWidth + 1;
+    el.classList.toggle('more', over && el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    if (over && !el.hasAttribute('tabindex')) {
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('scroll', () => el.classList.toggle('more', el.scrollLeft + el.clientWidth < el.scrollWidth - 2), { passive: true });
+    }
+  }));
+}
+function renderEx(det, keep) {
+  const ex = det.querySelector('[data-ex]');
+  ex.innerHTML = exHTML(R[+det.dataset.ri], keep);
+  ex.dataset.ready = '1';
+  markOverflow(ex);
+}
+function ensureEx(det) { if (!det.querySelector('[data-ex]').dataset.ready) renderEx(det, null); }
+function openCase(id) {
+  const loc = CASE[id]; if (!loc) return;
+  const det = document.getElementById('r-' + R[loc[0]].id);
+  det.open = true; ensureEx(det);
+  const cs = document.getElementById('c-' + loc[1]); cs.open = true;
+  cs.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  try { history.replaceState(null, '', '#c-' + loc[1]); } catch (e) { /* ignora */ }
+}
+function openRecipe(id) {
+  const det = document.getElementById('r-' + id); if (!det) return;
+  det.open = true; ensureEx(det);
+  det.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  try { history.replaceState(null, '', '#r-' + id); } catch (e) { /* ignora */ }
+}
+
+/* ---------- ricette */
+function freqText(r) {
+  const p = r.per;
+  const how = p >= 0.85 ? 'circa un quesito per prova' : p >= 0.75 ? 'quasi un quesito per prova' : p >= 0.6 ? 'circa due quesiti ogni tre prove' : p >= 0.4 ? 'circa un quesito ogni due prove' : 'circa un quesito ogni cinque prove';
+  const kinds = [r.vf ? r.vf + ' Vero/Falso' : '', r.mc ? r.mc + (r.mc === 1 ? ' multipla' : ' multiple') : ''].filter(Boolean).join(' e ');
+  return 'In ' + r.app + ' prove su ' + D.days + ', ' + how + '. Nei fogli: ' + kinds + '.';
 }
 function renderRecipes() {
   const mine = mineSet();
+  const wasR = [...document.querySelectorAll('#rgrid details.rc[open]')].map(d => d.id);
+  const wasC = new Set([...document.querySelectorAll('#rgrid details.cs[open]')].map(d => d.dataset.c));
   $('#rgrid').innerHTML = ORDER.map((ri, k) => {
     const r = R[ri], on = mine.has(ri);
     const bars = Array.from({ length: D.days }, (_, i) => '<i' + (i < r.app ? ' class="y"' : '') + '></i>').join('');
-    const links = [
-      r.gen ? '<a href="' + PORTAL + '#es-' + esc(r.gen) + '" target="_blank" rel="noopener">Un esercizio nuovo</a>' : '',
-      r.old ? '<a href="' + PORTAL + '#es-' + esc(r.old) + '" target="_blank" rel="noopener">Un quesito del ' + esc(r.oldL) + '</a>' : '',
-      '<a href="' + PORTAL + '#capitolo-' + r.ch + '" target="_blank" rel="noopener">Il capitolo ' + r.ch + ', con altri ' + (r.nGen - 1) + ' nuovi</a>'
-    ].filter(Boolean).join('');
-    return '<article class="rc' + (on ? ' on' : '') + '" id="r-' + r.id + '"><header><span class="rk">' + (k + 1) + '</span><div><h3>' + esc(r.n) + '</h3><p class="freq">' + esc(freqText(r)) + '</p><div class="fbar" aria-hidden="true">' + bars + '</div></div></header>'
-      + '<h4>Come la riconosci</h4><p>' + r.seg + '</p>'
+    return '<details class="rc' + (on ? ' on' : '') + '" id="r-' + r.id + '" data-ri="' + ri + '"><summary><span class="rk">' + (k + 1) + '</span><div class="rh"><h3>' + esc(r.n) + '</h3><p class="freq">' + esc(freqText(r)) + '</p><div class="fbar" aria-hidden="true">' + bars + '</div>'
+      + '<p class="rsum">' + plural(r.nCase, 'caso svolto', 'casi svolti') + ' · ' + plural(r.nReal, 'quesito reale', 'quesiti reali') + ' · <b data-nd>' + doneIn(r) + '</b> rifatti</p></div></summary>'
+      + '<div class="rbody"><div class="rtype"><h4>Come la riconosci</h4><p>' + r.seg + '</p>'
       + '<h4>La ricetta</h4><ol>' + r.passi.map(x => '<li>' + x + '</li>').join('') + '</ol>'
       + '<p class="trap"><b>La trappola.</b> ' + r.trap + '</p>'
       + '<p class="unb"><b>Se sei bloccato.</b> ' + r.sblocco + '</p>'
-      + percHTML(r)
-      + '<footer><span class="lk">' + links + '</span><label class="know"><input type="checkbox" data-r="' + r.id + '"' + (on ? ' checked' : '') + '> La so fare</label></footer></article>';
+      + '<label class="know"><input type="checkbox" data-r="' + r.id + '"' + (on ? ' checked' : '') + '> La so fare</label></div>'
+      + '<div class="rex" data-ex></div></div></details>';
   }).join('');
+  wasR.forEach(id => { const d = document.getElementById(id); if (d) { d.open = true; renderEx(d, wasC); } });
   renderMine();
 }
 function renderMine() {
@@ -484,7 +651,7 @@ function renderPlan() {
   for (let i = 0; i < n1; i++) {
     const rs = todo.slice(i * per, (i + 1) * per);
     if (!rs.length) { n3++; continue; }
-    tasks.push([1, 'Ricette', rs.map(ri => '<a href="#r-' + R[ri].id + '">' + (RANK[ri] + 1) + '. ' + esc(R[ri].n) + '</a>').join(', ') + ': leggi la ricetta, poi il percorso nel portale (' + rs.map(ri => R[ri].perc.map(x => '<a href="' + PORTAL + '#punto-' + esc(x.s) + '" target="_blank" rel="noopener">' + esc(x.s) + '</a>').join(' ')).join(' ') + '): prima «Studio», poi «Ripasso».']);
+    tasks.push([1, 'Ricette', rs.map(ri => '<a href="#r-' + R[ri].id + '">' + (RANK[ri] + 1) + '. ' + esc(R[ri].n) + '</a>').join(', ') + ': leggi la ricetta e svolgi i suoi ' + rs.reduce((a, ri) => a + R[ri].nCase, 0) + ' casi, prima in «Studio», poi in «Ripasso».']);
   }
   for (let i = 0; i < n2; i++) tasks.push([2, 'Riconoscere', 'Una <a href="' + PORTAL + '#simulazione" target="_blank" rel="noopener">simulazione casuale</a>: per ogni quesito il nome della ricetta in 30 secondi, poi risolvi quelli dubbi.']);
   const pick2 = firsts.length >= n3 ? firsts.slice(firsts.length - n3) : pick;
@@ -552,12 +719,55 @@ $('#usemine').addEventListener('click', () => { S.use = S.use === 'mine' ? 'k' :
 $('#acc').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.acc = +b.dataset.v; renderPanel(); renderWall(); save(); });
 $('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.v; renderPanel(); renderWall(); renderExam(); renderMine(); save(); });
 $('#guess').addEventListener('change', e => { S.guess = e.target.checked; renderWall(); save(); });
+$('#rgrid').addEventListener('toggle', e => { const t = e.target; if (!t.matches) return; if (t.matches('details.rc') && t.open) ensureEx(t); else if (t.open && t.matches('details.cs,details.cth')) markOverflow(t); }, true);
+let rT = 0;
+window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => markOverflow($('#rgrid')), 150); });
+$('#rgrid').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.pm) {
+    S.pm = t.dataset.pm; save();
+    document.querySelectorAll('#rgrid .rc').forEach(d => {
+      if (!d.querySelector('[data-ex]').dataset.ready) return;
+      renderEx(d, new Set([...d.querySelectorAll('details.cs[open]')].map(x => x.dataset.c)));
+    });
+    return;
+  }
+  const rc = t.closest('details.rc');
+  if (t.dataset.all && rc) { const open = t.dataset.all === 'open'; rc.querySelectorAll('details.cs').forEach(x => { x.open = open; }); markOverflow(rc); return; }
+  const cs = t.closest('details.cs'); if (!cs) return;
+  const c = CASES[cs.dataset.c];
+  if (t.dataset.show !== undefined) { cs.querySelector('.sol').hidden = false; t.hidden = true; markOverflow(cs); return; }
+  if (t.dataset.ans !== undefined) {
+    const box = cs.querySelector('.answers'); if (box.classList.contains('done')) return;
+    box.classList.add('done');
+    const ok = String(c.a) === t.dataset.ans;
+    box.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (String(c.a) === b.dataset.ans) b.classList.add('right'); });
+    t.classList.add('pick'); if (!ok) t.classList.add('wrong');
+    const v = cs.querySelector('[data-verdict]');
+    v.hidden = false; v.className = 'verdict ' + (ok ? 'ok' : 'ko');
+    markOverflow(cs); v.textContent = ok ? 'Giusto. Rileggi la soluzione e controlla che i passi coincidano con i tuoi.' : 'Sbagliato. La risposta giusta è ' + (c.k === 'vf' ? (c.a === 'V' ? 'Vero' : 'Falso') : 'la ' + c.a) + ': guarda dove si è separato il tuo ragionamento.';
+    cs.querySelector('.sol').hidden = false;
+    const sb = cs.querySelector('[data-show]'); if (sb) sb.hidden = true;
+  }
+});
 $('#rgrid').addEventListener('change', e => {
+  const cid = e.target.dataset && e.target.dataset.cd;
+  if (cid) {
+    if (e.target.checked) S.cd[cid] = 1; else delete S.cd[cid];
+    const cs = e.target.closest('details.cs'); cs.classList.toggle('fatto', e.target.checked);
+    const rc = cs.closest('details.rc'); rc.querySelector('[data-nd]').textContent = doneIn(R[+rc.dataset.ri]);
+    save(); return;
+  }
   const id = e.target.dataset && e.target.dataset.r; if (!id) return;
   const on = e.target.checked;
   S.mine = S.mine.filter(x => x !== id); if (on) S.mine.push(id);
   const card = document.getElementById('r-' + id); if (card) card.classList.toggle('on', on);
   renderMine(); renderPanel(); if (S.use === 'mine') renderWall(); renderPlan(); save();
+});
+$('#wall').addEventListener('click', e => { const a = e.target.closest('a[data-j]'); if (!a) return; e.preventDefault(); openCase(a.dataset.j); });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#r-"]'); if (!a) return;
+  e.preventDefault(); openRecipe(a.getAttribute('href').slice(3));
 });
 $('#exam').addEventListener('change', e => { if (parseDate(e.target.value)) { S.exam = e.target.value; renderPlan(); save(); } });
 $('#days').addEventListener('change', e => {
@@ -568,6 +778,12 @@ $('#days').addEventListener('change', e => {
 
 renderStatic();
 renderAll();
+{
+  const h = location.hash, mc = /^#c-(.+)$/.exec(h), mr = /^#r-(.+)$/.exec(h);
+  if (mc && CASE[mc[1]]) openCase(mc[1]);
+  else if (mr && document.getElementById('r-' + mr[1])) openRecipe(mr[1]);
+  else { const d = document.getElementById('r-' + R[ORDER[0]].id); d.open = true; ensureEx(d); }
+}
 cloud();
 }
 </script>
