@@ -1,0 +1,227 @@
+@guida p230628f1n11
+metodo: fermat
+titolo: Quale punto è critico: prodotto di due funzioni
+riconosci: «Quale dei seguenti è un punto stazionario (critico)» con una funzione scritta come prodotto $g(x)\,h(y)$ e quattro punti da provare.
+
+@passo
+t: Che cos'è un punto critico
+fa: Ricordiamo la definizione.
+conto: $$P\text{ è critico}\iff\nabla f(P)=(0,0)\iff f_x(P)=0\ \text{ e }\ f_y(P)=0.$$
+perche: Basta controllare le due condizioni in ogni punto proposto: non serve risolvere il sistema in generale, perché i candidati sono già dati. Entrambe le derivate devono annullarsi.
+origine: fermat
+
+@passo
+t: Le derivate di un prodotto di due fattori
+fa: Con $f=g(x)h(y)$ ogni fattore dipende da una sola variabile.
+conto: $$f_x=g'(x)\,h(y),\qquad f_y=g(x)\,h'(y).$$
+perche: Derivando rispetto a $x$ il fattore $h(y)$ è una costante e si porta fuori. Derivando rispetto a $y$ lo è $g(x)$. Così ogni derivata parziale è un prodotto di due numeri, che si annulla quando uno dei due si annulla.
+
+@passo
+t: I fattori e le loro derivate
+fa: Scriviamoli.
+conto: $$g=x^4-2x^2,\ g'=4x^3-4x;\qquad h=y^3-3y,\ h'=3y^2-3.$$
+perche: Servono le quattro funzioni $g,g',h,h'$ da valutare nei punti. Le radici utili sono quelle di $g$: $x=0,\pm\sqrt2$, di $g'$: $x=0,\pm1$, di $h$: $y=0,\pm\sqrt3$, di $h'$: $y=\pm1$.
+
+@passo
+t: Il punto $(-\sqrt2,0)$
+fa: Valutiamo $g$, $h$ e le derivate.
+conto: $$g(-\sqrt2)=4-4=0,\quad h(0)=0\;\Rightarrow\;f_x=g'(-\sqrt2)\cdot0=0,\quad f_y=0\cdot h'(0)=0.$$
+perche: Entrambe le derivate hanno un fattore nullo: nella $f_x$ il fattore è $h(0)=0$, nella $f_y$ è $g(-\sqrt2)=0$. Il punto è critico senza bisogno di calcolare $g'$ e $h'$.
+
+@passo
+t: Gli altri punti non sono critici
+fa: Basta che una derivata sia diversa da zero.
+conto: $$(2,1):\ f_x=g'(2)h(1)=24\cdot(-2)\ne0.\qquad(\pm\sqrt3,-2\sqrt2):\ g'(\pm\sqrt3)=\pm8\sqrt3\ne0,\ h(-2\sqrt2)=-10\sqrt2\ne0\Rightarrow f_x\ne0.$$
+perche: Basta trovare una componente del gradiente diversa da zero per escludere un punto. Con $g'(2)=4\cdot8-8=24$ e $h(1)=-2$ il prodotto è $-48$.
+
+@opzioni
+1: Giusta: $g(-\sqrt2)=0$ e $h(0)=0$ annullano entrambe le derivate.
+2: In $(2,1)$ si ha $f_x=-48\ne0$.
+3: In $(\sqrt3,-2\sqrt2)$ si ha $f_x\ne0$ perché $g'(\sqrt3)\ne0$ e $h(-2\sqrt2)\ne0$.
+4: Stesso motivo del punto precedente.
+5: Falsa, perché la 1 è un punto critico.
+
+@ricorda
+Per un prodotto $g(x)h(y)$ le derivate sono prodotti: per annullarsi basta che si annulli un fattore. Per escludere un punto basta una derivata diversa da zero.
+
+@guida p260715b12
+metodo: dubbi
+titolo: Massimo e minimo assoluti su un triangolo
+riconosci: Una funzione polinomiale su un dominio chiuso e limitato (un triangolo) con la richiesta di massimo e minimo assoluti. Le opzioni elencano valori numerici.
+
+@passo
+t: Perché i valori esistono
+fa: Verifichiamo che si possa applicare il metodo.
+conto: $f$ continua su $D$ chiuso e limitato $\Rightarrow$ $f$ ha massimo e minimo assoluti su $D$.
+perche: Il teorema di Weierstrass garantisce che minimo e massimo assoluti esistano. Dice anche dove cercarli: nei punti critici interni o sulla frontiera. L'opzione 1 afferma che il minimo non sta sulla frontiera: lo verificheremo nei passi successivi.
+origine: max-assoluti
+
+@passo
+t: Punti critici interni
+fa: Risolviamo $\nabla f=0$ dentro il triangolo.
+conto: $$f_x=-2x+y=0,\quad f_y=2y+x-1=0\;\Rightarrow\;y=2x,\ 5x=1\;\Rightarrow\;\left(\tfrac15,\tfrac25\right),\ f=-\tfrac15.$$
+perche: Il punto $\left(\frac15,\frac25\right)$ sta nel triangolo ($x,y>0$ e $x+y=\frac35<3$). Il valore $-\frac15$ è un candidato, ma non è un estremo: $\det H=(-2)(2)-1=-5<0$, quindi è una sella.
+
+@passo
+t: Lato $y=0$
+fa: Sostituiamo $y=0$ e studiamo la funzione di una variabile.
+conto: $$f(x,0)=-x^2,\ x\in[0,3]\;\Rightarrow\;\text{da }0\text{ a }-9,\ \text{ minimo in }(3,0).$$
+perche: Sul lato la funzione dipende solo da $x$. La parabola $-x^2$ è decrescente per $x\ge0$: il valore più basso è agli estremi, in $x=3$.
+
+@passo
+t: Lato $x=0$
+fa: Stessa procedura.
+conto: $$f(0,y)=y^2-y,\ y\in[0,3]:\ \text{minimo }-\tfrac14\text{ in }y=\tfrac12,\ \text{massimo }6\text{ in }y=3.$$
+perche: Parabola con vertice in $y=\frac12$ (valore $-\frac14$) e valore $9-3=6$ nell'estremo $y=3$. Il vertice è un candidato per il minimo, l'estremo $y=3$ per il massimo.
+
+@passo
+t: Lato obliquo $x+y=3$
+fa: Sostituiamo $y=3-x$.
+conto: $$f(x,3-x)=6-2x-x^2,\ x\in[0,3]:\ \text{da }6\text{ a }-9\ (\text{decrescente}).$$
+perche: Calcolo: $(3-x)^2-x^2+x(3-x)-(3-x)=6-2x-x^2$. È una parabola con vertice in $x=-1$, quindi su $[0,3]$ è decrescente: assume $6$ in $x=0$ e $-9$ in $x=3$.
+
+@passo
+t: Confronto
+fa: Mettiamo insieme tutti i candidati.
+conto: $$\{-\tfrac15,\ 0,\ -9,\ -\tfrac14,\ 6,\ \ldots\}\;\Rightarrow\;\min=-9\ \text{in}\ (3,0),\quad\max=6\ \text{in}\ (0,3).$$
+perche: Il minimo assoluto è il valore più piccolo tra tutti i candidati, il massimo è il più grande. Qui sono entrambi sulla frontiera. Il punto critico interno non è né l'uno né l'altro.
+
+@opzioni
+1: Falsa: il minimo assoluto $-9$ si raggiunge sulla frontiera, in $(3,0)$.
+2: Prende $-\frac15$ (la sella interna) come minimo: sbaglia il minimo.
+3: Il minimo $-9$ è giusto ma il massimo non lo è: vale $6$, in $(0,3)$, non $3$.
+4: Giusta: minimo $-9$ e massimo $6$.
+
+@ricorda
+Su un compatto: punti critici interni, poi ogni lato ridotto a una funzione di una variabile, poi il confronto. Un punto critico interno non è automaticamente un estremo.
+
+@guida p250205a10
+metodo: normali
+titolo: Quale ordine di integrazione conviene
+riconosci: Un integrale doppio su un triangolo o su un dominio delimitato da rette, con una funzione come $e^{y^2}$ che non ha primitiva elementare.
+
+@passo
+t: Il problema dell'ordine
+fa: Guardiamo l'integranda.
+conto: $$\int e^{y^2}\,dy\ \text{ non si scrive con funzioni elementari.}$$
+perche: Se integrassimo prima in $y$ ci bloccheremmo. Integrando prima in $x$, la funzione $e^{y^2}$ è costante rispetto a $x$ e si porta fuori; il fattore che esce ($2y$) rende poi l'integrale in $y$ elementare.
+origine: scambio
+
+@passo
+t: Disegniamo il triangolo
+fa: Troviamo le equazioni dei tre lati.
+conto: Vertici $(0,0),\,(0,1),\,(2,1)$: i lati sono $x=0$, $y=1$ e la retta per l'origine e $(2,1)$, che è $x=2y$.
+perche: La retta per $(0,0)$ e $(2,1)$ ha coefficiente angolare $\frac12$, cioè $y=\frac x2$, e quindi $x=2y$. Il triangolo sta tra $x=0$ e $x=2y$, per $y$ tra $0$ e $1$.
+
+@passo
+t: Descriviamo $T$ rispetto a $y$
+fa: Fissiamo $y$ e vediamo come varia $x$.
+conto: $$T=\{0\le y\le1,\ 0\le x\le2y\}.$$
+perche: Per ogni $y\in[0,1]$ la retta orizzontale taglia il triangolo nel segmento da $x=0$ a $x=2y$: il dominio è normale rispetto all'asse $y$, quindi si può integrare prima in $x$.
+origine: normali-def
+
+@passo
+t: Integrale interno
+fa: Integriamo in $x$ da $0$ a $2y$.
+conto: $$\int_0^{2y}e^{y^2}\,dx=e^{y^2}\cdot2y.$$
+perche: La funzione non dipende da $x$, quindi l'integrale è «valore × lunghezza dell'intervallo»: $e^{y^2}\cdot(2y-0)$.
+
+@passo
+t: Integrale esterno
+fa: Riconosciamo la derivata dell'esponente.
+conto: $$\int_0^12y\,e^{y^2}\,dy=\Big[e^{y^2}\Big]_0^1=e-1.$$
+perche: $2y$ è la derivata di $y^2$, quindi $2ye^{y^2}$ è la derivata di $e^{y^2}$: la primitiva si vede subito. Valutando tra $0$ e $1$: $e^1-e^0=e-1$.
+
+@opzioni
+1: $\frac14(e-1)$: si ottiene con $0\le x\le\frac y2$, cioè con il coefficiente della retta invertito ($y=2x$ al posto di $x=2y$).
+2: $\frac12(e-1)$: si ottiene con $0\le x\le y$, cioè prendendo la diagonale al posto della retta per $(2,1)$.
+3: Giusta: $e-1$.
+4: Falsa, perché la 3 è giusta.
+
+@ricorda
+Quando una funzione non ha primitiva elementare in una variabile, si integra prima nell'altra. Si descrive il dominio con il segmento giusto e si controlla che il fattore che esce dall'integrale interno aiuti.
+
+@guida p240207a10
+metodo: normali
+titolo: Tra una parabola e un cerchio
+riconosci: Un dominio delimitato da una parabola e da un cerchio, con integrale di una funzione semplice ($3y$).
+
+@passo
+t: Dove si incontrano le due curve
+fa: Risolviamo il sistema delle due equazioni.
+conto: $$\begin{cases}y=x^2\\x^2+y^2=2\end{cases}\;\Rightarrow\;y+y^2=2\;\Rightarrow\;y=1,\ x=\pm1.$$
+perche: Sostituendo $x^2=y$ nel cerchio si ottiene $y^2+y-2=0$, con radici $y=1$ e $y=-2$. La seconda non è accettabile perché $y=x^2\ge0$. I due punti sono $(\pm1,1)$, che danno gli estremi di $x$.
+
+@passo
+t: Quale curva sta sopra
+fa: Dentro il cerchio e sopra la parabola.
+conto: $$A=\{-1\le x\le1,\ x^2\le y\le\sqrt{2-x^2}\}.$$
+perche: La condizione $y\ge x^2$ dice che si sta sopra la parabola. Il cerchio $x^2+y^2\le2$ dà $y\le\sqrt{2-x^2}$ (parte alta). Per $x\in[-1,1]$ vale $x^2\le\sqrt{2-x^2}$, e a ogni $x$ corrisponde un solo segmento in $y$.
+origine: normali-def
+
+@passo
+t: Integrale in $y$
+fa: Primitiva di $3y$.
+conto: $$\int_{x^2}^{\sqrt{2-x^2}}3y\,dy=\frac32\Big[(2-x^2)-x^4\Big]=\frac32\left(2-x^2-x^4\right).$$
+perche: Una primitiva di $3y$ è $\frac32y^2$. In $y=\sqrt{2-x^2}$ vale $\frac32(2-x^2)$; in $y=x^2$ vale $\frac32x^4$. Si sottrae il secondo al primo.
+
+@passo
+t: Integrale in $x$
+fa: Integriamo il polinomio, pari in $x$.
+conto: $$\frac32\int_{-1}^1(2-x^2-x^4)\,dx=\frac32\left(4-\frac23-\frac25\right)=\frac32\cdot\frac{44}{15}=\frac{22}5.$$
+perche: $\int_{-1}^12\,dx=4$, $\int_{-1}^1x^2\,dx=\frac23$, $\int_{-1}^1x^4\,dx=\frac25$. Il denominatore comune è $15$: $4-\frac23-\frac25=\frac{60-10-6}{15}=\frac{44}{15}$.
+
+@opzioni
+1: $\frac{11}3$: diverso da $\frac{22}5$, nessun passaggio corretto lo produce.
+2: $\frac{8\sqrt2}5$: diverso da $\frac{22}5$, nessun passaggio corretto lo produce.
+3: Giusta: $\frac{22}5$.
+4: $\frac{22}3$: diverso da $\frac{22}5$: lo si evita ricalcolando con cura $\int_{-1}^1x^4\,dx=\frac25$.
+5: Falsa, perché la 3 è giusta.
+
+@ricorda
+Prima le intersezioni (sostituzione), poi quale curva sta sopra, poi l'integrale interno e quello esterno. Controlla che $y$ sia sempre in ordine: estremo inferiore minore del superiore.
+
+@guida p250611a09
+metodo: polari
+titolo: Mezza corona: coordinate polari
+riconosci: Un dominio fatto di cerchi o corone ($1\le x^2+y^2\le9$) tagliato da una retta ($y\ge x$) e un integrando con $x^2+y^2$ al denominatore.
+
+@passo
+t: Perché le polari
+fa: Riconosciamo la simmetria circolare.
+conto: $$x=\rho\cos\theta,\quad y=\rho\sin\theta,\quad dx\,dy=\rho\,d\rho\,d\theta.$$
+perche: Il dominio è una corona e $x^2+y^2=\rho^2$ compare nell'integrando. In polari il dominio diventa un rettangolo in $(\rho,\theta)$ e il denominatore si semplifica. Il fattore $\rho$ è il determinante dello Jacobiano del cambio di variabili.
+origine: polari-int
+
+@passo
+t: Il dominio
+fa: Traduciamo le condizioni.
+conto: $$1\le\rho\le3,\qquad y\ge x\iff\sin\theta\ge\cos\theta\iff\frac\pi4\le\theta\le\frac{5\pi}4.$$
+perche: $1\le x^2+y^2\le9$ diventa $1\le\rho\le3$. La retta $y=x$ forma l'angolo $\frac\pi4$ con l'asse $x$, e il semipiano $y\ge x$ è quello che sta sopra, da $\frac\pi4$ a $\frac\pi4+\pi$.
+
+@passo
+t: L'integrando
+fa: Sostituiamo e semplifichiamo.
+conto: $$\frac{xy^2}{x^2+y^2}=\frac{\rho\cos\theta\cdot\rho^2\sin^2\theta}{\rho^2}=\rho\cos\theta\sin^2\theta,\qquad\text{con }\rho\text{ dello Jacobiano:}\ \rho^2\cos\theta\sin^2\theta.$$
+perche: Al numeratore compaiono $\rho^3$, al denominatore $\rho^2$: resta $\rho$. Moltiplicando per $\rho$ dello Jacobiano si ha $\rho^2$. L'integrando è un prodotto di una funzione di $\rho$ e una di $\theta$: l'integrale si separa.
+
+@passo
+t: I due integrali
+fa: Calcoliamo separatamente.
+conto: $$\int_1^3\rho^2\,d\rho=\frac{26}3,\qquad\int_{\pi/4}^{5\pi/4}\cos\theta\sin^2\theta\,d\theta=\frac{\sin^3\theta}{3}\Big|_{\pi/4}^{5\pi/4}=\frac13\left(-\frac{\sqrt2}4-\frac{\sqrt2}4\right)=-\frac{\sqrt2}6.$$
+perche: La primitiva di $\cos\theta\sin^2\theta$ è $\frac{\sin^3\theta}3$ (derivata di $\sin\theta$ per una potenza di $\sin\theta$). Con $\sin\frac{5\pi}4=-\frac{\sqrt2}2$ il cubo è $-\frac{\sqrt2}4$.
+
+@passo
+t: Il risultato
+fa: Moltiplichiamo.
+conto: $$I=\frac{26}3\cdot\left(-\frac{\sqrt2}6\right)=-\frac{13\sqrt2}9.$$
+perche: Il segno negativo ha senso: nella parte di semipiano $y\ge x$ la funzione è per lo più negativa, perché $x<0$ per $\frac\pi2<\theta<\frac{3\pi}2$ e quella zona pesa di più.
+
+@opzioni
+1: $0$: si scambia la simmetria in $x$, ma il dominio $y\ge x$ non è simmetrico rispetto all'asse $y$.
+2: Giusta: $-\frac{13\sqrt2}9$.
+3: $-\frac{9\sqrt2}{13}$: il risultato con il rapporto invertito.
+4: Falsa, perché la 2 è giusta.
+
+@ricorda
+Polari: dominio in $(\rho,\theta)$, integrando con $\rho^2$ semplificato e Jacobiano $\rho$. Per una simmetria, controlla che il dominio sia simmetrico (non solo l'integrando).

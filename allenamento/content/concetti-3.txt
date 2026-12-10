@@ -1,0 +1,100 @@
+@concetto lavoro
+sec: 7.2
+titolo: Campi conservativi e lavoro sulle curve chiuse
+chiave: Conservativo vuol dire lavoro nullo su tutte le curve chiuse, equivalente a lavoro che dipende solo dagli estremi. Una sola curva chiusa con lavoro nullo non basta; una sola con lavoro non nullo basta per dire «non conservativo».
+come: Cerca la parola decisiva: «ogni» o «esiste». Dal conservativo si scende sempre a «ogni curva chiusa ha lavoro 0». Dal lavoro di una curva sola non si sale mai al conservativo.
+extra: g07v04 g07v05 g07v06 g07v09 g07v10
+
+@regola a
+v: Se $F$ è conservativo, il lavoro lungo ogni curva regolare chiusa è $0$.
+f: Se il lavoro lungo una curva chiusa è $0$, allora $F$ è conservativo.
+perche: Il lavoro di $F=\nabla U$ lungo $\gamma$ è $U(\gamma(b))-U(\gamma(a))$, nullo se la curva è chiusa. Al contrario, con $F=(-y,x)$ una curva a otto con i due anelli di area uguale e versi opposti ha lavoro $A_1-A_2=0$, ma $\operatorname{rot}F=2\ne0$.
+q: p240124b01 p240124a02 p250611a04 p251217a02
+
+@regola b
+v: Se esiste una curva chiusa semplice e regolare con lavoro $\ne0$, allora $F$ non è conservativo.
+perche: È la contronominale della regola precedente: un campo conservativo ha lavoro nullo su tutte le curve chiuse, quindi una sola con lavoro diverso da zero basta a escluderlo.
+q: p250903b05
+
+@regola c
+v: $F$ è conservativo se e solo se il lavoro tra due punti non dipende dal cammino, cioè è lo stesso per ogni curva regolare tra $p$ e $q$.
+f: $F$ è conservativo se e solo se per ogni $p,q$ esiste una curva da $p$ a $q$ con lavoro nullo.
+perche: Per un campo non conservativo come $(-y,x)$ si trova sempre un cammino con lavoro nullo tra due punti (il lavoro varia con continuità con il cammino e cambia segno), quindi la condizione con «esiste» è soddisfatta anche da campi non conservativi. Serve «per ogni curva».
+q: p250625b03
+
+@regola d
+v: $F=-\dfrac{(x,y)}{(x^2+y^2)^{3/2}}=\nabla\dfrac1{\sqrt{x^2+y^2}}$ è conservativo su $\mathbb R^2\setminus\{(0,0)\}$, quindi ha lavoro nullo su ogni curva chiusa che non passa per l'origine, anche se contenuta in $x>0$.
+perche: Si riconosce il gradiente di $\frac1\rho$ (con $\rho=\sqrt{x^2+y^2}$): $\partial_x\frac1\rho=-\frac{x}{\rho^3}$. Avere un potenziale su tutto il dominio dà il lavoro nullo su ogni curva chiusa.
+q: p260715b06
+
+@concetto dominio-irrot
+sec: 7.3
+titolo: Irrotazionale è conservativo? Dipende dal dominio
+chiave: In un dominio semplicemente connesso un campo irrotazionale è conservativo. Se il dominio ha un buco che lo attraversa tutto (un tunnel, un asse tolto), il teorema non vale più.
+come: Cerca un anello chiuso che non si può restringere a un punto senza uscire dal dominio. In $\mathbb R^3$ una cavità chiusa all'interno non crea problemi, mentre un tunnel che attraversa il solido sì.
+extra: g07k01 g07k02 g07k03 g07k04 g07k05 g07k06 g07k07 g07k08
+
+@regola a
+v: Se $D\subseteq\mathbb R^3$ è semplicemente connesso e $F\in C^1(D)$ è irrotazionale, allora $F$ è conservativo su $D$.
+perche: Il rotore nullo dice che l'integrale su una curva chiusa è nullo quando la curva è bordo di una superficie contenuta in $D$. In un dominio semplicemente connesso ogni curva chiusa è bordo di una tale superficie.
+q: p230614f1n01
+
+@regola b
+v: Una corona tra una sfera e un ellissoide tutto contenuto al suo interno, come $\{x^2+y^2+z^2\le4,\ x^2+y^2+\frac{z^2}2\ge1\}$, è semplicemente connessa.
+f: Se l'ellissoide esce dalla sfera, come con $\frac{z^2}8$ al posto di $\frac{z^2}2$, la corona è ancora semplicemente connessa.
+perche: Con $\frac{z^2}2$ i semiassi sono $1,1,\sqrt2$, tutti minori di $2$: una cavità chiusa. Con $\frac{z^2}8$ il semiasse sull'asse $z$ è $\sqrt8>2$: l'ellissoide buca la sfera ai poli e lascia un tunnel attorno all'asse $z$. Un anello intorno all'asse non si restringe.
+q: p230712f1n04 p230712f2n01
+
+@regola c
+v: Per $D=\{x\in[1,4],\ \sqrt{y^2+z^2}\ge h(x)\}$ con $h(x)=x^3-9x^2+18x$ il raggio del buco si annulla in $x=3$ (e poi $h<0$): il buco si chiude e $D$ è semplicemente connesso.
+f: Per $x\in[1,2]$ lo stesso buco ha raggio $h(x)\ge8>0$ su tutto l'intervallo: è un tunnel.
+perche: $h(1)=10$ e $h(2)=8$, sempre positivo: il buco attraversa la lastra. Su $[1,4]$ si ha $h(3)=0$: da lì in poi il vincolo vale per ogni punto, e un anello attorno all'asse si può far scivolare e chiudere lì.
+q: p230906f2n01 p230906f1n01
+
+@concetto irrot-cons-pot
+sec: 7.3
+titolo: Irrotazionale, conservativo, potenziale: le frecce
+chiave: Conservativo $\Rightarrow$ irrotazionale (per $C^1$), sempre. Irrotazionale $\Rightarrow$ conservativo solo in un dominio semplicemente connesso. Un lavoro non nullo su una curva chiusa esclude il conservativo, non l'irrotazionale.
+come: Disegna le due frecce e controlla il verso. Per i campi con una singolarità nell'origine, il piano bucato non è semplicemente connesso, ma il semipiano $x>0$ lo è.
+extra: g07v01 g07v02 g07v03
+
+@regola a
+v: Se $F\in C^1(A)$ è conservativo su $A$, allora è irrotazionale su $A$.
+f: $F$ è irrotazionale in $D$ se e solo se è conservativo in $D$.
+perche: Da $F=\nabla U$ con $U\in C^2$ segue $\operatorname{rot}F=0$ per Schwarz. Il verso opposto fallisce su domini con buchi: $F=\frac{(-y,x)}{x^2+y^2}$ è irrotazionale su $\mathbb R^2\setminus\{0\}$ ma ha lavoro $2\pi$ sul cerchio unitario.
+q: p250625a01 p251217b06
+
+@regola b
+v: Se $F\in C^1(\mathbb R^2)$ è irrotazionale su tutto $\mathbb R^2$, il lavoro lungo ogni curva chiusa regolare è $0$.
+f: Se il lavoro lungo una curva chiusa semplice e regolare è $\ne0$, allora $F$ non è irrotazionale.
+perche: $\mathbb R^2$ è semplicemente connesso, quindi $F$ è conservativo. Se invece $A$ ha un buco, un lavoro $\ne0$ è compatibile con il rotore nullo: è esattamente il caso del vortice.
+q: p250611b04 p250903a01
+
+@regola c
+v: $F=\dfrac{(y,-x)}{x^2+4y^2}$ ha rotore nullo (le due derivate incrociate valgono entrambe $\frac{x^2-4y^2}{(x^2+4y^2)^2}$) ed è definito sul semipiano $\{x>0\}$, che è convesso: ha un potenziale, $-\frac12\arctan\frac{2y}x$.
+perche: Il semipiano $x>0$ è semplicemente connesso, quindi irrotazionale implica conservativo. Anche $\frac{(x,y)}{(x^2+y^2)^{3/2}}$ ha potenziale $-\frac1\rho$ su $x>0$ (e su tutto il piano senza origine).
+q: p260701x03 p260715x05
+
+@concetto green-flusso
+sec: 7.4
+titolo: Green, flusso e divergenza
+chiave: Nel piano la circolazione è $\oint F\cdot d\gamma=\iint(\partial_xF_2-\partial_yF_1)\,dx\,dy$ (rotore), il flusso uscente è $\oint F\cdot n\,ds=\iint\operatorname{div}F\,dx\,dy$ (divergenza). Un campo a divergenza nulla ha flusso nullo.
+come: Prima chiediti cosa devi calcolare: lavoro lungo il bordo (rotore) o flusso uscente (divergenza). Poi guarda il campo: calcolare la divergenza spesso mostra che il risultato è $0$.
+extra: g07v07 g07v08 g07k09 g08v08 g08v07 g08v06 g08v04 g08v05 g08v01 g08v02 g08v03
+
+@regola a
+v: Su un dominio $D$ normale rispetto ai due assi con $\partial^+D$ regolare a tratti e $F\in C^1$: $\displaystyle\int_{\partial^+D}F\cdot d\gamma=\iint_D\operatorname{rot}(F)\cdot e_3\,dx\,dy$.
+f: La stessa uguaglianza con $\operatorname{div}F$ al posto di $\operatorname{rot}F\cdot e_3$.
+perche: La circolazione misura quanto il campo gira lungo il bordo, quindi compare il rotore. La divergenza compare nell'altra forma del teorema, quella del flusso uscente.
+q: p250709a02 p250709b05
+
+@regola b
+v: Se $\operatorname{div}F=0$ su un cerchio, il flusso uscente dal bordo è $0$.
+f: Il flusso di $F=(x,-y)$ uscente dal cerchio di raggio $1$ centrato in $(2,2)$ è strettamente positivo (o strettamente negativo).
+perche: $\operatorname{div}F=1-1=0$ ovunque, quindi $\iint\operatorname{div}F=0$ e il flusso vale $0$ per ogni cerchio, qualunque sia il centro. Non è né positivo né negativo.
+q: p230628f1n04 p230628f4n02
+
+@regola c
+v: Il grafico $g(x,y)=(x,y,f(x,y))$ ha come vettore normale $(-f_x,-f_y,1)=(-\nabla f,1)$.
+perche: Si ottiene dal prodotto vettoriale dei vettori tangenti $g_x=(1,0,f_x)$ e $g_y=(0,1,f_y)$: $g_x\times g_y=(-f_x,-f_y,1)$.
+q: p240612a03

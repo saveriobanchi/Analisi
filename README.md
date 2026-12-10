@@ -208,3 +208,31 @@ manuale/build.py        genera manuale/dist/manuale.html (riusa guida/, esercizi
 
 Dopo una modifica: `python3 manuale/build.py` dalla radice, dopo `esercizi/build.py` (che legge `studio-NN.txt`) e
 dopo `strategia/build.py` se sono cambiati i casi.
+
+## L'allenamento
+
+`allenamento/` è il sesto documento e serve a **fare**, non a leggere: allena i due tipi di domanda dello scritto con due
+piste diverse, e le mette insieme in una stima del punteggio.
+
+- **Vero/Falso, per concetti.** 36 concetti (cosa si chiede davvero) con 99 regole: per ognuna la forma vera, la
+  trappola falsa e il perché. Tutti i 186 Vero/Falso reali dei 33 fogli stanno in una sola regola (la build lo
+  controlla); i 176 quesiti «nuovi» del portale sono attaccati al concetto e servono solo per allenarsi di più.
+- **Multiple, per metodi.** 20 metodi (le stesse venti ricette del piano) con quando si usa, l'idea, i passi e le
+  trappole; 32 esempi svolti per intero su quesiti reali, dove ogni passo ha «che cosa facciamo», «il conto», «perché» e,
+  quando serve, «da dove viene» (43 derivazioni); poi le altre multiple reali (231 in tutto) da fare «a te».
+- **Simulazione** con i punteggi veri di ogni era (vecchia e nuova modalità, soglia 16), anche sui 33 fogli reali.
+- **Ripasso a intervalli** (1, 3, 7, 14, 30 giorni) e **stima del punteggio**: probabilità di arrivare a 16, calcolata dalle
+  risposte pesate come escono nei fogli veri; non compare prima di 8 Vero/Falso e 6 multiple diverse.
+
+I progressi restano nel browser e, quando la pagina è aperta da claude.ai, nell'account (`data/users/<id>/allenamento2`).
+
+```
+allenamento/content/   concetti-*.txt (concetti e regole), guide-*.txt (esempi svolti), metodi.txt, derivazioni-*.txt
+allenamento/js/        1-core (stato, salvataggio, stima), 2-play (quesito e sessioni), 3-views, 4-sim, 5-main
+allenamento/style.css  page.html   struttura e stile
+allenamento/build.py   genera allenamento/dist/allenamento.html (riusa guida/, esercizi/dist e strategia/analisi.py)
+```
+
+La build si ferma se: un Vero/Falso reale non sta in una regola, l'opzione «Giusta» di una guida non coincide con la chiave
+del quesito, una guida cita una derivazione che non esiste, o un metodo non coincide con la ricetta del piano.
+Dopo una modifica: `python3 allenamento/build.py` dalla radice, dopo `esercizi/build.py`.

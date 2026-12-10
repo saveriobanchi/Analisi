@@ -1,0 +1,244 @@
+@metodo limiti
+nome: Limiti e continuità
+sezioni: 1.4 1.5 1.6 1.7
+quando: «Il limite di $f$ per $(x,y)\to(0,0)$ vale», «$f$ è continua in $(0,0)$», «esiste il limite». La funzione è una frazione con potenze diverse nel denominatore.
+idea: Il limite esiste solo se tutti i percorsi verso il punto danno lo stesso valore. Per negarlo bastano due percorsi con valori diversi; per dimostrarlo serve una stima valida in tutto un intorno.
+passi:
+1. Semplifica con le equivalenze ($\sin y\sim y$, $1-\cos x\sim\frac{x^2}2$, $\ln(1+u)\sim u$).
+2. Guarda gli ordini: dai pesi ($x\sim t^a$, $y\sim t^b$) trova la curva che rende uguali i termini del denominatore.
+3. Calcola il limite lungo gli assi e lungo quella curva. Valori diversi: il limite non esiste.
+4. Se tutti i percorsi sembrano dare $0$, prova una stima con $r=\sqrt{x^2+y^2}$: $|f|\le g(r)\to0$.
+trappole: Fermarsi alle rette $y=mx$, che spesso danno $0$ anche quando il limite non esiste. Scegliere come risposta il valore lungo la parabola.
+guide: p250611a07 p250122a08
+
+@metodo tratti
+nome: Funzione definita a tratti nell'origine
+sezioni: 2.6
+quando: «Sia $f(x,y)=\ldots$ per $(x,y)\ne(0,0)$ e $f(0,0)=0$. Allora…». Le opzioni sono tra «non continua», «continua e derivabile ma non differenziabile», «differenziabile».
+idea: Si sale la scala delle proprietà: continua, derivabile (derivate parziali dalla definizione), differenziabile (il resto tende a $0$). Basta un gradino che non regge per escludere tutto quello sopra.
+passi:
+1. Continuità: stima con $r$ o confronto dei gradi. Se non è continua, fine.
+2. Derivate parziali: rapporti incrementali $\frac{f(t,0)}t$ e $\frac{f(0,t)}t$.
+3. Resto: $R=\frac{f(h,k)-f_xh-f_yk}{\sqrt{h^2+k^2}}$. Provalo su $h=k=t$ (o su una curva).
+4. Se $f$ è omogenea di grado $1$ e non lineare: continua, derivabile in ogni direzione, mai differenziabile.
+trappole: Calcolare il gradiente nell'origine «a occhio» invece che dalla definizione. Fermarsi alle derivate parziali e scegliere «differenziabile».
+guide: p250611a10 p250205a09
+
+@metodo implicazioni
+nome: Continua, derivabile, differenziabile
+sezioni: 2.3 2.4
+quando: «Quale affermazione è vera?» su una funzione con valori assoluti o definita a tratti; oppure una domanda teorica sulle implicazioni.
+idea: $C^1\Rightarrow$ differenziabile $\Rightarrow$ continua e derivabile: nessuna freccia si inverte. Con un valore assoluto $|g|$ gli spigoli stanno dove $g=0$, salvo quando anche $\nabla g=0$.
+passi:
+1. Trova i punti dove $g=0$ (solo lì $|g|$ può non essere liscia).
+2. Calcola $\nabla g$ in quei punti. Se è $\ne0$: spigolo, non derivabile nella direzione del gradiente. Se è $0$: $|g|$ è differenziabile.
+3. Confronta le opzioni con le implicazioni.
+trappole: Credere che $|g|$ non sia mai differenziabile dove $g=0$.
+guide: p250625a08
+
+@metodo direzionali
+nome: Derivate direzionali e piano tangente
+sezioni: 2.1 2.2 2.5
+quando: «Rispetto a quale versore la derivata direzionale vale…», «il piano tangente al grafico ha equazione», «la direzione di massima crescita».
+idea: Se $f$ è differenziabile, $\partial_{\bar v}f=\nabla f\cdot\bar v$ con $\bar v$ versore. Il piano tangente è $z=f(P_0)+\nabla f(P_0)\cdot(P-P_0)$: stesso valore e stesso gradiente.
+passi:
+1. Calcola $f_x,f_y$ e valutale nel punto (attenzione a seno e coseno nei multipli di $\pi$).
+2. Per la direzionale: prodotto scalare con ciascun versore, controllando che abbia lunghezza $1$.
+3. Per il piano: quota $f(P_0)$, poi $z=f_0+f_x(x-x_0)+f_y(y-y_0)$.
+trappole: Usare un vettore non normalizzato. Segni di $\cos\pi=-1$ e dimenticare i fattori della regola della catena.
+guide: p230906f1n10 p250625a11
+
+@metodo hessiana
+nome: Punti critici e test dell'Hessiana
+sezioni: 3.2 3.3
+quando: «La funzione ammette un punto di sella in… e un minimo in…», «per $|\alpha|>1$ il punto critico è…».
+idea: Un estremo interno ha gradiente nullo (Fermat). Vicino a un punto critico $f-f(P_0)$ ha il segno della forma quadratica $v^THv$: definita positiva è minimo, negativa è massimo, indefinita è sella.
+passi:
+1. Risolvi $\nabla f=0$. Con un esponenziale davanti non dimenticare il termine che esce dalla derivata.
+2. Per ogni punto critico calcola $H$.
+3. $\det H<0$: sella. $\det H>0$ e $f_{xx}>0$: minimo; con $f_{xx}<0$: massimo.
+4. Se $\det H=0$ il test non dice niente: serve un altro metodo.
+trappole: Dimenticare la derivata dell'esponenziale. Perdere soluzioni dividendo per un'espressione che si può annullare.
+guide: p251217a07
+
+@metodo fermat
+nome: Punti critici senza Hessiana
+sezioni: 3.1
+quando: «Quale dei seguenti è un punto stazionario», «ha massimo assoluto», definizioni di estremo.
+idea: Un punto è critico se entrambe le derivate parziali si annullano. In un prodotto $g(x)h(y)$ le derivate sono prodotti: bastano fattori nulli.
+passi:
+1. Calcola $f_x$ e $f_y$ (o usa $g'h$ e $gh'$ per un prodotto).
+2. Sostituisci i punti proposti: basta una derivata $\ne0$ per escluderne uno.
+trappole: Credere che un punto critico sia sempre un estremo.
+guide: p230628f1n11
+
+@metodo dubbi
+nome: Casi dubbi, valori assoluti, estremi assoluti
+sezioni: 3.4 3.5
+quando: «Massimo e minimo assoluti sul dominio…», funzioni con $\det H=0$ o con moduli.
+idea: Su un compatto Weierstrass garantisce che massimo e minimo esistano. Si cercano tra i punti critici interni e sulla frontiera, ridotta a funzioni di una variabile.
+passi:
+1. Punti critici interni e loro valori.
+2. Ogni lato della frontiera: sostituisci e studia la funzione di una variabile (estremi del lato e punti critici).
+3. Confronta tutti i valori trovati.
+trappole: Considerare estremo un punto critico interno (può essere una sella). Dimenticare i vertici.
+guide: p260715b12
+
+@metodo normali
+nome: Domini normali e integrali doppi
+sezioni: 5.1 5.2
+quando: «Calcolare l'integrale doppio su…», dominio tra una parabola e una retta, un triangolo o un cerchio.
+idea: Un dominio normale si descrive con una variabile fissa e l'altra in un intervallo. L'ordine conviene sceglierlo guardando l'integranda: una funzione senza primitiva elementare in $y$ si integra prima in $x$.
+passi:
+1. Disegna il dominio e trova le intersezioni tra le curve (sostituzione).
+2. Scegli l'ordine: la funzione deve essere integrabile nella prima variabile.
+3. Integrale interno (con gli estremi in ordine), poi esterno.
+trappole: Estremi invertiti, partire dall'integrale impossibile.
+guide: p250205a10 p240207a10
+
+@metodo polari
+nome: Integrali in coordinate polari
+sezioni: 5.3
+quando: Il dominio è un cerchio, una corona o un settore (semipiano tagliato da $y=x$, $x\ge|y|$) o l'integranda contiene $x^2+y^2$.
+idea: In polari $dx\,dy=\rho\,d\rho\,d\theta$ e un settore di corona diventa un rettangolo in $(\rho,\theta)$.
+passi:
+1. Traduci il dominio in $\rho$ e $\theta$ (le rette per l'origine fissano $\theta$).
+2. Sostituisci $x=\rho\cos\theta$, $y=\rho\sin\theta$ nell'integranda e semplifica.
+3. Moltiplica per $\rho$ dello Jacobiano.
+4. Se l'integranda si separa, calcola due integrali semplici.
+trappole: Dimenticare lo Jacobiano $\rho$. Sbagliare gli angoli del semipiano ($y\ge x$: da $\frac\pi4$ a $\frac{5\pi}4$).
+guide: p250611a09
+
+@metodo simmetrie
+nome: Simmetrie, baricentri, integrali tripli
+sezioni: 5.4 5.5 5.6
+quando: Un integrale con $|x|$ o con una funzione dispari su un dominio simmetrico, il baricentro, un integrale triplo su una sfera o un cilindro.
+idea: Se il dominio e l'integranda hanno le simmetrie giuste, metà dell'integrale basta (o l'integrale è $0$). Nei tripli si scelgono le coordinate che rendono il dominio un parallelepipedo.
+passi:
+1. Cerca la simmetria del dominio, poi la parità dell'integranda.
+2. Se l'integrale si annulla, hai finito. Se è pari, calcola su metà e raddoppia.
+3. Nei tripli: cilindriche ($\rho$) se c'è un asse, sferiche ($\rho^2\sin\varphi$) se c'è un centro.
+trappole: Dimenticare di raddoppiare. Simmetria sbagliata ($y\ge x$ non è simmetrico rispetto all'asse $y$).
+guide: p260701x08
+
+@metodo curve
+nome: Curve: lunghezza, prima specie, baricentro
+sezioni: 6.1 6.2 6.3
+quando: «Calcolare la lunghezza della curva», «$\int_\gamma f\,ds$», «il baricentro della curva».
+idea: Tutti e tre i problemi usano $|\gamma'(t)|$: la lunghezza è $\int|\gamma'|$, la prima specie è $\int f(\gamma)|\gamma'|$ e il baricentro è un rapporto di integrali di prima specie.
+passi:
+1. Deriva $\gamma$ e calcola $|\gamma'|$ (spesso si semplifica con un'identità trigonometrica).
+2. Sostituisci $f(\gamma(t))$ se serve.
+3. Integra negli estremi del parametro (attenzione ai valori di $e^{2t}$ o di $\sin$ negli estremi).
+trappole: Confondere il baricentro della curva con quello del disco. Sbagliare l'estremo del parametro.
+guide: p240110a09 p240207a07 p240124a11
+
+@metodo potenziale
+nome: Potenziale e lavoro di un campo conservativo
+sezioni: 7.1 7.2
+quando: Un campo polinomiale e una curva con una parametrizzazione brutta; «per quali parametri il campo è conservativo».
+idea: Se $F=\nabla U$ il lavoro è $U(\text{fine})-U(\text{inizio})$. Su un dominio semplicemente connesso, conservativo equivale a $P_y=Q_x$.
+passi:
+1. Verifica $P_y=Q_x$ (con parametri: uguaglianza dei coefficienti).
+2. Potenziale: integra $P$ in $x$, aggiungi $\varphi(y)$, deriva in $y$ e confronta con $Q$.
+3. Calcola gli estremi della curva e la differenza.
+trappole: Calcolare l'integrale di linea invece di usare gli estremi. Dimenticare $\varphi(y)$.
+guide: p250709a10 p250903a12
+
+@metodo irrot
+nome: Irrotazionale, parametri e domini
+sezioni: 7.3
+quando: «Quanto vale $f(\pi,0)$ se il campo è irrotazionale», «per quali parametri il campo è irrotazionale».
+idea: Irrotazionale vuol dire $Q_x-P_y=0$ in ogni punto: questa è una equazione che lega le componenti. Fissa una funzione incognita a meno di una funzione dell'altra variabile.
+passi:
+1. Scrivi $Q_x=P_y$ e ricava la derivata incognita.
+2. Integra nella variabile giusta e aggiungi la funzione dell'altra variabile.
+3. Usa il dato in un punto per fissare quella funzione.
+trappole: Dimenticare la funzione di integrazione. Controllare la condizione in un solo punto.
+guide: p240207a11
+
+@metodo green
+nome: Green e flusso nel piano
+sezioni: 7.4
+quando: «Il flusso uscente da $A$ vale…», «il lavoro lungo il bordo di…», un dominio con simmetria e un parametro.
+idea: Lavoro lungo il bordo = integrale del rotore; flusso uscente = integrale della divergenza. Evitano di parametrizzare il bordo.
+passi:
+1. Decidi se serve il rotore (circolazione) o la divergenza (flusso uscente).
+2. Calcola l'integranda; con una simmetria spesso resta solo la parte costante.
+3. Integra sul dominio (spesso è solo un'area).
+trappole: Scambiare rotore e divergenza.
+guide: p240124a09
+
+@metodo superfici
+nome: Superfici, integrali di superficie e flussi
+sezioni: 8.1 8.2 8.3 8.4 8.5
+quando: «Calcolare l'area della porzione di superficie…», «integrale di superficie su un paraboloide».
+idea: $d\sigma=|\sigma_u\times\sigma_v|\,du\,dv$. Per un grafico $d\sigma=\sqrt{1+|\nabla g|^2}\,dx\,dy$; per la sfera di raggio $R$, $R^2\sin\varphi\,d\varphi\,d\theta$.
+passi:
+1. Scegli la parametrizzazione (grafico per un paraboloide, sferiche per una sfera).
+2. Scrivi $d\sigma$ e traduci i vincoli sul dominio dei parametri.
+3. Spesso $d\sigma$ si semplifica con l'integranda e resta un'area piana.
+trappole: Calcolare l'area della proiezione al posto di quella della superficie.
+guide: p251217a13 p250122a11
+
+@metodo primo
+nome: Equazioni del primo ordine
+sezioni: 9.1 9.2 9.3
+quando: «La soluzione del problema di Cauchy è…», «ha una soluzione unica definita su…», studio qualitativo.
+idea: Separabili: $\int\frac{dy}{b}=\int a$. Lineari: fattore integrante $e^{\int a}$. Esistenza e unicità: $f_y$ continua dà unicità locale.
+passi:
+1. Riconosci il tipo: prodotto $a(x)b(y)$ (separabile) oppure $y'+a y=b$ (lineare).
+2. Integra con una sola costante e imponi il dato iniziale.
+3. Controlla sempre $y(x_0)=y_0$ sulla formula.
+trappole: Dimenticare le soluzioni costanti, sbagliare la costante di integrazione, dimenticare di dividere per il fattore integrante.
+guide: p250611a11 p251217a10
+
+@metodo somiglianza
+nome: Equazioni del secondo ordine e risonanza
+sezioni: 9.4 9.5
+quando: «La soluzione del problema di Cauchy vale…», «quanto vale $\bar y(1)$», condizione all'infinito al posto di $y'(0)$.
+idea: La soluzione è omogenea più particolare. La particolare ha la forma del termine noto; se coincide con una soluzione dell'omogenea (risonanza) si moltiplica per $x$ (o $x^2$ se la radice è doppia).
+passi:
+1. Equazione caratteristica e omogenea.
+2. Confronta il termine noto con le radici: risonanza o no.
+3. Calcola il coefficiente della particolare (spesso con $y=u\,e^{\lambda x}$).
+4. Soluzione generale e condizioni iniziali (sulla somma).
+trappole: Dimenticare la risonanza. Imporre le condizioni sull'omogenea.
+guide: p240207a12 p250903a10
+
+@metodo numeriche
+nome: Serie numeriche
+sezioni: 10.1 10.2 10.3 10.5
+quando: «La serie converge», «ha come insieme di convergenza», «converge ma non assolutamente».
+idea: Il termine generale deve tendere a $0$. Poi: geometrica ($|q|<1$), confronto con $\frac1{n^p}$, Leibniz per i segni alterni.
+passi:
+1. Il termine tende a $0$? Se no, la serie non converge.
+2. Riconosci la serie campione (geometrica, armonica generalizzata).
+3. Segni alterni: Leibniz per la semplice, confronto per i moduli.
+trappole: Includere il bordo $|q|=1$. Credere che il logaritmo basti a far convergere.
+guide: p251217a08 p250625a07
+
+@metodo potenze
+nome: Insieme di convergenza di una serie di potenze
+sezioni: 10.4
+quando: «La serie di potenze converge per ogni $x\in$», «il raggio di convergenza è», «converge assolutamente».
+idea: Il raggio $R$ separa la convergenza (dentro) dalla divergenza (fuori). Agli estremi si studia la serie numerica che resta.
+passi:
+1. Centro e variabile: se alla $n$ c'è $g(x)$, poni $t=g(x)$.
+2. Raggio con termini dominanti, radice o rapporto.
+3. Estremi, uno per uno: il termine generale tende a $0$? Poi un criterio.
+4. Torna a $x$ risolvendo la disequazione.
+trappole: Decidere gli estremi a occhio. Fermarsi all'insieme in $t$.
+guide: p250122a12 p230906f1n09
+
+@metodo composte
+nome: Composte, operatori e rotore con parametri
+sezioni: 2.7 4.1 4.2 4.3 4.4 4.5
+quando: «Il campo è irrotazionale quando…», derivata lungo una curva, tipo scalare o vettore di un'espressione.
+idea: Operatori e catena si calcolano con regole di derivazione; una condizione «per ogni punto» si traduce in coefficienti nulli.
+passi:
+1. Calcola le due derivate richieste (regola del quoziente se serve).
+2. Sottrai e raccogli i monomi indipendenti.
+3. Annulla ogni coefficiente.
+trappole: Controllare la condizione in un solo punto. Dimenticare la regola della catena.
+guide: p250709a09

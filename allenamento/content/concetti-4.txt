@@ -1,0 +1,252 @@
+@concetto esist-unic
+sec: 9.1
+titolo: Esistenza, unicità e intervallo di definizione
+chiave: Con $f(t,y)$ continua c'è almeno una soluzione; se $f_y$ è continua (o $f$ è Lipschitz in $y$) è anche unica, ma solo vicino al dato iniziale. L'intervallo massimo dipende da dove l'equazione è definita e da eventuali esplosioni.
+come: Controlla tre cose: dove sono definiti i coefficienti, se $f_y$ esiste continua attorno al dato iniziale, se la soluzione può esplodere in tempo finito. Un'equazione lineare ha soluzione su tutto l'intervallo dove i coefficienti sono continui.
+extra: g09v01 g09v02
+
+@regola a
+v: Per $y'=y\sin x+\ln x$ (lineare con coefficienti continui su $(0,+\infty)$) la soluzione con $y(2)=0$ è unica e definita su tutto $(0,+\infty)$; non esiste su $(a,+\infty)$ con $a<0$ perché $\ln x$ non è definito per $x\le0$.
+f: La stessa soluzione è definita su $(1,+\infty)$ ma non su $(a,+\infty)$ con $a<1$.
+perche: Il punto $1$ non ha nulla di speciale: $\ln x$ è continuo su tutto $(0,+\infty)$ e la soluzione si estende fino a $x=0$. Una soluzione su $(1,+\infty)$ è solo una restrizione, quindi esistono anche soluzioni definite su $(a,+\infty)$ con $0<a<1$.
+q: p230628f1n02 p230628f4n01
+
+@regola b
+v: $y'=y^\alpha$ con $\alpha>1$ e $y(0)=3$ ha un'unica soluzione locale di classe $C^1$ vicino a $x=0$.
+perche: Vicino a $y=3>0$ la funzione $y^\alpha$ è derivabile con derivata $\alpha y^{\alpha-1}$ continua, quindi vale il teorema di Cauchy-Lipschitz locale. La soluzione può esplodere in tempo finito, ma l'esistenza e l'unicità locali restano.
+q: p250903a02 p250903b02
+
+@regola c
+v: $y'=2y^{1/2}$ con $y(0)=0$ non ha soluzione unica: $y\equiv0$ e $y=t^2$ (per $t\ge0$) risolvono entrambe il problema.
+f: Il problema di Cauchy $y'=2\sqrt y$, $y(0)=0$ ha una soluzione unica definita su $\mathbb R$.
+perche: La funzione $\sqrt y$ non è Lipschitz in $y=0$: la derivata $\frac1{2\sqrt y}$ non è limitata. Per $y'=y^{1/2}$ le due soluzioni sono $0$ e $\frac{t^2}4$ per $t\ge0$.
+q: p250709a06 p250709b03
+
+@regola d
+v: In $y'=g(y)^2+1$ con $g$ continua ogni soluzione è strettamente crescente (la derivata è $\ge1$).
+f: Per ogni $g$ continua esiste una soluzione strettamente crescente definita su tutto $\mathbb R$ con limite $+\infty$ (o definita in un intervallo limitato e con limite $+\infty$).
+perche: Dipende da $g$: con $g\equiv0$ si ha $y=t+c$ (globale, senza esplosione); con $g(y)=y$ si ha $y'=y^2+1$ e $y=\tan t$, che esplode in tempo finito. Quindi nessuna delle due affermazioni vale «sicuramente».
+q: p230906f1n04 p230906f2n04
+
+@concetto monotonia
+sec: 9.1
+titolo: Monotonia e studio qualitativo
+chiave: Il segno di $f(t,y)$ lungo la soluzione dà la monotonia. Le soluzioni costanti (zeri di $f$) fanno da barriere: due soluzioni distinte non si incrociano per unicità, quindi una soluzione resta tra due equilibri.
+come: Trova gli zeri di $f$ rispetto a $y$ (equilibri). Poi trova in quale fascia cade il dato iniziale: da lì sai il segno di $y$ e se $y$ cresce o decresce.
+extra: g09u01 g09u02 g09u03 g09u04 g09u05 g09u06 g09u07
+
+@regola a
+v: Se $f(y)>0$ per ogni $y$, ogni soluzione di $y'=f(y)$ è strettamente crescente; se $f(y)<0$ per ogni $y$ è strettamente decrescente.
+f: $y'=-y^4-1$ con $y(0)=1$ ha una soluzione crescente.
+perche: $-y^4-1<0$ per ogni $y$, quindi $y'<0$: la soluzione decresce. Invece $y'=y^4+4>0$ dà una soluzione crescente per ogni dato iniziale, anche $y(0)=3$.
+q: p250122b05 p250122a06
+
+@regola b
+v: Per $y'=(y+4)(y+2)(y-2)(y-4)$ le funzioni costanti $\pm2,\pm4$ sono soluzioni. Se $y(0)=3$ la soluzione resta in $(2,4)$, quindi è sempre positiva; se $y(0)=-3$ resta in $(-4,-2)$, quindi è sempre negativa.
+perche: Per il teorema di unicità due soluzioni distinte non si toccano. Una soluzione che parte da $3$ non può raggiungere il valore $2$ o $4$ in un tempo finito, perché lì c'è già un'altra soluzione (la costante).
+q: p250205a06 p250205b01
+
+@concetto separabili
+sec: 9.2
+titolo: Equazioni a variabili separabili
+chiave: $y'=a(t)\,b(y)$ è separabile: si può mettere $y$ da una parte e $t$ dall'altra. Una somma $a(t)b(y)+c(t)$ in generale non lo è.
+come: Porta tutto a destra, raccogli e controlla se il membro destro è un prodotto $a(t)\cdot b(y)$. Per verificare una soluzione proposta, sostituiscila e controlla anche il dato iniziale.
+extra: g09v07
+
+@regola a
+v: $y'-x^2y^2=5x^2y$ equivale a $y'=x^2(y^2+5y)$: il membro destro è prodotto di una funzione di $x$ e una di $y$.
+f: $y'=xy^2+5$ è a variabili separabili.
+perche: Con la somma $xy^2+5$ non si può raccogliere un fattore che dipende solo da $x$ e uno solo da $y$. Per $y'=xy^2$ invece sì.
+q: p260114a02 p260114b01
+
+@regola b
+v: $y=\dfrac2{3-2t^2}$ risolve $y'=2ty^2$, $y(1)=2$: $y'=\dfrac{8t}{(3-2t^2)^2}=2t\,y^2$ e $y(1)=2$.
+perche: Per controllare una soluzione si derivano entrambi i membri e si sostituisce, poi si calcola il valore in $t=1$: $\frac{2}{3-2}=2$.
+q: p260128x03
+
+@concetto lineari1
+sec: 9.3
+titolo: Equazioni lineari del primo ordine
+chiave: Una combinazione lineare di soluzioni è soluzione solo se le due equazioni hanno lo stesso coefficiente davanti a $y$; il prodotto di due soluzioni, in generale, non lo è. Con coefficienti continui su $\mathbb R$ esiste una soluzione su tutto $\mathbb R$.
+come: Scrivi l'equazione soddisfatta dalla combinazione che ti viene proposta e controlla se coincide con quella dell'enunciato. Se compaiono coefficienti diversi, la combinazione non risolve nulla di semplice.
+extra: g09v06 g09v10
+
+@regola a
+v: Se $y_1'+y_1=f$ e $y_2'+y_2=g$, allora $y_1+y_2$ risolve $y'+y=f+g$.
+f: Allora $y_1y_2$ risolve $y'+y=fg$.
+perche: La derivata del prodotto è $y_1'y_2+y_1y_2'$, che non è combinazione lineare delle due equazioni. Sottraendo $y_f'+3y_f=f$ e $y_g'+2y_g=g$ si ottiene $(y_f-y_g)'+3y_f-2y_g=f-g$: non è $y'-y=f-g$ perché i coefficienti sono diversi.
+q: p250205a04 p250205b04
+
+@regola b
+v: $y'+e^{-x^2}y=1$ (e $y'+e^{x^2}y=1$) ha una soluzione definita su tutto $\mathbb R$.
+perche: Il coefficiente $a(x)=e^{\mp x^2}$ è continuo su $\mathbb R$, così come il secondo membro $1$. Il fattore integrante $e^{\int a}$ è definito per ogni $x$, e la formula risolutiva dà una soluzione globale.
+q: p250625a03 p250625b04
+
+@concetto omog2
+sec: 9.4
+titolo: Lineari del secondo ordine omogenee: radici e soluzioni
+chiave: $y''+ay'+by=0$ ha soluzioni $e^{\lambda t}$ con $\lambda$ radice di $\lambda^2+a\lambda+b=0$. Con radice doppia $\lambda$ le soluzioni sono $(c_1+c_2t)e^{\lambda t}$.
+come: Scrivi l'equazione caratteristica. Se la domanda dice «$y'=y$» la soluzione è $ce^t$, quindi $\lambda=1$ deve essere radice. Se compare un fattore $t$, la radice è doppia.
+extra: g09j01 g09j02 g09j03 g09j04 g09j05 g09j06 g09j07 g09j08 g09j09 g09j10 g09v08 g09v09
+
+@regola a
+v: Una funzione non nulla con $y'=y$ è $ce^t$, $c\ne0$. Risolve $y''-2y'+y=0$ perché $\lambda=1$ è radice di $(\lambda-1)^2$.
+f: Esiste una funzione non nulla con $y'=y$ che risolve $y''+2y'+y=0$.
+perche: Per $y=ce^t$ si ha $y''+2y'+y=4ce^t$, che si annulla solo con $c=0$. L'equazione caratteristica $(\lambda+1)^2$ ha radice $-1$, non $1$.
+q: p230712f2n04 p230712f1n05
+
+@regola b
+v: Per $y''-2y'+y=0$ le soluzioni sono $(c_1+c_2t)e^t$; $y=te^t$ soddisfa $y'=y+e^t$ e $y''=y'+e^t$.
+perche: $y=te^t$ dà $y'=e^t+te^t=y+e^t$ e $y''=2e^t+te^t=y'+e^t$. Le due relazioni sono vere perché il fattore $t$ fa comparire il termine $e^t$ in più.
+q: p240124a01 p240124b05
+
+@regola c
+v: Con radice doppia $-1$: $y=(c_1+c_2t)e^{-t}$ e ogni soluzione tende a $0$; con radice doppia $+1$: $y=(c_1+c_2t)e^t$ e la soluzione con $y(0)=1$, $y'(0)=1$ è $e^t$, che tende a $+\infty$.
+perche: Dal problema di Cauchy: $c_1=1$ e $y'(0)=-c_1+c_2=-1$ implica $c_2=0$, cioè $y=e^{-t}$. Nell'altro caso $y'(0)=c_1+c_2=1$ implica $c_2=0$ e $y=e^t$.
+q: p251217a06 p251217b02
+
+@concetto struttura
+sec: 9.5
+titolo: Struttura delle soluzioni e risonanza
+chiave: Per $L[y]=y''+ay'+by$: $L[y_O]=0$, $L[y_P]=f$. Quindi $L[\alpha y_O+\beta y_P]=\beta f$: è soluzione se e solo se $\beta=1$. L'integrale generale è $y_P+c_1y_1+c_2y_2$, con due costanti.
+come: Calcola $L$ della combinazione che ti dà il testo. Se esce $f$, è soluzione; se esce $2f$, $0$ o $-2f$, no. Se il termine noto è una soluzione dell'omogenea (risonanza), la soluzione particolare ha un fattore $t$ in più.
+extra: g09v03 g09v04 g09v05
+
+@regola a
+v: $y_P-y_O$ e $y_P+4y_O$ risolvono $L[y]=f$; $\alpha y_O+\beta y_P$ la risolve se e solo se $\beta=1$.
+f: $2y_P+2y_O$ risolve ancora l'equazione.
+perche: $L[2y_P+2y_O]=2f\ne f$. Invece $L[y_P+4y_O]=f+0=f$.
+q: p240110a04 p240207b03 p240207a01 p250611a06
+
+@regola b
+v: La soluzione generale è $y_P+c_1y_1+c_2y_2$, con $y_1,y_2$ soluzioni indipendenti dell'omogenea.
+f: La soluzione generale è $\alpha y_O+\beta y_P$ con $\alpha,\beta\in\mathbb R$.
+perche: Nella forma proposta compare una sola soluzione dell'omogenea, quindi una sola costante libera, mentre l'equazione è del secondo ordine e ne servono due. Inoltre $\beta$ deve valere $1$.
+q: p250611b02
+
+@regola c
+v: Per $y''-3y'=e^{3t}$ la soluzione particolare è $y_p=\frac13te^{3t}$: il fattore $t$ serve perché $3$ è radice dell'equazione caratteristica $\lambda^2-3\lambda=0$.
+f: $y_p=\frac13e^{3t}$ è una soluzione particolare.
+perche: Per $y=ae^{3t}$ si ha $y''-3y'=9ae^{3t}-9ae^{3t}=0\ne e^{3t}$. Con $y=\frac13te^{3t}$: $y'=\frac13e^{3t}+te^{3t}$, $y''=2e^{3t}+3te^{3t}$, quindi $y''-3y'=e^{3t}$.
+q: p240612a05
+
+@regola d
+v: Se $u$ risolve $L[y]=0$ e $v$ risolve $L[y]=g$, allora $u+cv$ risolve $L[y]=cg$.
+f: $w=u-2v$ risolve $L[y]=e^t\cos t$ (la stessa $g$ di $v$).
+perche: $L[u-2v]=0-2g=-2g\ne g$. La combinazione ha come secondo membro il coefficiente moltiplicativo davanti a $v$.
+q: p260701x05
+
+@concetto serie-nec
+sec: 10.1
+titolo: Condizione necessaria e serie geometrica
+chiave: Se la serie converge, i termini tendono a $0$. Se i termini non tendono a $0$ la serie non converge. La geometrica $\sum q^k$ converge se e solo se $|q|<1$.
+come: Prima calcola il limite del termine generale: se non è $0$ hai già finito. Altrimenti passi ai criteri. Per una serie di potenze di una funzione, risolvi $|q(x)|<1$ senza dimenticare che la soluzione può essere un insieme di intervalli.
+extra: g10v01 g10w04
+
+@regola a
+v: Se $\lim a_n\ne0$ (o non esiste), allora $\sum a_n$ non converge.
+f: Se $\lim a_n=0$, allora $\sum a_n$ converge.
+perche: Per $\sum\frac1n$ il termine tende a $0$ ma la serie diverge. Per $\sum(-1)^n\frac{n^2+1}{n^2+2}$ i termini hanno modulo $\to1$, non a $0$, quindi la serie non converge.
+q: p250903a04 p230628f1n05 p230628f4n03
+
+@regola b
+v: Per $\sum_k(2\sin x)^k$ la serie converge se e solo se $|2\sin x|<1$, cioè $|\sin x|<\frac12$: l'insieme è $\bigcup_k\left(k\pi-\frac\pi6,\,k\pi+\frac\pi6\right)$.
+f: L'insieme di convergenza è un intervallo (con raggio $\frac12$ o $\frac\pi6$).
+perche: Il «raggio» $\frac12$ riguarda la variabile $\sin x$, non $x$. E poiché $\sin x$ è periodica, l'insieme di convergenza è una infinità di intervalli, uno per ogni multiplo di $\pi$, non un solo intervallo.
+q: p230906f1n05 p230906f2n05
+
+@regola c
+v: Se $a>1$, i termini di $\sum\dfrac{n^{an}}{\sqrt n\,a^{\sqrt n}}$ non tendono a $0$ (anzi tendono a $+\infty$).
+f: Se $a>1$ la serie converge.
+perche: Il numeratore $n^{an}=e^{an\ln n}$ cresce molto più in fretta del denominatore $a^{\sqrt n}=e^{\sqrt n\ln a}$. Il termine generale diverge, quindi la serie non converge.
+q: p240612a06
+
+@concetto confronto
+sec: 10.2
+titolo: Criteri di confronto e serie notevoli
+chiave: Con termini positivi: se $a_n=o(b_n)$ e $\sum b_n$ converge, converge anche $\sum a_n$. Se $\sum b_n$ diverge non si può dire nulla su $\sum a_n$.
+come: Confronta $a_n$ con una serie nota. $\sum\frac1{n^p}$ converge se e solo se $p>1$; $\sum\frac1{n(\ln n)^q}$ converge se e solo se $q>1$.
+extra: g10v02 g10v03 g10w01 g10w02 g10w03
+
+@regola a
+v: Se $a_n,b_n\ge0$, $a_n=o(b_n)$ e $\sum b_n<\infty$, allora $\sum a_n<\infty$.
+f: Con $a_n=o(b_n)$ e $\sum b_n=+\infty$ anche $\sum a_n=+\infty$.
+perche: Il confronto passa da una serie più grande a una più piccola solo se la maggiore converge. Per $a_n=\frac1{n^2}=o\left(\frac1n\right)$: $\sum\frac1n$ diverge ma $\sum\frac1{n^2}$ converge.
+q: p250709a04 p250709b06
+
+@regola b
+v: $\sum\frac1{n(\ln n)^q}$ converge se e solo se $q>1$.
+f: $\displaystyle\sum_{n\ge2}\frac1{n\ln n}$ converge.
+perche: Con $q=1$ la serie diverge (criterio dell'integrale: $\int\frac{dx}{x\ln x}=\ln\ln x\to\infty$). Il fattore $\ln n$ non è abbastanza grande per compensare il termine di $\frac1n$.
+q: p240110a03
+
+@concetto leibniz
+sec: 10.3
+titolo: Serie a segni alterni e criterio di Leibniz
+chiave: Per $\sum(-1)^na_n$ con $a_n>0$: se $a_n\to0$ e $a_n$ è decrescente allora converge. Senza monotonia il criterio non si applica.
+come: Controlla tre condizioni: segni alterni, $a_n\to0$, $a_n$ decrescente. Con $\frac1{n^p}$ la serie alternata converge se e solo se $p>0$ (decrescente e infinitesimo).
+extra: g10a01 g10a02 g10a03 g10a04 g10v09
+
+@regola a
+v: $\sum\frac{(-1)^n}{n^p}$ converge se e solo se $p>0$: con $p=\alpha-1$ vale $\alpha>1$, con $p=2-\alpha$ vale $\alpha<2$.
+perche: Se $p>0$ i termini $\frac1{n^p}$ decrescono a $0$ e vale Leibniz. Se $p\le0$ i termini non tendono a $0$ e la serie non converge. Per $\alpha\in(-3,2)$ l'esponente $2-\alpha$ sta in $(0,5)$: positivo.
+q: p250205a05 p250205b02
+
+@regola b
+v: Se $a_n>0$, $a_n\to0$ e $a_n$ è decrescente, allora $\sum(-1)^na_n$ converge.
+f: Se $a_n>0$ e $a_n\to0$, allora $\sum(-1)^na_n$ converge.
+perche: Manca la monotonia: Leibniz richiede che $a_n$ decresca. Esistono successioni positive infinitesime ma non monotone per le quali la serie alternata diverge.
+q: p250903b04
+
+@concetto potenze-punto
+sec: 10.4
+titolo: Serie di potenze: da un punto al raggio
+chiave: Se una serie di potenze converge in un punto $x_1$, converge assolutamente in tutti i punti con $|x-x_0|<|x_1-x_0|$. Se non converge in $x_1$, non converge nei punti più lontani del centro.
+come: Calcola la distanza dal centro del punto dato e del punto da studiare. Più vicino: converge assolutamente. Più lontano (con divergenza data): diverge. Alla stessa distanza non si può dire nulla.
+extra: g10v04 g10v05 g10v06 g10v07 g10v08
+
+@regola a
+v: Se $\sum b_nx^n$ converge in $x_1\ne0$, converge per ogni $x$ con $|x|<|x_1|$, cioè nell'intervallo aperto $(-|x_1|,|x_1|)$.
+f: Converge in tutto l'intervallo chiuso $[-|x_1|,|x_1|]$.
+perche: Il teorema copre solo i punti strettamente più vicini al centro di $x_1$. Per $\sum\frac{x^n}{n}$ la serie converge in $x_1=-1$, ma in $x=+1$ (che sta a distanza uguale) diverge: l'intervallo chiuso $[-1,1]$ non è tutto di convergenza.
+q: p250122a02 p250122b06 p251217a03
+
+@regola b
+v: Se $\sum a_nx^n$ non converge in $x_1\ne0$, non converge per nessun $x>|x_1|$.
+perche: Se convergesse in un $x>|x_1|$, per il teorema precedente convergerebbe anche in $x_1$, che sta più vicino al centro: contraddizione.
+q: p251217b04
+
+@regola c
+v: Se $\sum a_k(x-1)^k$ converge in $x=0$ (distanza $1$ dal centro), converge per $|x-1|<1$; per esempio $\sum\frac{a_k}{2^k}$ corrisponde a $x-1=\frac12$ e converge.
+f: Converge anche $\sum a_k$ (che corrisponde a $x-1=1$, la stessa distanza).
+perche: A distanza uguale, cioè $x=2$, il teorema non dice nulla: la serie può convergere o divergere. $\frac12<1$ invece è dentro il raggio.
+q: p250709b02 p250709a05
+
+@regola d
+v: Se $\sum a_n(x-2)^n$ converge in $x=5$ (distanza $3$ dal centro), converge assolutamente in $x=-\frac12$ (distanza $\frac52<3$). Se $\sum a_n(x-3)^n$ converge in $x=-5$ (distanza $8$), converge assolutamente in $x=8$ (distanza $5<8$).
+perche: In entrambi i casi il punto da studiare è più vicino al centro di quello dato. La parola «assolutamente» è lecita perché all'interno del raggio la convergenza è assoluta.
+q: p260715b03 p260715x04
+
+@concetto potenze-estremi
+sec: 10.4
+titolo: Serie di potenze: comportamento agli estremi
+chiave: Il raggio dice cosa succede dentro e fuori. Agli estremi dell'intervallo ($x_0\pm R$) va studiata la serie numerica che resta: possono convergere entrambi, uno solo o nessuno.
+come: Calcola $R$ con il rapporto o la radice. Poi sostituisci $x=x_0\pm R$ e usa uno dei criteri: confronto asintotico per i termini positivi, Leibniz per gli alternati.
+extra: g10v10
+
+@regola a
+v: $\sum\frac{(x-2)^n}{\sqrt n\,(n+2)}$ ha $R=1$ e agli estremi $x=1,3$ i termini hanno modulo $\frac1{\sqrt n(n+2)}\sim n^{-3/2}$: la serie converge assolutamente in $[1,3]$.
+perche: $\sum n^{-3/2}$ converge perché $\frac32>1$. Quindi anche gli estremi appartengono all'insieme di convergenza.
+q: p250625a02
+
+@regola b
+v: $\sum\frac{(x-3)^n}{\sqrt{n^2+2}}$ ha $R=1$; in $x=2$ converge (a segni alterni, termini $\sim\frac1n\downarrow0$), in $x=4$ diverge (termini $\sim\frac1n$).
+f: La serie converge per ogni $x\in[2,4]$.
+perche: Il termine $\frac1{\sqrt{n^2+2}}\sim\frac1n$ dà la serie armonica per $x=4$, che diverge. L'insieme di convergenza è $[2,4)$.
+q: p250625b05
+
+@regola c
+v: Se $R$ è finito e positivo, il comportamento in $\pm R$ non è determinato da $R$: serve uno studio diretto, e può essere diverso nei due estremi.
+f: Se $R$ è finito, la serie converge in $x=R$ e in $x=-R$.
+perche: $\sum\frac{x^n}{n}$ ha $R=1$, converge in $x=-1$ e diverge in $x=1$. $\sum x^n$ ha $R=1$ e diverge in entrambi.
+q: p260701x02

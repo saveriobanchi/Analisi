@@ -1,0 +1,180 @@
+@guida p260701x08
+metodo: simmetrie
+titolo: Integrale di $|x|$ con una simmetria
+riconosci: Un dominio delimitato da curve pari in $x$ ($x^2-4$ e $2-|x|$) e un integrando con un valore assoluto. Il modulo di $x$ è un indizio forte di simmetria.
+
+@passo
+t: Perché si può raddoppiare
+fa: Controlliamo che il problema sia simmetrico rispetto all'asse $y$.
+conto: $$(x,y)\in D\iff(-x,y)\in D,\qquad f(x,y)=|x|=f(-x,y).$$
+perche: Le curve $x^2-4$ e $2-|x|$ sono pari in $x$, quindi il dominio è speculare rispetto all'asse $y$. Anche l'integranda $|x|$ è pari in $x$. Allora le due metà ($x\ge0$ e $x\le0$) danno lo stesso contributo e basta calcolarne una e raddoppiare.
+origine: simmetria
+
+@passo
+t: Dove si incontrano le due curve
+fa: Risolviamo $x^2-4=2-|x|$.
+conto: $$|x|^2+|x|-6=0\;\Rightarrow\;(|x|-2)(|x|+3)=0\;\Rightarrow\;|x|=2.$$
+perche: Poniamo $u=|x|\ge0$ (così $x^2=u^2$): $u^2+u-6=0$ ha radici $u=2$ e $u=-3$. La seconda non è accettabile perché $u\ge0$. Gli estremi sono $x=\pm2$, e nella metà destra $0\le x\le2$.
+
+@passo
+t: Lunghezza del segmento in $y$ (metà destra)
+fa: Per $0\le x\le2$ si ha $|x|=x$.
+conto: $$x^2-4\le y\le2-x\;\Rightarrow\;\text{lunghezza}=(2-x)-(x^2-4)=6-x-x^2.$$
+perche: A ogni $x$ fissato, $y$ va dalla parabola alla retta. Per $x\in[0,2]$ la retta sta sopra la parabola (altrimenti il dominio sarebbe vuoto).
+
+@passo
+t: Integrale sulla metà destra
+fa: Integrale in $y$ (che dà la lunghezza), poi in $x$.
+conto: $$\int_0^2x\,(6-x-x^2)\,dx=\Big[3x^2-\tfrac{x^3}3-\tfrac{x^4}4\Big]_0^2=12-\tfrac83-4=\tfrac{16}3.$$
+perche: L'integranda $x$ non dipende da $y$, quindi l'integrale interno in $y$ è $x$ per la lunghezza del segmento. Poi si integra il polinomio $6x-x^2-x^3$.
+
+@passo
+t: Si raddoppia
+fa: Mettiamo insieme le due metà.
+conto: $$I=2\cdot\frac{16}3=\frac{32}3.$$
+perche: La metà sinistra dà lo stesso valore della destra per la simmetria. Dimenticare di raddoppiare porta a $\frac{16}3$.
+
+@opzioni
+1: $\frac{16}3$: è l'integrale su metà dominio. Si sceglie se ci si dimentica di raddoppiare.
+2: Giusta: $\frac{32}3$.
+3: $\frac83$: diverso da $\frac{32}3$, nessun passaggio corretto lo produce.
+4: Falsa, perché la 2 è giusta.
+
+@ricorda
+Prima controlla la simmetria del dominio e dell'integranda. Poi calcola sulla metà più comoda (qui $x\ge0$, dove $|x|=x$) e moltiplica per il numero di parti uguali.
+
+@guida p240110a09
+metodo: curve
+titolo: Lunghezza di un arco di cicloide
+riconosci: Una curva parametrica con componenti $t-\sin t$ e $1-\cos t$ (cicloide), un intervallo di parametro e «calcolare la lunghezza».
+
+@passo
+t: La formula
+fa: Ricordiamo la lunghezza di una curva.
+conto: $$L_\gamma=\int_a^b\|\gamma'(t)\|\,dt.$$
+perche: La curva si approssima con una spezzata: ogni tratto ha lunghezza $\approx\|\gamma'(t)\|\,\Delta t$. Sommando e facendo il limite si ottiene l'integrale della norma della velocità.
+origine: lunghezza
+
+@passo
+t: Il vettore velocità
+fa: Deriviamo le due componenti.
+conto: $$\gamma'(t)=\big(2-2\cos2t,\ 2\sin2t\big).$$
+perche: Per $x(t)=2t-\sin2t$ la derivata è $2-2\cos2t$ (regola della catena sul $\sin2t$). Per $y(t)=1-\cos2t$ la derivata è $2\sin2t$.
+origine: catena-1
+
+@passo
+t: Il modulo al quadrato
+fa: Sommiamo i quadrati.
+conto: $$\|\gamma'\|^2=4(1-\cos2t)^2+4\sin^22t=4\big(2-2\cos2t\big)=8(1-\cos2t).$$
+perche: Sviluppando $(1-\cos2t)^2=1-2\cos2t+\cos^22t$ e usando $\cos^22t+\sin^22t=1$ resta $2-2\cos2t$.
+
+@passo
+t: Semplifichiamo con la formula di bisezione
+fa: Usiamo $1-\cos2t=2\sin^2t$.
+conto: $$\|\gamma'\|^2=16\sin^2t\;\Rightarrow\;\|\gamma'\|=4|\sin t|=4\sin t\ \text{ su }[0,\tfrac\pi4].$$
+perche: La formula $\cos2t=1-2\sin^2t$ si ottiene da $\cos2t=\cos^2t-\sin^2t$ e $\cos^2t=1-\sin^2t$. Nell'intervallo $[0,\frac\pi4]$ si ha $\sin t\ge0$, quindi il valore assoluto si toglie senza cambiare segno.
+origine: bisezione
+
+@passo
+t: L'integrale
+fa: Integriamo $4\sin t$.
+conto: $$L=\int_0^{\pi/4}4\sin t\,dt=4\Big[-\cos t\Big]_0^{\pi/4}=4\left(1-\frac{\sqrt2}2\right)=4-2\sqrt2.$$
+perche: La primitiva di $\sin t$ è $-\cos t$. In $\frac\pi4$ vale $-\frac{\sqrt2}2$, in $0$ vale $-1$. La differenza è $1-\frac{\sqrt2}2$.
+
+@opzioni
+1: $2+3\sqrt2\approx6{,}2$: molto più grande della lunghezza vera, che è circa $1{,}17$.
+2: $4-\sqrt2\approx2{,}6$: diverso da $4-2\sqrt2$, nessun passaggio corretto lo produce.
+3: Giusta: $4-2\sqrt2$.
+4: $2-\sqrt2$: è esattamente la metà del risultato giusto, come se la velocità fosse $2\sin t$ anziché $4\sin t$.
+5: Falsa, perché la 3 è giusta.
+
+@ricorda
+Lunghezza = $\int\|\gamma'\|\,dt$. Spesso la norma al quadrato si semplifica con un'identità trigonometrica (qui la bisezione) fino a diventare una norma facile da integrare.
+
+@guida p240207a07
+metodo: curve
+titolo: Integrale di prima specie su una spirale
+riconosci: «Calcolare $\int_\gamma f\,ds$» con $\gamma$ che contiene un fattore $e^t$ (spirale logaritmica) e $f$ funzione della distanza dall'origine.
+
+@passo
+t: La formula
+fa: Scriviamo l'integrale di prima specie.
+conto: $$\int_\gamma f\,ds=\int_a^bf(\gamma(t))\,\|\gamma'(t)\|\,dt.$$
+perche: L'elemento di lunghezza è $ds=\|\gamma'(t)\|\,dt$. L'integrale somma i valori di $f$ sui tratti della curva, pesati con la lunghezza: non importa il verso.
+origine: prima-specie
+
+@passo
+t: La velocità
+fa: Deriviamo $\gamma(t)=(e^t\cos t,\ e^t\sin t)$.
+conto: $$\gamma'(t)=e^t(\cos t-\sin t,\ \sin t+\cos t).$$
+perche: Regola del prodotto su ogni componente: $(e^t\cos t)'=e^t\cos t-e^t\sin t$ e $(e^t\sin t)'=e^t\sin t+e^t\cos t$.
+origine: catena-1
+
+@passo
+t: La norma
+fa: Calcoliamo $\|\gamma'\|$.
+conto: $$\|\gamma'\|^2=e^{2t}\big[(\cos t-\sin t)^2+(\cos t+\sin t)^2\big]=2e^{2t}\;\Rightarrow\;\|\gamma'\|=\sqrt2\,e^t.$$
+perche: I doppi prodotti $\mp2\sin t\cos t$ si cancellano e restano $2(\cos^2t+\sin^2t)=2$.
+
+@passo
+t: La funzione sulla curva
+fa: Sostituiamo $\gamma(t)$ in $f(x,y)=\sqrt{x^2+y^2}$.
+conto: $$f(\gamma(t))=\sqrt{e^{2t}(\cos^2t+\sin^2t)}=e^t.$$
+perche: La funzione $f$ è la distanza dall'origine, e sulla spirale la distanza vale $e^t$.
+
+@passo
+t: L'integrale
+fa: Moltiplichiamo e integriamo.
+conto: $$I=\int_0^{\pi/2}e^t\cdot\sqrt2\,e^t\,dt=\sqrt2\int_0^{\pi/2}e^{2t}dt=\sqrt2\cdot\frac{e^\pi-1}2=\frac{e^\pi-1}{\sqrt2}.$$
+perche: La primitiva di $e^{2t}$ è $\frac{e^{2t}}2$. In $t=\frac\pi2$ vale $\frac{e^\pi}2$, in $t=0$ vale $\frac12$. E $\frac{\sqrt2}2=\frac1{\sqrt2}$.
+
+@opzioni
+1: $(e^\pi+1)/\sqrt2$: errore di segno nel calcolo degli estremi.
+2: $(e^{2\pi}-1)/\sqrt2$: si integra fino a $t=\pi$ invece che $\frac\pi2$.
+3: $(e^{2\pi}-1)/(2\sqrt2)$: diverso dal risultato giusto, nessun passaggio corretto lo produce.
+4: Giusta.
+5: Falsa, perché la 4 è giusta.
+
+@ricorda
+Prima specie: $f(\gamma(t))\cdot\|\gamma'(t)\|$ e si integra in $t$. Attenzione agli estremi del parametro: $e^{2t}$ in $t=\frac\pi2$ vale $e^\pi$, non $e^{2\pi}$.
+
+@guida p240124a11
+metodo: curve
+titolo: Baricentro di una semicirconferenza
+riconosci: «Per quale scelta dei parametri il baricentro è…» di una curva con densità. Il baricentro di una curva usa integrali di prima specie.
+
+@passo
+t: La formula del baricentro
+fa: Scriviamo la coordinata $y_G$.
+conto: $$y_G=\frac{\int_\gamma y\,\delta\,ds}{\int_\gamma\delta\,ds}\qquad\text{con densità costante }\delta=c:\quad y_G=\frac{\int_\gamma y\,ds}{L}.$$
+perche: Il baricentro è la media pesata delle coordinate. Con la densità costante $c$ il fattore $c$ compare al numeratore e al denominatore e si semplifica: la posizione non dipende da $c$.
+origine: baricentro
+
+@passo
+t: Parametrizzazione
+fa: Scriviamo la semicirconferenza e il suo $ds$.
+conto: $$\gamma(t)=(R\cos t,\ R\sin t),\ t\in[0,\pi];\quad\|\gamma'\|=R,\quad ds=R\,dt,\quad L=\pi R.$$
+perche: La velocità $(−R\sin t,R\cos t)$ ha modulo $R$. La lunghezza è $\int_0^\pi R\,dt=\pi R$, cioè mezza circonferenza.
+origine: lunghezza
+
+@passo
+t: Il baricentro
+fa: Calcoliamo $y_G$.
+conto: $$y_G=\frac{1}{\pi R}\int_0^\pi R\sin t\cdot R\,dt=\frac{R^2\cdot2}{\pi R}=\frac{2R}\pi.$$
+perche: $\int_0^\pi\sin t\,dt=2$. Per simmetria $x_G=0$: la semicirconferenza è simmetrica rispetto all'asse $y$, quindi il baricentro sta sull'asse $y$.
+
+@passo
+t: La condizione
+fa: Imponiamo $y_G=1$.
+conto: $$\frac{2R}\pi=1\;\Rightarrow\;R=\frac\pi2,\ \ c\ \text{qualunque}.$$
+perche: La densità $c$ non influisce. Tra le coppie $(R,c)$ si cerca quella con $R=\frac\pi2$.
+
+@opzioni
+1: $(\pi,1)$: ha $R=\pi$, non $\frac\pi2$.
+2: Giusta: $R=\frac\pi2$ con $c=42$ (la densità costante è irrilevante).
+3: $\left(\frac\pi4,2\right)$: ha $R=\frac\pi4$.
+4: $\left(\frac\pi4,21\right)$: ha $R=\frac\pi4$.
+5: Falsa, perché la 2 è giusta.
+
+@ricorda
+Baricentro di una curva: $\frac{\int y\,\delta\,ds}{\int\delta\,ds}$. Con densità costante il baricentro non dipende dalla densità. Il valore $\frac{4R}{3\pi}$ è quello del semidisco pieno, non della semicirconferenza.

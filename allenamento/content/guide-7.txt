@@ -1,0 +1,46 @@
+@guida p250709a09
+metodo: composte
+titolo: Un campo con quattro parametri è irrotazionale
+riconosci: Un campo definito su $\mathbb R^2\setminus\{(0,0)\}$ con frazioni che hanno $x^2+y^2$ al denominatore e parametri nei numeratori. Si chiede quando è irrotazionale.
+
+@passo
+t: Che cosa dobbiamo imporre
+fa: Scriviamo la condizione di irrotazionalità nel piano.
+conto: $$F=(P,Q)\ \text{irrotazionale}\iff Q_x-P_y=0\ \text{in ogni punto del dominio}.$$
+perche: Nel piano il rotore ha una sola componente non nulla, $Q_x-P_y$. «Irrotazionale» significa che si annulla ovunque: non in un punto, in tutti i punti. Per questo, alla fine, si annullano tutti i coefficienti del polinomio che comparirà al numeratore.
+origine: irrot
+
+@passo
+t: Derivata di $P$ rispetto a $y$
+fa: Regola del quoziente, con $x$ costante.
+conto: $$P_y=\frac{B(x^2+y^2)-2y(Ax+By)}{(x^2+y^2)^2}=\frac{B(x^2-y^2)-2Axy}{(x^2+y^2)^2}.$$
+perche: La regola del quoziente: $\left(\frac{N}{D}\right)'=\frac{N'D-ND'}{D^2}$. Qui $N=Ax+By$, quindi $N_y=B$, e $D=x^2+y^2$, quindi $D_y=2y$. Il numeratore è $B(x^2+y^2)-2y(Ax+By)=Bx^2-By^2-2Axy$.
+origine: quoziente
+
+@passo
+t: Derivata di $Q$ rispetto a $x$
+fa: Stessa regola, con $y$ costante.
+conto: $$Q_x=\frac{C(x^2+y^2)-2x(Cx+Dy)}{(x^2+y^2)^2}=\frac{C(y^2-x^2)-2Dxy}{(x^2+y^2)^2}.$$
+perche: Qui $N=Cx+Dy$, quindi $N_x=C$, e $D_x=2x$. Il numeratore è $Cx^2+Cy^2-2Cx^2-2Dxy=C(y^2-x^2)-2Dxy$.
+origine: quoziente
+
+@passo
+t: La differenza
+fa: Calcoliamo $Q_x-P_y$.
+conto: $$Q_x-P_y=\frac{(B+C)(y^2-x^2)+2(A-D)\,xy}{(x^2+y^2)^2}.$$
+perche: Il denominatore è lo stesso, quindi si sottraggono i numeratori: $C(y^2-x^2)-B(x^2-y^2)=(B+C)(y^2-x^2)$ e $-2Dxy+2Axy=2(A-D)xy$.
+
+@passo
+t: Quando si annulla ovunque
+fa: Imponiamo i coefficienti uguali a zero.
+conto: $$(B+C)(y^2-x^2)+2(A-D)xy\equiv0\iff B+C=0\ \text{ e }\ A-D=0.$$
+perche: I due polinomi $y^2-x^2$ e $xy$ sono indipendenti: nessuna combinazione non banale è nulla per ogni $(x,y)$. Perciò si devono annullare entrambi i coefficienti.
+
+@opzioni
+1: Giusta: $A=D$ e $B=-C$.
+2: Ha $B=C$: sbaglia il segno della condizione sui coefficienti di $y^2-x^2$.
+3: Condizione su coppie diverse ($A=C$): non annulla i due coefficienti.
+4: Falsa, perché la 1 è giusta.
+
+@ricorda
+Irrotazionale nel piano: $Q_x=P_y$ in ogni punto. Si calcolano le due derivate con la regola del quoziente, si raccolgono i polinomi e si annullano tutti i coefficienti.

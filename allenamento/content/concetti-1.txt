@@ -1,0 +1,295 @@
+@concetto lim-dir
+sec: 1.4
+titolo: Limite, direzioni e restrizioni
+chiave: Se il limite esiste, ogni percorso dà lo stesso valore. Il contrario non vale: anche infiniti percorsi uguali non provano che il limite esista.
+come: Leggi la freccia della frase. Dal limite ai percorsi di solito è vera; dai percorsi al limite di solito è falsa. Poi controlla che il sottoinsieme si avvicini davvero al punto.
+extra: g01v01 g01v02 g01v03
+
+@regola a
+v: Se $\lim_{P\to P_0}f(P)=\ell$, allora per ogni sottoinsieme $C$ che ha $P_0$ come punto di accumulazione il limite ristretto a $C$ vale ancora $\ell$ (in particolare lungo ogni retta).
+f: La stessa frase, senza chiedere che $P_0$ sia di accumulazione per $C$.
+perche: Il limite dice che $f$ è vicina a $\ell$ in tutto un intorno di $P_0$, quindi anche nei punti di $C$ vicini a $P_0$. Se $C$ resta lontano da $P_0$ non ci sono punti di $C$ vicini e la frase non ha senso.
+q: p250709a01 p250709b04 p260715b01
+
+@regola b
+v: Il limite può non esistere anche se lungo ogni retta per $P_0$ vale $\ell$.
+f: Se lungo ogni retta (ogni direzione) il limite vale $\ell$, allora $\lim_{P\to P_0}f(P)=\ell$.
+perche: Controesempio: $f=\dfrac{x^2y}{x^4+y^2}$ vale $0$ lungo ogni retta, ma lungo la parabola $y=x^2$ vale $\tfrac12$. Una retta è un percorso particolare: la parabola ne è un altro.
+q: p240612a01 p260715x02
+
+@concetto lim-calc
+sec: 1.5
+titolo: Calcolare o negare un limite in due variabili
+chiave: Per negare un limite bastano due percorsi con risultati diversi. Per dimostrarlo non basta nessun percorso: serve una stima.
+come: Prova $y=mx$ e, se serve, una parabola. Se i risultati cambiano il limite non esiste. Se un fattore è limitato (come $\frac{y^2}{x^2+y^2}\le1$) e l'altro tende a $0$, il limite è $0$.
+extra: g01v12 g01v04 g01v05 g01v11 g01v13 g01v14 g01v06 g01v07
+
+@regola a
+v: Se due percorsi (anche due rette diverse) danno valori diversi, il limite non esiste.
+f: Un limite come $\lim_{(x,y)\to(0,0)}\dfrac{xy}{x^2+y^4}$ esiste finito.
+perche: Lungo $y=mx$ la funzione $\frac{xy}{x^2+y^4}$ vale $\frac{m}{1+m^4x^2}\to m$: dipende dalla retta. Anche $\frac{xy}{x^4+y^2}$ lungo $y=mx$ vale $\frac{m}{x^2+m^2}\to\frac1m$: dipende da $m$.
+q: p250625a04 p250625b02
+
+@regola b
+v: Se $|f|\le g\cdot h$ con $g$ limitata e $h\to0$, allora $f\to0$: una funzione limitata per una infinitesima è infinitesima.
+f: Provare che un limite vale $0$ guardando solo alcune rette o alcune curve.
+perche: In $\frac{y^2\ln(1+2|x|)}{x^2+y^2}$ il fattore $\frac{y^2}{x^2+y^2}$ sta tra $0$ e $1$ e $\ln(1+2|x|)\to0$. Nell'ultimo quesito $\frac{|y-3|^3}{(x-1)^2+|y-3|^3}\le1$ e $\cos(2\pi y)-1\to0$ per $y\to3$.
+q: p250611a03 p250611b01 p260128x05
+
+@concetto weier
+sec: 1.7
+titolo: Weierstrass: massimo e minimo assoluti
+chiave: Funzione continua su un insieme chiuso e limitato (compatto): massimo e minimo assoluti esistono. Togli una ipotesi e il teorema non dice più nulla.
+come: Per un Vero controlla che ci siano tutte e tre le ipotesi: continua, chiuso, limitato. Per un Falso cerca l'ipotesi mancante con un esempio su $(0,1)$ o su $[0,+\infty)$.
+extra: g03v06 g03v07 g01v10 g01v08 g01v09
+
+@regola a
+v: Se $D$ è chiuso e limitato e $f$ è continua su $D$, allora $f$ ha massimo e minimo assoluti su $D$.
+f: Se $D$ è chiuso e $f$ è continua e limitata, allora $f$ ha massimo e minimo assoluti.
+perche: Controesempio: $f(x)=\frac{x}{1+x}$ su $[0,+\infty)$ è continua, limitata ($0\le f<1$) su un chiuso, ma non raggiunge mai $1$: non ha massimo.
+q: p251217a04 p251217b05
+
+@regola b
+v: Contronominale: se $f$ non ha massimo assoluto su $E$ ed $E$ è chiuso, allora $f$ non è continua oppure $E$ non è limitato.
+f: Se $f$ è continua e ha massimo assoluto su $E$, allora $E$ è chiuso o limitato.
+perche: Il teorema non si inverte: $f(x)=-(x-1)^2$ su $E=(0,+\infty)$ è continua e ha massimo in $x=1$, ma $E$ non è né chiuso né limitato.
+q: p240124b02 p240124a05
+
+@concetto dirz
+sec: 2.2
+titolo: Derivata direzionale
+chiave: $\partial_vf(P_0)$ è la pendenza di $f$ lungo la retta $P_0+tv$, cioè la derivata di $g(t)=f(P_0+tv)$ in $t=0$. Il gradiente la calcola solo se $f$ è differenziabile.
+come: Per un quesito numerico calcola $\nabla f\cdot v$ e controlla che $v$ sia un versore. Per un quesito teorico distingui «esiste $\partial_vf$» (la $g$ è derivabile) da «$g$ è continua».
+extra: g02v04 g02v05 g02v06
+
+@regola a
+v: $\dfrac{\partial f}{\partial v}(P_0)=g'(0)$ con $g(t)=f(P_0+tv)$; se $f\in C^1$ vale anche $\nabla f(P_0)\cdot v$.
+perche: È la definizione: si guarda $f$ solo lungo la retta e si deriva in $t=0$. Con $f\in C^1$ la regola della catena dà $g'(0)=\nabla f(P_0)\cdot v$.
+q: p250611a01 p250611b06
+
+@regola b
+v: Se esiste $\partial_vf(P_0)$, allora $g(t)=f(P_0+tv)$ è continua in $t=0$.
+f: Se $g(t)=f(p+tv)$ è continua in $t=0$, allora esiste $\partial_vf(p)$.
+perche: Derivabile in un punto implica continua in quel punto, non il contrario: $g(t)=|t|$ è continua in $0$ ma non derivabile.
+q: p250205a01 p250205b06
+
+@regola c
+v: Con $v$ versore e $f$ differenziabile, $\partial_vf=\nabla f\cdot v$; per $v=(1,0)$ è $f_x$.
+f: Un risultato che dimentica il prodotto scalare giusto o la normalizzazione di $v$.
+perche: Per $f=2x^2+y$ e $v=(1,0)$: $f_x=4x$, in $(1,1)$ vale $4$. Per $f=x+2y^2$: $f_x=1$, non $4$. Per $f=x-y$ e $v=\frac{(1,1)}{\sqrt2}$: $\nabla f\cdot v=\frac{1-1}{\sqrt2}=0$, non $\sqrt2$.
+q: p260114a04 p260114b06 p260128x01
+
+@concetto diff
+sec: 2.4
+titolo: Continua, derivabile, differenziabile
+chiave: Differenziabile è la proprietà più forte: da lì scendono continuità e derivate direzionali. Nessuna freccia risale, tranne una: derivate parziali continue implicano differenziabile.
+come: Ricorda la catena $C^1\Rightarrow$ differenziabile $\Rightarrow$ continua e derivabile. Una frase è vera solo se segue le frecce verso il basso.
+extra: g02v01 g02v02 g02v03 g02v11 g02v10 g02v12
+
+@regola a
+v: Se $f$ è differenziabile in $P_0$, allora è continua in $P_0$ e esistono tutte le derivate direzionali in $P_0$.
+f: Se $f$ è continua, derivabile e ha tutte le derivate direzionali in $P_0$, allora è differenziabile in $P_0$.
+perche: Controesempio: $f=\frac{x^2y}{x^2+y^2}$, $f(0,0)=0$. È continua e ha ogni derivata direzionale ($\partial_vf=v_1^2v_2$), ma questa non è lineare in $v$: non è differenziabile.
+q: p250625b06 p250625a05
+
+@regola b
+v: Una funzione continua può non essere derivabile.
+f: Se $f$ è continua in $(x_0,y_0)$, allora è derivabile in $(x_0,y_0)$.
+perche: $f(x,y)=|x|$ è continua ovunque, ma non ha derivata parziale in $x$ nei punti con $x=0$.
+q: p250611a02
+
+@regola c
+v: In due variabili l'esistenza delle derivate parziali non implica la continuità.
+f: Se esistono le derivate parziali in $P_0$, allora $f$ è continua in $P_0$.
+perche: $f=\frac{xy}{x^2+y^2}$, $f(0,0)=0$, ha $f_x(0,0)=f_y(0,0)=0$ perché è nulla sugli assi, ma lungo $y=x$ vale $\frac12$: non è continua.
+q: p250611b03 p251217a01
+
+@regola d
+v: Se le derivate parziali esistono e sono continue in un intorno di $P_0$, allora $f$ è differenziabile in $P_0$ (teorema del differenziale totale).
+perche: Con $f_x$ e $f_y$ continue il resto del primo ordine è piccolo rispetto a $\rho$: lo si ottiene applicando il teorema di Lagrange prima in $x$ e poi in $y$.
+q: p251217b03
+
+@regola e
+v: Una funzione di classe $C^2$ è anche di classe $C^1$ e continua: $C^2\Rightarrow C^1\Rightarrow C^0$.
+perche: La classe $C^k$ chiede che le derivate fino all'ordine $k$ esistano e siano continue; chi le ha fino all'ordine $2$ le ha anche fino all'ordine $1$ e $0$.
+q: p260114a03 p260114b04
+
+@concetto diff-abs
+sec: 2.4
+titolo: Differenziabilità con i valori assoluti
+chiave: $|u|\cdot h$ ha uno spigolo dove $u=0$, a meno che anche $h$ si annulli lì: il prodotto di due fattori che si annullano è piccolo rispetto a $\rho$.
+come: Trova dove si annulla l'argomento del modulo. Poi guarda l'altro fattore in quel punto: se non è nullo c'è uno spigolo, se è nullo la funzione è differenziabile con gradiente nullo.
+
+@regola a
+v: $|g|\cdot h$ non è differenziabile nei punti dove $g=0$ (con $\nabla g\ne0$) e $h\ne0$.
+f: $f(x,y)=|x|\,y$ è differenziabile in $(0,1)$.
+perche: Vicino a $(0,1)$ si ha $f\approx|x|$, che ha uno spigolo lungo $x=0$. Anche $|y|\sin x$ in $(\frac\pi2,0)$ vale circa $|y|$: spigolo.
+q: p230614f1n05 p240110a01
+
+@regola b
+v: Se entrambi i fattori si annullano nel punto, il prodotto è differenziabile con gradiente nullo.
+perche: $|\sin(x)\,y|\le|x||y|\le\frac{\rho^2}{2}=o(\rho)$: il resto del primo ordine è piccolo, il piano tangente in $(0,0)$ è $z=0$.
+q: p260701x04
+
+@concetto piano-tg
+sec: 2.5
+titolo: Piano tangente
+chiave: Il piano tangente è $z=f(P_0)+\nabla f(P_0)\cdot(P-P_0)$. Stesso valore e stesso gradiente significa stesso piano.
+come: Calcola valore e gradiente nel punto. Nell'equazione la quota è $z$, non $f(x,y)$: il grafico non coincide con il piano.
+extra: g02v09
+
+@regola a
+v: Il piano tangente al grafico in $(x_0,y_0)$ è $z=f(x_0,y_0)+\nabla f(x_0,y_0)\cdot(x-x_0,\,y-y_0)$.
+f: La stessa uguaglianza scritta con $f(x,y)$ al primo membro.
+perche: Il piano è una superficie diversa dal grafico: se $f(x,y)$ fosse uguale al piano per ogni $(x,y)$, $f$ sarebbe una funzione lineare.
+q: p240207b05 p240207a02
+
+@regola b
+v: Due grafici hanno lo stesso piano tangente in un punto se hanno lo stesso valore e lo stesso gradiente in quel punto.
+perche: $x^2+y^2$ e $(x+y)^2$ in $(0,0)$ valgono $0$ e hanno gradiente $(0,0)$: piano $z=0$ per entrambe. Lo stesso per $x^2-y^2$ e $(x-y)^2$.
+q: p230712f1n02 p230712f2n05
+
+@concetto catena
+sec: 2.7
+titolo: Derivata di una funzione lungo una curva
+chiave: $\frac{d}{dt}f(\gamma(t))=\nabla f(\gamma(t))\cdot\gamma'(t)$: ogni derivata parziale si moltiplica per la derivata della sua componente.
+come: Scrivi $\gamma'(t)$ componente per componente e abbina $f_x\cdot x'$, $f_y\cdot y'$ (e $f_z\cdot z'$). Valuta $\gamma'$ nel valore del parametro e $\nabla f$ nel punto $\gamma(t_0)$.
+extra: g02c01 g02c02 g02c03 g02c04 g02c05 g02c06 g02c07 g02c08
+
+@regola a
+v: Per $\gamma(t)=(t,t^2,t^3)$: $\dfrac{d}{dt}f(\gamma(t))=f_x+2t\,f_y+3t^2f_z$, con le derivate calcolate in $\gamma(t)$.
+f: La stessa espressione con $\gamma(t)=(1,2t,3t^2)$.
+perche: Con $\gamma=(1,2t,3t^2)$ la prima componente è costante: $x'=0$ e il termine $f_x$ non compare. Le derivate sono $y'=2$ e $z'=6t$.
+q: p240207a05 p240207b02
+
+@regola b
+v: Se $\gamma(t)=(2t+1,t^2)$ allora $g'(0)=2f_x(1,0)$, perché $\gamma(0)=(1,0)$ e $\gamma'(0)=(2,0)$.
+f: Per $\gamma(t)=((t-1)^2,3t-1)$ si ha $g'(1)=2f_x(0,2)+3f_y(0,2)$.
+perche: In $t=1$: $\gamma(1)=(0,2)$ e $\gamma'(t)=(2(t-1),3)$ vale $(0,3)$. Quindi $g'(1)=3f_y(0,2)$: il termine in $f_x$ sparisce.
+q: p250205a03 p250205b05
+
+@regola c
+v: $\dfrac d{dt}f(3t,g(t))\Big|_{t=0}=\nabla f(0,0)\cdot(3,g'(0))=3f_x(0,0)+g'(0)f_y(0,0)$.
+f: $\big(f_x(0,0)+f_y(0,0)\big)g'(0)$.
+perche: Il fattore $g'(0)$ viene dalla seconda componente $g(t)$ e moltiplica solo $f_y$; la prima componente $3t$ ha derivata $3$ e moltiplica $f_x$.
+q: p250903a06 p250903b03
+
+@concetto schwarz
+sec: 2.7
+titolo: Teorema di Schwarz e Hessiana simmetrica
+chiave: Le derivate miste coincidono se sono continue: con $f\in C^2$ l'Hessiana è simmetrica, con $f\in C^3$ l'ordine delle derivate terze non conta.
+come: Cerca la classe di regolarità. Con $C^k$ le derivate fino all'ordine $k$ si possono scambiare; con «derivabile due volte» (senza continuità) no.
+extra: g02v07 g02v08
+
+@regola a
+v: Se $f\in C^2$, allora $f_{xy}=f_{yx}$ e l'Hessiana è simmetrica in ogni punto.
+f: Se $f$ è solo derivabile due volte in un punto, l'Hessiana in quel punto è simmetrica.
+perche: Schwarz richiede che le derivate seconde miste siano continue. Senza continuità esistono funzioni con $f_{xy}(0,0)\ne f_{yx}(0,0)$.
+q: p250122a03 p250122b03
+
+@regola b
+v: Se $f\in C^3$, due derivate terze con le stesse variabili in ordine diverso coincidono: $f_{xyx}=f_{xxy}$, $f_{xyy}=f_{yxy}$.
+perche: Si applica Schwarz alla derivata già calcolata: scambiare due derivate adiacenti è lecito perché le derivate seconde di $f$ sono continue.
+q: p250903a03 p250903b06
+
+@concetto estremi-def
+sec: 3.1
+titolo: Estremi relativi, Fermat e punti critici
+chiave: Un estremo relativo vale in qualche intorno, non per ogni raggio. Dove il gradiente non si annulla non c'è estremo; dove si annulla c'è solo un candidato.
+come: Leggi i quantificatori: «esiste $r$» (relativo) contro «per ogni $r$» (assoluto). Poi guarda il verso: massimo è $f\le f(P_0)$, minimo è $f\ge f(P_0)$.
+extra: g03v01 g03v02 g03v03 g03v04 g03v05
+
+@regola a
+v: $P_0$ è di minimo relativo se esiste $r>0$ tale che $f(P)\ge f(P_0)$ per ogni $P\in B_r(P_0)\cap\Omega$ (massimo: $\le$).
+f: La stessa definizione con la disuguaglianza stretta e con il verso invertito, oppure «per ogni $r>0$».
+perche: Relativo vuol dire «in un intorno abbastanza piccolo». «Per ogni $r$» renderebbe il punto di minimo assoluto; la disuguaglianza stretta escluderebbe i minimi non isolati.
+q: p250611a05 p250611b05 p240124b04
+
+@regola b
+v: Se $\nabla f(P_0)\ne0$, il punto $P_0$ non è né di massimo né di minimo relativo (Fermat).
+f: Se $x_0$ è di minimo relativo, allora $\nabla f(x_0)$ esiste ed è nullo.
+perche: Senza differenziabilità il gradiente può non esistere: $\sqrt{x^2+y^2}$ ha il minimo in $(0,0)$ ma lì non ha gradiente. Per $\sin(x+y)$ il gradiente in $(0,0)$ è $(1,1)\ne0$: non è estremo.
+q: p250625a06 p250625b01 p240124a04
+
+@regola c
+v: Un punto critico di $f|_D$ non è necessariamente un estremo assoluto: per gli assoluti si confrontano i valori nei punti critici interni e sulla frontiera.
+f: Se $(0,0)$ è un punto critico di $f|_D$, allora è di massimo o di minimo assoluto per $f|_D$.
+perche: Una sella, come $x^2-y^2$ in $(0,0)$, è critica ma non è un estremo; e un estremo relativo può avere sul bordo valori più grandi o più piccoli.
+q: p250122a01 p250122b04
+
+@concetto estremi-xy
+sec: 3.1
+titolo: Estremi di funzioni di xy
+chiave: Se $f=h(xy)$ con $h$ crescente, gli estremi e le selle di $f$ sono quelli di $xy$: nessun massimo né minimo, una sella nell'origine. Un quadrato $(xy\mp1)^2$ ha il minimo su un'intera curva.
+come: Riscrivi $f$ come funzione di un blocco solo ($xy$). Chiediti dove il blocco è critico e dove la funzione di una variabile ha il suo minimo.
+
+@regola a
+v: $f=xy+\sin(xy)=h(xy)$ con $h(u)=u+\sin u$ crescente: non ha massimi relativi e ha una sella nell'origine.
+f: La funzione $xy+\sin(xy)$ non ha nessun punto di sella.
+perche: $h'(u)=1+\cos u\ge0$ si annulla solo in punti isolati, quindi $h$ è strettamente crescente e conserva l'ordine: $f$ è maggiore di $f(0,0)=0$ dove $xy>0$ e minore dove $xy<0$, in ogni intorno dell'origine.
+q: p230712f1n03 p230712f2n02
+
+@regola b
+v: $x^2y^2-2xy=(xy-1)^2-1$ vale $-1$ su tutta l'iperbole $xy=1$: ha infiniti punti di minimo assoluto.
+f: La funzione ha esattamente due punti di minimo assoluto, $(1,1)$ e $(-1,-1)$.
+perche: Il minimo $-1$ è raggiunto in ogni punto con $xy=1$, non solo in due. Con $+2xy$ si ha $(xy+1)^2-1$, minimo su $xy=-1$.
+q: p230628f1n03 p230628f4n04
+
+@concetto quad
+sec: 3.2
+titolo: Segno di una matrice simmetrica 2×2
+chiave: Si legge da $\det$ e da $a_{11}$: $\det>0$ e $a_{11}>0$ è definita positiva; $\det>0$ e $a_{11}<0$ è definita negativa; $\det<0$ è indefinita.
+come: Calcola $\det=ac-b^2$. Se è negativo la matrice è indefinita (sella). Se è positivo guarda il segno di $a$. Con un parametro nel termine misto la condizione è su $|b|$, non su $b$.
+extra: g03q01 g03q02 g03q03 g03q04 g03q05 g03q06 g03q07 g03q08 g03q09 g03q10 g03q11 g03q12 g03q13 g03q14
+
+@regola a
+v: $\begin{pmatrix}a&b\\b&c\end{pmatrix}$ è definita positiva se e solo se $a>0$ e $ac-b^2>0$, definita negativa se e solo se $a<0$ e $ac-b^2>0$, indefinita se e solo se $ac-b^2<0$.
+f: $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$ è definita negativa.
+perche: Qui $\det=2-1=1>0$ e $a=1>0$: è definita positiva. Lo stesso vale per $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$, con $\det=1$ e $a=2$.
+q: p250709a03 p250709b01
+
+@regola b
+v: Con $a_{11}=4$ e $a_{22}=9$ la matrice è definita positiva se e solo se $a_{12}^2<36$, cioè $-6<a_{12}<6$.
+f: Con $a_{11}=4$ e $a_{22}=9$ è definita positiva se e solo se $a_{12}<6$.
+perche: $\det=36-a_{12}^2>0$ vale per $|a_{12}|<6$: i valori molto negativi rendono la matrice indefinita. Analogamente con $a_{11}=-25$, $a_{22}=-4$ si ha $\det=100-a_{12}^2$ e la matrice è indefinita se e solo se $|a_{12}|>10$, non solo $a_{12}>10$.
+q: p250205a02 p250205b03
+
+@concetto hess
+sec: 3.3
+titolo: Natura dei punti critici con l'Hessiana
+chiave: Nei punti critici decide l'Hessiana: $\det H<0$ è sella, $\det H>0$ con $f_{xx}>0$ è minimo, con $f_{xx}<0$ è massimo. Se $\det H=0$ il test non dice niente.
+come: Calcola $f_{xx}$, $f_{yy}$, $f_{xy}$ nel punto. Se $f_{xx}$ e $f_{yy}$ hanno segni opposti è sella. Con un termine misto grande guarda il determinante, non i soli segni sulla diagonale.
+extra: g03v08 g03v09 g03v10 g03v11 g03v12
+
+@regola a
+v: Se in un punto critico $f_{xx}$ e $f_{yy}$ hanno segno opposto, il punto è una sella.
+perche: $\det H=f_{xx}f_{yy}-f_{xy}^2\le f_{xx}f_{yy}<0$: l'Hessiana è indefinita.
+q: p240612a04
+
+@regola b
+v: In un minimo locale l'Hessiana è semidefinita positiva; in un massimo locale è semidefinita negativa.
+f: In un minimo locale l'Hessiana è semidefinita negativa (o in un massimo, semidefinita positiva).
+perche: Lungo ogni direzione $v$ la funzione $t\mapsto f(P+tv)$ ha un minimo in $t=0$, quindi la sua derivata seconda $v^THv$ è $\ge0$.
+q: p250903a05 p250903b01
+
+@regola c
+v: Un termine misto grande rende negativo il determinante: $x^2+2y^2+4xy$ e $3x^2+y^2+6xy$ hanno una sella nell'origine.
+f: Sono minimi, perché i coefficienti di $x^2$ e $y^2$ sono positivi.
+perche: Per $x^2+2y^2+4xy$: $f_{xx}=2$, $f_{yy}=4$, $f_{xy}=4$ e $\det=8-16<0$. Per $3x^2+y^2+6xy$: $\det=12-36<0$.
+q: p260114a01 p260114b03
+
+@regola d
+v: Vicino a un punto in cui un fattore è positivo, la natura del punto è quella dell'altro fattore: $x^2-(y-2)^2$ è una sella.
+perche: In $(0,2)$ si ha $y^2\approx4>0$, quindi $f$ ha lo stesso segno di $x^2-(y-2)^2$, che cambia segno: sella. Allo stesso modo $x^2[(x-1)^2-y^2]$ in $(1,0)$ ha $x^2\approx1$ e il secondo fattore è indefinito.
+q: p260715b05 p260715x06
+
+@regola e
+v: Se $g_{xx}=0$, $g_{xy}=0$, $g_{yy}=3>0$, il punto critico non è di massimo relativo.
+perche: In un massimo l'Hessiana deve essere semidefinita negativa, quindi $g_{yy}\le0$. Con $g_{yy}=3>0$ la funzione cresce lungo $y$.
+q: p260128x06
+
+@regola f
+v: $\sin\sqrt{x^2+y^2}$ ha nell'origine un minimo relativo in cui non è differenziabile (punta conica).
+f: Anche $\cos\sqrt{x^2+y^2}$ ha nell'origine un estremo in cui non è differenziabile.
+perche: $\sin\rho\approx\rho$ è un cono con la punta in $0$. Invece $\cos\rho=1-\frac{\rho^2}{2}+\cdots=1-\frac{x^2+y^2}{2}+\cdots$ è liscio in $(0,0)$.
+q: p230906f1n03 p230906f2n03

@@ -1,0 +1,164 @@
+@der lim-def
+t: Il limite esiste solo se tutti i percorsi danno lo stesso valore
+testo:
+**Definizione.** $\lim_{P\to P_0}f(P)=L$ significa: per ogni $\varepsilon>0$ esiste $\delta>0$ tale che $|f(P)-L|<\varepsilon$ per ogni $P\ne P_0$ con $|P-P_0|<\delta$.
+
+**Percorsi.** Se il limite vale $L$ e $\gamma(t)$ è una curva con $\gamma(t)\to P_0$ (e $\gamma(t)\ne P_0$), allora $f(\gamma(t))\to L$: per $t$ vicino a $t_0$ il punto $\gamma(t)$ sta nel disco di raggio $\delta$.
+
+**Conseguenza.** Due percorsi con limiti diversi, $L_1\ne L_2$, escludono che il limite esista: se esistesse, varrebbe $L=L_1$ e $L=L_2$.
+
+**Cosa non funziona al contrario.** Provare solo alcune curve (per esempio tutte le rette) non dimostra che il limite esista: resta un percorso non provato. Per dimostrare l'esistenza serve una stima valida in tutto un intorno, per esempio $|f-L|\le g(r)$ con $g(r)\to0$.
+
+@der taylor-eq
+t: Da dove vengono le equivalenze come $\sin y\sim y$
+testo:
+Lo sviluppo di Taylor di una funzione liscia in $0$ è $g(u)=g(0)+g'(0)u+\frac{g''(0)}2u^2+\cdots$
+
+**Seno.** $\sin u=u-\frac{u^3}6+\cdots$, quindi $\frac{\sin u}{u}=1-\frac{u^2}6+\cdots\to1$. Si scrive $\sin u\sim u$.
+
+**Coseno.** $\cos u=1-\frac{u^2}2+\cdots$, quindi $1-\cos u\sim\frac{u^2}2$ (il termine di ordine $1$ manca).
+
+**Logaritmo ed esponenziale.** $\ln(1+u)=u-\frac{u^2}2+\cdots\sim u$ e $e^u-1=u+\frac{u^2}2+\cdots\sim u$.
+
+**Regola d'uso.** Si sostituisce un fattore con il suo equivalente solo in un prodotto o quoziente, mai in una somma di termini che possono cancellarsi (come $t^5-\sin t^5$, dove i due termini principali si annullano e serve il termine successivo).
+
+@der gradi-pesati
+t: Come si trova la curva giusta: i gradi pesati
+testo:
+In un denominatore come $x^4+y^2$ i due addendi sono dello stesso ordine di grandezza quando $x^4\approx y^2$, cioè $y\approx x^2$.
+
+**Procedura.** Si pone $x=t^a$, $y=t^b$ con $t\to0$ e si scelgono gli esponenti in modo che i termini del denominatore abbiano lo stesso esponente di $t$. Per $x^4+y^2$: $4a=2b$, cioè $b=2a$; con $a=1$, $b=2$.
+
+**Il numeratore.** Si calcola lo stesso esponente: per $x^2y$ è $2a+b=4$, uguale a quello del denominatore ($4$). Se i due esponenti sono uguali, su quella curva il rapporto è di ordine $1$: tende in generale a un numero non nullo, diverso dal $0$ che si trova sugli assi, e quindi il limite non esiste. Se il numeratore ha esponente maggiore, il rapporto tende a $0$ su ogni curva di quel tipo e si cerca una stima per dimostrare che il limite è $0$.
+
+**Esempio.** $|y|^3$ e $|x|$ hanno lo stesso esponente se $x=t^3$, $y=t$: la curva da provare è $x=y^3$.
+
+@der cont-def
+t: Continuità e come si dimostra con una stima
+testo:
+$f$ è continua in $P_0$ se $\lim_{P\to P_0}f(P)=f(P_0)$. Se $f(P_0)=0$ basta mostrare che $|f|\to0$.
+
+**Metodo della stima.** Si pone $r=\sqrt{(x-x_0)^2+(y-y_0)^2}$ e si cerca una funzione $g(r)\to0$ con $|f|\le g(r)$ (teorema del confronto). Si usano $|x|\le r$, $|y|\le r$, $x^2+y^2=r^2$ e $2ab\le a^2+b^2$.
+
+**Esempio.** Se $|f|\le\dfrac{r^5}{r^4}=r$ allora $|f|\to0$: la funzione è continua.
+
+@der parziali-def
+t: Le derivate parziali nell'origine, dalla definizione
+testo:
+Nei punti in cui la funzione è definita a parte non esiste una formula da derivare: si usa il rapporto incrementale.
+
+$$f_x(0,0)=\lim_{t\to0}\frac{f(t,0)-f(0,0)}t,\qquad f_y(0,0)=\lim_{t\to0}\frac{f(0,t)-f(0,0)}t.$$
+
+**Perché.** La derivata parziale in $x$ è la derivata della funzione di una variabile $t\mapsto f(t,0)$ in $t=0$: la pendenza della sezione del grafico con il piano $y=0$.
+
+**Esempio.** Se $f(t,0)=t$ e $f(0,0)=0$, il rapporto è $\frac tt=1$: $f_x(0,0)=1$. Se $f(t,0)=|t|$, il rapporto $\frac{|t|}{t}$ vale $+1$ da destra e $-1$ da sinistra: la derivata non esiste.
+
+@der diff-def
+t: Differenziabilità: la definizione e il resto
+testo:
+$f$ è differenziabile in $P_0=(x_0,y_0)$ se esiste un piano che approssima $f$ meglio di ogni retta, cioè se
+$$f(x_0+h,y_0+k)=f(P_0)+f_x(P_0)\,h+f_y(P_0)\,k+o\big(\sqrt{h^2+k^2}\big).$$
+
+**Il resto.** Si pone $R(h,k)=\dfrac{f(x_0+h,y_0+k)-f(P_0)-f_xh-f_yk}{\sqrt{h^2+k^2}}$: $f$ è differenziabile se e solo se $R\to0$ per $(h,k)\to(0,0)$.
+
+**Perché il candidato è il gradiente.** Se un piano $z=f(P_0)+ah+bk$ approssima così bene, lungo l'asse $x$ ($k=0$) si ottiene $f_x=a$ e lungo $y$ si ottiene $f_y=b$. Quindi non c'è altra scelta possibile.
+
+**Uso.** Se si trova un percorso lungo cui $R$ non tende a $0$ (per esempio $h=k=t$), $f$ non è differenziabile.
+
+@der diff-impl
+t: Le implicazioni tra le proprietà
+testo:
+$$C^1\ \Longrightarrow\ \text{differenziabile}\ \Longrightarrow\ \text{continua}\ \text{ e derivabile (anche in ogni direzione)}.$$
+
+**Differenziabile $\Rightarrow$ continua.** Da $f(P_0+v)=f(P_0)+\nabla f\cdot v+o(|v|)$ si ha $f(P_0+v)\to f(P_0)$ per $v\to0$.
+
+**Differenziabile $\Rightarrow$ derivabile.** Il candidato piano ha coefficienti $f_x,f_y$, che esistono per la formula del punto precedente.
+
+**$C^1\Rightarrow$ differenziabile.** Con $f_x,f_y$ continue, si scrive $f(x+h,y+k)-f(x,y)$ come somma di due incrementi (uno in $x$, uno in $y$) e si applica il teorema di Lagrange a ciascuno.
+
+**I versi opposti sono falsi.** Esempi: $|x|$ è continua ma non derivabile; $\frac{xy}{x^2+y^2}$ ha le derivate parziali in $(0,0)$ ma non è continua; una omogenea di grado $1$ non lineare è continua e ha ogni derivata direzionale ma non è differenziabile.
+
+@der omog1
+t: Le funzioni omogenee di grado 1
+testo:
+$f$ è omogenea di grado $1$ se $f(tx,ty)=t\,f(x,y)$ per ogni $t>0$.
+
+**Cosa implica.** $f$ è determinata dai valori su una circonferenza: $f(x,y)=r\,f(\cos\theta,\sin\theta)$. Quindi è continua se $f(\cos\theta,\sin\theta)$ è limitata, e ha in $(0,0)$ ogni derivata direzionale: $\partial_vf(0)=\lim_{t\to0}\frac{f(tv)}t=f(v)$.
+
+**Perché non è differenziabile se non è lineare.** Se $f$ fosse differenziabile in $0$, sarebbe $f(v)=\nabla f(0)\cdot v+o(|v|)$. Ma per omogeneità $f(v)=\frac{f(tv)}t=\nabla f(0)\cdot v+\frac{o(t|v|)}t\to\nabla f(0)\cdot v$ per $t\to0$. Quindi $f(v)=\nabla f(0)\cdot v$ per ogni $v$: $f$ sarebbe lineare.
+
+**Uso.** Si calcola il gradiente con la definizione e si verifica se $f(v)=\nabla f(0)\cdot v$. Su una direzione dove i due membri sono diversi (per esempio $h=k$) la funzione non è differenziabile.
+
+@der abs-diff
+t: Il valore assoluto di una funzione: dove ha lo spigolo
+testo:
+$f=|g|$ con $g$ differenziabile e $g(P_0)=0$.
+
+**Se $\nabla g(P_0)\ne0$.** Vicino a $P_0$ si ha $g\approx\nabla g\cdot(P-P_0)$, che cambia segno attraversando la retta $\nabla g\cdot(P-P_0)=0$: $|g|\approx|\nabla g\cdot(P-P_0)|$ ha uno spigolo, non è derivabile nella direzione di $\nabla g$ e non è differenziabile.
+
+**Se $\nabla g(P_0)=0$.** Allora $g=o(|P-P_0|)$ e quindi $|g|=o(|P-P_0|)$: la funzione è differenziabile con gradiente nullo.
+
+**Se $g$ è prodotto di due fattori che si annullano entrambi nel punto** (come $x(y+1)$ in $(0,-1)$), il gradiente di $g$ è nullo e $|g|=|x||y+1|\le\frac{x^2+(y+1)^2}2$.
+
+@der dirz-formula
+t: La derivata direzionale è il prodotto scalare con il gradiente
+testo:
+**Definizione.** $\partial_{\bar v}f(P)=\frac{d}{dt}f(P+t\bar v)\Big|_{t=0}$ con $|\bar v|=1$: la pendenza di $f$ lungo la retta nella direzione $\bar v$.
+
+**Formula.** Se $f$ è differenziabile in $P$, per la regola della catena applicata a $\gamma(t)=P+t\bar v$, con $\gamma'(0)=\bar v$:
+$$\frac{d}{dt}f(\gamma(t))\Big|_{t=0}=\nabla f(P)\cdot\gamma'(0)=\nabla f(P)\cdot\bar v.$$
+
+**Perché il versore.** Se $\bar v$ non ha lunghezza $1$ la formula dà una derivata moltiplicata per $|\bar v|$. Il versore assicura che si misura la pendenza per unità di lunghezza.
+
+**Conseguenza.** Il massimo di $\partial_{\bar v}f$ si ottiene per $\bar v=\frac{\nabla f}{|\nabla f|}$ e vale $|\nabla f|$.
+
+@der piano-tg
+t: Da dove viene il piano tangente
+testo:
+Se $f$ è differenziabile in $(x_0,y_0)$, vale $f(x,y)=f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)+o(\sqrt{\ldots})$.
+
+Il piano $z=f(x_0,y_0)+f_x(x-x_0)+f_y(y-y_0)$ è quello che differisce da $f$ per un infinitesimo di ordine superiore alla distanza dal punto: è, per definizione, il piano tangente.
+
+**Come si legge.** Passa per il punto $(x_0,y_0,f(x_0,y_0))$; ha pendenza $f_x$ lungo $x$ e $f_y$ lungo $y$. Due grafici con lo stesso valore e lo stesso gradiente in un punto hanno lo stesso piano tangente.
+
+@der hess-crit
+t: Perché l'Hessiana decide la natura di un punto critico
+testo:
+Vicino a un punto critico $P_0$ (dove $\nabla f=0$) lo sviluppo di Taylor al secondo ordine è
+$$f(P_0+v)=f(P_0)+\frac12\,v^TH\,v+o(|v|^2),\qquad H=\begin{pmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{pmatrix}.$$
+
+Il termine lineare manca perché il gradiente è nullo, quindi la differenza $f(P_0+v)-f(P_0)$ ha il segno della forma quadratica $v^THv$ (se non è nulla).
+
+**Definita positiva** ($f_{xx}>0$ e $\det H>0$): $v^THv>0$ per ogni $v\ne0$, quindi $f>f(P_0)$ vicino al punto: minimo. **Definita negativa**: massimo. **Indefinita** ($\det H<0$): $v^THv$ ha entrambi i segni, e il punto è una sella. **$\det H=0$**: la forma si annulla in una direzione e il termine successivo di Taylor decide: il test non dà risposta.
+
+@der fermat
+t: Fermat: perché un estremo ha gradiente nullo
+testo:
+Se $P_0$ è un punto interno di minimo relativo e $f$ è derivabile in $P_0$, allora la funzione di una variabile $t\mapsto f(P_0+te_1)$ ha un minimo relativo in $t=0$, quindi la sua derivata, $f_x(P_0)$, è nulla (teorema di Fermat in una variabile). Lo stesso per $f_y$.
+
+**Il contrario è falso.** Un punto critico può essere una sella ($x^2-y^2$) o un punto di flesso ($x^3$): serve un'analisi in più (Hessiana).
+
+**Il teorema richiede la derivabilità.** In un punto dove $f$ non è derivabile (come $\sqrt{x^2+y^2}$ nell'origine) può esserci un estremo senza gradiente nullo.
+
+@der catena-1
+t: La regola della catena
+testo:
+Se $f$ è differenziabile e $\gamma(t)=(x(t),y(t))$ è derivabile, allora
+$$\frac{d}{dt}f(\gamma(t))=f_x(\gamma(t))\,x'(t)+f_y(\gamma(t))\,y'(t)=\nabla f(\gamma(t))\cdot\gamma'(t).$$
+
+**Perché.** Un piccolo spostamento $\Delta t$ cambia $x$ di $x'\Delta t$ e $y$ di $y'\Delta t$. La variazione di $f$ è, per la differenziabilità, $f_x\Delta x+f_y\Delta y=(f_xx'+f_yy')\Delta t$.
+
+**Regola pratica.** Ogni derivata parziale si moltiplica per la derivata della **sua** componente. Se una componente è costante, il termine corrispondente sparisce.
+
+**Una variabile.** La regola per $\sin(g(x))$: $\cos(g(x))\cdot g'(x)$ è lo stesso schema con una sola componente.
+
+@der max-assoluti
+t: Come si trovano massimo e minimo assoluti su un compatto
+testo:
+**Garanzia.** Una funzione continua su un insieme chiuso e limitato ha massimo e minimo assoluti (Weierstrass).
+
+**Dove cercarli.** In un punto interno di estremo, il gradiente si annulla (Fermat). Quindi i candidati sono: (1) i punti critici interni; (2) i punti della frontiera.
+
+**Frontiera.** Si riduce a funzioni di una variabile restringendo $f$ a ciascun lato (parametrizzando), e per ognuna si cercano i valori agli estremi del lato e nei punti critici della restrizione.
+
+**Confronto.** Si calcola $f$ in tutti i candidati: il più grande è il massimo assoluto, il più piccolo è il minimo assoluto. Un punto critico interno (come una sella) non è automaticamente un estremo.

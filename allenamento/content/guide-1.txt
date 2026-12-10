@@ -1,0 +1,389 @@
+@guida p250611a07
+metodo: limiti
+titolo: Un limite che sembra 0 ma non esiste
+riconosci: Una frazione in due variabili in cui il denominatore somma potenze diverse ($x^4+y^2$) e le opzioni sono numeri. Quando una delle opzioni è «Nessuna delle precedenti», sospetta che il limite non esista.
+
+@passo
+t: Che cosa dobbiamo dimostrare
+fa: Traduciamo la domanda: «il limite vale» è vero solo se esiste.
+conto: Il limite $L$ esiste se e solo se, avvicinandosi all'origine in qualsiasi modo, $f$ si avvicina sempre allo stesso $L$.
+perche: Per dire che le opzioni 1, 2, 3 sono sbagliate basta trovare due percorsi con risultati diversi. Per dire che una è giusta servirebbe una stima valida per tutti i percorsi: molto più difficile. Quindi si parte cercando due percorsi con risultati diversi.
+origine: lim-def
+
+@passo
+t: Semplifichiamo il seno
+fa: Sostituiamo $\sin y$ con $y$ vicino all'origine.
+conto: $$\frac{x^2\sin y}{x^4+y^2}=\frac{x^2y}{x^4+y^2}\cdot\frac{\sin y}{y}\qquad\text{e}\qquad\frac{\sin y}{y}\to1.$$
+perche: Il fattore $\frac{\sin y}y$ tende a $1$, quindi non cambia né l'esistenza né il valore del limite. Resta da studiare $g=\frac{x^2y}{x^4+y^2}$, senza seno.
+origine: taylor-eq
+
+@passo
+t: Proviamo le rette (e vediamo che ingannano)
+fa: Calcoliamo $g$ lungo $y=mx$ e lungo gli assi.
+conto: $$g(x,mx)=\frac{mx^3}{x^4+m^2x^2}=\frac{mx}{x^2+m^2}\xrightarrow[x\to0]{}0\quad(m\ne0),\qquad g=0\text{ sugli assi}.$$
+perche: Su ogni retta il limite è $0$. Sembra che la risposta sia $0$ (opzione 1), ma le rette sono solo una famiglia di percorsi: non abbiamo escluso che altri percorsi diano un valore diverso.
+origine: lim-def
+
+@passo
+t: Scegliamo il percorso giusto: la parabola
+fa: Cerchiamo la curva su cui numeratore e denominatore hanno lo stesso ordine.
+conto: $$y\sim x^2:\qquad x^4+y^2\sim 2x^4,\qquad x^2y\sim x^4.$$
+perche: Se $x$ è piccolo di ordine $t$ e $y$ di ordine $t^2$, i due addendi $x^4$ e $y^2$ del denominatore sono entrambi di ordine $t^4$ e nessuno prevale. Anche il numeratore $x^2y$ ha ordine $t^4$: tutto ha lo stesso ordine, e questo è il punto in cui il rapporto può avere un valore diverso da zero.
+origine: gradi-pesati
+
+@passo
+t: Calcoliamo sulla parabola
+fa: Sostituiamo $y=x^2$ nella funzione originale.
+conto: $$f(x,x^2)=\frac{x^2\sin(x^2)}{x^4+x^4}=\frac12\cdot\frac{\sin(x^2)}{x^2}\xrightarrow[x\to0]{}\frac12.$$
+perche: Sulla parabola il limite è $\frac12$. Sull'asse $y=0$ la funzione vale invece $0$ in ogni punto, quindi il limite lungo l'asse è $0$.
+
+@passo
+t: Concludiamo
+fa: Due percorsi, due valori diversi.
+conto: $$\lim_{y=0}f=0\ne\frac12=\lim_{y=x^2}f\;\Longrightarrow\;\text{il limite non esiste.}$$
+perche: Se il limite esistesse e valesse $L$, ogni percorso darebbe $L$. Qui due percorsi danno valori diversi, quindi il limite non esiste. Nessuno dei numeri proposti è il limite, perciò la risposta è «Nessuna delle precedenti».
+origine: lim-def
+
+@opzioni
+1: È il valore su tutte le rette e sugli assi. Si sceglie se ci si ferma troppo presto, senza provare una curva.
+2: È il limite lungo la parabola $y=x^2$. Si sceglie se si prova solo quella curva, senza confrontarla con un'altra.
+3: Non è il valore lungo nessun percorso: è un numero messo lì come distrattore.
+4: Giusta. Il limite non esiste, quindi nessuno dei numeri è corretto.
+
+@ricorda
+Per mostrare che un limite non esiste bastano due percorsi con risultati diversi. Per scegliere la curva giusta si cercano le potenze che rendono uguali gli ordini dei termini del denominatore.
+
+@guida p250122a08
+metodo: limiti
+titolo: Continuità con termini di ordine diverso
+riconosci: Una funzione definita in $(0,0)$ con un valore assegnato ($f(0,0)=0$), un denominatore che mescola $|y|^3$ e $|x|$, e opzioni sulla continuità o la differenziabilità.
+
+@passo
+t: Dalla differenziabilità alla continuità
+fa: Capiamo da dove cominciare tra le tre opzioni.
+conto: differenziabile $\Rightarrow$ continua, e differenziabile $\Rightarrow$ derivabile.
+perche: Le opzioni 2 e 3 dicono «continua» (oppure implicano la continuità). Se la funzione non fosse continua, sarebbero entrambe false. Controllare prima la continuità decide subito molto.
+origine: diff-impl
+
+@passo
+t: Che cosa vuol dire «continua in $(0,0)$»
+fa: Scriviamo la condizione.
+conto: $$f\text{ continua in }(0,0)\iff\lim_{(x,y)\to(0,0)}f(x,y)=f(0,0)=0.$$
+perche: La funzione ha il valore $0$ nell'origine per definizione. È continua se e solo se il limite fuori dall'origine esiste ed è $0$. Se troviamo un percorso lungo cui $f$ non tende a $0$ abbiamo finito.
+origine: lim-def
+
+@passo
+t: Le rette non bastano
+fa: Proviamo $y=mx$ (con $x>0$, $m>0$).
+conto: $$f(x,mx)=\frac{3mx\sqrt{mx^2}}{m^3x^3+2x}=\frac{3m^{3/2}x^2}{2x+m^3x^3}\sim\frac{3m^{3/2}}2\,x\to0.$$
+perche: Lungo le rette $f$ tende a $0$. Anche sugli assi vale $0$. Se ci fermassimo qui diremmo «continua». Ma le rette sono solo alcuni dei percorsi possibili.
+
+@passo
+t: Quale curva provare
+fa: Troviamo i pesi che rendono omogeneo il denominatore.
+conto: $$|y|^3\ \text{e}\ |x|\text{ hanno lo stesso ordine se } x\sim t^3,\ y\sim t.$$
+perche: Il denominatore somma $|y|^3$ e $2|x|$. Quando $|x|$ è dello stesso ordine di $|y|^3$, nessuno dei due prevale: lì il rapporto può restare lontano da $0$. La curva è $x=y^3$.
+origine: gradi-pesati
+
+@passo
+t: Calcolo sulla curva $x=y^3$
+fa: Sostituiamo $x=y^3$ con $y>0$.
+conto: $$f(y^3,y)=\frac{3y\sqrt{y^3\cdot y}}{y^3+2y^3}=\frac{3y\cdot y^2}{3y^3}=1\quad\text{per ogni }y>0.$$
+perche: Lungo questa curva la funzione vale $1$ ovunque, non tende a $0$. Quindi $\lim f\ne0=f(0,0)$ (o non esiste) e $f$ non è continua in $(0,0)$.
+
+@passo
+t: Escludiamo le altre opzioni
+fa: Usiamo la catena delle implicazioni.
+conto: non continua $\Rightarrow$ non differenziabile e non «continua e derivabile».
+perche: Le opzioni 2 e 3 richiedono la continuità (la 2 la dice esplicitamente, la 3 la implica), quindi sono false. La 4 è falsa perché la 1 è vera.
+origine: diff-impl
+
+@opzioni
+1: Giusta. Esiste una curva ($x=y^3$) su cui $f\equiv1$, non $0$.
+2: Dice «continua»: falso, perché la funzione non è continua.
+3: La differenziabilità implica la continuità, che qui manca.
+4: Falsa, perché una delle opzioni precedenti (la 1) è vera.
+
+@ricorda
+Con un denominatore che mescola potenze diverse, la curva da provare è quella che le rende dello stesso ordine ($x=y^3$ qui). Se $f$ non è continua, non può essere né derivabile in senso forte né differenziabile.
+
+@guida p250611a10
+metodo: tratti
+titolo: Funzione omogenea di grado 1 nell'origine
+riconosci: Una funzione definita a tratti ($f(0,0)=0$), con numeratore di grado $5$ e denominatore di grado $4$: il grado totale è $5-4=1$. Le opzioni parlano di continuità, gradiente e differenziabilità.
+
+@passo
+t: Riconosciamo il grado
+fa: Calcoliamo $f(tx,ty)$.
+conto: $$f(tx,ty)=\frac{t^5x^5}{(t^2x^2+3t^2y^2)^2}=\frac{t^5x^5}{t^4(x^2+3y^2)^2}=t\,f(x,y).$$
+perche: Raddoppiando le coordinate la funzione raddoppia: è omogenea di grado $1$. Questo fatto semplifica il problema perché la funzione dipende dalla direzione solo tramite il suo valore sulla circonferenza unitaria.
+origine: omog1
+
+@passo
+t: Continuità
+fa: Stimiamo $|f|$ con la distanza $r=\sqrt{x^2+y^2}$.
+conto: $$|x^5|\le r^5,\quad(x^2+3y^2)^2\ge r^4\;\Rightarrow\;|f|\le r\to0=f(0,0).$$
+perche: Il numeratore è al più $r^5$ perché $|x|\le r$. Il denominatore è almeno $r^4$ perché $x^2+3y^2\ge x^2+y^2=r^2$. Il rapporto è quindi al più $r$, che tende a $0$: $f$ è continua.
+origine: cont-def
+
+@passo
+t: Il gradiente nell'origine, dalla definizione
+fa: Calcoliamo i rapporti incrementali sugli assi.
+conto: $$f_x(0,0)=\lim_{t\to0}\frac{f(t,0)}{t}=\lim\frac{t^5/t^4}{t}=1,\qquad f_y(0,0)=\lim_{t\to0}\frac{f(0,t)}t=0.$$
+perche: Nell'origine la funzione è definita a parte, quindi non esiste una formula da derivare: si usa la definizione $\frac{f(t,0)-f(0,0)}{t}$. Qui $f(t,0)=t$, quindi $f_x=1$. Il gradiente è $(1,0)$, non $(0,0)$: l'opzione 3 è falsa.
+origine: parziali-def
+
+@passo
+t: Differenziabilità: il candidato e il resto
+fa: Se fosse differenziabile, il piano tangente sarebbe $z=h$ (con $h=x$ e $k=y$).
+conto: $$R(h,k)=\frac{f(h,k)-1\cdot h-0\cdot k}{\sqrt{h^2+k^2}}\quad\text{deve tendere a }0.$$
+perche: La differenziabilità in $(0,0)$ vuol dire che $f(h,k)=f_xh+f_yk+o(\sqrt{h^2+k^2})$. Con $f_x=1$, $f_y=0$ il resto è $f(h,k)-h$. Se il rapporto non tende a $0$, la funzione non è differenziabile.
+origine: diff-def
+
+@passo
+t: Test su una direzione
+fa: Calcoliamo il resto lungo $h=k=t$.
+conto: $$f(t,t)=\frac{t^5}{(4t^2)^2}=\frac t{16},\qquad R(t,t)=\frac{\frac t{16}-t}{\sqrt2\,|t|}=-\frac{15}{16\sqrt2}\frac t{|t|}\not\to0.$$
+perche: Il resto ha modulo costante $\frac{15}{16\sqrt2}\ne0$ per $t\to0$, quindi non tende a $0$. La funzione non è differenziabile. È il caso tipico delle omogenee di grado $1$ non lineari: sono continue e hanno derivate direzionali, ma non sono differenziabili.
+origine: omog1
+
+@opzioni
+1: Falsa: il resto non tende a $0$.
+2: Giusta: continua (passo 2), non differenziabile (passo 5).
+3: Il gradiente è $(1,0)$, non $(0,0)$: si controlla con $f(t,0)=t$.
+4: Falsa, perché l'opzione 2 è vera.
+
+@ricorda
+Una funzione omogenea di grado 1 è continua e ha le derivate direzionali, ma è differenziabile solo se è lineare. Il gradiente nell'origine si calcola dalla definizione, mai «a occhio».
+
+@guida p250205a09
+metodo: tratti
+titolo: Differenziabilità con un termine di ordine superiore
+riconosci: Una funzione definita a tratti con numeratore somma di due termini ($x^2y^3$ e $\sin x^5$) e un denominatore al quadrato. Le opzioni elencano le proprietà in scala: continua, derivabile, differenziabile.
+
+@passo
+t: Salire la scala
+fa: Verifichiamo le proprietà una alla volta, dalla più debole.
+conto: continua $\longrightarrow$ derivabile (parziali) $\longrightarrow$ differenziabile.
+perche: Le proprietà sono una scala: ogni gradino richiede quelli sotto. Se si ferma un gradino, si scarta tutto quello sopra. Qui ogni opzione corrisponde a un punto della scala dove ci si può fermare.
+origine: diff-impl
+
+@passo
+t: Continuità con una stima
+fa: Usiamo $r=\sqrt{x^2+y^2}$ per maggiorare.
+conto: $$|x^2y^3|\le r^5,\quad|\sin x^5|\le|x|^5\le r^5,\quad(2x^2+3y^2)^2\ge(2r^2)^2=4r^4.$$ $$|f|\le\frac{r^5+r^5}{4r^4}=\frac r2\to0.$$
+perche: Ogni pezzo si maggiora con una potenza di $r$. Il denominatore è almeno $4r^4$ perché $2x^2+3y^2\ge2(x^2+y^2)$. Il rapporto è al più $r/2$ e tende a $0=f(0,0)$: continua.
+origine: cont-def
+
+@passo
+t: Derivate parziali dalla definizione
+fa: Rapporti incrementali sugli assi.
+conto: $$f_x(0,0)=\lim\frac{f(t,0)}t=\lim\frac{-\sin t^5}{4t^4\cdot t}=-\frac14,\qquad f_y(0,0)=\lim\frac{f(0,t)}{t}=0.$$
+perche: Sull'asse $x$ il numeratore vale $-\sin t^5$ e il denominatore $(2t^2)^2=4t^4$. Poiché $\sin t^5\sim t^5$, il rapporto vale $-\frac14$. Sull'asse $y$ il numeratore è nullo. Le derivate parziali esistono: $f$ è derivabile con $\nabla f(0,0)=(-\frac14,0)$.
+origine: parziali-def
+
+@passo
+t: Il resto
+fa: Scriviamo il resto della differenziabilità.
+conto: $$R(h,k)=\frac{f(h,k)-f_x h-f_y k}{\sqrt{h^2+k^2}}=\frac{f(h,k)+\frac h4}{\sqrt{h^2+k^2}}.$$
+perche: È la definizione di differenziabilità: $f$ è differenziabile se e solo se questo rapporto tende a $0$ per $(h,k)\to(0,0)$.
+origine: diff-def
+
+@passo
+t: Test su $h=k=t$
+fa: Calcoliamo $f(t,t)$ e poi il resto.
+conto: $$f(t,t)=\frac{t^5-\sin t^5}{(5t^2)^2}=\frac{t^5-\sin t^5}{25t^4}=O(t^{11}),\qquad R(t,t)=\frac{\frac t4+O(t^{11})}{\sqrt2\,|t|}\to\pm\frac1{4\sqrt2}.$$
+perche: Il termine $\sin t^5=t^5-\frac{t^{15}}6+\ldots$ cancella quasi del tutto $t^5$, quindi $f(t,t)$ è piccolissima. Resta il contributo $\frac h4=\frac t4$, che divide $\sqrt2|t|$: il resto tende a un numero diverso da $0$. La funzione non è differenziabile.
+origine: taylor-eq
+
+@opzioni
+1: Falsa: abbiamo dimostrato la continuità.
+2: Giusta: continua e derivabile, non differenziabile.
+3: Si sceglie se ci si ferma alle derivate parziali. Derivabile non basta per la differenziabilità.
+4: Falsa, perché la 2 è vera.
+
+@ricorda
+Per le funzioni definite a tratti si sale la scala: continuità (stima con $r$), derivate parziali (definizione), resto (rapporto con $\sqrt{h^2+k^2}$). Un solo percorso su cui il resto non tende a $0$ basta a escludere la differenziabilità.
+
+@guida p250625a08
+metodo: implicazioni
+titolo: Un valore assoluto: dove ha lo spigolo e dove no
+riconosci: Funzioni del tipo $|g(x,y)|$ con $g$ prodotto di due fattori. Le opzioni riguardano punti diversi (l'origine e un altro punto in cui $g$ si annulla).
+
+@passo
+t: Dove $|g|$ può avere problemi
+fa: Cerchiamo i punti in cui $g=0$.
+conto: $g(x,y)=x(y+1)=0\iff x=0\text{ o }y=-1.$
+perche: Fuori da questi punti $g$ ha segno costante in un intorno, quindi $|g|=\pm g$ è liscia. Gli spigoli possono comparire solo dove $g$ cambia segno, cioè dove si annulla.
+origine: abs-diff
+
+@passo
+t: Il gradiente di $g$ nei punti dati
+fa: Calcoliamo $\nabla g$ in $(0,0)$ e in $(0,-1)$.
+conto: $$\nabla g=(y+1,\;x):\qquad\nabla g(0,0)=(1,0),\qquad\nabla g(0,-1)=(0,0).$$
+perche: Se $g=0$ e $\nabla g\ne0$, la funzione $g$ attraversa lo zero con una pendenza diversa da zero e $|g|$ ha uno spigolo. Se anche $\nabla g=0$, $g$ è «piatta» nel punto e $|g|$ resta differenziabile.
+origine: abs-diff
+
+@passo
+t: Origine
+fa: Controlliamo la derivabilità in $(0,0)$.
+conto: $$f(t,0)=|t\cdot1|=|t|\;\Rightarrow\;f_x(0,0)\text{ non esiste.}$$
+perche: $f(t,0)=|t|$ ha uno spigolo in $t=0$: il rapporto incrementale $\frac{|t|}{t}$ vale $+1$ da destra e $-1$ da sinistra. Quindi $f$ non è derivabile in $(0,0)$: l'opzione 1 è falsa.
+origine: parziali-def
+
+@passo
+t: Punto $(0,-1)$
+fa: Poniamo $h=x$, $k=y+1$ e stimiamo il resto.
+conto: $$f=|h|\,|k|\le\frac{h^2+k^2}2\;\Rightarrow\;\frac{|f|}{\sqrt{h^2+k^2}}\le\frac{\sqrt{h^2+k^2}}2\to0.$$
+perche: Il prodotto dei moduli è al più la semisomma dei quadrati (disuguaglianza $2ab\le a^2+b^2$). Quindi $f$ è $o(\sqrt{h^2+k^2})$: vale la definizione di differenziabilità con gradiente $(0,0)$ e piano tangente $z=0$.
+origine: diff-def
+
+@opzioni
+1: Falsa: in $(0,0)$ c'è lo spigolo $|t|$.
+2: Giusta: in $(0,-1)$ entrambi i fattori si annullano e $|g|$ è differenziabile.
+3: Falsa: nello stesso punto $f$ è differenziabile e, a maggior ragione, derivabile.
+4: Falsa, perché la 2 è vera.
+
+@ricorda
+$|g|$ ha uno spigolo dove $g=0$ e $\nabla g\ne0$. Se $\nabla g=0$ nel punto (qui entrambi i fattori si annullano) il valore assoluto è differenziabile.
+
+@guida p230906f1n10
+metodo: direzionali
+titolo: Quale versore dà derivata direzionale 1
+riconosci: «Rispetto a quale versore» con una lista di vettori e un punto dato: serve la derivata direzionale in quel punto.
+
+@passo
+t: La formula
+fa: Scriviamo la derivata direzionale.
+conto: $$\frac{\partial f}{\partial\bar v}(P)=\nabla f(P)\cdot\bar v=f_x(P)\,v_1+f_y(P)\,v_2.$$
+perche: La funzione è di classe $C^\infty$, quindi è differenziabile. Per le funzioni differenziabili la derivata lungo $\bar v$ è il prodotto scalare del gradiente per il versore. Il gradiente si calcola una volta sola e poi si prova ogni versore.
+origine: dirz-formula
+
+@passo
+t: Il gradiente
+fa: Deriviamo rispetto a $x$ e a $y$.
+conto: $$f_x=4\cos x\cos y-18\sin x\cos x,\qquad f_y=-4\sin x\sin y+2\sqrt2\sin y\cos y.$$
+perche: Derivata di $4\sin x\cos y$: $4\cos x\cos y$ rispetto a $x$ e $-4\sin x\sin y$ rispetto a $y$. Derivata di $-9\sin^2x$: $-18\sin x\cos x$ (regola della catena). Derivata di $\sqrt2\sin^2y$ rispetto a $y$: $2\sqrt2\sin y\cos y$.
+origine: catena-1
+
+@passo
+t: Valore nel punto
+fa: Sostituiamo $x=\pi$, $y=\frac\pi4$.
+conto: $$\sin\pi=0,\ \cos\pi=-1,\ \sin\tfrac\pi4=\cos\tfrac\pi4=\tfrac{\sqrt2}2\;\Rightarrow\;f_x=-2\sqrt2,\quad f_y=2\sqrt2\cdot\tfrac12=\sqrt2.$$
+perche: Il termine $-18\sin x\cos x$ si annulla perché $\sin\pi=0$, e $-4\sin x\sin y$ anche. Restano $4\cdot(-1)\cdot\frac{\sqrt2}2=-2\sqrt2$ e $2\sqrt2\cdot\frac{\sqrt2}2\cdot\frac{\sqrt2}2=\sqrt2$.
+
+@passo
+t: Proviamo i versori
+fa: Prodotto scalare di $(-2\sqrt2,\sqrt2)$ con ciascuno.
+conto: $$v_1:\ -2-1=-3;\quad v_2:\ -\sqrt6-\tfrac{\sqrt2}2;\quad v_3:\ 2-1=\mathbf1;\quad v_4:\ \sqrt2.$$
+perche: Solo il terzo dà $1$: $\left(-2\sqrt2\right)\left(-\frac1{\sqrt2}\right)=2$ e $\sqrt2\cdot\left(-\frac1{\sqrt2}\right)=-1$, somma $1$. Gli altri hanno valori diversi, quindi la risposta è la 3.
+
+@opzioni
+1: Dà $-3$: un valore negativo, la funzione scende in quella direzione.
+2: Dà $-\sqrt6-\frac{\sqrt2}2$: un valore negativo, segno di una direzione scelta male.
+3: Giusta. Dà esattamente $1$.
+4: Dà $\sqrt2$, cioè la derivata parziale $f_y$: chi dimentica la componente in $x$ trova questo.
+5: Falsa, perché la 3 è corretta.
+
+@ricorda
+Calcola il gradiente nel punto una volta sola, poi prova ogni versore con il prodotto scalare. Controlla sempre che $\bar v$ sia un versore (lunghezza $1$).
+
+@guida p250625a11
+metodo: direzionali
+titolo: Il piano tangente al grafico
+riconosci: «Il piano tangente al grafico di $f$ nel punto $(x_0,y_0,f(x_0,y_0))$ ha equazione», con tre opzioni della forma $z=\ldots$.
+
+@passo
+t: La formula del piano
+fa: Scriviamo il piano tangente.
+conto: $$z=f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0).$$
+perche: È il piano che meglio approssima il grafico vicino al punto: ha la stessa quota e le stesse pendenze lungo $x$ e $y$. Serve la quota $f(x_0,y_0)$ e le due derivate parziali, calcolate nel punto.
+origine: piano-tg
+
+@passo
+t: La quota
+fa: Calcoliamo $f(0,\sqrt\pi)$.
+conto: $$f(0,\sqrt\pi)=\pi^{3/2}\sin(\pi)+0=0.$$
+perche: Con $x=0$ e $y=\sqrt\pi$ si ha $x^2+y^2=\pi$, e $\sin\pi=0$. Il termine $+x$ vale $0$. Quindi il piano passa per $(0,\sqrt\pi,0)$.
+
+@passo
+t: Derivata rispetto a $x$
+fa: Deriviamo e valutiamo in $x=0$.
+conto: $$f_x=y^3\cos(x^2+y^2)\cdot2x+1\;\Rightarrow\;f_x(0,\sqrt\pi)=1.$$
+perche: Il primo termine contiene il fattore $2x$ (derivata dell'argomento rispetto a $x$) e si annulla in $x=0$. Resta la derivata di $+x$, cioè $1$.
+origine: catena-1
+
+@passo
+t: Derivata rispetto a $y$
+fa: Regola del prodotto e della catena.
+conto: $$f_y=3y^2\sin(x^2+y^2)+y^3\cos(x^2+y^2)\cdot2y=3y^2\sin(\cdot)+2y^4\cos(\cdot).$$ In $(0,\sqrt\pi)$: $\sin\pi=0$, $\cos\pi=-1$, $y^4=\pi^2$, quindi $f_y=-2\pi^2$.
+perche: Il termine $y^3\sin(\ldots)$ è un prodotto: si deriva $y^3$ (dà $3y^2\sin$) e poi il seno (dà il coseno per la derivata dell'argomento $2y$). Il primo pezzo si annulla perché $\sin\pi=0$. Il secondo vale $2\pi^2\cdot(-1)$.
+origine: catena-1
+
+@passo
+t: Il piano
+fa: Mettiamo tutto nella formula.
+conto: $$z=0+1\cdot(x-0)-2\pi^2\,(y-\sqrt\pi)=x-2\pi^2(y-\sqrt\pi).$$
+perche: Il piano ha pendenza $1$ in $x$ e $-2\pi^2$ in $y$. È l'opzione 3.
+
+@opzioni
+1: Ha $+2\pi^2$: segno sbagliato di $f_y$ (si dimentica $\cos\pi=-1$).
+2: Ha $-\pi^{3/2}=y^3\cos\pi$: si è derivato solo il seno e si è dimenticato il fattore $2y$ dell'argomento (e il termine $3y^2\sin(\cdot)$).
+3: Giusta.
+4: Falsa, perché la 3 è corretta.
+
+@ricorda
+Quota nel punto, due derivate parziali nel punto, poi $z=f_0+f_x(x-x_0)+f_y(y-y_0)$. I segni di seno e coseno nei multipli di $\pi$ sono la trappola più frequente.
+
+@guida p251217a07
+metodo: hessiana
+titolo: Punti critici di un prodotto con l'esponenziale
+riconosci: Una funzione del tipo $e^{ax+by}\cdot$polinomio, e opzioni che elencano sella, minimo o massimo in due punti precisi.
+
+@passo
+t: Perché si parte dal gradiente
+fa: Cerchiamo i punti in cui il gradiente si annulla.
+conto: $$\nabla f(x,y)=(0,0).$$
+perche: Un estremo relativo in un punto interno, dove $f$ è derivabile, ha gradiente nullo. Quindi gli unici candidati ad avere un minimo, un massimo o una sella sono i punti critici.
+origine: fermat
+
+@passo
+t: Il gradiente
+fa: Poniamo $q=2x^2-3xy+y^2$ e deriviamo $f=e^{-2y}q$.
+conto: $$f_x=e^{-2y}\,q_x=e^{-2y}(4x-3y),\qquad f_y=e^{-2y}\,(q_y-2q)=e^{-2y}(-3x+2y-2q).$$
+perche: Rispetto a $x$ l'esponenziale è una costante. Rispetto a $y$ si usa la regola del prodotto: la derivata di $e^{-2y}$ è $-2e^{-2y}$, che moltiplica $q$ e dà il termine $-2q$. Dimenticarlo è l'errore più frequente.
+origine: catena-1
+
+@passo
+t: Risolviamo il sistema
+fa: L'esponenziale non si annulla mai, quindi si risolve $q_x=0$, $q_y-2q=0$.
+conto: $$y=\tfrac43x,\qquad q\big(x,\tfrac43x\big)=-\tfrac29x^2\;\Rightarrow\;-\tfrac x3+\tfrac49x^2=0\;\Rightarrow\;x=0\ \text{ o }\ x=\tfrac34.$$
+perche: La prima equazione dà $y=\frac43x$. Sostituendo $y=\frac43x$ in $q$: $2x^2-4x^2+\frac{16}9x^2=-\frac29x^2$, poi nella seconda equazione si trova $x\left(-\frac13+\frac49x\right)=0$. Punti critici: $(0,0)$ e $\left(\frac34,1\right)$.
+
+@passo
+t: Perché l'Hessiana decide
+fa: Scriviamo il criterio.
+conto: $\det H>0,\ f_{xx}>0\Rightarrow$ minimo; $\det H>0,\ f_{xx}<0\Rightarrow$ massimo; $\det H<0\Rightarrow$ sella.
+perche: Vicino a un punto critico $f$ si comporta come la sua forma quadratica $\frac12\,h^THh$. Il segno di questa forma dice se la funzione cresce in tutte le direzioni (minimo), decresce in tutte (massimo) o cresce in alcune e decresce in altre (sella).
+origine: hess-crit
+
+@passo
+t: Hessiana in $(0,0)$
+fa: Calcoliamo le derivate seconde nel punto.
+conto: $$f_{xx}=4,\quad f_{xy}=-3,\quad f_{yy}=2\;\Rightarrow\;\det H=8-9=-1<0.$$
+perche: In $(0,0)$ si ha $q=0$ e l'esponenziale vale $1$. Il determinante è negativo: la forma è indefinita e il punto è una sella.
+
+@passo
+t: Hessiana in $\left(\frac34,1\right)$
+fa: Nei punti critici si semplificano le derivate seconde.
+conto: $$f_{xx}=4e^{-2},\quad f_{xy}=-3e^{-2},\quad f_{yy}=e^{-2}(2-4q)=\tfrac52e^{-2},\ \ q=-\tfrac18.$$ $$\det H=e^{-4}\left(4\cdot\tfrac52-9\right)=e^{-4}>0,\quad f_{xx}>0.$$
+perche: Nei punti critici $q_y=2q$ e $f_{yy}=e^{-2y}(2-4q)$. Qui $q\left(\frac34,1\right)=\frac98-\frac94+1=-\frac18$, quindi $2-4q=\frac52$. Il determinante è positivo e $f_{xx}>0$: minimo locale.
+
+@opzioni
+1: Giusta: sella in $(0,0)$, minimo in $\left(\frac34,1\right)$.
+2: Stessa sella ma massimo: errore sul segno di $f_{xx}$.
+3: Due selle: si ottiene se si sbaglia il determinante nel secondo punto (per esempio usando $f_{yy}=2$ anziché $\frac52$).
+4: Falsa, perché la 1 è giusta.
+
+@ricorda
+Prima il sistema $\nabla f=0$, senza dimenticare il termine dell'esponenziale. Poi $\det H$ e il segno di $f_{xx}$ in ogni punto critico. Nei punti critici le derivate seconde si semplificano.

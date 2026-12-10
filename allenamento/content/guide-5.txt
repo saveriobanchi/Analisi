@@ -1,0 +1,183 @@
+@guida p251217a13
+metodo: superfici
+titolo: Integrale su un paraboloide: l'elemento d'area si semplifica
+riconosci: Un integrale di superficie su un grafico ($2z=x^2+y^2$) la cui integranda contiene $\frac1{\sqrt{1+2z}}$: è un'indicazione che qualcosa si semplificherà.
+
+@passo
+t: La superficie come grafico
+fa: Scriviamo $\Sigma$ come grafico di una funzione di $(x,y)$.
+conto: $$z=g(x,y)=\frac{x^2+y^2}2,\qquad(x,y)\in D=\{y>0,\ 1\le x^2+y^2\le9\}.$$
+perche: Se la superficie è un grafico su un dominio $D$ del piano, l'integrale di superficie si trasforma in un integrale doppio su $D$. $D$ è la proiezione di $\Sigma$ sul piano $xy$.
+origine: int-sup
+
+@passo
+t: L'elemento d'area di un grafico
+fa: Ricordiamo la formula.
+conto: $$d\sigma=\sqrt{1+|\nabla g|^2}\,dx\,dy.$$
+perche: Il piccolo rettangolo $dx\,dy$ nel piano si trasforma in un parallelogramma sulla superficie, con area più grande per via dell'inclinazione. Il fattore $\sqrt{1+|\nabla g|^2}$ è il modulo del prodotto vettoriale dei vettori tangenti $(1,0,g_x)$ e $(0,1,g_y)$.
+origine: int-sup
+
+@passo
+t: Si calcola il fattore
+fa: Sostituiamo $\nabla g=(x,y)$.
+conto: $$|\nabla g|^2=x^2+y^2=2z\;\Rightarrow\;d\sigma=\sqrt{1+2z}\,dx\,dy.$$
+perche: La funzione ha $g_x=x$ e $g_y=y$, quindi $|\nabla g|^2=x^2+y^2$, e sulla superficie vale $2z$. Questa è la ragione per cui l'integranda ha proprio $\sqrt{1+2z}$ al denominatore.
+
+@passo
+t: Il fattore si cancella
+fa: Moltiplichiamo l'integranda per $d\sigma$.
+conto: $$\frac1{\sqrt{1+2z}}\cdot\sqrt{1+2z}\,dx\,dy=dx\,dy\;\Rightarrow\;I=\iint_Ddx\,dy=\operatorname{area}(D).$$
+perche: L'integrale diventa l'area della proiezione $D$, un problema geometrico semplice: quando l'integranda è fatta apposta, di solito è così.
+
+@passo
+t: L'area di $D$
+fa: Mezza corona circolare.
+conto: $$D=\{1\le r\le3,\ y>0\}\;\Rightarrow\;\operatorname{area}=\frac12\cdot\pi\,(3^2-1^2)=4\pi.$$
+perche: L'area della corona è $\pi(9-1)=8\pi$. La condizione $y>0$ ne prende metà.
+
+@opzioni
+1: $6\pi$: diverso da $4\pi$, nessun passaggio corretto lo produce.
+2: $2\pi$: è l'area di un quarto di corona, non di metà.
+3: Giusta: $4\pi$.
+4: Falsa, perché la 3 è giusta.
+
+@ricorda
+Per un grafico $z=g(x,y)$: $d\sigma=\sqrt{1+|\nabla g|^2}\,dx\,dy$. Quando l'integranda contiene la radice, spesso si cancella e resta l'area della proiezione.
+
+@guida p250122a11
+metodo: superfici
+titolo: Area di una porzione di sfera
+riconosci: «Area della porzione di superficie sferica» con condizioni su $x,y,z$ e sulla proiezione.
+
+@passo
+t: Quale parametrizzazione
+fa: Scegliamo le coordinate sferiche della sfera unitaria.
+conto: $$\sigma(\varphi,\theta)=(\sin\varphi\cos\theta,\ \sin\varphi\sin\theta,\ \cos\varphi).$$
+perche: Sulla sfera unitaria $\rho=1$ è fisso e restano due angoli: $\varphi$ (dal polo nord) e $\theta$ (longitudine). Il dominio dei due angoli sarà un rettangolo.
+origine: sfera-area
+
+@passo
+t: L'elemento d'area
+fa: Prodotto vettoriale delle derivate.
+conto: $$\|\sigma_\varphi\times\sigma_\theta\|=\sin\varphi\;\Rightarrow\;d\sigma=\sin\varphi\,d\varphi\,d\theta.$$
+perche: $\sigma_\varphi$ ha modulo $1$ (si muove lungo un meridiano), $\sigma_\theta$ ha modulo $\sin\varphi$ (si muove lungo un parallelo di raggio $\sin\varphi$) e i due vettori sono ortogonali. L'area del piccolo rettangolo è il prodotto dei lati.
+origine: sfera-area
+
+@passo
+t: Gli intervalli degli angoli
+fa: Traduciamo le condizioni.
+conto: $$z\ge0\iff\varphi\in\left[0,\tfrac\pi2\right],\qquad x\ge y\ge0\iff\theta\in\left[0,\tfrac\pi4\right].$$
+perche: $z=\cos\varphi\ge0$ vale per $\varphi\le\frac\pi2$ (emisfero nord). Le condizioni $y\ge0$ e $x\ge y$ dicono che il punto della proiezione sta tra l'asse $x$ positivo e la bisettrice, cioè $\theta$ tra $0$ e $\frac\pi4$. Anche $x\ge0$ è automaticamente vera.
+
+@passo
+t: L'area
+fa: Integriamo.
+conto: $$A=\int_0^{\pi/4}d\theta\int_0^{\pi/2}\sin\varphi\,d\varphi=\frac\pi4\cdot\Big[-\cos\varphi\Big]_0^{\pi/2}=\frac\pi4\cdot1=\frac\pi4.$$
+perche: L'integrale in $\varphi$ vale $1$ e quello in $\theta$ vale $\frac\pi4$. Come controllo: l'ottavo di sfera ha area $\frac{4\pi}8=\frac\pi2$, e il settore con $\theta\in[0,\frac\pi4]$ ne è metà: $\frac\pi4$.
+
+@opzioni
+1: $\frac{3\pi}2$: non è compatibile con un pezzo di sfera unitaria che sta in un ottavo ($\frac\pi2$ al massimo).
+2: Giusta: $\frac\pi4$.
+3: $4\pi$: è l'area dell'intera sfera.
+4: Falsa, perché la 2 è giusta.
+
+@ricorda
+Sfera unitaria: $d\sigma=\sin\varphi\,d\varphi\,d\theta$. L'area di un pezzo è il prodotto delle ampiezze degli intervalli, pesate con $\sin\varphi$. Un controllo con l'area dell'intera sfera ($4\pi$) smaschera le opzioni troppo grandi.
+
+@guida p250611a11
+metodo: primo
+titolo: Cauchy a variabili separabili
+riconosci: $y'=a(x)\,b(y)$ con $b(y)=2+8y^2$ che non si annulla mai, un dato iniziale e opzioni che sono tutte «tan(…)».
+
+@passo
+t: Perché si può separare
+fa: Riconosciamo il prodotto.
+conto: $$y'=\underbrace{(2+8y^2)}_{b(y)}\cdot\underbrace{(xe^{2x}-2x^2)}_{a(x)}.$$
+perche: Quando il membro destro è un prodotto $a(x)b(y)$ si porta $y$ a sinistra e $x$ a destra: $\frac{dy}{b(y)}=a(x)\,dx$. Dato che $b(y)=2+8y^2\ge2>0$, non ci sono soluzioni costanti e si può dividere senza perdere soluzioni.
+origine: separabili
+
+@passo
+t: Integrale in $y$
+fa: Riconduciamo a un arcotangente.
+conto: $$\int\frac{dy}{2+8y^2}=\frac12\int\frac{dy}{1+4y^2}=\frac12\cdot\frac12\arctan(2y)=\frac14\arctan(2y).$$
+perche: Si raccoglie $2$ al denominatore e si usa $\int\frac{du}{1+u^2}=\arctan u$ con $u=2y$ (il fattore $\frac12$ dalla derivata di $u$).
+origine: arctan-int
+
+@passo
+t: Integrale in $x$
+fa: Per parti sul primo termine.
+conto: $$\int xe^{2x}\,dx=\frac{x\,e^{2x}}2-\int\frac{e^{2x}}2\,dx=\frac{(2x-1)e^{2x}}4,\qquad\int(xe^{2x}-2x^2)\,dx=\frac{(2x-1)e^{2x}}4-\frac{2x^3}3+C.$$
+perche: Si pone $u=x$ e $dv=e^{2x}dx$: $v=\frac{e^{2x}}2$. Il secondo integrale $\int\frac{e^{2x}}2dx=\frac{e^{2x}}4$. La costante $C$ è una sola, da mettere da una parte sola.
+origine: parti
+
+@passo
+t: Il dato iniziale
+fa: Imponiamo $y(0)=0$.
+conto: $$\frac14\arctan(0)=\frac{(-1)\cdot1}4-0+C\;\Rightarrow\;0=-\frac14+C\;\Rightarrow\;C=\frac14.$$
+perche: In $x=0$ il termine $\frac{(2x-1)e^{2x}}4$ vale $-\frac14$ e $x^3=0$. La costante serve a far valere $0$ in $x=0$.
+
+@passo
+t: Si ricava $y$
+fa: Moltiplichiamo per $4$ e invertiamo l'arcotangente.
+conto: $$\arctan(2y)=(2x-1)e^{2x}-\frac83x^3+1\;\Rightarrow\;y=\frac12\tan\Big(2xe^{2x}-e^{2x}-\frac83x^3+1\Big).$$
+perche: Moltiplicando per $4$: $4\cdot\frac{2x^3}3=\frac83x^3$ e $4C=1$. L'inversa dell'arcotangente è la tangente, e la divisione per $2$ viene da $2y$.
+
+@opzioni
+1: Giusta.
+2: Manca il termine $-\frac83x^3$, che viene dal secondo addendo dell'integrale in $x$.
+3: Ha $+e^{2x}$ invece di $-e^{2x}$. Si vede subito con $y(0)$: l'argomento in $x=0$ vale $1+1=2$, quindi $y(0)=\frac12\tan2\ne0$.
+4: Falsa, perché la 1 è giusta.
+
+@ricorda
+Separabile: $\int\frac{dy}{b(y)}=\int a(x)\,dx$, una sola costante, poi il dato iniziale. Dopo aver scritto una candidata soluzione, controlla sempre $y(0)$: elimina le opzioni sbagliate in pochi secondi.
+
+@guida p251217a10
+metodo: primo
+titolo: Lineare del primo ordine con fattore integrante
+riconosci: $y'+a(x)\,y=b(x)$ con $a(x)=\frac1{x+1}$: la forma $y'+\ldots y=\ldots$ con un dato iniziale.
+
+@passo
+t: Perché serve un fattore
+fa: Cerchiamo $\mu(x)$ tale che $\mu y'+\mu a\,y=(\mu y)'$.
+conto: $$(\mu y)'=\mu y'+\mu'y\;\Rightarrow\;\text{serve }\mu'=a\mu\;\Rightarrow\;\mu=e^{\int a\,dx}.$$
+perche: Moltiplicando l'equazione per $\mu$ il membro sinistro diventa la derivata di $\mu y$, che si integra direttamente. La condizione $\mu'=a\mu$ è un'equazione a variabili separabili con soluzione $e^{\int a}$.
+origine: lineari1
+
+@passo
+t: Il fattore integrante
+fa: Calcoliamo $\mu$ per $a=\frac1{x+1}$.
+conto: $$\mu=e^{\int\frac{dx}{x+1}}=e^{\ln(x+1)}=x+1\qquad(x>-1).$$
+perche: Il dato iniziale è in $x=0$, quindi lavoriamo nell'intervallo $x>-1$ che lo contiene: lì $\ln|x+1|=\ln(x+1)$. La costante di integrazione di $\int a$ non serve.
+
+@passo
+t: Moltiplichiamo l'equazione
+fa: Il primo membro diventa una derivata.
+conto: $$(x+1)y'+y=x(x+1)\iff\big((x+1)y\big)'=x^2+x.$$
+perche: $\big((x+1)y\big)'=(x+1)y'+y$ per la regola del prodotto: è esattamente il primo membro. Il secondo membro è $x\cdot(x+1)$.
+
+@passo
+t: Integriamo
+fa: Una primitiva di $x^2+x$.
+conto: $$(x+1)\,y=\frac{x^3}3+\frac{x^2}2+C.$$
+perche: Una sola costante $C$. Poi si usa il dato iniziale.
+
+@passo
+t: Il dato iniziale
+fa: Imponiamo $y(0)=2$.
+conto: $$(0+1)\cdot2=0+0+C\;\Rightarrow\;C=2.$$
+perche: In $x=0$ restano solo $(x+1)y=y(0)=2$ e $C$.
+
+@passo
+t: Il valore richiesto
+fa: Valutiamo in $x=1$.
+conto: $$2\,y(1)=\frac13+\frac12+2=\frac{17}6\;\Rightarrow\;y(1)=\frac{17}{12}.$$
+perche: In $x=1$ il fattore $x+1$ vale $2$: bisogna dividere per $2$ il membro destro. Dimenticare la divisione dà $\frac{17}6$, che non è tra le opzioni.
+
+@opzioni
+1: $\frac{13}6$: diverso da $\frac{17}{12}$, nessun passaggio corretto lo produce.
+2: $\frac{15}{12}$: diverso da $\frac{17}{12}$, nessun passaggio corretto lo produce.
+3: Giusta: $\frac{17}{12}$.
+4: Falsa, perché la 3 è giusta.
+
+@ricorda
+Lineare: $\mu=e^{\int a}$, poi $(\mu y)'=\mu b$, integrazione con una sola costante, dato iniziale, e solo alla fine il valore richiesto (senza dimenticare di dividere per $\mu$).

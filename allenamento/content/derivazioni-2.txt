@@ -1,0 +1,291 @@
+@der normali-def
+t: Domini normali e integrali doppi
+testo:
+Un dominio è **normale rispetto all'asse $x$** se si scrive $\{a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$: ogni retta verticale lo taglia in un solo segmento. È **normale rispetto all'asse $y$** se si scrive $\{c\le y\le d,\ h_1(y)\le x\le h_2(y)\}$.
+
+**Formula.** Per $f$ continua su un dominio normale rispetto a $x$:
+$$\iint_Df\,dx\,dy=\int_a^b\left(\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\right)dx.$$
+
+**Perché.** Si divide $D$ in strisce verticali sottili: l'integrale interno è l'area della sezione sotto $f$ a $x$ fisso, e l'integrale esterno somma le sezioni (principio di Cavalieri).
+
+**Il dominio non normale** (per esempio con una sezione fatta di due pezzi) si divide in sottodomini normali e si sommano gli integrali.
+
+@der scambio
+t: Scambiare l'ordine di integrazione
+testo:
+Per un dominio normale rispetto ad entrambi gli assi i due ordini di integrazione danno lo stesso risultato (teorema di Fubini). Si sceglie l'ordine che rende l'integrale calcolabile.
+
+**Segnale tipico.** Una funzione come $e^{y^2}$, $\sin(y^2)$, $\frac{\sin y}{y}$ non ha primitiva elementare in $y$: si integra prima nell'altra variabile, dove la funzione è costante e dà un fattore che, di solito, rende elementare l'integrale successivo.
+
+**Come si scambia.** Si disegna il dominio e lo si descrive con l'altra variabile fissa. Per esempio $\{0\le x\le1,\ x^2\le y\le x\}$ è $\{0\le y\le1,\ y\le x\le\sqrt y\}$: le disuguaglianze si risolvono per l'altra variabile.
+
+@der polari-int
+t: Coordinate polari e lo Jacobiano $\rho$
+testo:
+$x=\rho\cos\theta$, $y=\rho\sin\theta$ con $\rho\ge0$, $\theta\in[0,2\pi)$ o un suo sotto-intervallo.
+
+**Perché compare $\rho$.** Un piccolo rettangolo $d\rho\times d\theta$ del piano $(\rho,\theta)$ diventa nel piano $(x,y)$ un pezzo di corona di spessore $d\rho$ e lunghezza d'arco $\rho\,d\theta$: area $\rho\,d\rho\,d\theta$. In formule, il determinante dello Jacobiano è
+$$\det\begin{pmatrix}\cos\theta&-\rho\sin\theta\\\sin\theta&\rho\cos\theta\end{pmatrix}=\rho.$$
+
+**Quando conviene.** Il dominio è un cerchio, una corona o un settore (angoli e raggi costanti) oppure l'integranda contiene $x^2+y^2$.
+
+**Errore tipico.** Dimenticare il fattore $\rho$: l'integrale che ne risulta è molto più difficile, ed è un segnale per ricontrollare.
+
+@der simmetria
+t: Simmetrie e integrali che si annullano
+testo:
+Se $D$ è simmetrico rispetto all'asse $y$ (cioè $(x,y)\in D\Rightarrow(-x,y)\in D$), allora
+$$\iint_Df(x,y)\,dx\,dy=\iint_Df(-x,y)\,dx\,dy$$
+(si cambia variabile $x\to-x$, che ha $|\text{Jacobiano}|=1$).
+
+**Dispari in $x$** ($f(-x,y)=-f(x,y)$): l'integrale è uguale al suo opposto, quindi vale $0$.
+
+**Pari in $x$** ($f(-x,y)=f(x,y)$): $\iint_Df=2\iint_{D\cap\{x\ge0\}}f$.
+
+**Attenzione.** Servono entrambe le condizioni: dominio simmetrico e integranda con la parità giusta. Un semipiano come $y\ge x$ non è simmetrico rispetto all'asse $y$: la disparità in $x$ non annulla l'integrale.
+
+@der lunghezza
+t: La lunghezza di una curva
+testo:
+Si approssima la curva con una spezzata di vertici $\gamma(t_0),\gamma(t_1),\dots$. Il lato $i$ ha lunghezza $|\gamma(t_{i+1})-\gamma(t_i)|\approx|\gamma'(t_i)|\,\Delta t$. Sommando e passando al limite:
+$$L=\int_a^b|\gamma'(t)|\,dt,\qquad|\gamma'|=\sqrt{x'^2+y'^2}.$$
+
+**Grafico.** Per $\gamma(t)=(t,f(t))$ si ha $\gamma'=(1,f')$ e $L=\int_a^b\sqrt{1+f'(t)^2}\,dt$.
+
+**Non dipende dalla parametrizzazione**, né dal verso di percorrenza: il modulo è sempre $\ge0$.
+
+@der prima-specie
+t: L'integrale di linea di prima specie
+testo:
+$\displaystyle\int_\gamma f\,ds=\lim\sum f(\gamma(t_i))\cdot|\gamma(t_{i+1})-\gamma(t_i)|$: si somma $f$ sui tratti della curva, ognuno pesato con la sua lunghezza.
+
+Poiché ogni tratto ha lunghezza $\approx|\gamma'(t_i)|\Delta t$:
+$$\int_\gamma f\,ds=\int_a^bf(\gamma(t))\,|\gamma'(t)|\,dt.$$
+
+**Proprietà.** Non dipende dal verso né dalla parametrizzazione. Con $f=1$ dà la lunghezza. Se la curva è simmetrica e $f$ è dispari rispetto alla simmetria, l'integrale è nullo.
+
+@der baricentro
+t: Il baricentro di una curva
+testo:
+Per una curva $\gamma$ con densità $\delta$:
+$$x_G=\frac{\int_\gamma x\,\delta\,ds}{\int_\gamma\delta\,ds},\qquad y_G=\frac{\int_\gamma y\,\delta\,ds}{\int_\gamma\delta\,ds}.$$
+
+**Idea.** È la media delle coordinate pesata con la massa: il denominatore è la massa totale, il numeratore è il momento rispetto all'asse.
+
+**Densità costante.** $\delta$ si semplifica e $y_G=\frac1L\int_\gamma y\,ds$.
+
+**Simmetrie.** Se la curva e la densità sono simmetriche rispetto a un asse, il baricentro sta sull'asse.
+
+**Semicirconferenza di raggio $R$** (sopra l'asse $x$): $y_G=\frac{2R}\pi$. Il valore $\frac{4R}{3\pi}$ è invece quello del semidisco pieno.
+
+@der bisezione
+t: Le formule di bisezione
+testo:
+Da $\cos2t=\cos^2t-\sin^2t$ e $\cos^2t+\sin^2t=1$ si ottiene
+$$\cos2t=1-2\sin^2t=2\cos^2t-1,\qquad1-\cos2t=2\sin^2t,\qquad1+\cos2t=2\cos^2t.$$
+
+Servono per semplificare radici come $\sqrt{1-\cos2t}=\sqrt2\,|\sin t|$, tipiche della cicloide. Attenzione al valore assoluto: $\sqrt{\sin^2t}=|\sin t|$.
+
+@der potenziale-metodo
+t: Come si trova un potenziale
+testo:
+Se $F=(P,Q)=\nabla U$, allora $U_x=P$ e $U_y=Q$.
+
+**Passo 1.** Si integra $P$ rispetto a $x$: $U=\int P\,dx+\varphi(y)$. La costante di integrazione può dipendere da $y$, perché derivando in $x$ sparisce.
+
+**Passo 2.** Si deriva rispetto a $y$ e si impone $U_y=Q$: i termini con $x$ devono coincidere, il resto fissa $\varphi'(y)$.
+
+**Passo 3.** Si integra $\varphi'$ (una costante additiva non conta).
+
+**Verifica.** Si controlla che $U_x=P$ e $U_y=Q$. Se i termini con $x$ non coincidono nel passo 2, il campo non è conservativo.
+
+@der lavoro-potenziale
+t: Il lavoro di un campo conservativo
+testo:
+Se $F=\nabla U$ e $\gamma:[a,b]\to\mathbb R^2$ è una curva regolare, per la regola della catena $\frac{d}{dt}U(\gamma(t))=\nabla U(\gamma(t))\cdot\gamma'(t)=F(\gamma(t))\cdot\gamma'(t)$.
+
+Quindi
+$$\int_\gamma F\cdot d\gamma=\int_a^bF(\gamma(t))\cdot\gamma'(t)\,dt=\int_a^b\frac{d}{dt}U(\gamma(t))\,dt=U(\gamma(b))-U(\gamma(a)).$$
+
+Il lavoro dipende solo dagli estremi. Su una curva chiusa è $0$. Una parametrizzazione complicata non conta: si valuta $U$ solo in $\gamma(a)$ e $\gamma(b)$.
+
+@der sempl-conn
+t: Domini semplicemente connessi
+testo:
+Un dominio è **semplicemente connesso** se ogni curva chiusa al suo interno si può deformare con continuità fino a un punto senza uscire dal dominio.
+
+**Esempi.** Il piano, il semipiano, il disco, una palla, una corona sferica (un guscio) in $\mathbb R^3$: semplicemente connessi. Il piano senza l'origine, lo spazio senza un asse, un solido attraversato da un tunnel: non lo sono (c'è un anello che gira attorno al buco e non si restringe).
+
+**Teorema.** Se $F\in C^1$ è irrotazionale su un dominio semplicemente connesso, allora $F$ è conservativo. Senza la connessione semplice può essere falso: $\frac{(-y,x)}{x^2+y^2}$ è irrotazionale su $\mathbb R^2\setminus\{0\}$ ma ha lavoro $2\pi$ sulla circonferenza unitaria.
+
+@der irrot
+t: Il rotore e l'irrotazionalità
+testo:
+Nel piano, per $F=(P,Q)$: $\operatorname{rot}F=Q_x-P_y$ (componente lungo $e_3$). In $\mathbb R^3$ il rotore è un vettore con tre componenti, e irrotazionale significa che le tre componenti si annullano.
+
+**Conservativo $\Rightarrow$ irrotazionale.** Se $F=\nabla U$ con $U\in C^2$, allora $Q_x=U_{yx}=U_{xy}=P_y$ (Schwarz).
+
+**Irrotazionale $\Rightarrow$ conservativo** solo in un dominio semplicemente connesso.
+
+**Con parametri.** Si calcola $Q_x-P_y$ come funzione di $x,y$ e si impone che sia identicamente nullo: si annullano tutti i coefficienti dei monomi indipendenti.
+
+@der div-piano
+t: Divergenza, flusso e Green
+testo:
+Nel piano, per $F=(P,Q)$: $\operatorname{div}F=P_x+Q_y$.
+
+**Teorema della divergenza.** Il flusso uscente dal bordo di $D$ è
+$$\oint_{\partial D}F\cdot n\,ds=\iint_D\operatorname{div}F\,dx\,dy.$$
+
+**Perché.** La divergenza misura quanto il campo «esce» da un punto. Sommando su tutta la regione si ottiene quanto esce dal bordo.
+
+**Circolazione (Green).** $\oint_{\partial^+D}F\cdot d\gamma=\iint_D(Q_x-P_y)\,dx\,dy$: compare il rotore. La divergenza e il rotore non vanno scambiati.
+
+**Campo a divergenza nulla.** Il flusso uscente da ogni regione è $0$.
+
+@der int-sup
+t: L'elemento d'area di una superficie
+testo:
+Una superficie parametrizzata $\sigma(u,v)$ ha vettori tangenti $\sigma_u$ e $\sigma_v$. Il rettangolo $du\,dv$ diventa un parallelogramma di area $|\sigma_u\times\sigma_v|\,du\,dv$. Quindi
+$$\iint_\Sigma f\,d\sigma=\iint f(\sigma(u,v))\,|\sigma_u\times\sigma_v|\,du\,dv.$$
+
+**Grafico $z=g(x,y)$.** $\sigma=(x,y,g)$, $\sigma_x=(1,0,g_x)$, $\sigma_y=(0,1,g_y)$, $\sigma_x\times\sigma_y=(-g_x,-g_y,1)$, con modulo $\sqrt{1+|\nabla g|^2}$. Perciò $d\sigma=\sqrt{1+|\nabla g|^2}\,dx\,dy$.
+
+**Area.** Con $f=1$ l'integrale dà l'area. Il vettore $(-\nabla g,1)$ è normale alla superficie.
+
+@der sfera-area
+t: Area sulla sfera in coordinate sferiche
+testo:
+$\sigma(\varphi,\theta)=(R\sin\varphi\cos\theta,\ R\sin\varphi\sin\theta,\ R\cos\varphi)$.
+
+$\sigma_\varphi=R(\cos\varphi\cos\theta,\cos\varphi\sin\theta,-\sin\varphi)$ ha modulo $R$. $\sigma_\theta=R(-\sin\varphi\sin\theta,\sin\varphi\cos\theta,0)$ ha modulo $R\sin\varphi$. Sono ortogonali, quindi $|\sigma_\varphi\times\sigma_\theta|=R^2\sin\varphi$ e
+$$d\sigma=R^2\sin\varphi\,d\varphi\,d\theta.$$
+
+**Controllo.** $\int_0^{2\pi}\!\!\int_0^\pi R^2\sin\varphi\,d\varphi\,d\theta=4\pi R^2$.
+
+@der separabili
+t: Equazioni a variabili separabili
+testo:
+Se $y'=a(x)\,b(y)$ con $b(y)\ne0$, si scrive $\frac{y'}{b(y)}=a(x)$. Integrando in $x$ e cambiando variabile nel primo membro ($y=y(x)$, $dy=y'\,dx$):
+$$\int\frac{dy}{b(y)}=\int a(x)\,dx+C.$$
+
+**Soluzioni costanti.** Se $b(y_0)=0$, la funzione costante $y\equiv y_0$ è soluzione e va aggiunta (nella divisione per $b$ si perderebbe).
+
+**Dato iniziale.** Si sostituisce nel risultato per fissare $C$. Si controlla sempre che la formula trovata soddisfi $y(x_0)=y_0$.
+
+@der arctan-int
+t: L'integrale che dà l'arcotangente
+testo:
+$\frac{d}{du}\arctan u=\frac1{1+u^2}$, quindi $\int\frac{du}{1+u^2}=\arctan u+C$.
+
+**Con un coefficiente.** Per $\int\frac{dy}{a+by^2}=\frac1a\int\frac{dy}{1+\frac ba y^2}$ si pone $u=\sqrt{b/a}\,y$ e $dy=\sqrt{a/b}\,du$. Per esempio $\int\frac{dy}{2+8y^2}=\frac12\int\frac{dy}{1+(2y)^2}=\frac12\cdot\frac12\arctan(2y)=\frac14\arctan(2y)$.
+
+@der parti
+t: Integrazione per parti
+testo:
+Dalla regola del prodotto $(uv)'=u'v+uv'$ si ottiene
+$$\int u\,v'\,dx=uv-\int u'v\,dx.$$
+
+**Scelta.** $u$ è il fattore che si semplifica derivando (un polinomio, un logaritmo, un arcoseno) e $v'$ quello che si integra facilmente (un esponenziale, un seno).
+
+**Esempio.** $\int xe^{2x}dx$: $u=x$, $v'=e^{2x}$, $v=\frac{e^{2x}}2$, quindi $=\frac{xe^{2x}}2-\int\frac{e^{2x}}2dx=\frac{(2x-1)e^{2x}}4$.
+
+@der lineari1
+t: Il fattore integrante per le lineari del primo ordine
+testo:
+$y'+a(x)y=b(x)$. Si cerca $\mu(x)>0$ tale che $(\mu y)'=\mu y'+\mu'y$ coincida con $\mu\,(y'+ay)$: serve $\mu'=a\mu$.
+
+Questa è separabile: $\frac{\mu'}\mu=a$, quindi $\ln\mu=\int a$ e $\mu=e^{A(x)}$ con $A'=a$.
+
+**Procedura.** $(\mu y)'=\mu b$, quindi $\mu y=\int\mu b+C$ e $y=\frac{1}{\mu}\left(\int\mu b+C\right)$. Si usa il dato iniziale per $C$.
+
+**Esistenza.** Se $a$ e $b$ sono continue su $I$, la formula dà una soluzione definita su tutto $I$.
+
+@der car
+t: L'equazione caratteristica
+testo:
+Per $y''+ay'+by=0$ si prova $y=e^{\lambda x}$: sostituendo, $e^{\lambda x}(\lambda^2+a\lambda+b)=0$. Quindi $\lambda$ deve essere radice del polinomio caratteristico $\lambda^2+a\lambda+b$.
+
+**Due radici reali distinte:** $y=c_1e^{\lambda_1x}+c_2e^{\lambda_2x}$. **Una radice doppia:** $y=(c_1+c_2x)e^{\lambda x}$. **Radici complesse** $\alpha\pm i\beta$: $y=e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$.
+
+@der somiglianza
+t: Il metodo di somiglianza
+testo:
+Per $y''+ay'+by=f(x)$ con $f$ della forma di un esponenziale per un polinomio (o seno/coseno), si cerca una soluzione particolare **simile** al termine noto.
+
+**Termine noto $Ce^{\mu x}$.** Si prova $Ae^{\mu x}$. Se $\mu$ non è radice caratteristica funziona. Se $\mu$ è radice di molteplicità $m$, $Ae^{\mu x}$ (e $x^je^{\mu x}$ per $j<m$) risolve già l'omogenea e dà $0$: si moltiplica per $x^m$.
+
+**Calcolo semplificato.** Con $y=u\,e^{\mu x}$ si ha $y''+ay'+by=e^{\mu x}\big(u''+(2\mu+a)u'+p(\mu)u\big)$ con $p(\lambda)=\lambda^2+a\lambda+b$. Per risonanza doppia ($p(\mu)=p'(\mu)=0$) resta $u''e^{\mu x}$.
+
+**Seno e coseno.** Per $\cos\omega x$ si prova $A\cos\omega x+B\sin\omega x$; risonanza se $\pm i\omega$ è radice caratteristica.
+
+@der struttura
+t: La struttura delle soluzioni dei lineari
+testo:
+Sia $L[y]=y''+ay'+by$. $L$ è **lineare**: $L[\alpha u+\beta v]=\alpha L[u]+\beta L[v]$.
+
+**Omogenea.** Le soluzioni di $L[y]=0$ formano uno spazio di dimensione $2$ (due costanti libere).
+
+**Non omogenea.** Se $y_P$ è una soluzione di $L[y]=f$, tutte le soluzioni sono $y_P+y_O$ con $y_O$ qualunque soluzione dell'omogenea. Infatti la differenza di due soluzioni di $L[y]=f$ risolve $L[y]=0$.
+
+**Combinazioni.** $L[\alpha y_O+\beta y_P]=\beta f$: è soluzione di $L[y]=f$ se e solo se $\beta=1$.
+
+@der serie-geom
+t: La serie geometrica
+testo:
+$S_N=\sum_{n=0}^Nq^n=\dfrac{1-q^{N+1}}{1-q}$ per $q\ne1$ (si moltiplica per $(1-q)$ e si telescopizza).
+
+**Convergenza.** Il limite di $S_N$ esiste finito se e solo se $q^{N+1}\to0$, cioè $|q|<1$; in tal caso $\sum q^n=\frac1{1-q}$. Per $|q|\ge1$ il termine generale $q^n$ non tende a $0$: la serie non converge.
+
+**Con un parametro.** In $\sum(q(x))^n$ si risolve la disequazione stretta $|q(x)|<1$; il bordo $|q|=1$ è escluso.
+
+@der leibniz
+t: Il criterio di Leibniz
+testo:
+Per $\sum(-1)^nb_n$ con $b_n>0$: se $b_n\to0$ e $b_n$ è decrescente, la serie converge.
+
+**Perché.** Le somme parziali di indice pari decrescono e quelle di indice dispari crescono; la differenza tra due somme consecutive è $b_{n+1}\to0$, quindi le due successioni si avvicinano a un limite comune.
+
+**La convergenza è semplice, non assoluta in generale.** La serie dei moduli $\sum b_n$ va studiata a parte: per $b_n=\frac1{n^p}$ converge per $p>1$ (assoluta), per $0<p\le1$ la serie alternata converge ma non assolutamente.
+
+**Senza monotonia** il criterio non si applica.
+
+@der confronto-serie
+t: I criteri di confronto per le serie a termini positivi
+testo:
+Per $a_n,b_n\ge0$: se $a_n\le b_n$ e $\sum b_n$ converge, converge $\sum a_n$. Se $a_n\ge b_n$ e $\sum b_n$ diverge, diverge $\sum a_n$.
+
+**Confronto asintotico.** Se $a_n\sim b_n$ (cioè $\frac{a_n}{b_n}\to1$) le due serie hanno lo stesso carattere. Se $a_n=o(b_n)$ e $\sum b_n$ converge, converge $\sum a_n$; se $\sum b_n$ diverge non si può concludere.
+
+**Serie campione.** $\sum\frac1{n^p}$ converge se e solo se $p>1$; $\sum\frac1{n(\ln n)^q}$ converge se e solo se $q>1$; la geometrica converge se e solo se $|q|<1$.
+
+**Per una serie con $\frac1{\log n}$** si ricorda che $\log n<n$, quindi $\frac1{\log n}>\frac1n$ e la serie diverge.
+
+@der raggio
+t: Il raggio di convergenza
+testo:
+Una serie $\sum a_n(x-x_0)^n$ ha un raggio $R\in[0,+\infty]$: converge assolutamente per $|x-x_0|<R$ e non converge per $|x-x_0|>R$.
+
+**Calcolo.** Con il criterio della radice $\frac1R=\lim\sqrt[n]{|a_n|}$; con il rapporto $\frac1R=\lim\frac{|a_{n+1}|}{|a_n|}$ (se il limite esiste).
+
+**Con termini dominanti.** Si sostituisce $a_n$ con il suo equivalente. Per $a_n\sim\frac{c}{n^\alpha}$ si ha $R=1$. Per $a_n\sim\frac{3^n}{4^n3^n}=4^{-n}$ si ha $\sqrt[n]{a_n}\to\frac14$ e $R=4$.
+
+**Perché.** Confronto con la geometrica: se $|a_n||x-x_0|^n\le q^n$ con $q<1$ definitivamente, la serie converge.
+
+@der estremi-serie
+t: Il comportamento agli estremi dell'intervallo
+testo:
+Il raggio non dice cosa succede in $x_0\pm R$: ogni estremo va studiato a parte, sostituendo il valore e ottenendo una serie numerica.
+
+**Controllo rapido.** Se il termine generale in $x_0\pm R$ non tende a $0$, la serie non converge. Se tende a $0$ si usa un criterio: confronto asintotico (termini positivi), Leibniz (segni alterni).
+
+**Possibilità.** Convergere in entrambi, in uno solo o in nessuno. Per $\sum\frac{x^n}n$: converge in $-1$ e diverge in $1$. Per $\sum x^n$: diverge in entrambi.
+
+**Estremi che cambiano il tipo di intervallo.** L'insieme di convergenza può essere aperto, chiuso o semiaperto.
+
+@der quoziente
+t: La derivata di un quoziente
+testo:
+$\left(\dfrac{N}{D}\right)'=\dfrac{N'D-ND'}{D^2}$, perché $\frac ND=N\cdot D^{-1}$ e $(D^{-1})'=-\frac{D'}{D^2}$.
+
+**Con più variabili.** Per $\frac{N(x,y)}{D(x,y)}$ si deriva rispetto a $y$ con $x$ costante: $P_y=\frac{N_yD-ND_y}{D^2}$.

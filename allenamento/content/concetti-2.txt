@@ -1,0 +1,165 @@
+@concetto ellittiche
+sec: 4.3
+titolo: Coordinate ellittiche e fattore di scala
+chiave: Con $x=a\rho\cos\theta$, $y=b\rho\sin\theta$ l'ellisse di semiassi $a$ e $b$ diventa un cerchio e il fattore che compare è $ab\,\rho$. Il fattore $ab$ è il prodotto dei semiassi.
+come: Leggi i semiassi dal denominatore: $\frac{x^2}{9}$ dice $a=3$, $y^2=\frac{y^2}{1}$ dice $b=1$. Il fattore $\lambda$ è $a\cdot b$, non $a^2b^2$ né $a+b$.
+extra: g04e01 g04e02 g04e03 g04e04 g04e05 g04e06 g04e07 g04v08 g04v09 g05x05
+
+@regola a
+v: Con $x=3u$, $y=2v$ si ha $dx\,dy=6\,du\,dv$ e $\dfrac{x^2}9+\dfrac{y^2}4=u^2+v^2$: l'integrale su $E_2\setminus E_1$ vale $6$ volte quello su $B_2\setminus B_1$.
+f: Con semiassi $3$ e $1$ la stessa formula è corretta con $\lambda=9$.
+perche: Il fattore è il determinante dello Jacobiano: $\left|\det\begin{pmatrix}3&0\\0&1\end{pmatrix}\right|=3$, non $9$. Il numero $9$ è il quadrato di un semiasse, che compare nel denominatore ma non nel determinante.
+q: p250122a04 p250122b02
+
+@concetto operatori
+sec: 4.5
+titolo: Gradiente, divergenza e rotore
+chiave: $\operatorname{rot}(\nabla f)=0$ e $\operatorname{div}(\operatorname{rot}F)=0$ sempre; invece $\operatorname{div}(\nabla f)=\Delta f$ in generale non è nulla. In più, ogni operatore ha un tipo preciso: il gradiente porta uno scalare in un vettore, la divergenza un vettore in uno scalare, il rotore un vettore in un vettore.
+come: Per una domanda sulla somma o sul prodotto di due termini, scrivi accanto a ogni pezzo il suo tipo (scalare o vettore). Si possono sommare solo oggetti dello stesso tipo, e il risultato prende quel tipo.
+extra: g04t01 g04t02 g04t03 g04t04 g04t05 g04t06 g04v01 g04v02 g04v03
+
+@regola a
+v: Se $f\in C^2(\mathbb R^3)$, allora $\operatorname{rot}(\nabla f)=0$.
+f: Se $f\in C^2(\mathbb R^3)$, allora $\operatorname{div}(\nabla f)=0$.
+perche: Il rotore ha come componenti differenze di derivate seconde miste, per esempio $f_{zy}-f_{yz}$, che si annullano per Schwarz. La divergenza di $\nabla f$ è invece $f_{xx}+f_{yy}+f_{zz}=\Delta f$, che per $f=x^2$ vale $2$.
+q: p240207b04 p240207a03
+
+@regola b
+v: $\Phi=x\cdot\nabla f+\operatorname{div}(x-\nabla f)$ è la somma di due scalari, quindi $\Phi:\mathbb R^3\to\mathbb R$.
+f: $\Phi=\operatorname{div}(\nabla f)-x\cdot\nabla f$ è una funzione a valori in $\mathbb R^3$.
+perche: $\operatorname{div}(\nabla f)$ è uno scalare e $x\cdot\nabla f$ è un prodotto scalare, quindi anch'esso scalare: la differenza è uno scalare. Per essere vettoriale servirebbe un termine come $x-\nabla f$ non contratto con nulla.
+q: p250122b01 p250122a05
+
+@concetto normali
+sec: 5.2
+titolo: Domini normali e ordine di integrazione
+chiave: Un dominio è normale rispetto a un asse se ogni retta parallela all'altro asse lo taglia in un solo segmento. Se una retta lo taglia in due pezzi, quell'ordine non va bene.
+come: Disegna il dominio, poi prova una retta verticale e una orizzontale a una quota critica (dove il bordo cambia direzione). Gli estremi dell'integrale interno devono essere in ordine: il primo minore del secondo.
+extra: g05w01 g05w02 g05w03 g05w04 g05w05 g05w06 g05x04
+
+@regola a
+v: Se tutte le rette orizzontali tagliano $D$ in un solo segmento, $D$ è normale rispetto all'asse $y$ e si può scrivere $\gamma(y)\le x\le\delta(y)$.
+f: Se $D$ è normale rispetto all'asse $x$, allora lo è anche rispetto all'asse $y$.
+perche: Sono due condizioni indipendenti. Nel poligono con due punte in alto le verticali tagliano un solo segmento ma una orizzontale ne taglia due: a $y=\frac32$ la sezione è $[\frac34,\frac32]\cup[\frac52,3]$.
+q: p230614f1n02
+
+@regola b
+v: Se un dominio è normale rispetto ai due assi, ogni retta verticale e ogni retta orizzontale lo taglia in un solo segmento.
+f: $D=\{|x|\le1,\ x^2\le y\le|x|\}$ è normale rispetto ad entrambi gli assi.
+perche: Per $y=\frac14$ le $x$ che soddisfano $y\le|x|\le\sqrt y$ sono $\frac14\le|x|\le\frac12$: due intervalli, uno per $x>0$ e uno per $x<0$. Per $A=\{-\sin x-1\le y\le\sin x+1\}$ a $y=-\frac12$ la sezione orizzontale è $[-\pi,-\frac{5\pi}6]\cup[-\frac\pi6,\pi]$.
+q: p240110a02 p240207a04 p240207b01
+
+@regola c
+v: Su $D=\{0\le y\le1,\ 0\le x\le y\}$ l'integrale di $x$ è $\displaystyle\int_0^1\!\!\int_0^yx\,dx\,dy=\int_0^1\frac{y^2}2\,dy=\frac16$.
+perche: L'integrale interno è in $x$ da $0$ a $y$, e restituisce una funzione di $y$ che si integra da $0$ a $1$. Il fatto che $x\le y$ si traduce nell'estremo superiore $y$.
+q: p260128x02
+
+@regola d
+v: Per $D=\{0\le x\le1,\ x^2\le y\le x\}$ si ha $y\in[0,1]$ e $y\le x\le\sqrt y$, quindi $\displaystyle\iint_Df=\int_0^1\!\!\left(\int_y^{\sqrt y}f\,dx\right)dy$.
+f: Lo stesso integrale con estremi $\int_{\sqrt y}^{y}$.
+perche: Per $y\in(0,1)$ si ha $\sqrt y>y$: gli estremi sono a rovescio e l'integrale cambierebbe segno. Si ottengono dalle disuguaglianze $x^2\le y\Rightarrow x\le\sqrt y$ e $y\le x$.
+q: p260701x06
+
+@concetto tripli
+sec: 5.4
+titolo: Integrali tripli e coordinate cilindriche e sferiche
+chiave: Per fili: si proietta il solido sul piano e si integra in $y$ tra le due superfici che lo racchiudono. Con simmetria cilindrica $dx\,dy\,dz=\rho\,d\rho\,d\theta\,dz$; con simmetria sferica $dx\,dy\,dz=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$.
+come: Trova la superficie sotto e quella sopra: sono gli estremi dell'integrale interno. Poi l'ombra del solido sul piano è l'insieme su cui calcoli l'integrale doppio. Nei conti con $\rho$ non dimenticare il fattore $\rho$ (cilindriche) o $\rho^2\sin\varphi$ (sferiche).
+extra: g05x07 g05x08 g04v04 g04v05 g04v06 g04v07
+
+@regola a
+v: Per $E=\{\sqrt{x^2+z^2}\le y\le2\}$ l'ombra sul piano $xz$ è $\{x^2+z^2\le4\}$ e $\displaystyle\iiint_Ef=\iint_{x^2+z^2\le4}\left(\int_{\sqrt{x^2+z^2}}^2f\,dy\right)dx\,dz$.
+f: Lo stesso integrale con l'estremo inferiore $0$ al posto di $\sqrt{x^2+z^2}$.
+perche: Il solido è un cono con vertice nell'origine tagliato dal piano $y=2$. Con $0$ si integrerebbe anche sui punti fuori dal cono, tra il piano $y=0$ e il cono, che non appartengono a $E$.
+q: p260715x03 p260715b02
+
+@regola b
+v: In coordinate cilindriche $\displaystyle\iiint_{x^2+y^2\le1,\ 0\le z\le1}(x^2+y^2)\,dx\,dy\,dz=\int_0^{2\pi}\!\!\int_0^1\!\!\int_0^1\rho^2\cdot\rho\,dz\,d\rho\,d\theta=\frac\pi2$.
+f: $\displaystyle\iiint_{x^2+y^2+z^2\le1}(x^2+y^2+z^2)\,dx\,dy\,dz=\frac\pi2$.
+perche: In sferiche l'integranda è $\rho^2$ e il fattore è $\rho^2\sin\varphi$: $\displaystyle\int_0^{2\pi}\!\!\int_0^\pi\!\!\int_0^1\rho^4\sin\varphi\,d\rho\,d\varphi\,d\theta=\frac15\cdot2\cdot2\pi=\frac{4\pi}5$. Il valore $\frac\pi2$ è quello del cilindro, non della palla.
+q: p240124b03 p240124a03
+
+@concetto simmetrie
+sec: 5.6
+titolo: Simmetrie e integrali che si annullano
+chiave: Se il dominio è simmetrico rispetto a un asse e l'integranda è dispari rispetto a quell'asse, l'integrale è $0$. Se il dominio è invariante per lo scambio $x\leftrightarrow y$, gli integrali di $x^2$ e $y^2$ sono uguali.
+come: Prima guarda il dominio (rispetto a quale asse è simmetrico), poi guarda la parità dell'integranda nella variabile giusta. Una funzione pari non dà $0$ per simmetria.
+extra: g05x01 g05x02 g05x03 g05x06
+
+@regola a
+v: Se $D$ è simmetrico rispetto all'asse $y$ (se $(x,y)\in D$ allora $(-x,y)\in D$) e $f(-x,y)=-f(x,y)$, allora $\iint_Df=0$.
+f: Lo stesso risultato per una $f$ pari in $x$, come $\cos(xy)$.
+perche: Le due metà $x>0$ e $x<0$ contribuiscono con segno opposto se $f$ è dispari, e con lo stesso segno se è pari. Su $[-1,1]\times[0,1]$ l'integrale di $x$ è nullo; su $x^2+y^2\le1,\,y\ge0$ lo è quello di $\sin(xy)$, dispari in $x$. Non lo è quello di $\cos(xy)$: è pari in $x$ e positiva (sul semidisco $|xy|\le\frac12$, quindi $\cos(xy)\ge\cos\frac12>0$), perciò l'integrale è positivo.
+q: p230614f1n04 p230712f1n01 p230712f2n03
+
+@regola b
+v: $D=\{x^2+y^2-2x\le0\}$ è il disco di centro $(1,0)$ e raggio $1$, simmetrico rispetto all'asse $x$; $xy^3$ è dispari in $y$, quindi $\iint_Dxy^3=0$.
+perche: Il fattore $x$ non rompe la simmetria rispetto all'asse $x$ (il disco non è centrato nell'origine, ma lo è sull'asse $x$). Conta solo che $y\mapsto xy^3$ cambi segno quando $y\mapsto-y$.
+q: p240110a05
+
+@regola c
+v: Se $D$ è un disco centrato nell'origine, la riflessione $(x,y)\mapsto(y,x)$ lo lascia invariato e quindi $\iint_Dx^2=\iint_Dy^2$ e $\iint_D|x|=\iint_D|y|$.
+perche: Il cambio di variabili $(x,y)=(v,u)$ ha Jacobiano di modulo $1$ e porta $D$ in sé: l'integrale di $g(x,y)$ è uguale a quello di $g(y,x)$.
+q: p260114a06 p260114b02
+
+@concetto curve
+sec: 6.1
+titolo: Curve parametriche: semplice, chiusa, sostegno
+chiave: Chiusa significa $\gamma(a)=\gamma(b)$. Semplice significa niente ripassaggi. Il sostegno è l'insieme dei punti toccati e non determina né l'orientazione né gli estremi.
+come: Prova $\gamma(a)$ e $\gamma(b)$ per la chiusura. Per la semplicità cerca due parametri diversi con lo stesso punto, in particolare quando la funzione è pari in $t$.
+extra: g06v01 g06v02 g06v08
+
+@regola a
+v: $\gamma(t)=(\sin t^2,\cos t^2)$ su $[-\sqrt\pi,\sqrt\pi]$ è chiusa, perché $\gamma(\pm\sqrt\pi)=(0,-1)$.
+f: La stessa curva è semplice.
+perche: Le componenti dipendono da $t^2$, quindi $\gamma(-t)=\gamma(t)$: ogni punto è visitato due volte. La curva percorre il cerchio unitario da $(0,1)$ fino a $(0,-1)$ e poi torna indietro.
+q: p230628f4n05 p230628f1n01
+
+@regola b
+v: $\gamma(t)=(t,3t-4)$ con $t\in[2,3]$ è il segmento da $\gamma(2)=(2,2)$ a $\gamma(3)=(3,5)$.
+perche: Una funzione di primo grado nel parametro descrive una retta, e gli estremi sono i valori in $t=2$ e $t=3$.
+q: p240612a02
+
+@regola c
+v: Due curve con lo stesso sostegno possono avere estremi diversi o versi opposti.
+f: Se $\gamma$ e $\delta$ hanno lo stesso sostegno, allora $\gamma(b)=\delta(d)$ (oppure $\gamma(a)=\delta(c)$).
+perche: Un segmento percorso da $A$ a $B$ e dallo stesso $B$ ad $A$ ha lo stesso sostegno ma estremi finali diversi. Un cerchio percorso da un punto qualsiasi dà ancora lo stesso sostegno.
+q: p251217a05 p251217b01
+
+@concetto lunghezza
+sec: 6.2
+titolo: Lunghezza di una curva
+chiave: $\ell_\gamma=\int_a^b|\gamma'(t)|\,dt$. Per un grafico $\gamma(t)=(t,f(t))$ diventa $\int_a^b\sqrt{1+f'(t)^2}\,dt$: la prima componente è $t$, quindi la sua derivata è $1$.
+come: Scrivi $\gamma'$, calcola il modulo, integra. Per le rette il modulo è costante e il risultato è «modulo × lunghezza dell'intervallo».
+extra: g06v03 g06v04 g06v05
+
+@regola a
+v: $\gamma(t)=(t,2t)$ su $[0,3]$: $\gamma'=(1,2)$, $|\gamma'|=\sqrt5$, quindi $\ell=3\sqrt5$.
+f: $\gamma(t)=(2t,t)$ su $[0,2]$ ha lunghezza $2\sqrt3$.
+perche: Qui $\gamma'=(2,1)$ e $|\gamma'|=\sqrt{4+1}=\sqrt5$, quindi $\ell=2\sqrt5$. Il numero $\sqrt3$ viene da $2-1$ al posto di $2^2+1^2$.
+q: p260114b05 p260114a05
+
+@regola b
+v: Il grafico $\gamma(t)=(t,f(t))$ ha lunghezza $\displaystyle\int_a^b\sqrt{1+(f'(t))^2}\,dt$.
+f: Gli integrandi $\sqrt{t^2+(f')^2}$ o $\sqrt{f^2+(f')^2}$ sono corretti.
+perche: Nel modulo di $\gamma'=(1,f')$ compaiono le derivate delle componenti, non le componenti. Nei due integrandi sbagliati il primo termine è $t$ o $f$ al posto di $x'(t)=1$.
+q: p260128x04 p260715b04 p260715x01
+
+@concetto prima-specie
+sec: 6.3
+titolo: Integrale di linea di prima specie
+chiave: $\int_\gamma f\,ds=\int_a^bf(\gamma(t))\,|\gamma'(t)|\,dt$: non dipende dal verso. Cambiare orientazione non cambia il segno (a differenza del lavoro).
+come: Controlla subito il verso: nella prima specie non conta. Poi guarda la parità dell'integranda lungo la curva, spesso un intervallo simmetrico dà $0$.
+extra: g06v06 g06v07
+
+@regola a
+v: Se $\beta$ è $\gamma$ percorsa in verso opposto, $\displaystyle\int_\beta f\,ds=\int_\gamma f\,ds$.
+f: $\displaystyle\int_\beta f\,ds=-\int_\gamma f\,ds$ (oppure con curve equivalenti discordi).
+perche: Il fattore $|\gamma'(t)|$ è un modulo, positivo in entrambi i versi. Nell'integrale di seconda specie $\int F\cdot\tau\,ds$ compare invece la tangente $\tau$, che cambia segno.
+q: p230614f1n03 p260701x01
+
+@regola b
+v: Su $\gamma(t)=(t,\cos t)$, $t\in[-1,1]$: $\int_\gamma xy\,ds=\int_{-1}^1t\cos t\sqrt{1+\sin^2t}\,dt=0$, perché l'integranda è dispari in $t$.
+f: Su $\gamma(t)=(t,\sin t)$, $t\in[-1,1]$: lo stesso integrale è $0$.
+perche: Con $y=\sin t$ si ha $xy=t\sin t$, che è pari e positiva in $[-1,1]\setminus\{0\}$: l'integrale è positivo. Con $y=\cos t$ il prodotto è $t\cos t$, dispari.
+q: p230906f2n02 p230906f1n02

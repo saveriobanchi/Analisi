@@ -1,0 +1,199 @@
+@guida p250709a10
+metodo: potenziale
+titolo: Il lavoro lungo una curva «brutta»
+riconosci: Un campo polinomiale e una curva con una parametrizzazione mostruosa (esponenziali, seni, polinomi di grado alto). La difficoltà apparente è il segnale: il lavoro non va calcolato con l'integrale.
+
+@passo
+t: Perché non si calcola l'integrale di linea
+fa: Verifichiamo se il campo è conservativo.
+conto: Se $F=\nabla U$, allora $\displaystyle\int_\gamma F\cdot d\gamma=U(\gamma(1))-U(\gamma(0)).$
+perche: Per un campo conservativo il lavoro dipende solo dai due estremi, non dal cammino. Quindi la parametrizzazione complicata si butta via e serve solo il valore agli estremi.
+origine: lavoro-potenziale
+
+@passo
+t: Il campo è irrotazionale
+fa: Confrontiamo $P_y$ e $Q_x$.
+conto: $$P_y=36x^3y^2+12x^2y+35y^6,\qquad Q_x=36x^3y^2+12x^2y+35y^6.$$
+perche: Sono uguali, quindi $\operatorname{rot}F=Q_x-P_y=0$. Il dominio è tutto $\mathbb R^2$, che è semplicemente connesso: irrotazionale implica conservativo.
+origine: sempl-conn
+
+@passo
+t: Il potenziale, per integrazione
+fa: Integriamo $P$ rispetto a $x$.
+conto: $$U=\int P\,dx=3x^4y^3+2x^3y^2+5xy^7+\varphi(y).$$
+perche: La condizione $U_x=P$ determina $U$ a meno di una funzione della sola $y$ (che si annulla derivando in $x$). Va determinata con l'altra condizione.
+origine: potenziale-metodo
+
+@passo
+t: Si determina $\varphi$
+fa: Imponiamo $U_y=Q$.
+conto: $$U_y=9x^4y^2+4x^3y+35xy^6+\varphi'(y)=9x^4y^2+4x^3y+35xy^6+3\;\Rightarrow\;\varphi'=3,\ \varphi=3y.$$
+perche: Tutti i termini in $x$ coincidono con $Q$, quindi $\varphi'(y)$ deve valere la parte restante di $Q$, cioè $3$. La costante additiva non conta.
+origine: potenziale-metodo
+
+@passo
+t: Gli estremi della curva
+fa: Valutiamo $\gamma$ in $t=0$ e $t=1$.
+conto: $$\gamma(0)=(0,0),\qquad\gamma(1)=\big(1-\cos2\pi+2e^0,\ 1-1+1+e\sin\pi\big)=(2,1).$$
+perche: In $t=0$ tutti i termini hanno un fattore $t$ o $\sin0$, tranne $e^t\sin(\pi t)=0$: il punto è l'origine. In $t=1$: $\cos2\pi=1$ e $\sin\pi=0$. Gli estremi sono tutto ciò che serve.
+
+@passo
+t: Il lavoro
+fa: Differenza di potenziale.
+conto: $$U(2,1)-U(0,0)=3\cdot16+2\cdot8+5\cdot2+3=48+16+10+3=77.$$
+perche: Sostituendo $x=2$, $y=1$ nel potenziale: $3\cdot2^4\cdot1=48$, $2\cdot2^3\cdot1=16$, $5\cdot2\cdot1=10$, $3\cdot1=3$. In $(0,0)$ il potenziale vale $0$.
+
+@opzioni
+1: $64$: non coincide con $U(2,1)-U(0,0)=77$.
+2: $73$: diverso da $77$, nessun passaggio corretto lo produce (senza il termine $3y$ del potenziale si avrebbe $74$).
+3: Giusta: $77$.
+4: Falsa, perché la 3 è giusta.
+
+@ricorda
+Una parametrizzazione brutta è il segnale di un campo conservativo: controlla $P_y=Q_x$, trova il potenziale per integrazione (senza dimenticare $\varphi(y)$), calcola i due estremi e fai la differenza.
+
+@guida p250903a12
+metodo: potenziale
+titolo: Parametri per cui il campo è conservativo
+riconosci: Un campo con parametri da determinare e, nella stessa domanda, il lavoro lungo una curva.
+
+@passo
+t: Che cosa fissa i parametri
+fa: Scriviamo la condizione di conservatività.
+conto: $$\partial_yF_1=\partial_xF_2\quad\text{per ogni }(x,y).$$
+perche: Un campo conservativo $C^1$ è irrotazionale, quindi questa condizione è necessaria. Su $\mathbb R^2$ (semplicemente connesso) è anche sufficiente: determina completamente i parametri.
+origine: sempl-conn
+
+@passo
+t: Le due derivate
+fa: Calcoliamole.
+conto: $$\partial_yF_1=\alpha x^2+3y^2,\qquad\partial_xF_2=6x^2+\beta y^2.$$
+perche: La derivata in $y$ di $\alpha x^2y+y^3+1$ è $\alpha x^2+3y^2$. La derivata in $x$ di $2x^3+\beta xy^2+2$ è $6x^2+\beta y^2$.
+
+@passo
+t: Si uguagliano i coefficienti
+fa: Due polinomi uguali per ogni $(x,y)$ hanno gli stessi coefficienti.
+conto: $$\alpha x^2+3y^2\equiv6x^2+\beta y^2\;\Rightarrow\;\alpha=6,\ \beta=3.$$
+perche: Uguaglianza per ogni $(x,y)$ significa uguaglianza dei coefficienti di $x^2$ e di $y^2$ separatamente.
+
+@passo
+t: Il potenziale
+fa: Integriamo $F_1=6x^2y+y^3+1$ rispetto a $x$.
+conto: $$U=2x^3y+xy^3+x+\varphi(y),\qquad U_y=2x^3+3xy^2+\varphi'(y)=2x^3+3xy^2+2\;\Rightarrow\;\varphi=2y.$$
+perche: Il confronto con $F_2=2x^3+3xy^2+2$ lascia $\varphi'=2$. Il potenziale è $U=2x^3y+xy^3+x+2y$.
+origine: potenziale-metodo
+
+@passo
+t: Gli estremi della spirale
+fa: Valutiamo $\gamma(0)$ e $\gamma(\pi)$.
+conto: $$\gamma(0)=(1,0),\qquad\gamma(\pi)=(e^\pi\cos\pi,\ e^\pi\sin\pi)=(-e^\pi,0).$$
+perche: Il punto iniziale è $(e^0\cos0,\ e^0\sin0)=(1,0)$. Per $t=\pi$ si ha $\cos\pi=-1$ e $\sin\pi=0$.
+
+@passo
+t: Il lavoro
+fa: Differenza di potenziale.
+conto: $$U(-e^\pi,0)-U(1,0)=\big(-e^\pi\big)-1=-e^\pi-1.$$
+perche: Su $y=0$ il potenziale si riduce a $U(x,0)=x$. Quindi $U(-e^\pi,0)=-e^\pi$ e $U(1,0)=1$.
+
+@opzioni
+1: $-e^\pi+1$: si sbaglia il segno di $U(1,0)$.
+2: Giusta: $-e^\pi-1$.
+3: $e^\pi-1$: diverso da $U(\gamma(\pi))-U(\gamma(0))$. Scambiando gli estremi si otterrebbe $e^\pi+1$.
+4: Falsa, perché la 2 è giusta.
+
+@ricorda
+Parametri: si uguagliano i coefficienti di $\partial_yF_1=\partial_xF_2$. Poi potenziale, due estremi e differenza. Sull'asse $y=0$ il potenziale si semplifica spesso a una sola variabile.
+
+@guida p240207a11
+metodo: irrot
+titolo: Una componente incognita di un campo irrotazionale
+riconosci: Un campo con una componente nota e una funzione incognita $f$, di cui si dà un valore (qui $f(0,0)=2$) e che deve rendere il campo irrotazionale. Si chiede il valore di $f$ in un altro punto.
+
+@passo
+t: Che cosa dice «irrotazionale»
+fa: Scriviamo la condizione.
+conto: $$\operatorname{rot}F=0\iff\partial_xF_2-\partial_yF_1=0\iff f_x=\partial_y\big(e^y-y\sin x\big).$$
+perche: In due dimensioni il rotore ha una sola componente, e irrotazionale significa che si annulla. Questo lega $f_x$ alla componente nota $F_1$.
+origine: irrot
+
+@passo
+t: Si calcola $f_x$
+fa: Deriviamo $F_1$ rispetto a $y$.
+conto: $$f_x=e^y-\sin x.$$
+perche: La derivata di $e^y$ in $y$ è $e^y$, e quella di $-y\sin x$ è $-\sin x$.
+
+@passo
+t: Si ricostruisce $f$
+fa: Integriamo rispetto a $x$.
+conto: $$f(x,y)=xe^y+\cos x+h(y).$$
+perche: Integrare $e^y-\sin x$ in $x$ dà $xe^y+\cos x$, più una costante rispetto a $x$, che può dipendere da $y$. Non sappiamo nulla su $h(y)$ tranne il valore in un punto.
+origine: potenziale-metodo
+
+@passo
+t: Il dato fissa $h(0)$
+fa: Usiamo $f(0,0)=2$.
+conto: $$f(0,0)=0\cdot e^0+\cos0+h(0)=1+h(0)=2\;\Rightarrow\;h(0)=1.$$
+perche: Quel dato è proprio ciò che serve, perché il valore richiesto è su $y=0$: la funzione $h$ in generale resta sconosciuta, ma $h(0)$ è fissato.
+
+@passo
+t: Il valore richiesto
+fa: Valutiamo $f(\pi,0)$.
+conto: $$f(\pi,0)=\pi\cdot1+\cos\pi+h(0)=\pi-1+1=\pi.$$
+perche: Con $y=0$ resta $xe^0+\cos x+h(0)$: i valori noti bastano.
+
+@opzioni
+1: «Non esiste nessuna funzione»: falso, la funzione esiste per ogni $h\in C^1$ con $h(0)=1$.
+2: Giusta: $\pi$.
+3: $\pi-1$: si dimentica $h(0)=1$.
+4: $\pi+1$: si dimentica il termine $\cos x$ e si ottiene $\pi+h(0)$.
+5: Falsa, perché la 2 è giusta.
+
+@ricorda
+Irrotazionale ($\partial_xF_2=\partial_yF_1$) fissa $f$ a meno di una funzione dell'altra variabile. Il dato in un punto serve a fissare quella funzione nel punto che interessa.
+
+@guida p240124a09
+metodo: green
+titolo: Flusso uscente con un parametro
+riconosci: «Per quale valore di $\beta$ il flusso uscente da $A$ vale…». Il dominio ha una simmetria ($|x|+y^2\le1$) e il campo ha un parametro nella seconda componente.
+
+@passo
+t: Flusso e divergenza
+fa: Applichiamo il teorema della divergenza nel piano.
+conto: $$\text{flusso uscente da }A=\iint_A\operatorname{div}F\,dx\,dy.$$
+perche: Il flusso attraverso il bordo è uguale all'integrale della divergenza nella regione. Evita di parametrizzare il bordo di $A$, che ha un angolo.
+origine: div-piano
+
+@passo
+t: La divergenza
+fa: Deriviamo le due componenti.
+conto: $$\operatorname{div}F=\partial_x(x^2y)+\partial_y(xy^2+\beta y)=2xy+2xy+\beta=4xy+\beta.$$
+perche: $\partial_x(x^2y)=2xy$ e $\partial_y(xy^2+\beta y)=2xy+\beta$. Il parametro compare solo come costante, e sull'integrale darà $\beta\times$ area.
+
+@passo
+t: La parte con $4xy$ si annulla
+fa: Usiamo la simmetria.
+conto: $A$ è simmetrico rispetto all'asse $y$ ($(x,y)\in A\Rightarrow(-x,y)\in A$) e $4xy$ è dispari in $x$: $\iint_A4xy=0$.
+perche: Le due metà $x>0$ e $x<0$ danno contributi opposti. Resta solo $\beta\cdot\operatorname{area}(A)$.
+origine: simmetria
+
+@passo
+t: L'area di $A$
+fa: Descriviamo $A$ rispetto a $y$.
+conto: $$A=\{-1\le y\le1,\ |x|\le1-y^2\}\;\Rightarrow\;\operatorname{area}=\int_{-1}^12(1-y^2)\,dy=2\left(2-\frac23\right)=\frac83.$$
+perche: $|x|+y^2\le1$ equivale a $|x|\le1-y^2$, con $y\in[-1,1]$ (altrimenti $1-y^2<0$). Per ogni $y$ la larghezza è $2(1-y^2)$.
+
+@passo
+t: Il parametro
+fa: Poniamo il flusso uguale a $16$.
+conto: $$\beta\cdot\frac83=16\;\Rightarrow\;\beta=6.$$
+perche: Dall'equazione $\frac83\beta=16$ si ricava $\beta=16\cdot\frac38=6$.
+
+@opzioni
+1: $1$: non verifica $\frac83\beta=16$.
+2: $2$: non verifica $\frac83\beta=16$.
+3: $3$: non verifica $\frac83\beta=16$.
+4: Giusta: $\beta=6$.
+5: Falsa, perché la 4 è giusta.
+
+@ricorda
+Flusso uscente = integrale della divergenza. Con una simmetria spesso resta solo la parte costante, quindi $\beta\times$ area. L'area si calcola con un integrale in una sola variabile.
