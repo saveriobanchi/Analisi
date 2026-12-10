@@ -1,0 +1,236 @@
+@guida p240110a10
+metodo: somiglianza
+titolo: Risonanza con la radice nulla
+riconosci: $y''+4y'=2x$ con $y(0)=0$, $y'(0)=1$: nell'equazione **manca il termine in $y$**. Le opzioni contengono $e^{-4x}$, $x^2$ e $x$.
+
+@passo
+t: Omogenea e radice nulla
+fa: Scriviamo la caratteristica.
+conto: $$\lambda^2+4\lambda=\lambda(\lambda+4)=0\;\Rightarrow\;\lambda=0,\ -4;\qquad y_O=c_1+c_2e^{-4x}.$$
+perche: Se manca $y$, $\lambda=0$ è sempre radice: la costante risolve l'omogenea. Questo cambia la forma della particolare.
+origine: car
+
+@passo
+t: Perché serve un fattore $x$
+fa: Vediamo che cosa non funziona con $Ax+B$.
+conto: $$y_P=Ax+B\;\Rightarrow\;y_P''+4y_P'=4A\ (\text{una costante}),\qquad\text{ma serve }2x.$$
+perche: Il termine noto $2x$ è un polinomio, cioè $e^{0x}$ per un polinomio: ed $0$ è radice semplice. Quindi la particolare ha un grado in più e non ha termine costante (la costante è già nell'omogenea): $y_P=x(Ax+B)$.
+origine: somiglianza
+
+@passo
+t: Sostituire
+fa: Calcoliamo con $y_P=Ax^2+Bx$.
+conto: $$y_P'=2Ax+B,\quad y_P''=2A;\qquad2A+4(2Ax+B)=8Ax+(2A+4B)=2x\;\Rightarrow\;A=\tfrac14,\ B=-\tfrac18.$$
+perche: Si uguagliano i coefficienti di $x$ e il termine noto: $8A=2$ e $2A+4B=0$. Da $A=\frac14$ segue $4B=-\frac12$.
+
+@passo
+t: Le costanti
+fa: Imponiamo i due dati sull'integrale generale.
+conto: $$y=c_1+c_2e^{-4x}+\tfrac{x^2}4-\tfrac x8,\quad\begin{cases}c_1+c_2=0\\-4c_2-\frac18=1\end{cases}\Rightarrow c_2=-\tfrac9{32},\ c_1=\tfrac9{32}.$$
+perche: $y'=-4c_2e^{-4x}+\frac x2-\frac18$, che in $0$ vale $-4c_2-\frac18$. Da $-4c_2=\frac98$ segue $c_2=-\frac9{32}$.
+origine: struttura
+
+@passo
+t: La soluzione
+fa: Mettiamo insieme.
+conto: $$\bar y(x)=\frac9{32}-\frac9{32}e^{-4x}+\frac{x^2}4-\frac x8.$$
+perche: È l'opzione 4. Le altre si scartano con un controllo veloce: la particolare di un'opzione corretta deve avere $\frac{x^2}4$ e $-\frac x8$.
+
+@opzioni
+1: La particolare ha $+\frac{7x}4$: con $\frac{x^2}4$ dà $y'(0)=\frac52$ invece di $1$.
+2: Ha $\frac{x^2}{16}+\frac x{16}$: sostituendo si ottiene $\frac x2+\frac38$, non $2x$.
+3: Rispetta i due dati, ma il coefficiente di $x^2$ è $-\frac18$ invece di $\frac14$: sostituendo nell'equazione si ottiene $-x+\frac{33}4$, non $2x$.
+4: Giusta. Particolare $\frac{x^2}4-\frac x8$, omogenea con $\frac9{32}$.
+5: Falsa: la 4 è corretta.
+
+@ricorda
+Se nell'equazione manca $y$, $\lambda=0$ è radice: un termine noto polinomiale di grado $m$ dà una particolare di grado $m+1$, senza termine costante. Con $Ax+B$ il sistema è impossibile: è il segnale della risonanza.
+
+@guida p250625a12
+metodo: somiglianza
+titolo: Una soluzione particolare di $y''+y=e^x(x^2-1)$
+riconosci: Si chiede solo una $y_P$, senza dati iniziali. Le opzioni sono polinomi di secondo grado per $e^x$; una è «Nessuna delle precedenti».
+
+@passo
+t: La forma della particolare
+fa: Confrontiamo $\mu=1$ con le radici.
+conto: $$\lambda^2+1=0\Rightarrow\lambda=\pm i;\qquad\mu=1\text{ non è radice}\;\Rightarrow\;y_P=(ax^2+bx+c)\,e^x.$$
+perche: Il termine noto è un polinomio di grado $2$ per $e^{x}$ e $\mu=1$ non è una radice: la particolare ha lo stesso esponenziale e lo stesso grado, senza fattore $x$.
+origine: somiglianza
+
+@passo
+t: Il calcolo semplificato
+fa: Scriviamo $y_P=u\,e^x$ con $u=ax^2+bx+c$.
+conto: $$y_P''+y_P=e^x\big(u''+2u'+2u\big).$$
+perche: Con $\mu=1$, $a=0$ e $p(1)=1+1=2$ la regola $u''+(2\mu+a)u'+p(\mu)u$ dà $u''+2u'+2u$. Si evita di derivare il prodotto due volte.
+origine: u-esponenziale
+
+@passo
+t: Uguagliare i polinomi
+fa: Sostituiamo $u$ e confrontiamo con $x^2-1$.
+conto: $$u''+2u'+2u=2ax^2+(4a+2b)x+(2a+2b+2c)=x^2-1.$$
+perche: $u''=2a$, $2u'=4ax+2b$ e $2u=2ax^2+2bx+2c$: si sommano per potenze di $x$. I coefficienti devono coincidere uno per uno.
+
+@passo
+t: Risolvere
+fa: Tre equazioni, dall'alto in basso.
+conto: $$2a=1,\quad4a+2b=0,\quad2a+2b+2c=-1\;\Rightarrow\;a=\tfrac12,\ b=-1,\ c=0.$$
+perche: Si parte dal grado più alto: $a=\frac12$, poi $2b=-4a=-2$, infine $2c=-1-2a-2b=-1-1+2=0$. Quindi $y_P=\left(\frac12x^2-x\right)e^x$.
+
+@passo
+t: Confronto con le opzioni
+fa: Controlliamo $u''+2u'+2u$ per ogni opzione.
+conto: $$\text{(1)}\ x^2+4x+3,\qquad\text{(2)}\ x^2+x,\qquad\text{(3)}\ x^2-2x-3.$$
+perche: Nessuna dà $x^2-1$. La 3 differisce dal termine noto per $-2x-2$, cioè $-2(x+1)$: è la «quasi giusta» da non scegliere senza sostituire.
+
+@opzioni
+1: $u=\frac12x^2+x$ dà $u''+2u'+2u=x^2+4x+3$, non $x^2-1$.
+2: $u=\frac12(x^2-x)$ dà $x^2+x$, non $x^2-1$.
+3: $u=\frac12x^2-2x$ dà $x^2-2x-3$, non $x^2-1$: il coefficiente di $x$ è $-2$ invece di $-1$.
+4: Giusta. La particolare è $\left(\frac12x^2-x\right)e^x$, che non compare tra le opzioni.
+
+@ricorda
+Con $y_P=u\,e^{\mu x}$ il problema si riduce a un'equazione tra polinomi, $u''+(2\mu+a)u'+p(\mu)u=P$: lo stesso calcolo serve per verificare ogni opzione. Se nessuna coincide, la risposta è «Nessuna delle precedenti».
+
+@guida p260128x08
+metodo: somiglianza
+titolo: Comportamento all'infinito in funzione di un parametro
+riconosci: $y''-3y'+2y=t^2$, $y(0)=\alpha$, $y'(0)=0$, e «$\lim_{t\to+\infty}y(t)=-\infty$ quando…»: servono i coefficienti dell'integrale generale in funzione di $\alpha$.
+
+@passo
+t: Omogenea
+fa: Radici della caratteristica.
+conto: $$\lambda^2-3\lambda+2=(\lambda-1)(\lambda-2)\;\Rightarrow\;y_O=c_1e^t+c_2e^{2t}.$$
+perche: Due radici reali positive: gli esponenziali crescono. All'infinito dominerà $e^{2t}$.
+origine: car
+
+@passo
+t: Particolare polinomiale
+fa: Termine noto $t^2$: cerchiamo $y_P=at^2+bt+c$.
+conto: $$2a-3(2at+b)+2(at^2+bt+c)=2at^2+(2b-6a)t+(2a-3b+2c)=t^2\;\Rightarrow\;a=\tfrac12,\ b=\tfrac32,\ c=\tfrac74.$$
+perche: $0$ non è radice, quindi nessuna risonanza e grado $2$. Dalle tre equazioni: $2a=1$; $2b-6a=0\Rightarrow b=3a$; $2a-3b+2c=0\Rightarrow2c=\frac92-1$.
+origine: somiglianza
+
+@passo
+t: Le costanti in funzione di $\alpha$
+fa: Imponiamo $y(0)=\alpha$ e $y'(0)=0$.
+conto: $$\begin{cases}c_1+c_2+\frac74=\alpha\\c_1+2c_2+\frac32=0\end{cases}\Rightarrow c_2=\tfrac14-\alpha,\quad c_1=2\alpha-2.$$
+perche: Sottraendo la prima dalla seconda: $c_2-\frac14=-\alpha$. Il segno di $c_2$ dipende solo da $\alpha$ rispetto a $\frac14$.
+origine: struttura
+
+@passo
+t: Chi comanda all'infinito
+fa: Guardiamo il coefficiente di $e^{2t}$.
+conto: $$\alpha>\tfrac14\Rightarrow c_2<0\Rightarrow y\to-\infty;\qquad\alpha<\tfrac14\Rightarrow c_2>0\Rightarrow y\to+\infty.$$
+perche: Per $t\to+\infty$ prevale $e^{2t}$ su $e^{t}$ e sul polinomio. Se $c_2\ne0$ il segno di $c_2$ decide il segno del limite.
+origine: limitatezza-esp
+
+@passo
+t: Il caso in cui il coefficiente si annulla
+fa: Studiamo $\alpha=\frac14$.
+conto: $$c_2=0,\quad c_1=-\tfrac32\;\Rightarrow\;y=-\tfrac32e^t+\tfrac12t^2+\tfrac32t+\tfrac74\to-\infty.$$
+perche: Sparisce $e^{2t}$ e comanda $e^t$, con coefficiente negativo. Quindi il limite è $-\infty$ anche per $\alpha=\frac14$: la condizione è $\alpha\ge\frac14$.
+
+@opzioni
+1: Giusta. $\alpha\ge\frac14$: il caso $\alpha=\frac14$ è incluso.
+2: $\alpha\le\frac14$ è il caso opposto: per $\alpha<\frac14$ si ha $c_2>0$ e il limite è $+\infty$.
+3: $\alpha>4$ non ha legame con il calcolo: perde tutti i valori tra $\frac14$ e $4$.
+4: Falsa: la 1 è corretta.
+
+@ricorda
+Quando comanda un esponenziale con coefficiente che dipende da un parametro, il caso in cui il coefficiente si annulla va studiato a parte: il comando passa all'esponenziale successivo.
+
+@guida p260701x10
+metodo: somiglianza
+titolo: Soluzione limitata con termine noto somma
+riconosci: $y''-y=e^x+\sin2x$: due termini noti, e si chiede quale funzione è una soluzione **limitata su $(-\infty,0)$**.
+
+@passo
+t: Omogenea
+fa: Radici della caratteristica.
+conto: $$\lambda^2-1=0\;\Rightarrow\;\lambda=\pm1;\qquad y_O=c_1e^x+c_2e^{-x}.$$
+perche: Per $x\to-\infty$ solo $e^{-x}$ è illimitato: sarà la costante $c_2$ a essere fissata dalla limitatezza.
+origine: car
+
+@passo
+t: Sovrapposizione: una particolare per ogni addendo
+fa: Cerchiamo $y_1$ per $e^x$ e $y_2$ per $\sin2x$.
+conto: $$y_1=Axe^x:\ y_1''-y_1=2Ae^x\Rightarrow A=\tfrac12;\qquad y_2=B\sin2x:\ -4B-B=1\Rightarrow B=-\tfrac15.$$
+perche: Per $e^x$ la radice $\mu=1$ è semplice: risonanza, fattore $x$. Con il calcolo semplificato $u''+2u'+p(1)u=1$ e $p(1)=0$ si ottiene $2A=1$. Per $\sin2x$ non c'è risonanza e, poiché manca $y'$, basta il seno. Per linearità $y_P=y_1+y_2$.
+origine: u-esponenziale
+
+@passo
+t: L'integrale generale
+fa: Sommiamo omogenea e particolari.
+conto: $$y=c_1e^x+c_2e^{-x}+\tfrac12xe^x-\tfrac15\sin2x.$$
+perche: Questa famiglia contiene tutte le soluzioni. Le opzioni sono tre membri della famiglia (o funzioni che non ne fanno parte).
+origine: struttura
+
+@passo
+t: Limitatezza su $(-\infty,0)$
+fa: Guardiamo che cosa succede per $x\to-\infty$.
+conto: $$e^x\to0,\quad xe^x\to0,\quad\sin2x\ \text{limitato},\quad e^{-x}\to+\infty\;\Rightarrow\;c_2=0.$$
+perche: Il coefficiente di $e^{-x}$ deve essere nullo, mentre $c_1$ è libero: $e^x$ è limitato su $(-\infty,0)$. Il termine $xe^x$ tende a $0$ perché l'esponenziale vince sulla potenza.
+origine: limitatezza-esp
+
+@passo
+t: Scelta
+fa: Cerchiamo $c_2=0$, $y_P=\frac12xe^x-\frac15\sin2x$.
+conto: $$y=-e^x+\tfrac12xe^x-\tfrac15\sin2x:\quad c_1=-1,\ c_2=0.$$
+perche: È l'opzione 3. La 2 contiene $-e^{-x}$ (illimitata) e il coefficiente $\frac25$; la 1 ha il segno del seno sbagliato.
+
+@opzioni
+1: Il termine $+\frac15\sin2x$ ha il segno sbagliato: $y''-y$ del seno dà $-5\cdot\frac15\sin2x=-\sin2x$, non $+\sin2x$.
+2: Contiene $-e^{-x}$, che per $x\to-\infty$ tende a $-\infty$: non è limitata. Anche $\frac25\sin2x$ non risolve l'equazione.
+3: Giusta. Ha $c_2=0$ e la particolare corretta.
+4: Falsa: la 3 è corretta.
+
+@ricorda
+Termine noto somma: una particolare per ciascun addendo. Limitatezza su $(-\infty,0)$: spariscono gli esponenziali con esponente negativo; su $(0,+\infty)$, quelli con esponente positivo.
+
+@guida p260715x12
+metodo: somiglianza
+titolo: Cauchy con risonanza e dati nulli
+riconosci: $y''-5y'+6y=e^{2t}$ con $y(0)=y'(0)=0$: il termine noto $e^{2t}$ ha lo stesso esponente di una radice. Una delle opzioni è $y\equiv0$.
+
+@passo
+t: Omogenea
+fa: Radici della caratteristica.
+conto: $$\lambda^2-5\lambda+6=(\lambda-2)(\lambda-3)\;\Rightarrow\;y_O=c_1e^{2t}+c_2e^{3t}.$$
+perche: La radice $\lambda=2$ coincide con l'esponente del termine noto: risonanza semplice.
+origine: car
+
+@passo
+t: Perché $y\equiv0$ non va
+fa: Sostituiamo $y=0$ nell'equazione.
+conto: $$0-0+0=0\ne e^{2t}.$$
+perche: I dati iniziali nulli fanno pensare alla soluzione nulla, ma questo vale per le equazioni omogenee. Qui il termine noto è $e^{2t}\ne0$, quindi $y\equiv0$ non risolve l'equazione.
+
+@passo
+t: Particolare in risonanza
+fa: Cerchiamo $y_P=u\,e^{2t}$ con $u=At$.
+conto: $$u''-u'=1\ \ (2\mu+a=4-5=-1,\ p(2)=0)\;\Rightarrow\;-A=1\;\Rightarrow\;A=-1,\qquad y_P=-t\,e^{2t}.$$
+perche: Con $\mu=2$ e $a=-5$: $u''+(2\mu+a)u'+p(\mu)u=u''-u'$, e $p(2)=0$. Con $u=At$ si ha $u'=A$ e $u''=0$, quindi $-A=1$.
+origine: u-esponenziale
+
+@passo
+t: Le costanti
+fa: Imponiamo i dati sull'integrale generale.
+conto: $$y=c_1e^{2t}+c_2e^{3t}-te^{2t},\quad\begin{cases}c_1+c_2=0\\2c_1+3c_2-1=0\end{cases}\Rightarrow c_2=1,\ c_1=-1.$$
+perche: La derivata di $-te^{2t}$ in $0$ vale $-1$, quindi $y'(0)=2c_1+3c_2-1$. Da $c_1=-c_2$ si ha $-2c_2+3c_2=1$.
+origine: struttura
+
+@passo
+t: La soluzione
+fa: Mettiamo insieme.
+conto: $$y=e^{3t}-e^{2t}-te^{2t}.$$
+perche: Dati nulli non significano soluzione nulla: la soluzione parte da $0$ con derivata $0$ e poi cresce sotto la spinta del termine noto.
+
+@opzioni
+1: $2e^{3t}-2e^{2t}$ non ha il termine $te^{2t}$ di risonanza: è una soluzione dell'omogenea, e non risolve l'equazione.
+2: $y\equiv0$ non risolve l'equazione (il termine noto non è nullo).
+3: Giusta. Contiene la risonanza $-te^{2t}$.
+4: Falsa: la 3 è corretta.
+
+@ricorda
+In risonanza semplice il calcolo ridotto è $u''+(2\mu+a)u'=P$, con $u=At$. Dati iniziali nulli e termine noto non nullo: la soluzione non è nulla.

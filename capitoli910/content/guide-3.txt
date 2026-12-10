@@ -1,0 +1,429 @@
+@guida p250205a12
+metodo: numeriche
+titolo: Geometrica con un parametro
+riconosci: $\sum\frac1{2^n}\left|\frac x{x-1}\right|^n$: il termine è una potenza $n$-esima di una quantità che dipende da $x$. Si chiede per quali $x$ converge.
+
+@passo
+t: Riconoscere la geometrica
+fa: Raccogliamo la potenza $n$-esima.
+conto: $$\frac1{2^n}\left|\frac x{x-1}\right|^n=q^n,\qquad q=\frac12\left|\frac x{x-1}\right|\ge0\quad(x\ne1).$$
+perche: Una serie $\sum q^n$ con $q$ che non dipende da $n$ è una geometrica: converge se e solo se $\lvert q\rvert<1$. Qui $q\ge0$, quindi basta $q<1$.
+origine: serie-geom
+
+@passo
+t: La condizione
+fa: Scriviamo $q<1$.
+conto: $$\frac12\left|\frac x{x-1}\right|<1\iff\lvert x\rvert<2\lvert x-1\rvert.$$
+perche: Si moltiplica per $2\lvert x-1\rvert>0$ (positivo per $x\ne1$): il verso non cambia.
+
+@passo
+t: Risolvere con i quadrati
+fa: Elevando al quadrato due quantità non negative il verso si conserva.
+conto: $$x^2<4(x-1)^2\iff3x^2-8x+4>0\iff(3x-2)(x-2)>0.$$
+perche: $4(x-1)^2-x^2=3x^2-8x+4$ ha radici $\frac{8\pm4}6=2$ e $\frac23$. Il prodotto è positivo fuori dalle radici: $x<\frac23$ oppure $x>2$.
+
+@passo
+t: Il bordo
+fa: Controlliamo $x=\frac23$ e $x=2$.
+conto: $$x=\tfrac23:\ \left|\tfrac{2/3}{-1/3}\right|=2;\qquad x=2:\ \left|\tfrac21\right|=2;\qquad q=1\ \Rightarrow\ \sum1\ \text{diverge}.$$
+perche: Con $q=1$ i termini valgono $1$ e non tendono a $0$: la condizione necessaria fallisce. Per questo la disuguaglianza è stretta e il bordo è escluso.
+
+@opzioni
+1: Giusta. L'insieme è $(-\infty,\frac23)\cup(2,+\infty)$.
+2: Taglia via la semiretta $x\le-2$, dove la serie converge: per $x=-3$, $q=\frac12\cdot\frac34=\frac38<1$.
+3: Perde la semiretta $x<\frac23$: per $x=0$ tutti i termini sono nulli e la serie converge.
+4: Falsa: la 1 è corretta.
+
+@ricorda
+Geometrica con parametro: si risolve $\lvert q(x)\rvert<1$, con la disuguaglianza **stretta**. Con un modulo e un denominatore si eleva al quadrato (sono positivi) e si studia il segno del polinomio.
+
+@guida p250709a13
+metodo: numeriche
+titolo: Geometrica di funzioni con $x$ al denominatore
+riconosci: $\sum_{k\ge1}\frac{3^k}{x^k}$: l'incognita sta al denominatore, quindi non è una serie di potenze in $x$ e l'insieme non è un intervallo centrato in $0$.
+
+@passo
+t: La ragione
+fa: Raccogliamo la potenza $k$-esima.
+conto: $$\frac{3^k}{x^k}=\left(\frac3x\right)^k,\qquad q=\frac3x\quad(x\ne0).$$
+perche: Una geometrica ha ragione $q$ indipendente dall'indice. Qui $q=\frac3x$: la serie converge se e solo se $\lvert q\rvert<1$.
+origine: serie-geom
+
+@passo
+t: La disuguaglianza
+fa: Risolviamo $\lvert3/x\rvert<1$.
+conto: $$\left|\frac3x\right|<1\iff\lvert x\rvert>3\iff x<-3\ \text{oppure}\ x>3.$$
+perche: Si moltiplica per $\lvert x\rvert>0$. L'insieme è l'unione di due semirette, simmetriche rispetto a $0$.
+
+@passo
+t: Il bordo
+fa: Studiamo $x=\pm3$.
+conto: $$x=3:\ \sum1;\qquad x=-3:\ \sum(-1)^k.$$
+perche: Nessuna delle due serie ha termine che tende a $0$: non convergono. L'insieme di convergenza è $(-\infty,-3)\cup(3,+\infty)$.
+
+@opzioni
+1: $(-3,3)$ è il complementare: per $x=1$ la ragione è $3>1$ e la serie diverge.
+2: $(3,+\infty)$ dimentica la semiretta negativa: per $x=-4$ la ragione è $-\frac34$ e la serie converge.
+3: Viene da $\lvert3x\rvert<1$, cioè dalla serie $\sum(3x)^k$: qui $x$ è al denominatore.
+4: Giusta. Nessuna delle opzioni: l'insieme è $(-\infty,-3)\cup(3,+\infty)$.
+
+@ricorda
+Variabile al denominatore: la ragione è $\frac3x$ e l'insieme di convergenza sono due semirette. Non è una serie di potenze in $x$.
+
+@guida p230614f1n10
+metodo: potenze
+titolo: Serie di potenze centrata in $1$: raggio ed estremi
+riconosci: $\sum\frac{(x-1)^n}{n2^n}$: potenze di $(x-1)$, quindi centro $1$. Le opzioni parlano di raggio e di punti come $x=-\frac12,-1,3$.
+
+@passo
+t: Centro e coefficiente
+fa: Leggiamo $a_n$.
+conto: $$a_n=\frac1{n2^n}\quad(n\ge1),\qquad\text{centro }x_0=1.$$
+perche: Il termine con $n=0$ non è definito (c'è $n$ al denominatore): la somma va letta da $n=1$, come certamente si intende. Il centro è $1$ perché compare $(x-1)^n$.
+
+@passo
+t: Il raggio
+fa: Usiamo la radice.
+conto: $$\sqrt[n]{a_n}=\frac1{\sqrt[n]{n}\cdot2}\to\frac12\;\Rightarrow\;R=\frac1{1/2}=2.$$
+perche: Il limite della radice è $\frac1R$, non $R$. Qui vale $\frac12$, quindi $R=2$. La serie converge per $\lvert x-1\rvert<2$, cioè $-1<x<3$.
+origine: raggio
+
+@passo
+t: Estremo destro
+fa: Sostituiamo $x=3$.
+conto: $$\sum\frac{2^n}{n2^n}=\sum\frac1n.$$
+perche: È la serie armonica: diverge. L'estremo $3$ non appartiene all'insieme di convergenza.
+origine: estremi-serie
+
+@passo
+t: Estremo sinistro
+fa: Sostituiamo $x=-1$.
+conto: $$\sum\frac{(-2)^n}{n2^n}=\sum\frac{(-1)^n}n.$$
+perche: Segni alterni, $\frac1n$ decrescente e infinitesimo: converge per Leibniz. L'insieme di convergenza è quindi $[-1,3)$.
+origine: leibniz
+
+@opzioni
+1: $R=\frac12$ è il limite della radice, cioè $\frac1R$: il raggio è $2$.
+2: $x=-\frac12$ è nell'intervallo aperto $(-1,3)$: la serie converge (assolutamente).
+3: Giusta. In $x=-1$ la serie è $\sum\frac{(-1)^n}n$ e converge per Leibniz.
+4: Il raggio è $2$, ma in $x=3$ la serie è armonica e diverge.
+5: Falsa: la 3 è corretta.
+
+@ricorda
+$R=\frac1L$ con $L=\lim\sqrt[n]{\lvert a_n\rvert}$: non $R=L$. I due estremi si studiano uno a uno, e possono comportarsi in modo diverso.
+
+@guida p230628f1n12
+metodo: potenze
+titolo: Serie in $\frac1{x-3}$: due semirette
+riconosci: $\sum\frac{\sqrt n}{(1+n^2)(x-3)^n}$: la variabile è al denominatore. Con $t=\frac1{x-3}$ è una serie di potenze in $t$.
+
+@passo
+t: Cambio di variabile
+fa: Poniamo $t=\frac1{x-3}$.
+conto: $$\sum\frac{\sqrt n}{1+n^2}\,t^n,\qquad t=\frac1{x-3}.$$
+perche: Una serie $\sum c_n\,g(x)^n$ è una serie di potenze nella variabile $t=g(x)$: si studia in $t$ e poi si torna a $x$. Qui $g(x)=\frac1{x-3}$ e $x\ne3$.
+origine: variabile-composta
+
+@passo
+t: Raggio in $t$
+fa: Calcoliamo il limite della radice dei coefficienti.
+conto: $$c_n=\frac{\sqrt n}{1+n^2}\sim n^{-3/2},\qquad\sqrt[n]{c_n}\to1\;\Rightarrow\;R_t=1.$$
+perche: $\sqrt[n]{n^{-3/2}}=n^{-\frac3{2n}}\to1$ (un esponente che tende a $0$). Il raggio è $1$: la serie converge per $\lvert t\rvert<1$.
+origine: raggio
+
+@passo
+t: Estremi in $t$
+fa: Per $\lvert t\rvert=1$ studiamo il modulo del termine.
+conto: $$\frac{\sqrt n}{1+n^2}\sim\frac1{n^{3/2}}\ \Rightarrow\ \sum\frac{\sqrt n}{1+n^2}\ \text{converge}.$$
+perche: Confronto asintotico con $\sum\frac1{n^{3/2}}$, che converge ($\frac32>1$). Quindi in $t=\pm1$ la serie converge assolutamente e l'insieme in $t$ è $[-1,1]$.
+origine: confronto-serie
+
+@passo
+t: Ritorno a $x$
+fa: Traduciamo $\lvert t\rvert\le1$.
+conto: $$\left|\frac1{x-3}\right|\le1\iff\lvert x-3\rvert\ge1\iff x\le2\ \text{oppure}\ x\ge4.$$
+perche: Si moltiplica per $\lvert x-3\rvert>0$ e si risolve $\lvert x-3\rvert\ge1$. Il punto $x=3$ è già escluso. Gli estremi $x=2$ ($t=-1$) e $x=4$ ($t=1$) sono inclusi.
+
+@opzioni
+1: L'insieme è l'unione di due semirette, non un solo intervallo.
+2: Contiene $x=\frac72$ ($t=2$) e $x=3.5$: dove $\lvert t\rvert>1$ la serie non converge.
+3: In $x=\frac52$ è $t=-2$, $\lvert t\rvert>1$: non converge.
+4: Giusta. L'insieme è $(-\infty,2]\cup[4,+\infty)$.
+5: Falsa: la 4 è corretta.
+
+@ricorda
+Serie in $\frac1{x-c}$: si studia $\sum c_nt^n$ in $t$ e si traduce $\lvert t\rvert\le R$ in $\lvert x-c\rvert\ge\frac1R$, cioè due semirette.
+
+@guida p230628f4n10
+metodo: potenze
+titolo: Raggio e il limite di Nepero
+riconosci: $\sum\left(1+\frac1n\right)^{n^2}(x-1)^n$: l'esponente $n^2$ con base che tende a $1$ suggerisce il criterio della radice.
+
+@passo
+t: La radice $n$-esima
+fa: Calcoliamo $\sqrt[n]{\lvert a_n\rvert}$.
+conto: $$\sqrt[n]{\left(1+\frac1n\right)^{n^2}}=\left(1+\frac1n\right)^n\longrightarrow e.$$
+perche: La radice $n$-esima abbassa l'esponente $n^2$ a $n$, e $\left(1+\frac1n\right)^n\to e$ è il limite notevole di Nepero.
+origine: radice-lim
+
+@passo
+t: Raggio e intervallo
+fa: Convertiamo il limite in raggio.
+conto: $$\lim\sqrt[n]{\lvert a_n\rvert}=e\;\Rightarrow\;R=\frac1e,\qquad\text{insieme aperto: }\left(1-\frac1e,\ 1+\frac1e\right).$$
+perche: Il centro è $1$ perché compare $(x-1)^n$. Dentro l'intervallo aperto la serie converge assolutamente.
+origine: raggio
+
+@passo
+t: Gli estremi
+fa: Studiamo il termine in $x-1=\pm\frac1e$.
+conto: $$\left(1+\frac1n\right)^{n^2}e^{-n}=e^{\,n^2\ln(1+\frac1n)-n}=e^{-\frac12+o(1)}\longrightarrow e^{-1/2}\ne0.$$
+perche: Da $\ln(1+u)=u-\frac{u^2}2+\dots$ con $u=\frac1n$: $n^2\ln(1+\frac1n)=n-\frac12+o(1)$. Il modulo del termine tende a $e^{-1/2}\ne0$: la condizione necessaria fallisce e la serie non converge negli estremi.
+origine: estremi-serie
+
+@opzioni
+1: Ha centro $-1$ e raggio $\sqrt e$: il centro è $1$ e il raggio $\frac1e$.
+2: $R=\sqrt e$ è sbagliato: $R=\frac1e$.
+3: $R=\frac1{e^2}$ è sbagliato: la radice tende a $e$, non a $e^2$.
+4: Giusta. La serie converge per ogni $x\in\left(1-\frac1e,1+\frac1e\right)$.
+5: Falsa: la 4 è corretta.
+
+@ricorda
+Con un esponente $n^2$ e una base $1+\frac an$: radice $n$-esima, limite $e^a$, raggio $e^{-a}$. Agli estremi serve uno sviluppo del logaritmo.
+
+@guida p230712f1n11
+metodo: potenze
+titolo: Serie in $3x+2$: centro, raggio ed estremo
+riconosci: $\sum\frac{(3x+2)^n}{n^{2/3}}$: la base non è $(x-x_0)$ ma $3x+2$. Con $t=3x+2$ è la serie di potenze $\sum\frac{t^n}{n^{2/3}}$.
+
+@passo
+t: Cambio di variabile
+fa: Poniamo $t=3x+2$.
+conto: $$\sum\frac{t^n}{n^{2/3}},\qquad c_n=n^{-2/3},\quad\sqrt[n]{c_n}\to1\;\Rightarrow\;R_t=1.$$
+perche: $\sqrt[n]{n^{-2/3}}=n^{-\frac2{3n}}\to1$: raggio $1$ in $t$. La serie converge per $\lvert t\rvert<1$.
+origine: raggio
+
+@passo
+t: Estremi in $t$
+fa: Studiamo $t=\pm1$.
+conto: $$t=1:\ \sum\frac1{n^{2/3}},\ p=\tfrac23\le1\ \text{diverge};\qquad t=-1:\ \sum\frac{(-1)^n}{n^{2/3}}\ \text{converge (Leibniz)}.$$
+perche: $\frac1{n^{2/3}}$ decresce a $0$, quindi Leibniz vale per la serie alternata. Nell'estremo $t=1$ la serie di potenze $\frac1{n^p}$ con $p\le1$ non converge. L'insieme in $t$ è $[-1,1)$.
+origine: leibniz
+
+@passo
+t: Ritorno a $x$
+fa: Traduciamo $-1\le t<1$.
+conto: $$-1\le3x+2<1\iff-3\le3x<-1\iff-1\le x<-\frac13.$$
+perche: Si sottrae $2$ e si divide per $3>0$. L'insieme di convergenza è $\left[-1,-\frac13\right)$.
+origine: variabile-composta
+
+@passo
+t: Centro e raggio rispetto a $x$
+fa: Scriviamo $3x+2=3\left(x+\frac23\right)$.
+conto: $$(3x+2)^n=3^n\left(x+\tfrac23\right)^n\;\Rightarrow\;x_0=-\tfrac23,\ R=\tfrac13.$$
+perche: Il fattore $3^n$ cambia il raggio da $1$ a $\frac13$ e il centro è $-\frac23$. Il punto $-\frac13$ è l'estremo destro $-\frac23+\frac13$; il punto $-1$ è il sinistro.
+
+@opzioni
+1: Include $x=-\frac13$, dove $t=1$ e la serie diverge.
+2: Il raggio rispetto a $x$ è $\frac13$, non $\frac23$.
+3: Giusta. In $x=-\frac13$ si ha $t=1$ e la serie $\sum\frac1{n^{2/3}}$ diverge.
+4: Il centro è $-\frac23$, non $2$.
+5: Falsa: la 3 è corretta.
+
+@ricorda
+Per $(\alpha x+\beta)^n$ il centro è $-\frac\beta\alpha$ e il raggio è $\frac{R_t}{\lvert\alpha\rvert}$. Gli estremi in $t$ si traducono negli estremi in $x$ con $x=\frac{t-\beta}\alpha$.
+
+@guida p240207a09
+metodo: potenze
+titolo: Variabile composta $\frac{3x}{x+1}$
+riconosci: $\sum\frac{3^n}n\left(\frac x{x+1}\right)^n$: si raccoglie $t=\frac{3x}{x+1}$ e la serie è $\sum\frac{t^n}n$.
+
+@passo
+t: Riconoscere $t$
+fa: Raccogliamo il fattore $3^n$.
+conto: $$\frac{3^n}n\left(\frac x{x+1}\right)^n=\frac1n\left(\frac{3x}{x+1}\right)^n=\frac{t^n}n,\qquad t=\frac{3x}{x+1}.$$
+perche: Il fattore $3^n$ entra nella base: $3^n\left(\frac x{x+1}\right)^n=\left(\frac{3x}{x+1}\right)^n$. È un'identità tra potenze $n$-esime.
+origine: variabile-composta
+
+@passo
+t: La serie in $t$
+fa: Studiamo $\sum\frac{t^n}n$.
+conto: $$R_t=1;\quad t=1:\ \sum\frac1n\ \text{diverge};\quad t=-1:\ \sum\frac{(-1)^n}n\ \text{converge}\;\Rightarrow\;-1\le t<1.$$
+perche: Per $t=1$ è l'armonica, per $t=-1$ è alternata con $\frac1n$ decrescente e infinitesimo. L'insieme in $t$ è $[-1,1)$.
+origine: leibniz
+
+@passo
+t: La disuguaglianza $t\ge-1$
+fa: Portiamo tutto a sinistra.
+conto: $$\frac{3x}{x+1}\ge-1\iff\frac{3x+x+1}{x+1}\ge0\iff\frac{4x+1}{x+1}\ge0\iff x<-1\ \text{oppure}\ x\ge-\tfrac14.$$
+perche: Non si moltiplica per $x+1$, perché il suo segno cambia in $x=-1$: si studia il segno del quoziente. Il numeratore si annulla in $-\frac14$ (incluso), il denominatore in $-1$ (escluso).
+
+@passo
+t: La disuguaglianza $t<1$
+fa: Portiamo tutto a sinistra.
+conto: $$\frac{3x}{x+1}<1\iff\frac{3x-x-1}{x+1}<0\iff\frac{2x-1}{x+1}<0\iff-1<x<\tfrac12.$$
+perche: Il quoziente è negativo tra i due zeri $-1$ e $\frac12$. In $x=\frac12$ è $t=1$, escluso.
+
+@passo
+t: Intersezione
+fa: Mettiamo insieme le due condizioni.
+conto: $$\big(x<-1\ \text{o}\ x\ge-\tfrac14\big)\ \text{e}\ \big(-1<x<\tfrac12\big)\iff-\tfrac14\le x<\tfrac12.$$
+perche: La parte $x<-1$ non è compatibile con $-1<x$. Resta l'intervallo $\left[-\frac14,\frac12\right)$.
+
+@opzioni
+1: Giusta. $\left[-\frac14,\frac12\right)$.
+2: Contiene $x=-\frac12$, dove $t=-3$, e $x=\frac34$, dove $t=\frac97>1$: in entrambi diverge.
+3: Contiene $x=1$, dove $t=\frac32>1$.
+4: Contiene $x=0.6$, dove $t=\frac98>1$, ed esclude $x=-\frac14$, dove $t=-1$ e la serie converge.
+5: Falsa: la 1 è corretta.
+
+@ricorda
+Disequazioni con un denominatore: si porta tutto da un lato e si studia il segno del quoziente. Mai moltiplicare per $x+1$ senza sapere il suo segno.
+
+@guida p250903a08
+metodo: potenze
+titolo: Raggio con termini dominanti
+riconosci: $\sum(-1)^n\frac{\sqrt n\,2^n+3^n}{n^34^n+7^n}x^n$: somme di esponenziali al numeratore e al denominatore. Per il raggio il segno $(-1)^n$ non conta.
+
+@passo
+t: Il modulo dei coefficienti
+fa: Togliamo il segno.
+conto: $$\lvert a_n\rvert=\frac{\sqrt n\,2^n+3^n}{n^34^n+7^n}.$$
+perche: Il raggio dipende da $\lvert a_n\rvert$: il fattore $(-1)^n$ cambia solo il segno dei termini.
+
+@passo
+t: Termini dominanti
+fa: In ogni somma teniamo l'esponenziale con la base maggiore.
+conto: $$\sqrt n\,2^n+3^n\sim3^n,\qquad n^34^n+7^n\sim7^n\;\Rightarrow\;\lvert a_n\rvert\sim\left(\tfrac37\right)^n.$$
+perche: $\frac{\sqrt n\,2^n}{3^n}=\sqrt n\left(\frac23\right)^n\to0$ e $\frac{n^34^n}{7^n}\to0$: un esponenziale di base minore, anche moltiplicato per una potenza di $n$, è trascurabile.
+origine: dominanti
+
+@passo
+t: Il raggio
+fa: Radice $n$-esima del termine equivalente.
+conto: $$\sqrt[n]{\lvert a_n\rvert}\to\frac37\;\Rightarrow\;R=\frac73.$$
+perche: Il raggio è il reciproco del limite. Il comportamento è quello di $\left(\frac37\right)^n$: la serie converge per $\lvert x\rvert<\frac73$.
+origine: raggio
+
+@opzioni
+1: $\frac43$ nasce usando $3^n$ e $4^n$ (le basi del numeratore e del denominatore senza i termini dominanti): ma il denominatore è dominato da $7^n$.
+2: Giusta. $R=\frac73$.
+3: $\frac72$ nasce usando $2^n$ al numeratore, mentre prevale $3^n$.
+4: Falsa: la 2 è corretta.
+
+@ricorda
+In somme di esponenziali domina la base maggiore: $\frac{3}{7}\Rightarrow R=\frac73$. Il raggio è il reciproco del limite della radice.
+
+@guida p260114a11
+metodo: potenze
+titolo: Variabile composta con logaritmo e convergenza totale
+riconosci: $\sum\left(\frac{x-1}{x+2}\right)^n\frac{\ln n}{n\sqrt[3]n}$: con $t=\frac{x-1}{x+2}$ i coefficienti sono $\frac{\ln n}{n^{4/3}}$. Le opzioni parlano di convergenza totale e puntuale.
+
+@passo
+t: Raggio in $t$
+fa: Calcoliamo il limite del rapporto dei coefficienti.
+conto: $$c_n=\frac{\ln n}{n^{4/3}},\qquad\frac{c_{n+1}}{c_n}=\frac{\ln(n+1)}{\ln n}\left(\frac n{n+1}\right)^{4/3}\to1\;\Rightarrow\;R_t=1.$$
+perche: $\ln(n+1)/\ln n\to1$ e $\left(\frac n{n+1}\right)^{4/3}\to1$. Il raggio in $t$ è $1$.
+origine: raggio
+
+@passo
+t: Il bordo $\lvert t\rvert=1$
+fa: Studiamo il modulo del termine.
+conto: $$\sum\frac{\ln n}{n^{4/3}}:\quad\ln n\le n^{1/6}\ \text{definitivamente}\;\Rightarrow\;\frac{\ln n}{n^{4/3}}\le\frac1{n^{7/6}}\ \text{(converge)}.$$
+perche: Il logaritmo cede a ogni potenza: $\ln n=o(n^{1/6})$. Si confronta con $\sum\frac1{n^{7/6}}$, che converge ($\frac76>1$). Quindi la serie converge assolutamente anche per $\lvert t\rvert=1$, e l'insieme in $t$ è $[-1,1]$.
+origine: confronto-serie
+
+@passo
+t: Ritorno a $x$
+fa: Traduciamo $\lvert t\rvert\le1$.
+conto: $$\left|\frac{x-1}{x+2}\right|\le1\iff(x-1)^2\le(x+2)^2\iff-6x-3\le0\iff x\ge-\tfrac12.$$
+perche: Si elevano al quadrato due quantità non negative, e $(x-1)^2-(x+2)^2=-6x-3$. L'insieme di convergenza puntuale è $\left[-\frac12,+\infty\right)$.
+origine: variabile-composta
+
+@passo
+t: Convergenza totale
+fa: Ricordiamo dove vale.
+conto: $$\text{totale su }[a,b]\iff\lvert t(x)\rvert\le1\text{ per ogni }x\in[a,b].$$
+perche: La convergenza totale di una serie di potenze vale su ogni intervallo chiuso contenuto nell'insieme di convergenza assoluta (con raggio strettamente minore di quello totale, o con $\sum\lvert c_n\rvert<\infty$ agli estremi, come qui). Per $x\in(-2,-\frac12)$ si ha $\lvert t\rvert>1$ e la serie non converge: su intervalli come $[-1,0]$ la convergenza non è nemmeno puntuale.
+
+@opzioni
+1: Non vale: in $x=-1$ è $t=-2$ e la serie non converge, quindi su $[-1,0]\subset(-2,+\infty)$ non c'è nemmeno convergenza puntuale.
+2: Giusta. La serie converge puntualmente per $x\ge-\frac12$.
+3: È proprio l'insieme dove $\lvert t\rvert>1$: lì la serie non converge.
+4: Falsa: la 2 è corretta.
+
+@ricorda
+Con variabile composta: raggio in $t$, bordo in $t$, poi traduzione. Convergenza totale non significa puntuale su tutto l'intervallo: richiede che i punti stiano nell'insieme di convergenza assoluta.
+
+@guida p260128x12
+metodo: potenze
+titolo: Raggio con $n^2$ e comportamento agli estremi
+riconosci: $\sum\frac{(3x)^n}{n^4\left(\frac{n+4}n\right)^{n^2}}$: l'esponente $n^2$ chiede la radice $n$-esima; agli estremi serve uno sviluppo più fine.
+
+@passo
+t: La radice
+fa: Calcoliamo $\sqrt[n]{\lvert a_n\rvert}$.
+conto: $$\sqrt[n]{\lvert a_n\rvert}=\frac{3\lvert x\rvert}{n^{4/n}\left(1+\frac4n\right)^n}\longrightarrow\frac{3\lvert x\rvert}{e^4}.$$
+perche: $n^{4/n}=e^{\frac{4\ln n}n}\to1$ e $\left(1+\frac4n\right)^n\to e^4$. La serie converge assolutamente se $\frac{3\lvert x\rvert}{e^4}<1$, cioè $\lvert x\rvert<\frac{e^4}3=R$.
+origine: radice-lim
+
+@passo
+t: Le opzioni 1 e 2
+fa: Confrontiamo i punti indicati con $R$.
+conto: $$\tfrac{e^2}3<\tfrac{e^4}3,\qquad-\tfrac{e^4}3\ \text{è il bordo};\ \ \text{fuori da }[-R,R]\text{ la serie non converge}.$$
+perche: L'opzione 1 contiene tutti gli $x\ge\frac{e^2}3$, tra cui punti con $\lvert x\rvert>R$. L'opzione 2 contiene tutti gli $x<-\frac{e^4}3$, cioè solo punti fuori dal raggio. Entrambe sono false.
+
+@passo
+t: Gli estremi
+fa: Poniamo $3\lvert x\rvert=e^4$ e studiamo il termine.
+conto: $$n^2\ln\Big(1+\frac4n\Big)=n^2\Big(\frac4n-\frac8{n^2}+\frac{64}{3n^3}-\dots\Big)=4n-8+o(1)\;\Rightarrow\;\lvert a_n\rvert=\frac{e^{4n}}{n^4\,e^{4n-8+o(1)}}\sim\frac{e^8}{n^4}.$$
+perche: Lo sviluppo $\ln(1+u)=u-\frac{u^2}2+\frac{u^3}3-\dots$ con $u=\frac4n$ dà $4n-8+o(1)$. Il modulo del termine è asintotico a $\frac{e^8}{n^4}$, che è sommabile ($4>1$): la serie converge assolutamente in entrambi gli estremi.
+origine: estremi-serie
+
+@passo
+t: L'opzione 3
+fa: Confrontiamo l'insieme trovato.
+conto: $$\text{insieme di convergenza assoluta}=\Big[-\frac{e^4}3,\ \frac{e^4}3\Big].$$
+perche: L'estremo sinistro $x=-\frac{e^4}3$ ha lo stesso modulo del termine dell'estremo destro: converge assolutamente come l'altro. L'opzione 3 lo esclude: è falsa. Nessuna opzione è giusta.
+
+@opzioni
+1: Contiene punti con $\lvert x\rvert>\frac{e^4}3$ (per esempio $x=e^4$): lì la serie non converge.
+2: Contiene solo punti fuori dal raggio: la serie non converge.
+3: Esclude $x=-\frac{e^4}3$, ma in quell'estremo il modulo del termine è lo stesso e la serie converge assolutamente: l'insieme vero è chiuso da entrambe le parti.
+4: Giusta. Nessuna delle precedenti: l'insieme di convergenza assoluta è $\left[-\frac{e^4}3,\frac{e^4}3\right]$.
+
+@ricorda
+Se agli estremi il modulo del termine è lo stesso, la convergenza assoluta è la stessa nei due estremi. Con una base $1+\frac an$ elevata a $n^2$ serve lo sviluppo del logaritmo.
+
+@guida p260715x09
+metodo: potenze
+titolo: Estremi con convergenza assoluta
+riconosci: $\sum\frac{(x-4)^n}{\sqrt n\,(n+1)}$: centro $4$. Le opzioni confrontano insiemi di convergenza assoluta e puntuale, aperti o chiusi.
+
+@passo
+t: Il raggio
+fa: Usiamo il rapporto dei coefficienti.
+conto: $$\frac{\lvert a_{n+1}\rvert}{\lvert a_n\rvert}=\sqrt{\frac n{n+1}}\cdot\frac{n+1}{n+2}\longrightarrow1\;\Rightarrow\;R=1,\quad(3,5).$$
+perche: Entrambi i fattori tendono a $1$. Il centro è $4$, quindi l'intervallo aperto è $(4-1,4+1)=(3,5)$.
+origine: raggio
+
+@passo
+t: Gli estremi
+fa: Studiamo il modulo del termine in $\lvert x-4\rvert=1$.
+conto: $$\frac1{\sqrt n\,(n+1)}\sim\frac1{n^{3/2}}.$$
+perche: Confronto asintotico con $\sum\frac1{n^{3/2}}$, che converge ($\frac32>1$). Quindi in $x=3$ e in $x=5$ la serie converge assolutamente.
+origine: confronto-serie
+
+@passo
+t: L'insieme
+fa: Riuniamo intervallo aperto ed estremi.
+conto: $$\text{convergenza assoluta e puntuale: }[3,5].$$
+perche: Fuori da $[3,5]$ il modulo di $x-4$ supera il raggio e la serie non converge: $[3,5]$ è il più ampio insieme. In questo caso la convergenza semplice coincide con quella assoluta.
+
+@opzioni
+1: Giusta. Il più ampio insieme di convergenza assoluta è $[3,5]$.
+2: Esclude $x=3$, dove invece converge assolutamente.
+3: Dice che il più ampio insieme di convergenza puntuale è $(3,5)$, ma gli estremi convergono.
+4: Falsa: la 1 è corretta.
+
+@ricorda
+Agli estremi il modulo del termine non dipende dal segno: se è sommabile ($p>1$), la convergenza è assoluta in entrambi e l'intervallo è chiuso.

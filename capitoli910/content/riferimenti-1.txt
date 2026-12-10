@@ -1,0 +1,93 @@
+@rif sviluppi
+t: Sviluppi notevoli
+testo:
+Da sapere a memoria i primi tre e la geometrica: gli altri si ottengono per sostituzione, derivazione e integrazione.
+
+| Funzione | Sviluppo | Converge per |
+| --- | --- | --- |
+| $e^x$ | $\sum_{n\ge0}\frac{x^n}{n!}$ | ogni $x$ |
+| $\sin x$ | $\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{(2n+1)!}$ | ogni $x$ |
+| $\cos x$ | $\sum_{n\ge0}\frac{(-1)^nx^{2n}}{(2n)!}$ | ogni $x$ |
+| $\frac1{1-x}$ | $\sum_{n\ge0}x^n$ | $\lvert x\rvert<1$ |
+| $\frac1{1+x}$ | $\sum_{n\ge0}(-1)^nx^n$ | $\lvert x\rvert<1$ |
+| $\frac1{1+x^2}$ | $\sum_{n\ge0}(-1)^nx^{2n}$ | $\lvert x\rvert<1$ |
+| $\ln(1+x)$ | $\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$ | $-1<x\le1$ |
+| $\arctan x$ | $\sum_{n\ge0}\frac{(-1)^n}{2n+1}x^{2n+1}$ | $-1\le x\le1$ |
+
+**Coefficienti e derivate:** $a_n=\frac{f^{(n)}(x_0)}{n!}$, cioè $f^{(n)}(x_0)=n!\,a_n$. Derivando o integrando termine a termine il raggio resta lo stesso; gli estremi si ristudiano.
+
+@rif serie-campione
+t: Serie di riferimento
+testo:
+| Serie | Converge quando | Nota |
+| --- | --- | --- |
+| geometrica $\sum q^n$ | $\lvert q\rvert<1$ | somma $\frac{\text{primo termine}}{1-q}$ |
+| armonica generalizzata $\sum\frac1{n^p}$ | $p>1$ | per $p\le1$ diverge; $p=1$ è l'armonica |
+| esponenziale $\sum\frac{x^n}{n!}$ | per ogni $x$ | somma $e^x$ |
+| alternata $\sum\frac{(-1)^n}{n^p}$ | $p>0$ | assolutamente solo se $p>1$ |
+| telescopica $\sum\frac1{n(n+1)}$ | sempre | somma $1$, perché $\frac1n-\frac1{n+1}$ |
+
+**Condizione necessaria:** se $a_n\not\to0$ la serie non converge. Il viceversa è falso: $a_n=\frac1n\to0$ ma la serie diverge.
+
+@rif limiti-serie
+t: Limiti e confronti per le serie
+testo:
+**Limiti notevoli per radice e rapporto.**
+
+- $\sqrt[n]{n}\to1$ e $\sqrt[n]{c}\to1$ per ogni $c>0$.
+- $\left(1+\frac an\right)^n\to e^a$.
+- $\left(1+\frac1n\right)^{n^2}=e^{\,n-\frac12+o(1)}$: il termine $n^2\ln\left(1+\frac1n\right)=n-\frac12+\dots$ si ottiene da $\ln(1+u)=u-\frac{u^2}2+\dots$.
+
+**Gerarchia degli infiniti** per $a>1$, $\varepsilon>0$:
+$$\ln n\ \ll\ n^{\varepsilon}\ \ll\ a^n\ \ll\ n!\ \ll\ n^n.$$
+Nei rapporti di somme si tiene il termine dominante.
+
+**Verdetto di rapporto e radice** (il limite è $L$): $L<1$ converge, $L>1$ diverge, $L=1$ non dice nulla. Il raggio è $R=\frac1L$.
+
+**Per il confronto asintotico:** $a_n\sim\frac c{n^p}$ con $c\ne0$ converge se e solo se $p>1$. Un logaritmo non cambia la conclusione se $p\ne1$: $\frac{\ln n}{n^{4/3}}\le\frac1{n^{7/6}}$ definitivamente.
+
+@rif somiglianza
+t: Metodo di somiglianza
+testo:
+Per $y''+ay'+by=f(x)$, con polinomio caratteristico $p(\lambda)=\lambda^2+a\lambda+b$. Sia $k$ la molteplicità di $\mu$ (o di $\mu+i\omega$) come radice di $p$: $k=0$ se non lo è.
+
+| Termine noto $f(x)$ | Forma di $y_P$ |
+| --- | --- |
+| $P_m(x)$ (polinomio di grado $m$) | $x^kQ_m(x)$, con $\mu=0$ |
+| $P_m(x)\,e^{\mu x}$ | $x^kQ_m(x)\,e^{\mu x}$ |
+| $e^{\mu x}\big(P(x)\cos\omega x+R(x)\sin\omega x\big)$ | $x^ke^{\mu x}\big(Q_1(x)\cos\omega x+Q_2(x)\sin\omega x\big)$ |
+| somma di termini | somma delle soluzioni particolari (sovrapposizione) |
+
+**Gradi.** $Q$ ha lo stesso grado di $P$ (nel caso trigonometrico: il massimo tra i gradi di $P$ e $R$), e i coefficienti sono incogniti. Con $\cos$ o $\sin$ da soli servono **entrambi** nella forma di $y_P$.
+
+**Verifica rapida.** Con $y_P=u(x)e^{\mu x}$ si ha $y_P''+ay_P'+by_P=\big(u''+(2\mu+a)u'+p(\mu)u\big)e^{\mu x}$: se $p(\mu)=0$ il termine in $u$ sparisce, ed è la ragione del fattore $x$.
+
+@rif radici
+t: Equazione caratteristica e integrale generale
+testo:
+$y''+ay'+by=0$ si risolve con $\lambda^2+a\lambda+b=0$, $\Delta=a^2-4b$.
+
+| Caso | Radici | Integrale generale |
+| --- | --- | --- |
+| $\Delta>0$ | $\lambda_{1,2}=\frac{-a\pm\sqrt\Delta}2$ reali e distinte | $c_1e^{\lambda_1x}+c_2e^{\lambda_2x}$ |
+| $\Delta=0$ | $\lambda=-\frac a2$ doppia | $(c_1+c_2x)\,e^{\lambda x}$ |
+| $\Delta<0$ | $\alpha\pm i\beta$, con $\alpha=-\frac a2$, $\beta=\frac{\sqrt{-\Delta}}2$ | $e^{\alpha x}\big(c_1\cos\beta x+c_2\sin\beta x\big)$ |
+
+**Comportamento per $x\to+\infty$.** Tutte le soluzioni dell'omogenea tendono a $0$ se e solo se $a>0$ e $b>0$ (radici con parte reale negativa). Con $a=0$, $b>0$ oscillano senza smorzarsi; se $a<0$ o $b<0$ la soluzione generale diverge; il caso $b=0$ si legge direttamente sulle radici.
+
+@rif primo-ordine
+t: Equazioni del primo ordine
+testo:
+| Tipo | Metodo | Da non dimenticare |
+| --- | --- | --- |
+| lineare $y'+a(t)y=b(t)$ | $y=e^{-A}\big(c+\int b\,e^{A}\,dt\big)$, con $A'=a$ | le soluzioni vivono su tutto l'intervallo dove $a,b$ sono continue |
+| separabile $y'=g(t)h(y)$ | $\int\frac{dy}{h(y)}=\int g\,dt$ | gli zeri di $h$ sono soluzioni costanti |
+| autonoma $y'=g(y)$ | segno di $g$: dà monotonia e equilibri | tra due equilibri la soluzione è limitata e monotona |
+
+**Esistenza e unicità locale.** Se $f$ e $\frac{\partial f}{\partial y}$ sono continue, per ogni dato iniziale c'è una sola soluzione, definita vicino a $t_0$. Il teorema è locale e solo sufficiente.
+
+| Equazione e dato | Unicità | Soluzione |
+| --- | --- | --- |
+| $y'=y$, $y(0)=1$ | sì | $e^t$, su $\mathbb R$ |
+| $y'=y^2$, $y(0)=1$ | sì | $\frac1{1-t}$, solo per $t<1$ |
+| $y'=\sqrt{\lvert y\rvert}$, $y(0)=0$ | no | $0$, oppure $\frac{t^2}4$ per $t\ge0$ |

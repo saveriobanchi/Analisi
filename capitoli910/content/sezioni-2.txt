@@ -1,0 +1,173 @@
+@sezione 10.1
+serve:
+Capire che cosa vuol dire «una serie converge» (somme parziali), usare la condizione necessaria, riconoscere e sommare le serie geometriche e telescopiche, trovare per quali valori di un parametro una geometrica converge, e conoscere le serie campione.
+sapere:
+- $\sum a_n$ converge se le somme parziali $S_N=a_1+\dots+a_N$ hanno limite finito.
+- **Condizione necessaria:** se converge, $a_n\to0$. Non basta: $\frac1n\to0$ ma la serie armonica diverge.
+- **Geometrica** $\sum_{n\ge0}q^n$: converge se e solo se $\lvert q\rvert<1$, con somma $\frac1{1-q}$.
+- **Armonica generalizzata** $\sum\frac1{n^p}$: converge se e solo se $p>1$.
+- **Telescopiche:** si scrive $a_n=b_n-b_{n+1}$ e la somma parziale è $b_1-b_{N+1}$.
+- Il carattere non dipende dai primi termini; combinazioni lineari di serie convergenti convergono; convergente più divergente diverge.
+approfondimento:
+**Perché l'armonica diverge.** Raggruppando i termini si ha
+$$1+\frac12+\Big(\frac13+\frac14\Big)+\Big(\frac15+\dots+\frac18\Big)+\dots\ \ge\ 1+\frac12+\frac12+\frac12+\dots$$
+perché ogni gruppo di $2^k$ termini vale almeno $\frac12$. Le somme parziali non sono limitate. Il termine generale tende a $0$ ma troppo lentamente: la condizione necessaria non è sufficiente.
+
+**Somma di una geometrica che non parte da zero.** $\sum_{n\ge k}q^n=\frac{q^k}{1-q}$ per $\lvert q\rvert<1$: si raccoglie $q^k$. In $\sum_{n\ge1}\frac1{2^n}$ si ha $q=\frac12$, $k=1$ e la somma è $\frac{1/2}{1/2}=1$.
+
+**Una telescopica da riconoscere.** $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$, quindi $S_N=1-\frac1{N+1}\to1$. Con $\frac1{n(n+2)}=\frac12\Big(\frac1n-\frac1{n+2}\Big)$ la somma parziale perde due termini alla volta e la somma vale $\frac12\Big(1+\frac12\Big)=\frac34$.
+
+**Geometrica con un parametro.** In $\sum q(x)^n$ la serie converge se e solo se $\lvert q(x)\rvert<1$, **con la disuguaglianza stretta**: nei valori con $\lvert q\rvert=1$ i termini non tendono a $0$. Quindi si risolve $\lvert q(x)\rvert<1$ e basta. Per $q=\frac12\Big\lvert\frac x{x-1}\Big\rvert$ si elevano al quadrato i due membri di $\lvert x\rvert<2\lvert x-1\rvert$ (sono positivi) e si risolve $3x^2-8x+4>0$. Per $\sum\frac{3^k}{x^k}$ la ragione è $\frac3x$ e $\Big\lvert\frac3x\Big\rvert<1$ dà $\lvert x\rvert>3$: due semirette, non un intervallo centrato in $0$.
+errori:
+- Concludere che la serie converge perché $a_n\to0$.
+- Usare $\frac1{1-q}$ quando la serie parte da $n=1$ senza togliere il primo termine.
+- Scrivere $\lvert q\rvert\le1$ nella geometrica: il bordo $\lvert q\rvert=1$ non converge.
+- Trattare $\sum\frac{3^k}{x^k}$ come una serie di potenze in $x$.
+esame:
+In 10.1 escono multiple sulla geometrica con parametro (si risolve $\lvert q(x)\rvert<1$) e Vero/Falso sulla condizione necessaria e sulle serie campione. Le telescopiche e le somme esatte sono meno frequenti, ma la loro idea serve per gli sviluppi di 10.5.
+
+@sezione 10.2
+serve:
+Scegliere il criterio giusto per una serie a termini positivi: confronto, confronto asintotico, rapporto, radice, integrale; conoscere le serie campione e la gerarchia degli infiniti; studiare il carattere in presenza di un parametro.
+sapere:
+- **Confronto:** se $0\le a_n\le b_n$ e $\sum b_n$ converge, converge $\sum a_n$; se $\sum a_n$ diverge, diverge $\sum b_n$.
+- **Confronto asintotico:** se $a_n\sim b_n$ le due serie hanno lo stesso carattere.
+- **Rapporto/radice:** $L=\lim\frac{a_{n+1}}{a_n}$ (o $\lim\sqrt[n]{a_n}$): converge se $L<1$, diverge se $L>1$, **non dice nulla** se $L=1$.
+- **Integrale:** per $f$ positiva e decrescente, $\sum f(n)$ e $\int^{+\infty}f$ hanno lo stesso carattere.
+- **Serie campione:** $\sum\frac1{n^p}$ converge se e solo se $p>1$; $\sum\frac1{n(\ln n)^q}$ converge se e solo se $q>1$.
+- **Gerarchia:** $\ln n\ll n^\alpha\ll b^n\ll n!\ll n^n$.
+approfondimento:
+**Quale criterio, guardando il termine generale.**
+
+| Il termine contiene | Criterio | Esempio |
+| --- | --- | --- |
+| fattoriali, $a^n$, $n^n$ | rapporto (o radice se ci sono potenze $n$-esime) | $\frac{n!}{n^n}$ |
+| polinomi, radici, rapporti di potenze | asintotico con $\frac1{n^p}$ | $\frac{n+1}{n^3+2}\sim\frac1{n^2}$ |
+| $\ln n$ con potenze | confronto con $n^{\varepsilon}$ | $\frac{\ln n}{n^{4/3}}$ |
+| $\frac1{n\ln n}$ o simili | integrale | $\sum\frac1{n(\ln n)^2}$ |
+
+**Quando rapporto e radice non bastano.** Per $\frac1{n}$ e per $\frac1{n^2}$ il rapporto tende a $1$, eppure una serie diverge e l'altra converge. Quindi $L=1$ obbliga a cambiare criterio: di solito il confronto asintotico con $\frac1{n^p}$.
+
+**Il logaritmo cede a ogni potenza.** Per ogni $\varepsilon>0$ si ha $\ln n=o(n^\varepsilon)$. Perciò $\frac{\ln n}{n^{4/3}}\le\frac{n^{1/6}}{n^{4/3}}=\frac1{n^{7/6}}$ definitivamente, e la serie converge per confronto. All'opposto $\frac1{\ln n}>\frac1n$ e $\sum\frac1{\ln n}$ diverge.
+
+**Con un parametro.** Per $\sum\frac{n^\alpha}{n^3+1}$ il confronto asintotico dà $\frac1{n^{3-\alpha}}$ e la serie converge se e solo se $3-\alpha>1$, cioè $\alpha<2$. Lo stesso schema vale per i parametri negli esponenti dei logaritmi.
+errori:
+- Usare il confronto nel verso sbagliato (da un maggiorante divergente non si deduce niente).
+- Applicare il rapporto a un termine che è una potenza di $n$: dà sempre $1$.
+- Applicare questi criteri a una serie con termini di segno variabile senza passare dai moduli.
+- Dimenticare che il confronto asintotico richiede termini non negativi.
+esame:
+In 10.2 non sono mai uscite multiple da sole: i criteri compaiono come passaggio dentro le multiple di 10.1, 10.3 e 10.4 (agli estremi di una serie di potenze). Nei Vero/Falso il criterio più chiesto è il confronto.
+
+@sezione 10.3
+serve:
+Distinguere convergenza semplice, assoluta e condizionata; applicare Leibniz verificando le tre ipotesi; usare la stima dell'errore; sapere quando Leibniz non si applica.
+sapere:
+- **Assoluta ⇒ semplice**, ma non il contrario.
+- **Leibniz:** per $\sum(-1)^nb_n$ con $b_n>0$, $b_n\to0$ e $b_n$ decrescente la serie converge, e $\lvert S-S_N\rvert\le b_{N+1}$.
+- **Condizionata:** converge ma non assolutamente, come $\sum\frac{(-1)^n}n$.
+- Per una serie con segno variabile si studia prima $\sum\lvert a_n\rvert$.
+- $\sum\frac{(-1)^n}{n^p}$ converge per $p>0$ e converge assolutamente per $p>1$.
+approfondimento:
+**Le tre ipotesi di Leibniz sono tutte necessarie.** Se manca la monotonia il criterio non si applica, e la conclusione può essere falsa. Con $a_{2k-1}=\frac1k$ e $a_{2k}=-\frac1{k^2}$ il segno alterna e $a_n\to0$, ma $S_{2K}=\sum_{k\le K}\Big(\frac1k-\frac1{k^2}\Big)\to+\infty$ perché l'armonica diverge e $\sum\frac1{k^2}$ converge. La successione $\lvert a_n\rvert$ non è decrescente.
+
+**Perché Leibniz funziona.** Le somme parziali di indice pari decrescono, quelle di indice dispari crescono, e la differenza tra due somme consecutive è $b_{N+1}\to0$: le due successioni si incontrano in un limite comune, che sta sempre tra due somme parziali consecutive. Da qui la stima dell'errore.
+
+**Quanti termini servono.** Per $\sum\frac{(-1)^n}n$ l'errore dopo $N$ termini è al più $\frac1{N+1}$; per averlo sotto $0{,}01$ bastano $N\ge100$.
+
+**Un ordine in cui ragionare.**
+
+1. Studia $\sum\lvert a_n\rvert$ con i criteri della 10.2: se converge, hai finito (converge assolutamente).
+2. Se diverge e la serie è alternata, controlla le tre ipotesi di Leibniz.
+3. Se valgono, converge semplicemente ma non assolutamente: è condizionata.
+
+**Serie non alternate.** In $\sum\frac{\sin n}{n^2}$ il segno non alterna regolarmente: Leibniz non vale, ma $\Big\lvert\frac{\sin n}{n^2}\Big\rvert\le\frac1{n^2}$ dà la convergenza assoluta.
+errori:
+- Dire «converge assolutamente» quando si è usato Leibniz.
+- Verificare solo $b_n\to0$ e dimenticare la monotonia.
+- Applicare Leibniz a $\sum(-1)^nb_n$ con $b_n$ che non è definitivamente decrescente.
+- Studiare i moduli con un criterio che richiede termini positivi senza aver preso il modulo.
+esame:
+In 10.3 escono Vero/Falso su assoluta/semplice e sulle ipotesi di Leibniz, e multiple dove Leibniz serve agli estremi di una serie di potenze (la parte alternata dell'insieme di convergenza).
+
+@sezione 10.4
+serve:
+Calcolare il raggio con rapporto, radice o termini dominanti; trovare l'insieme di convergenza studiando gli estremi; trattare le serie con variabile composta (come $3x+2$, $\frac1{x-3}$, $\frac x{x+1}$); distinguere convergenza puntuale, assoluta e totale; derivare e integrare termine a termine. È la sezione più frequente dell'intero programma.
+sapere:
+- **Raggio:** $\frac1R=\lim\sqrt[n]{\lvert a_n\rvert}=\lim\frac{\lvert a_{n+1}\rvert}{\lvert a_n\rvert}$.
+- Converge assolutamente per $\lvert x-x_0\rvert<R$, non converge per $\lvert x-x_0\rvert>R$; **gli estremi si studiano uno a uno**.
+- **Convergenza totale** su ogni $[a,b]\subset(x_0-R,x_0+R)$, non sull'intero intervallo aperto.
+- **Derivando o integrando** termine a termine il raggio non cambia, gli estremi possono cambiare.
+- **Variabile composta:** si studia $\sum c_nt^n$ con $t=g(x)$ e poi si ritorna a $x$.
+- **Termini dominanti:** in rapporti di somme di esponenziali contano le basi maggiori.
+- Se la serie converge in $x_1$, allora $R\ge\lvert x_1-x_0\rvert$; se non converge in $x_1$, $R\le\lvert x_1-x_0\rvert$.
+approfondimento:
+**Il metodo in tre tempi.**
+
+1. **Centro e raggio.** Riconosci il centro e calcola $R$ (radice se compaiono potenze $n$-esime, rapporto se compaiono fattoriali o prodotti).
+2. **Estremi.** Sostituisci $x_0\pm R$: ottieni due serie numeriche. Se il termine non tende a $0$ non convergono; altrimenti usa confronto asintotico (termini positivi) o Leibniz (segni alterni).
+3. **Traduzione.** Scrivi l'insieme di convergenza come intervallo (aperto, chiuso o semiaperto) e rispondi alla domanda: puntuale, assoluta o totale.
+
+**Variabile composta: la tabella delle sostituzioni.** Se $\sum c_nt^n$ converge per $\lvert t\rvert<1$, la serie in $x$ converge nell'insieme dove $\lvert g(x)\rvert<1$.
+
+| $t=g(x)$ | $\lvert g(x)\rvert<1$ equivale a | Tipo di insieme |
+| --- | --- | --- |
+| $3x+2$ | $-1<x<-\frac13$ | intervallo di centro $-\frac23$ e raggio $\frac13$ |
+| $\frac1{x-3}$ | $x<2$ oppure $x>4$ | due semirette |
+| $\frac{3x}{x+1}$ | $-\frac14<x<\frac12$ | intervallo limitato e non centrato in $0$ |
+| $\frac{x-1}{x+2}$ | $x>-\frac12$ | una semiretta |
+
+Dopo aver trovato dove $\lvert t\rvert<1$, gli estremi si studiano in $t=\pm1$ e si traducono in $x$ risolvendo $g(x)=\pm1$. Se $g$ ha un denominatore, **non si moltiplica per quel denominatore senza discuterne il segno**: si porta tutto a un lato e si studia il segno del quoziente.
+
+**Perché il raggio non cambia derivando.** I coefficienti diventano $na_n$ e $\sqrt[n]{n}\to1$: il limite della radice è lo stesso. Gli estremi invece possono cambiare, perché il fattore $n$ può far perdere la convergenza (per esempio $\sum\frac{x^n}{n^2}$ converge in $\pm1$ ma la derivata $\sum\frac{x^{n-1}}n$ non converge in $1$).
+
+**Puntuale, assoluta, totale.**
+
+| Tipo | Dove vale, per una serie di potenze con raggio $R$ |
+| --- | --- |
+| puntuale | nell'insieme di convergenza (intervallo aperto più gli estremi che convergono) |
+| assoluta | in $(x_0-R,x_0+R)$ e negli estremi in cui converge $\sum\lvert a_n\rvert R^n$ |
+| totale | su ogni $[a,b]\subset(x_0-R,x_0+R)$; sull'intero intervallo chiuso se $\sum\lvert a_n\rvert R^n<\infty$ |
+
+**Serie con lacune.** In $\sum\frac{x^{2n}}{n}$ compaiono solo le potenze pari: si pone $t=x^2$ e si studia $\sum\frac{t^n}n$ (raggio $1$ in $t$, quindi $R=1$ in $x$). Applicare il rapporto ai coefficienti «veri» della serie in $x$ darebbe un rapporto con zeri.
+errori:
+- Dare il raggio e non studiare gli estremi: l'insieme di convergenza resta incompleto.
+- Sbagliare il centro: $(x+1)^n$ ha centro $-1$, e $(3x+2)^n$ ha centro $-\frac23$ e raggio $\frac13$ rispetto a $x$.
+- Dire che a $x_0\pm R$ la serie converge «per simmetria»: può convergere in un solo estremo.
+- Applicare Leibniz senza controllare la monotonia di $b_n$.
+- Dimenticare che $\sqrt[n]{c}\to1$ per ogni costante $c>0$ e $\sqrt[n]{n}\to1$.
+esame:
+È la sezione che esce di più: ogni prova ne contiene quasi sempre una. Le forme sono sempre le stesse: serie con centro diverso da $0$, serie in una variabile composta, raggio con termini dominanti o con $\Big(1+\frac1n\Big)^{n^2}$, e domande su convergenza assoluta o totale. Si risolve con il metodo in tre tempi.
+
+@sezione 10.5
+serve:
+Scrivere gli sviluppi notevoli con il loro insieme di convergenza, ottenerne altri per sostituzione, derivazione e integrazione, collegare i coefficienti alle derivate ($f^{(n)}(x_0)=n!\,a_n$), e riconoscere la somma di una serie di potenze o numerica con uno sviluppo.
+sapere:
+- Serie di Taylor di $f$ in $x_0$: $\sum\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n$; **$f$ è sviluppabile** se la serie converge a $f$ in un intorno di $x_0$.
+- $e^x=\sum\frac{x^n}{n!}$, $\sin x=\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}$, $\cos x=\sum\frac{(-1)^nx^{2n}}{(2n)!}$ su $\mathbb R$.
+- $\frac1{1-x}=\sum x^n$ per $\lvert x\rvert<1$; $\ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$ per $-1<x\le1$; $\arctan x=\sum\frac{(-1)^nx^{2n+1}}{2n+1}$ per $-1\le x\le1$.
+- Se $f(x)=\sum a_n(x-x_0)^n$ allora $a_n=\frac{f^{(n)}(x_0)}{n!}$, cioè $f^{(n)}(x_0)=n!\,a_n$.
+- Derivare e integrare termine a termine non cambia il raggio.
+approfondimento:
+**Costruire gli sviluppi invece di impararli tutti.** Partendo dalla geometrica $\frac1{1-x}=\sum x^n$:
+
+- sostituendo $x\to-x$: $\frac1{1+x}=\sum(-1)^nx^n$;
+- sostituendo $x\to-x^2$: $\frac1{1+x^2}=\sum(-1)^nx^{2n}$;
+- integrando da $0$ a $x$: $\ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$ e $\arctan x=\sum_{n\ge0}\frac{(-1)^n}{2n+1}x^{2n+1}$.
+
+Il raggio resta $1$ e gli estremi vanno ristudiati: per $\ln(1+x)$ converge in $x=1$ (Leibniz) e non in $x=-1$; per $\arctan x$ converge in entrambi.
+
+**Da una serie alla sua somma.** Se riconosci i coefficienti, la somma è una funzione nota.
+$$\sum_{n\ge1}\frac{x^n}n=-\ln(1-x),\qquad\sum_{n\ge1}nx^n=\frac x{(1-x)^2}\qquad(\lvert x\rvert<1).$$
+La seconda si ottiene derivando $\sum x^n=\frac1{1-x}$ e moltiplicando per $x$. Valutando in un punto si sommano anche serie numeriche: con $x=\frac12$ si ha $\sum_{n\ge1}\frac1{n\,2^n}=\ln2$.
+
+**Derivate in $0$ senza derivare.** Da $e^{x^2}=\sum\frac{x^{2n}}{n!}$ si legge il coefficiente di $x^{2n}$, cioè $\frac1{n!}=\frac{f^{(2n)}(0)}{(2n)!}$, quindi $f^{(2n)}(0)=\frac{(2n)!}{n!}$. Le derivate di ordine dispari in $0$ sono nulle perché mancano le potenze dispari.
+
+**Sviluppabile non vuol dire derivabile infinite volte.** Una funzione può avere tutte le derivate e non coincidere con la sua serie di Taylor. Le funzioni degli sviluppi notevoli sì (nel loro insieme di convergenza), e questo è ciò che chiede la definizione.
+errori:
+- Dimenticare il $n!$: $a_n=\frac{f^{(n)}(0)}{n!}$ e non $f^{(n)}(0)$.
+- Cambiare variabile e dimenticare di cambiare l'insieme di convergenza ($\frac1{1+x^2}$ converge per $\lvert x\rvert<1$, non su $\mathbb R$).
+- Integrare e dimenticare di ristudiare gli estremi.
+- Scordare la costante di integrazione quando si ricava la funzione da una serie derivata.
+esame:
+In 10.5 non è mai uscita una multipla o un Vero/Falso da solo: gli sviluppi compaiono come strumento (somme di serie, limiti, derivate in $0$) e come domanda di teoria. Per questo qui trovi le domande nuove: servono ad allenare lo strumento, ma non sono dei fogli veri.

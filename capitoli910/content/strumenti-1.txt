@@ -1,0 +1,264 @@
+@nodo s-inizio
+d:
+**Quale criterio uso per questa serie?** Rispondi a una domanda alla volta: l'albero ti porta al criterio e ti dice che cosa scrivere.
+o:
+La serie è **numerica**: nessuna $x$, solo $n$ ==> s-num
+La serie **contiene $x$** ==> s-par
+Devo trovare uno **sviluppo** o una **somma** ==> s-tay
+
+@nodo s-num
+d:
+**Primo controllo, sempre: $a_n\to0$?** Se il termine non è infinitesimo la serie non può convergere, e non serve altro.
+o:
+$a_n$ **non tende a $0$** (o il limite non esiste) ==> s-nec
+$a_n\to0$ ==> s-segno
+
+@nodo s-nec
+d:
+**La serie non converge.** Scrivi: «il termine generale non tende a $0$, quindi la condizione necessaria non è soddisfatta».
+
+Se $a_n\to\ell\ne0$ la serie a termini positivi diverge; se $a_n$ oscilla (come $(-1)^n$) la serie è indeterminata. Il caso tipico d'esame è $q^n$ con $\lvert q\rvert\ge1$: agli estremi di un intervallo di convergenza è proprio così.
+
+@nodo s-segno
+d:
+**Che segno ha $a_n$?**
+o:
+**Definitivamente $\ge0$** (o definitivamente $\le0$) ==> s-pos
+**Segni alterni**: $a_n=(-1)^nb_n$ con $b_n\ge0$ ==> s-alt
+**Segno qualunque** (per esempio con $\sin n$ o $\cos n$) ==> s-ass
+
+@nodo s-pos
+d:
+**Termini positivi: che forma ha $a_n$?**
+o:
+Rapporto di **potenze, radici, logaritmi** di $n$ (tipo $\frac{\sqrt n}{n^2+1}$) ==> s-conf
+Contiene **fattoriali**, o **$c^n$** con rapporto $\frac{a_{n+1}}{a_n}$ semplice ==> s-rap
+È tutta una **potenza $n$-esima** $(\dots)^n$ ==> s-rad
+È una **geometrica** $q^n$ oppure si **telescopa** ==> s-geo
+
+@nodo s-conf
+d:
+**Confronto asintotico con $\frac1{n^p}$.**
+
+1. Trova l'ordine di infinitesimo: $a_n\sim\frac c{n^p}$ (tieni i termini dominanti; $\ln n$ cede a ogni potenza).
+2. Converge se $p>1$, diverge se $p\le1$.
+
+*Esempio.* $\frac{\sqrt n}{1+n^2}\sim\frac1{n^{3/2}}$: converge. *Attenzione:* $\frac{\ln n}{n}$ non è $\frac1{n^p}$ con $p>1$: è più grande di $\frac1n$ e diverge.
+
+@nodo s-rap
+d:
+**Criterio del rapporto.** Calcola $L=\lim\frac{a_{n+1}}{a_n}$.
+
+- $L<1$: converge. $L>1$: diverge.
+- $L=1$: **il criterio non dice nulla** (succede per tutte le serie $\frac1{n^p}$). Torna al confronto asintotico.
+
+Funziona bene con $n!$, $c^n$ e prodotti: i fattori comuni si semplificano.
+
+@nodo s-rad
+d:
+**Criterio della radice.** Calcola $L=\lim\sqrt[n]{a_n}$: stesso verdetto del rapporto ($L<1$ converge, $L>1$ diverge, $L=1$ nessuna informazione).
+
+Limiti che servono: $\sqrt[n]n\to1$, $\sqrt[n]{c}\to1$ per $c>0$, $\left(1+\frac an\right)^n\to e^a$. Con $\left(1+\frac1n\right)^{n^2}$ la radice dà $\left(1+\frac1n\right)^n\to e$.
+
+@nodo s-geo
+d:
+**Geometrica $\sum q^n$:** converge se e solo se $\lvert q\rvert<1$, con somma $\frac{\text{primo termine}}{1-q}$.
+
+**Telescopica:** si scrive $a_n=b_n-b_{n+1}$ (per esempio $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$), la somma parziale vale $b_1-b_{N+1}$ e la somma è $b_1-\lim b_n$.
+
+@nodo s-alt
+d:
+**Serie alternata $\sum(-1)^nb_n$.** Due strade, in quest'ordine.
+
+1. **Prima la convergenza assoluta:** studia $\sum b_n$ come serie a termini positivi. Se converge, la serie converge (assolutamente) e hai finito.
+2. **Poi Leibniz.** Se $\sum b_n$ non converge, controlla le tre condizioni: $b_n\ge0$, $b_n\to0$, $b_n$ **decrescente** (almeno definitivamente). Se valgono, la serie converge **semplicemente** ma non assolutamente.
+
+Se $b_n\not\to0$ la serie non converge. Se $b_n$ non è monotona, Leibniz non si applica: non si può concludere.
+
+@nodo s-ass
+d:
+**Segno qualunque.** Studia $\sum\lvert a_n\rvert$ con un criterio per i termini positivi, maggiorando se serve (per esempio $\lvert\sin n\rvert\le1$).
+
+Se $\sum\lvert a_n\rvert$ converge, la serie converge. Se non converge, **non si può concludere** nulla sulla $\sum a_n$ con questo solo criterio.
+
+@nodo s-par
+d:
+**Come compare la $x$?**
+o:
+Solo come **$(x-x_0)^n$** o **$(\alpha x+\beta)^n$**, moltiplicata per coefficienti $c_n$ ==> s-pot
+Dentro una funzione: $\left(\frac{x}{x+1}\right)^n$, $\frac1{x^n}$, $\left(\frac1{x-3}\right)^n$ ==> s-comp
+È una **geometrica** la cui ragione dipende da $x$ ==> s-gp
+
+@nodo s-pot
+d:
+**Serie di potenze: il metodo in tre tempi.**
+
+1. **Centro e raggio.** Il centro è $x_0$ (con $(\alpha x+\beta)^n$: $-\frac\beta\alpha$). Il raggio è $R=\frac1L$ con $L=\lim\sqrt[n]{\lvert c_n\rvert}$ oppure $L=\lim\frac{\lvert c_{n+1}\rvert}{\lvert c_n\rvert}$ (rapporto se ci sono fattoriali).
+2. **Estremi.** Sostituisci $x_0\pm R$ e studia le due serie numeriche **separatamente** (se il termine non tende a $0$, non convergono; altrimenti confronto asintotico o Leibniz).
+3. **Insieme.** Intervallo aperto più gli estremi che convergono. Poi rispondi alla domanda: puntuale, assoluta o totale.
+
+@nodo s-comp
+d:
+**Variabile composta.**
+
+1. Poni $t=g(x)$ in modo che la serie diventi $\sum c_nt^n$.
+2. Studia la serie in $t$: raggio e due estremi $t=\pm R_t$. Ottieni un insieme di $t$ (per esempio $-1\le t<1$).
+3. **Traduci in $x$** risolvendo le disuguaglianze su $g(x)$. Se $g$ ha un denominatore, **non moltiplicare** per quel denominatore: porta tutto a un lato e studia il segno del quoziente.
+
+Il punto dove $g$ non è definita ($x=3$ per $\frac1{x-3}$) è comunque escluso.
+
+@nodo s-gp
+d:
+**Geometrica con parametro.** Scrivi la serie come $\sum q(x)^n$. Converge se e solo se $\lvert q(x)\rvert<1$: **disuguaglianza stretta**, e agli estremi $\lvert q\rvert=1$ non converge perché il termine non tende a $0$.
+
+Con moduli e denominatori si eleva al quadrato (le quantità sono non negative) e si studia il segno del polinomio che ne risulta.
+
+@nodo s-tay
+d:
+**Sviluppo o somma?**
+o:
+Devo **sviluppare** una funzione in serie di potenze ==> s-svi
+Devo **sommare** una serie, numerica o con $x$ ==> s-som
+Mi danno lo sviluppo e chiedono una **derivata in $0$** ==> s-der
+
+@nodo s-svi
+d:
+**Sviluppare.** Non si calcolano le derivate: si parte da uno sviluppo notevole e si sostituisce, si deriva o si integra.
+
+- Sostituzione: $e^{x^2}=\sum\frac{x^{2n}}{n!}$, $\frac1{1+x^2}=\sum(-1)^nx^{2n}$.
+- Integrazione termine a termine: $\ln(1+x)$ e $\arctan x$ dalla geometrica.
+- **Cambia anche l'insieme di convergenza:** $\frac1{1+x^2}$ converge per $\lvert x\rvert<1$, non su $\mathbb R$. Gli estremi, dopo derivata o integrale, si ristudiano.
+
+@nodo s-som
+d:
+**Sommare.** Riconosci i coefficienti: se sono quelli di uno sviluppo notevole, la somma è quella funzione.
+
+$$\sum_{n\ge1}\frac{x^n}n=-\ln(1-x),\qquad\sum_{n\ge1}nx^n=\frac x{(1-x)^2}\qquad(\lvert x\rvert<1).$$
+
+Una serie numerica si ottiene **valutando in un punto**: con $x=\frac12$, $\sum\frac1{n2^n}=\ln2$. Controlla sempre che il punto sia nell'insieme di convergenza.
+
+@nodo s-der
+d:
+**Derivate in $0$ dai coefficienti.** Se $f(x)=\sum a_n x^n$ allora $a_n=\frac{f^{(n)}(0)}{n!}$, cioè $f^{(n)}(0)=n!\,a_n$.
+
+Con $e^{x^2}=\sum\frac{x^{2n}}{n!}$: il coefficiente di $x^{2n}$ è $\frac1{n!}$, quindi $f^{(2n)}(0)=\frac{(2n)!}{n!}$; le derivate di ordine dispari in $0$ valgono $0$ perché le potenze dispari non compaiono.
+
+@nodo e-inizio
+d:
+**Che equazione differenziale ho?** Rispondi a una domanda alla volta: l'albero ti dice il metodo e che cosa non dimenticare.
+o:
+**Primo ordine:** compare solo $y'$ ==> e-1
+**Secondo ordine:** compare $y''$ ==> e-2
+Non devo risolvere: mi chiedono **esistenza, unicità, monotonia o limite** ==> e-q
+
+@nodo e-1
+d:
+**Come si presenta $y'$?**
+o:
+$y'=g(t)\,h(y)$: un prodotto di una funzione di $t$ per una funzione di $y$ ==> e-sep
+$y'+a(t)\,y=b(t)$: $y$ compare solo alla prima potenza ==> e-lin
+$y'=g(y)$: **non compare $t$** ==> e-aut
+
+@nodo e-sep
+d:
+**Equazione a variabili separabili.**
+
+1. **Equilibri.** Se $h(y_0)=0$, la funzione costante $y\equiv y_0$ è soluzione. Controllali per primi.
+2. Dove $h\ne0$: $\displaystyle\int\frac{dy}{h(y)}=\int g(t)\,dt$.
+3. Imponi il dato iniziale per ricavare la costante ed esplicita $y$.
+4. **Dominio.** L'intervallo di esistenza è il più grande intervallo contenente $t_0$ in cui la formula ha senso e la soluzione non esplode.
+
+*Trappola:* dividere per $h(y)$ perde le soluzioni costanti.
+
+@nodo e-lin
+d:
+**Equazione lineare del primo ordine** $y'+a(t)y=b(t)$.
+
+1. Una primitiva $A(t)$ di $a(t)$.
+2. $y(t)=e^{-A(t)}\Big(c+\displaystyle\int b(t)\,e^{A(t)}\,dt\Big)$.
+3. Il dato iniziale fissa $c$.
+
+Se $a$ e $b$ sono continue su un intervallo $I$, **ogni** soluzione è definita su tutto $I$: nessuna esplosione, a differenza del caso non lineare.
+
+@nodo e-aut
+d:
+**Equazione autonoma $y'=g(y)$.**
+
+- Gli **zeri di $g$** sono le soluzioni costanti (equilibri).
+- Nei tratti tra due zeri consecutivi $g$ ha segno costante: la soluzione è **strettamente monotona** e resta compresa tra i due equilibri (per l'unicità non può attraversarli).
+- Quindi, se è limitata, ha limite per $t\to\pm\infty$, e il limite è un equilibrio.
+- Se $g$ cresce almeno come $y^2$ per $y$ grande, la soluzione può esplodere in tempo finito.
+
+@nodo e-2
+d:
+**Equazione lineare del secondo ordine a coefficienti costanti** $y''+ay'+by=f(x)$. Il secondo membro $f$ è zero?
+o:
+**Sì:** equazione omogenea ==> e-omo
+**No:** $f(x)=P(x)e^{\mu x}$ (anche con $\cos\omega x$ o $\sin\omega x$) ==> e-non
+
+@nodo e-omo
+d:
+**Omogenea.** Risolvi $\lambda^2+a\lambda+b=0$, con $\Delta=a^2-4b$.
+
+- $\Delta>0$: $y=c_1e^{\lambda_1x}+c_2e^{\lambda_2x}$.
+- $\Delta=0$: $y=(c_1+c_2x)e^{\lambda x}$.
+- $\Delta<0$, $\lambda=\alpha\pm i\beta$: $y=e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$.
+
+Il **dato iniziale** $y(0),y'(0)$ fissa $c_1$ e $c_2$: serve **derivare la soluzione** prima di imporre $y'(0)$.
+
+@nodo e-non
+d:
+**Non omogenea: integrale generale = omogenea + una particolare.** Per scegliere la forma di $y_P$ chiediti: **$\mu$ (o $\mu+i\omega$) è radice dell'equazione caratteristica?**
+o:
+**No** ($k=0$) ==> e-k0
+**Sì, radice semplice** ($k=1$): *risonanza* ==> e-k1
+**Sì, radice doppia** ($k=2$) ==> e-k2
+
+@nodo e-k0
+d:
+**Nessuna risonanza.** Si cerca $y_P=Q(x)e^{\mu x}$ con $Q$ dello **stesso grado** di $P$ e coefficienti incogniti.
+
+Si sostituisce e si confrontano i coefficienti delle potenze di $x$ (o di $\cos$ e $\sin$, se ci sono). Con $f=\cos\omega x$ o $\sin\omega x$ servono **entrambi**: $y_P=A\cos\omega x+B\sin\omega x$.
+
+@nodo e-k1
+d:
+**Risonanza semplice.** Si moltiplica per $x$: $y_P=x\,Q(x)e^{\mu x}$, con $Q$ dello stesso grado di $P$.
+
+*Perché:* se cercassi $Q(x)e^{\mu x}$ otterresti $0$ a sinistra, perché una parte di quella forma risolve già l'omogenea. Il fattore $x$ la sposta fuori.
+
+@nodo e-k2
+d:
+**Risonanza doppia** ($\mu$ è radice doppia, caso $\Delta=0$). Si moltiplica per $x^2$: $y_P=x^2Q(x)e^{\mu x}$.
+
+Esempio: $y''-2y'+y=e^x$ ha $\lambda=1$ doppia e $y_P=\frac{x^2}2e^x$.
+
+@nodo e-q
+d:
+**Domanda qualitativa.** Che cosa chiede?
+o:
+**Esistenza e unicità** del problema di Cauchy ==> e-q1
+La soluzione è definita **su tutto $\mathbb R$**? Può **esplodere**? ==> e-q2
+**Monotonia, limite** per $t\to\pm\infty$, o **stima** senza risolvere ==> e-q3
+
+@nodo e-q1
+d:
+**Teorema di esistenza e unicità locale.** Se $f(t,y)$ è continua e $\frac{\partial f}{\partial y}$ è continua (o $f$ localmente lipschitziana in $y$), per ogni dato iniziale $(t_0,y_0)$ nel dominio esiste **una sola** soluzione, definita in un intorno di $t_0$.
+
+Se le ipotesi **non** valgono non si può concludere che l'unicità cada: il teorema è solo sufficiente. Il controesempio classico è $y'=\sqrt{\lvert y\rvert}$, $y(0)=0$, che ha più soluzioni.
+
+@nodo e-q2
+d:
+**Esistenza globale.**
+
+- Lineare con $a,b$ continue su $I$: soluzioni definite su tutto $I$.
+- Non lineare: può esplodere in tempo finito. $y'=y^2$, $y(0)=1$ dà $y=\frac1{1-t}$, definita solo per $t<1$.
+- Se la soluzione è **limitata** (per esempio compresa tra due equilibri), non esplode ed è definita su tutto $\mathbb R$.
+
+@nodo e-q3
+d:
+**Monotonia e limiti senza risolvere.**
+
+1. Segno di $f(t,y)$ lungo la soluzione: dove $f>0$ la soluzione cresce, dove $f<0$ decresce.
+2. Gli **equilibri** e l'**unicità** danno barriere che le altre soluzioni non attraversano.
+3. Una funzione monotona e limitata ha limite; per un'autonoma il limite è un equilibrio.
+4. Con un dato iniziale concreto, $y'(t_0)=f(t_0,y_0)$ dice se parte crescendo o decrescendo; derivando l'equazione si ottiene $y''(t_0)$ e quindi la concavità.

@@ -1,0 +1,47 @@
+@pagina esame
+t: Come si presentano i capitoli 9 e 10
+testo:
+**Quanto pesano.** I capitoli 9 (equazioni differenziali) e 10 (serie) compaiono in **tutte le 19 prove** dei fogli reali: 108 quesiti in totale, 55 Vero/Falso e 53 a risposta multipla: circa un quarto dei 417 quesiti reali. Per ogni prova sono tra 2 e 10 quesiti.
+
+**Dove escono davvero.** La distribuzione è molto diseguale:
+
+| Sezione | Prove in cui esce | Vero/Falso | Multiple |
+| --- | --- | --- | --- |
+| 10.4 Serie di potenze | 15 su 19 | 11 | 20 |
+| 9.5 Non omogenee, somiglianza | 12 su 19 | 7 | 16 |
+| 10.1 Serie numeriche | 7 su 19 | 6 | 6 |
+| 9.1 Esistenza e unicità | 6 su 19 | 12 | 0 |
+| 9.2 Variabili separabili | 4 su 19 | 3 | 6 |
+| 9.3 Lineari del primo ordine | 4 su 19 | 4 | 3 |
+| 10.3 Convergenza assoluta e Leibniz | 3 su 19 | 3 | 2 |
+| 9.4 Omogenee, equazione caratteristica | 3 su 19 | 6 | 0 |
+| 10.2 Confronto, rapporto, radice | 2 su 19 | 3 | 0 |
+| 10.5 Serie di Taylor | 0 | 0 | 0 |
+
+**Che cosa ne segue.**
+
+- **Le serie di potenze (10.4) sono la sezione più sicura del programma:** escono in 15 prove su 19, con più multiple (20) che Vero/Falso (11). È un metodo (centro, raggio, estremi) che si impara una volta e rende ogni volta.
+- **Le non omogenee (9.5) vengono subito dopo.** Le multiple tornano sulla forma della soluzione particolare, sul valore di una costante o di $y'(0)$: lo vedi negli esempi svolti. È il metodo di somiglianza più la risonanza.
+- **9.1, 9.4 e 10.2 escono solo come Vero/Falso.** Servono gli enunciati e i controesempi, non i conti lunghi.
+- **10.5 (Taylor) non è mai uscita da sola.** Gli sviluppi servono come strumento e come domanda di teoria: per questo le domande di allenamento su 10.5 sono mie, e sono segnate come «Nuovo».
+
+**Come ti serve il tempo.** Una multipla su serie di potenze si risolve di norma con un solo metodo, in due tempi: raggio, poi i due estremi. Le multiple su somiglianza chiedono il sistema per i coefficienti e l'imposizione del dato iniziale. Fai prima le due che riconosci subito e lascia per ultimo l'estremo che richiede lo sviluppo di un logaritmo.
+
+**Che cosa non risulta dai fogli.** La durata dello scritto, l'uso della calcolatrice e un eventuale orale non sono scritti sui fogli: in questo portale non li do per noti. I punteggi che vedi nelle simulazioni sono quelli stampati sui fogli, e i 45 minuti del cronometro sono una mia stima.
+
+@pagina percorso
+t: Come studiare con questo portale
+testo:
+**L'ordine consigliato per ogni sezione.**
+
+1. **Teoria.** Leggi «Che cosa serve» e il testo del manuale. Poi leggi «Come si presenta all'esame».
+2. **Enunciati.** Ripeti a voce gli enunciati, poi aprili: segna «so» o «da rivedere».
+3. **Vero/Falso.** Fai le domande dei concetti: ogni risposta sbagliata torna dopo un giorno, e poi a 3, 7, 14 e 30 giorni.
+4. **Multiple.** Prima leggi il metodo, poi studia gli esempi svolti passo per passo, infine fai i quesiti reali da solo.
+5. **Domanda aperta.** Scrivi la risposta su un foglio, poi confrontala con la traccia.
+
+**Quando sei in difficoltà.** Usa gli strumenti: l'albero «Quale criterio uso?» per le serie, quello «Che equazione ho?» per le differenziali, il generatore della forma di $y_P$ per la somiglianza.
+
+**Quando manca poco.** La pagina «Simula» propone solo quesiti reali di questi due capitoli: una prova breve, la parte dei capitoli 9 e 10 di un foglio vero, oppure solo Vero/Falso o solo multiple. Il pannello «Rivedi» riporta le domande scadute.
+
+**Cosa viene salvato.** Le spunte, i risultati, le domande da rivedere, il tema e il punto dove eri arrivato restano nel browser e, se sei collegato, nel tuo account.

@@ -1,0 +1,258 @@
+@guida p250709a11
+metodo: primo
+titolo: Separabile con $y\,y'$ e scelta del segno
+riconosci: $y\,y'\,(e^x+1)=3e^x$ con $y(0)=-2$: il prodotto $y\,y'$ è a sinistra e tutto ciò che dipende da $x$ si sposta a destra. Le opzioni sono tutte $y=-\sqrt{\dots}$ con logaritmi.
+
+@passo
+t: Separare le variabili
+fa: Portiamo $y$ a sinistra e $x$ a destra.
+conto: $$y\,y'=\frac{3e^x}{e^x+1}\;\Longrightarrow\;\int y\,dy=\int\frac{3e^x}{e^x+1}\,dx.$$
+perche: L'equazione ha la forma $y'=a(x)\,b(y)$ con $b(y)=\frac1y$ e $a(x)=\frac{3e^x}{e^x+1}$. Non ci sono soluzioni costanti: $y\equiv0$ non risolve l'equazione (darebbe $0=3e^x$) e $\frac1y$ non si annulla mai.
+origine: separabili
+
+@passo
+t: Integrare i due membri
+fa: Un integrale per lato, con una sola costante.
+conto: $$\int y\,dy=\frac{y^2}2,\qquad\int\frac{3e^x}{e^x+1}\,dx=3\ln(e^x+1)+C.$$
+perche: Nel secondo integrale il numeratore è la derivata di $e^x+1$, quindi vale $\int\frac{u'}u=\ln\lvert u\rvert$; qui $e^x+1>0$ e il modulo non serve. Le due costanti dei due integrali si fondono in una sola.
+
+@passo
+t: Fissare la costante con il dato iniziale
+fa: Imponiamo $y(0)=-2$.
+conto: $$\frac{(-2)^2}2=3\ln2+C\;\Rightarrow\;C=2-3\ln2.$$
+perche: In $x=0$ si ha $e^0+1=2$. Al primo membro compare $y^2$, quindi il segno del dato iniziale non entra in questo passaggio: lo recuperiamo nel passo successivo.
+
+@passo
+t: Ricavare $y$ e scegliere il segno
+fa: Moltiplichiamo per $2$ ed estraiamo la radice.
+conto: $$y^2=6\ln(e^x+1)+4-6\ln2=2\big(3\ln(e^x+1)+2-3\ln2\big)\;\Rightarrow\;y=-\sqrt2\,\sqrt{3\ln(e^x+1)+2-3\ln2}.$$
+perche: Dal quadrato escono due radici, $\pm$. Poiché $y^2$ non si annulla mai (vale $4$ in $x=0$ e cresce), $y$ non cambia segno: resta quello del dato, negativo. Scegliamo quindi la radice con il segno meno.
+
+@passo
+t: Controllare le opzioni con $(y^2)'$
+fa: Deriviamo $y^2$ invece di fidarci della forma.
+conto: $$y\,y'=\frac{3e^x}{e^x+1}\;\Longleftrightarrow\;(y^2)'=\frac{6e^x}{e^x+1}.$$
+perche: Poiché $(y^2)'=2y\,y'$, ogni opzione deve avere $y^2=6\ln(e^x+1)+\text{costante}$. Si legge subito dal coefficiente del logaritmo: $6$ è giusto, $3$ o $8$ no. Questo controllo vale per qualunque opzione scritta come radice.
+
+@opzioni
+1: Ha $y^2=8\ln(e^x+1)+4-8\ln2$: rispetta il dato ($y(0)=-2$) ma $(y^2)'=\frac{8e^x}{e^x+1}$, non $\frac{6e^x}{e^x+1}$. Non risolve l'equazione.
+2: Giusta. Ha $y^2=6\ln(e^x+1)+4-6\ln2$, quindi $(y^2)'=\frac{6e^x}{e^x+1}$, e $y(0)=-\sqrt{4}=-2$.
+3: Ha $y^2=3\ln(e^x+1)+4-3\ln2$: rispetta il dato ma $(y^2)'=\frac{3e^x}{e^x+1}$, la metà del necessario. È l'errore di scrivere $y^2=\dots$ al posto di $\frac{y^2}2=\dots$.
+4: Falsa: la 2 risolve il problema.
+
+@ricorda
+Con $y\,y'=a(x)$ si ha $(y^2)'=2a(x)$: è il controllo più rapido su qualunque opzione scritta come radice. Il segno della radice lo decide il dato iniziale, e non cambia perché $y^2$ non si annulla.
+
+@guida p260114a12
+metodo: primo
+titolo: Cauchy autonomo: dato e derivata iniziale al posto dell'integrale
+riconosci: $y'+4y=y^2$ con $y(0)=a$. Le opzioni sono già soluzioni scritte per $a=1$ e $a=2$: non serve risolvere, serve scoprire quale è giusta.
+
+@passo
+t: Il dato iniziale non basta
+fa: Calcoliamo $y(0)$ in ogni opzione.
+conto: $$\text{(1)}\ \frac6{2+1}=2,\qquad\text{(2)}\ \frac4{3+1}=1,\qquad\text{(3)}\ \frac2{1+1}=1.$$
+perche: L'opzione 1 riguarda $a=2$, le opzioni 2 e 3 riguardano $a=1$: tutte rispettano il dato del loro caso. Servono altre informazioni, e l'equazione le dà.
+
+@passo
+t: La derivata in $0$ la dà l'equazione
+fa: Scriviamo $y'=y^2-4y$ e valutiamo in $x=0$.
+conto: $$a=2:\ y'(0)=4-8=-4,\qquad a=1:\ y'(0)=1-4=-3.$$
+perche: Se $y$ è soluzione, in $x=0$ deve valere $y'(0)=y(0)^2-4y(0)$. Questo numero non dipende da come è scritta la formula: è un test che ogni opzione deve superare.
+
+@passo
+t: La derivata in $0$ di ogni opzione
+fa: Deriviamo $y=\frac{k}{c\,e^{4x}+1}$ con la regola del quoziente.
+conto: $$y'=-\frac{4kc\,e^{4x}}{(c\,e^{4x}+1)^2}\;\Rightarrow\;y'(0)=-\frac{4kc}{(c+1)^2}.$$
+perche: Con $k=6,c=2$: $-\frac{48}9=-\frac{16}3$. Con $k=4,c=3$: $-\frac{48}{16}=-3$. Con $k=2,c=1$: $-\frac84=-2$. Solo l'opzione 2 dà $-3$, il valore richiesto per $a=1$.
+origine: quoziente
+
+@passo
+t: Conferma risolvendo
+fa: L'equazione è autonoma: $y'=y(y-4)$, quindi separabile.
+conto: $$\int\frac{dy}{y(y-4)}=\frac14\ln\left|\frac{y-4}y\right|=x+c\;\Rightarrow\;y=\frac4{1-Ke^{4x}},\quad K=1-\frac4{y(0)}.$$
+perche: Si usano i fratti semplici. Per $a=1$: $K=-3$, $y=\frac4{1+3e^{4x}}$: è l'opzione 2. Per $a=2$: $K=-1$, $y=\frac4{1+e^{4x}}$: diversa dall'opzione 1.
+origine: fratti-parziali
+
+@opzioni
+1: Per $a=2$ la soluzione è $\frac4{1+e^{4x}}$, non $\frac6{2e^{4x}+1}$. Si vede subito: $y'(0)=-\frac{16}3$ invece di $-4$.
+2: Giusta. Rispetta $y(0)=1$ e $y'(0)=-3$, ed è $\frac4{1+3e^{4x}}$.
+3: $y'(0)=-2$ invece di $-3$: non risolve l'equazione, anche se $y(0)=1$.
+4: Falsa: la 2 è corretta.
+
+@ricorda
+Quando le opzioni sono già formule, dato e **derivata** iniziale (che si legge dall'equazione: $y'(0)=f(0,y(0))$) eliminano quasi tutte le opzioni senza integrare.
+
+@guida p240612a13
+metodo: primo
+titolo: Lineare del primo ordine con il dato in $t=3$
+riconosci: $y'+\frac{2t}{2+t^2}y=\frac1{t(2+t^2)}$ con $y(3)=0$: forma $y'+a(t)y=b(t)$. Le opzioni valutano la soluzione in $t=1,2,4$.
+
+@passo
+t: Il fattore integrante
+fa: Cerchiamo una primitiva di $a(t)=\frac{2t}{2+t^2}$.
+conto: $$A(t)=\int\frac{2t}{2+t^2}\,dt=\ln(2+t^2),\qquad\mu(t)=e^{A(t)}=2+t^2.$$
+perche: Il numeratore è la derivata del denominatore, e $2+t^2>0$: nessun modulo. Il fattore $\mu=e^{A}$ è quello che trasforma il primo membro nella derivata di un prodotto.
+origine: lineari1
+
+@passo
+t: L'equazione diventa una derivata
+fa: Moltiplichiamo per $\mu$.
+conto: $$\big((2+t^2)\,y\big)'=(2+t^2)\cdot\frac1{t(2+t^2)}=\frac1t.$$
+perche: Moltiplicando l'equazione per $\mu$ il primo membro diventa $(\mu y)'$ per costruzione. A destra il fattore $2+t^2$ si semplifica: è il segnale che il fattore integrante è quello giusto.
+
+@passo
+t: Integrare sull'intervallo del dato
+fa: Il dato è in $t=3>0$, quindi lavoriamo su $(0,+\infty)$.
+conto: $$(2+t^2)\,y=\ln t+C\qquad(t>0).$$
+perche: Il termine noto $\frac1{t(2+t^2)}$ non è definito in $t=0$: la soluzione vive su $(0,+\infty)$ se il dato sta a destra di $0$ (su $(-\infty,0)$ comparirebbe $\ln\lvert t\rvert$). Per questo si scrive $\ln t$ senza modulo.
+
+@passo
+t: Dato iniziale
+fa: Imponiamo $y(3)=0$.
+conto: $$0=\ln3+C\;\Rightarrow\;C=-\ln3\;\Rightarrow\;\bar y(t)=\frac{\ln t-\ln3}{2+t^2}.$$
+perche: Il fattore $(2+t^2)$ in $t=3$ vale $11$ e moltiplica $y(3)=0$: non cambia il risultato. Risolvere per $y$ significa dividere per $2+t^2$, mai nullo.
+
+@passo
+t: Valutare nei punti richiesti
+fa: Sostituiamo $t=1,2,4$.
+conto: $$\bar y(1)=\frac{-\ln3}3,\qquad\bar y(2)=\frac{\ln2-\ln3}6,\qquad\bar y(4)=\frac{\ln4-\ln3}{18}.$$
+perche: Il denominatore è $2+t^2$: vale $3$, $6$, $18$. È un controllo diretto sulle opzioni: quelle con denominatore diverso sono sbagliate.
+
+@opzioni
+1: Dà $-3(\ln1-\ln3)=3\ln3$, mentre $\bar y(1)=-\frac{\ln3}3$: né il segno né il fattore tornano.
+2: Il denominatore è $8$: in $t=2$ il fattore è $2+2^2=6$.
+3: Giusta. In $t=4$ il fattore è $2+16=18$ e il numeratore $\ln4-\ln3$.
+4: Falsa: la 3 è corretta.
+
+@ricorda
+Fattore integrante $\mu=e^{A}$, poi $(\mu y)'=\mu b$. Il fattore compare come denominatore nei valori: $2+t^2$ in $t=4$ è $18$. L'intervallo si sceglie dal dato iniziale, non dal dominio dei coefficienti.
+
+@guida p230614f1n07
+metodo: somiglianza
+titolo: Risonanza semplice, e leggere bene il limite
+riconosci: $2y''-5y'+2y=3e^{2x}$ con $y(0)=1$, $y'(0)=0$ e un limite di $\frac{\bar y(x)}{e^{x/2}}$ per $x\to0$. Le opzioni sono numeri.
+
+@passo
+t: Dove è il limite
+fa: Leggiamo la domanda prima di risolvere.
+conto: $$\lim_{x\to0}\frac{\bar y(x)}{e^{x/2}}=\frac{\bar y(0)}{e^{0}}=\bar y(0)=1.$$
+perche: Il limite è per $x\to0$, non a infinito. $\bar y$ è derivabile, quindi continua, e $e^{x/2}\to1\ne0$: il limite del quoziente è il quoziente dei limiti. Il dato $y(0)=1$ risponde già. Risolviamo comunque per confermare e per capire da dove nasce l'opzione 2.
+
+@passo
+t: Equazione caratteristica
+fa: Risolviamo l'omogenea.
+conto: $$2\lambda^2-5\lambda+2=(2\lambda-1)(\lambda-2)=0\;\Rightarrow\;\lambda=\tfrac12,\ 2;\qquad y_O=c_1e^{2x}+c_2e^{x/2}.$$
+perche: Due radici reali distinte: due esponenziali indipendenti. Notiamo che $2$ è una radice, e il termine noto contiene proprio $e^{2x}$.
+origine: car
+
+@passo
+t: Particolare in risonanza
+fa: Poiché $2$ è radice semplice, cerchiamo $y_P=Axe^{2x}$.
+conto: $$y_P'=A(1+2x)e^{2x},\quad y_P''=A(4+4x)e^{2x};\qquad2A(4+4x)-5A(1+2x)+2Ax=3A.$$
+perche: Se cercassimo $Ae^{2x}$ otterremmo $0$ a sinistra, perché risolve già l'omogenea: serve il fattore $x$. Si sostituisce e i termini in $x$ si cancellano, restando $3A\,e^{2x}=3e^{2x}$, quindi $A=1$.
+origine: somiglianza
+
+@passo
+t: Le costanti
+fa: Imponiamo i due dati sulla soluzione completa.
+conto: $$y=c_1e^{2x}+c_2e^{x/2}+xe^{2x},\quad\begin{cases}c_1+c_2=1\\2c_1+\frac{c_2}2+1=0\end{cases}\Rightarrow c_1=-1,\ c_2=2.$$
+perche: $y'(0)=2c_1+\frac{c_2}2+1$ perché la derivata di $xe^{2x}$ in $0$ vale $1$. Dalla prima $c_1=1-c_2$, poi $2-2c_2+\frac{c_2}2+1=0$ dà $c_2=2$. Quindi $\bar y=(x-1)e^{2x}+2e^{x/2}$.
+origine: struttura
+
+@passo
+t: Da dove viene l'opzione 2
+fa: Cambiamo il limite: $x\to-\infty$.
+conto: $$\frac{\bar y(x)}{e^{x/2}}=(x-1)e^{3x/2}+2\ \xrightarrow[x\to-\infty]{}\ 2,\qquad\text{mentre per }x\to+\infty\text{ tende a }+\infty.$$
+perche: Per $x\to-\infty$ il prodotto $(x-1)e^{3x/2}$ tende a $0$ (l'esponenziale vince sulla potenza). L'opzione 2 è il limite a $-\infty$: è la risposta di chi sbaglia il punto del limite.
+
+@opzioni
+1: Giusta. È $\bar y(0)=1$, e coincide con $(x-1)e^{3x/2}+2$ valutato in $x=0$.
+2: È il limite per $x\to-\infty$, non per $x\to0$.
+3: Sarebbe $\bar y(0)=0$, contro il dato iniziale $y(0)=1$.
+4: $\frac12$ non compare in nessun calcolo: $\bar y(0)$ vale $1$.
+5: Falsa: la 1 è corretta.
+
+@ricorda
+Prima di risolvere guarda **dove** è il limite: in un punto in cui le funzioni sono continue basta valutare. In risonanza semplice la particolare è $x$ per il termine noto, qui $xe^{2x}$.
+
+@guida p230628f1n06
+metodo: somiglianza
+titolo: Termine noto con un parametro: coseno e risonanza
+riconosci: $y''+9y=\cos(ax)$ con $a$ parametro, e opzioni che scrivono l'integrale generale per $a=3$, $a=-3$, $a=2$.
+
+@passo
+t: L'omogenea è la stessa per ogni $a$
+fa: Risolviamo $y''+9y=0$.
+conto: $$\lambda^2+9=0\;\Rightarrow\;\lambda=\pm3i,\qquad y_O=c_1\cos3x+c_2\sin3x.$$
+perche: Due radici complesse con parte reale $0$: niente esponenziale, solo coseno e seno. Le opzioni 1 (con $e^x$) e 2 (esponenziali reali) hanno l'omogenea sbagliata e cadono subito.
+origine: car
+
+@passo
+t: Il caso senza risonanza, $a=2$
+fa: Cerchiamo $y_P=A\cos2x+B\sin2x$.
+conto: $$y_P''+9y_P=(-4A+9A)\cos2x+(-4B+9B)\sin2x=5A\cos2x+5B\sin2x=\cos2x\;\Rightarrow\;A=\tfrac15,\ B=0.$$
+perche: $\pm2i$ non sono radici (le radici sono $\pm3i$): nessuna risonanza. Compare $\frac15$, non $\frac25$: l'opzione 3 ha il coefficiente sbagliato. In generale $\frac1{9-a^2}$.
+origine: somiglianza
+
+@passo
+t: Il caso in risonanza, $a=3$
+fa: Poiché $\pm3i$ sono radici, cerchiamo $y_P=x(A\cos3x+B\sin3x)$.
+conto: $$y_P''+9y_P=-6A\sin3x+6B\cos3x=\cos3x\;\Rightarrow\;A=0,\ B=\tfrac16,\qquad y_P=\tfrac16\,x\sin3x.$$
+perche: Derivando $x(A\cos3x+B\sin3x)$ due volte, i termini con $x$ si cancellano con $9y_P$ e restano solo i termini nati dalla regola del prodotto: $2\cdot(-3A\sin3x+3B\cos3x)$. Il coefficiente $\frac16$ è $\frac1{2\cdot3}$.
+
+@passo
+t: Il caso $a=-3$
+fa: Notiamo che $\cos(-3x)=\cos3x$.
+conto: $$y''+9y=\cos(-3x)=\cos3x.$$
+perche: Il coseno è pari: $a=-3$ è lo stesso problema di $a=3$, quindi l'integrale generale è $c_1\cos3x+c_2\sin3x+\frac16x\sin3x$. L'opzione 2 ha invece esponenziali reali.
+
+@opzioni
+1: L'omogenea ha $e^x$: sbagliata. Anche il coefficiente $\frac1{12}$ non è $\frac16$.
+2: Per $a=-3$ la soluzione è quella di $a=3$ (il coseno è pari): omogenea trigonometrica e particolare $\frac16x\sin3x$.
+3: Il coefficiente è $\frac25$: la formula $\frac1{9-4}$ dà $\frac15$.
+4: Giusta. Omogenea $\cos3x,\sin3x$ e particolare $\frac16x\sin3x$.
+5: Falsa: la 4 è corretta.
+
+@ricorda
+In $y''+\omega^2y=\cos(ax)$ c'è risonanza solo se $a=\pm\omega$ ($y_P=\frac{1}{2\omega}x\sin\omega x$); altrimenti $y_P=\frac{\cos ax}{\omega^2-a^2}$. Con $\omega=3$ e $a=2$: $\frac1{9-4}=\frac15$.
+
+@guida p230712f1n07
+metodo: somiglianza
+titolo: Un dato iniziale incognito, fissato da una terza condizione
+riconosci: $y''+4y=x$ con $y(0)=0$, $y'(0)=a$: il parametro $a$ è incognito e si impone anche $y(\frac\pi4)=-\frac18$.
+
+@passo
+t: Integrale generale
+fa: Scriviamo omogenea e particolare.
+conto: $$y_O=c_1\cos2x+c_2\sin2x\ (\lambda=\pm2i),\qquad y_P=Ax+B:\ 4Ax+4B=x\Rightarrow A=\tfrac14,\ B=0.$$
+perche: Il termine noto è un polinomio di grado $1$ e $0$ non è radice di $\lambda^2+4$: nessuna risonanza, la particolare ha lo stesso grado. Sostituendo $y_P''=0$ e $4y_P=4Ax+4B$.
+origine: somiglianza
+
+@passo
+t: Le condizioni in $x=0$
+fa: Deriviamo e valutiamo in $0$.
+conto: $$y=c_1\cos2x+c_2\sin2x+\tfrac x4\;\Rightarrow\;y(0)=c_1=0,\qquad y'(0)=2c_2+\tfrac14=a.$$
+perche: $y'=-2c_1\sin2x+2c_2\cos2x+\frac14$, che in $0$ vale $2c_2+\frac14$. Il dato $y(0)=0$ elimina $c_1$. Qui $a$ resta incognito: $c_2$ lo esprimerà.
+
+@passo
+t: La condizione in $x=\frac\pi4$
+fa: Valutiamo $y(\frac\pi4)$.
+conto: $$y\Big(\frac\pi4\Big)=c_2\sin\frac\pi2+\frac\pi{16}=c_2+\frac\pi{16}=-\frac18\;\Rightarrow\;c_2=-\frac18-\frac\pi{16}.$$
+perche: $\cos\frac\pi2=0$ e $\sin\frac\pi2=1$ semplificano il conto. La particolare vale $\frac{x}{4}=\frac\pi{16}$ in $x=\frac\pi4$.
+
+@passo
+t: Il parametro
+fa: Sostituiamo $c_2$ in $y'(0)=a$.
+conto: $$a=2c_2+\frac14=-\frac14-\frac\pi8+\frac14=-\frac\pi8.$$
+perche: I termini $\mp\frac14$ si cancellano: il risultato dipende solo da $\pi$. È buona norma ricontrollare con $y'(0)=2c_2+\frac14$.
+
+@opzioni
+1: Giusta. $a=-\frac\pi8$.
+2: Raddoppia il risultato: succede scrivendo $\frac\pi8$ al posto di $\frac\pi{16}$ come valore di $\frac x4$ in $\frac\pi4$.
+3: Sbaglia il segno di $\frac\pi{16}$ nel passaggio da $y(\frac\pi4)=-\frac18$ a $c_2$.
+4: Con $a=0$ si avrebbe $c_2=-\frac18$ e $y(\frac\pi4)=-\frac18+\frac\pi{16}\ne-\frac18$.
+5: Falsa: la 1 è corretta.
+
+@ricorda
+Con tre condizioni e un parametro, $c_1$, $c_2$ e il parametro entrano insieme nel sistema. Scegliere i punti in cui seno e coseno valgono $0$ o $1$ (come $\frac\pi4$ per $2x=\frac\pi2$) semplifica molto i conti.

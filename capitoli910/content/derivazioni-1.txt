@@ -1,0 +1,47 @@
+@der u-esponenziale
+t: Il calcolo semplificato con $y=u\,e^{\mu x}$
+testo:
+Se $y=u(x)\,e^{\mu x}$, allora $y'=(u'+\mu u)e^{\mu x}$ e $y''=(u''+2\mu u'+\mu^2u)e^{\mu x}$. Sostituendo in $y''+ay'+by$ e raccogliendo $e^{\mu x}$:
+$$y''+ay'+by=e^{\mu x}\Big(u''+(2\mu+a)\,u'+p(\mu)\,u\Big),\qquad p(\mu)=\mu^2+a\mu+b.$$
+Il termine noto $P(x)e^{\mu x}$ perde l'esponenziale e resta $P(x)$: basta trovare un polinomio $u$ con $u''+(2\mu+a)u'+p(\mu)u=P$.
+
+**Tre casi.** Se $p(\mu)\ne0$, $u$ ha lo stesso grado di $P$. Se $p(\mu)=0$ (radice semplice, quindi $2\mu+a=p'(\mu)\ne0$), il termine in $u$ sparisce e $u'$ ha il grado di $P$: $u$ ha un grado in più. Se $\mu$ è radice doppia ($p(\mu)=0$ e $2\mu+a=0$) resta $u''=P$ e $u$ ha due gradi in più.
+
+@der variabile-composta
+t: Le serie in una variabile composta
+testo:
+Una serie $\sum c_n\,g(x)^n$ è una serie di potenze nella variabile $t=g(x)$. Se $\sum c_nt^n$ converge esattamente per $t\in I$ (per esempio $(-1,1)$ più gli estremi che convergono), la serie in $x$ converge esattamente per gli $x$ con $g(x)\in I$.
+
+**Procedura.** (1) Si studia la serie in $t$: raggio ed estremi. (2) Si risolvono le disuguaglianze $g(x)>-1$, $g(x)<1$ e i bordi $g(x)=\pm1$. (3) Se $g$ è una frazione si porta tutto a un lato e si studia il segno del quoziente: **non si moltiplica per il denominatore**, perché il suo segno non è noto.
+
+**Esempio.** Per $g(x)=\frac{3x}{x+1}$: $g(x)<1\iff\frac{3x-(x+1)}{x+1}<0\iff\frac{2x-1}{x+1}<0\iff-1<x<\frac12$.
+
+@der dominanti
+t: Termini dominanti in somme di esponenziali
+testo:
+In una somma di esponenziali e potenze comanda la base maggiore: $\frac{\sqrt n\,2^n}{3^n}=\sqrt n\left(\frac23\right)^n\to0$, perché un esponenziale con base minore di $1$ schiaccia ogni potenza di $n$. Quindi $\sqrt n\,2^n+3^n=3^n\,(1+o(1))\sim3^n$.
+
+Lo stesso vale al denominatore: $n^34^n+7^n\sim7^n$. Il termine generale si comporta come $\left(\frac37\right)^n$ e la radice $n$-esima tende a $\frac37$.
+
+@der radice-lim
+t: Limiti da avere pronti per la radice $n$-esima
+testo:
+$\sqrt[n]n=e^{\frac{\ln n}n}\to e^0=1$, perché $\frac{\ln n}n\to0$. Lo stesso per ogni costante $c>0$: $\sqrt[n]c=e^{\frac{\ln c}n}\to1$. Per un fattore $\ln n$ o un polinomio di $n$ vale ancora $\sqrt[n]{\cdot}\to1$.
+
+**Il limite di Nepero.** $\left(1+\frac an\right)^n\to e^a$. Con un esponente $n^2$: $\sqrt[n]{\left(1+\frac an\right)^{n^2}}=\left(1+\frac an\right)^n\to e^a$.
+
+**Quando la radice non basta.** Se il termine generale tende a un limite non nullo (come $e^{-1/2}$ agli estremi), la serie non converge. Per decidere si sviluppa il logaritmo: $\ln(1+u)=u-\frac{u^2}2+\frac{u^3}3-\dots$.
+
+@der limitatezza-esp
+t: Esponenziali, limitatezza e limiti a $\pm\infty$
+testo:
+Per $x\to-\infty$: $e^{\lambda x}\to0$ se $\lambda>0$, vale $1$ se $\lambda=0$, tende a $+\infty$ se $\lambda<0$. Quindi su una semiretta $(-\infty,0)$ un integrale generale è limitato solo se i coefficienti degli esponenziali con $\lambda<0$ sono nulli.
+
+Per $xe^{\lambda x}$: tende a $0$ se $\lambda>0$ (l'esponenziale vince sulla potenza), è illimitato se $\lambda=0$. Per $x\to+\infty$ le conclusioni si scambiano: sopravvivono gli esponenziali con $\lambda\le0$.
+
+@der fratti-parziali
+t: I fratti semplici per $\frac1{y(y-4)}$
+testo:
+Si cerca $\frac1{y(y-4)}=\frac Ay+\frac B{y-4}$, cioè $A(y-4)+By=1$ per ogni $y$. In $y=0$ si ha $-4A=1$; in $y=4$ si ha $4B=1$. Quindi $A=-\frac14$, $B=\frac14$:
+$$\int\frac{dy}{y(y-4)}=\frac14\int\left(\frac1{y-4}-\frac1y\right)dy=\frac14\ln\left|\frac{y-4}y\right|+C.$$
+Da $\frac14\ln\left|\frac{y-4}y\right|=x+c$ si ricava $\frac{y-4}y=Ke^{4x}$, cioè $y=\frac4{1-Ke^{4x}}$.

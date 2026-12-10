@@ -1,0 +1,35 @@
+@concetto taylor
+sec: 10.5
+titolo: Serie di Taylor e sviluppi notevoli
+chiave: Nei fogli veri questo argomento non è mai uscito come Vero/Falso, ma è uno strumento delle altre sezioni. Si chiede: i coefficienti $a_n=\frac{f^{(n)}(x_0)}{n!}$, l'insieme di convergenza degli sviluppi notevoli, e cosa succede derivando, integrando o sostituendo.
+come: Ricorda che il coefficiente ha il $n!$ al denominatore, che solo $e^x$, $\sin x$ e $\cos x$ convergono su tutto $\mathbb R$, e che ogni sostituzione cambia l'insieme di convergenza. Le funzioni pari hanno solo potenze pari, le dispari solo potenze dispari.
+extra: n105v02 n105v03 n105v04 n105v05 n105v06 n105v07 n105v08 n105v09 n105v10 n105v11
+
+@regola a
+v: Se $f(x)=\sum a_n(x-x_0)^n$ vicino a $x_0$, allora $a_n=\frac{f^{(n)}(x_0)}{n!}$, cioè $f^{(n)}(x_0)=n!\,a_n$.
+f: $a_n=f^{(n)}(x_0)$, senza il fattore $n!$.
+perche: Derivando $n$ volte la serie e valutando in $x_0$ sopravvive solo il termine di indice $n$, che vale $n!\,a_n$. Per $e^{x^2}=\sum\frac{x^{2n}}{n!}$ si legge $f^{(2n)}(0)=\frac{(2n)!}{n!}$.
+q: -
+
+@regola b
+v: $e^x$, $\sin x$ e $\cos x$ sono uguali alla loro serie di Taylor in $0$ per ogni $x\in\mathbb R$. $\frac1{1-x}$ lo è solo per $\lvert x\rvert<1$, e $\ln(1+x)$ per $-1<x\le1$.
+f: $\frac1{1-x}$ è uguale alla serie $\sum x^n$ per ogni $x\ne1$.
+perche: Per $\lvert x\rvert\ge1$ i termini $x^n$ non tendono a $0$ e la serie non converge, anche se la funzione è definita. Il raggio è la distanza dalla singolarità più vicina, che per $\frac1{1-x}$ è $x=1$.
+q: -
+
+@regola c
+v: Derivando o integrando termine a termine una serie di potenze il raggio di convergenza non cambia; gli estremi dell'intervallo possono cambiare.
+f: Anche gli estremi restano invariati.
+perche: I coefficienti diventano $na_n$ o $\frac{a_n}{n+1}$ e $\sqrt[n]n\to1$, quindi il raggio è lo stesso. Nell'estremo $x=1$ la serie $\sum\frac{x^n}{n^2}$ converge, la sua derivata $\sum\frac{x^{n-1}}n$ no.
+q: -
+
+@regola d
+v: Sostituendo $x$ con $-x^2$ in $\frac1{1-x}=\sum x^n$ si ottiene $\frac1{1+x^2}=\sum(-1)^nx^{2n}$, valida per $\lvert x\rvert<1$.
+f: Lo sviluppo di $\frac1{1+x^2}$ converge su tutto $\mathbb R$ perché la funzione è definita ovunque.
+perche: Dopo la sostituzione la condizione diventa $\lvert-x^2\rvert<1$, cioè $\lvert x\rvert<1$. Per $\lvert x\rvert\ge1$ i termini $(-1)^nx^{2n}$ non tendono a $0$.
+q: -
+
+@regola e
+v: Se $f$ è pari e sviluppabile in $0$, nello sviluppo compaiono solo potenze pari e $f^{(n)}(0)=0$ per $n$ dispari. Se $f$ è dispari, solo potenze dispari.
+perche: Una funzione pari ha derivate dispari che sono dispari, e una funzione dispari vale $0$ in $0$: quindi tutte le derivate di ordine dispari in $0$ sono nulle. Per questo $\cos x$ contiene $x^{2n}$ e $\sin x$ contiene $x^{2n+1}$.
+q: -

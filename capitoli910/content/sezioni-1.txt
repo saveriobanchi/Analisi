@@ -1,0 +1,170 @@
+@sezione 9.1
+serve:
+Tre cose: enunciare il teorema di esistenza e unicità locale con le sue ipotesi; sapere quando l'unicità o l'esistenza globale mancano, con i due controesempi di riferimento; usare le equazioni autonome, dove le soluzioni costanti sono gli equilibri e le altre soluzioni sono monotone.
+sapere:
+- **Teorema locale.** Se $f$ è continua e localmente lipschitziana in $y$ (basta che $\frac{\partial f}{\partial y}$ sia continua), per ogni dato iniziale $(t_0,y_0)$ esiste una sola soluzione, definita in un intorno di $t_0$.
+- **Il teorema è locale:** non dice quanto sia grande l'intervallo.
+- **Lineari:** se $a(t)$ e $b(t)$ sono continue su un intervallo $I$, ogni soluzione di $y'+a(t)y=b(t)$ è definita su tutto $I$.
+- **Due soluzioni diverse non si incontrano mai**, se vale l'unicità.
+- **Autonome** $y'=g(y)$: gli zeri di $g$ sono soluzioni costanti; ogni altra soluzione è strettamente monotona.
+- **Controesempi:** $y'=\sqrt{\lvert y\rvert}$, $y(0)=0$ ha più soluzioni; $y'=y^2$, $y(0)=1$ esplode in tempo finito.
+approfondimento:
+**Le ipotesi sono sufficienti, non necessarie.** Il teorema dà una condizione *sufficiente*: se non è soddisfatta non si può concludere che l'unicità cada, solo che il teorema non si applica. In $y'=\sqrt{\lvert y\rvert}$ la funzione $f(y)=\sqrt{\lvert y\rvert}$ non è lipschitziana vicino a $0$ (la derivata $\frac1{2\sqrt y}$ non è limitata), e infatti l'unicità cade proprio per il dato $y(0)=0$. Con $y(0)=1$ la funzione è liscia vicino a $1$ e la soluzione è unica.
+
+**Perché una soluzione può smettere di esistere.** Per $y'=y^2$, $y(0)=1$ si separa: $-\frac1y=t-1$, cioè $y=\frac1{1-t}$ per $t<1$. La soluzione è unica e liscia, ma per $t\to1^-$ tende a $+\infty$ e non si prolunga. Il secondo membro $y^2$ cresce più che linearmente; nelle lineari $a(t)y+b(t)$ cresce al più linearmente, ed è per questo che le soluzioni sono globali.
+
+| Equazione e dato | Unicità | Soluzione |
+| --- | --- | --- |
+| $y'=y$, $y(0)=1$ | sì | $e^t$, su tutto $\mathbb R$ |
+| $y'=y^2$, $y(0)=1$ | sì | $\frac1{1-t}$, solo per $t<1$ |
+| $y'=\sqrt{\lvert y\rvert}$, $y(0)=0$ | no | $0$, oppure $0$ per $t<0$ e $\frac{t^2}4$ per $t\ge0$ |
+
+**Tre conseguenze dell'unicità da saper usare.**
+
+1. Due soluzioni distinte non si toccano: se $y_1(t_0)<y_2(t_0)$ allora $y_1<y_2$ per ogni $t$ in cui sono entrambe definite.
+2. In un'equazione autonoma $y'=g(y)$ una soluzione che parte tra due equilibri non può attraversarli: resta compresa tra i due, quindi è limitata, monotona e definita su tutto $\mathbb R$.
+3. Se $g(y_0)\ne0$, la soluzione con $y(t_0)=y_0$ cresce se $g(y_0)>0$ e decresce se $g(y_0)<0$, senza mai fermarsi in un punto finito.
+errori:
+- Dire che il teorema garantisce la soluzione «su tutto $\mathbb R$»: è un risultato locale.
+- Concludere che, se $f$ non è lipschitziana, l'unicità cade: significa solo che il teorema non si applica.
+- Pensare che due soluzioni di un'equazione autonoma possano incontrarsi: contraddirebbe l'unicità.
+- Dimenticare le soluzioni costanti, cioè gli zeri di $g$.
+esame:
+In 9.1 non è mai uscita una multipla da sola: escono Vero/Falso sulle ipotesi del teorema, sulle soluzioni che non si intersecano e sulla monotonia delle autonome. La teoria di questa sezione, però, serve a tutte le altre: ogni problema di Cauchy ha una soluzione unica grazie a lei.
+
+@sezione 9.2
+serve:
+Risolvere $y'=a(t)\,b(y)$ con dato iniziale: soluzioni costanti, integrazione, scelta del segno, intervallo di definizione. Riconoscere un'equazione separabile anche quando non lo sembra: $y'+4y=y^2$ è autonoma, quindi separabile.
+sapere:
+- La forma $y'=a(t)\,b(y)$ e il procedimento: zeri di $b$, poi $\int\frac{dy}{b(y)}=\int a(t)\,dt+C$.
+- Le soluzioni costanti vanno scritte a parte: dividendo per $b(y)$ si perderebbero.
+- **Una sola costante $C$**, che si fissa con il dato iniziale.
+- Il segno della radice (o del modulo) lo decide il dato iniziale.
+- L'intervallo di definizione è il più grande intorno di $t_0$ su cui la formula è valida e la soluzione resta finita.
+- Integrali frequenti: $\int\frac{dy}{1+y^2}=\arctan y$, $\int\frac{dy}y=\ln\lvert y\rvert$, fratti semplici.
+approfondimento:
+**Il metodo in cinque mosse.**
+
+1. Cerca gli zeri di $b$: sono soluzioni costanti.
+2. Dove $b(y)\ne0$ separa le variabili: $\frac{dy}{b(y)}=a(t)\,dt$.
+3. Integra i due membri, con una sola costante.
+4. Ricava $y$ (se si può) e fissa la costante con il dato iniziale.
+5. Controlla l'intervallo di definizione e che il dato iniziale sia rispettato.
+
+**Un'esplosione che dipende dal dato.** Per $y'=y^2$, $y(0)=y_0>0$ si ottiene $y=\frac{y_0}{1-y_0t}$, definita per $t<\frac1{y_0}$. Più grande è il dato iniziale, prima la soluzione esplode. Se $y_0<0$ la soluzione esiste per ogni $t>\frac1{y_0}$ ed esplode all'indietro, a $-\infty$, in $t=\frac1{y_0}$. Se $y_0=0$ è la costante $0$.
+
+**Perché i valori assoluti spariscono.** Da $\int\frac{dy}y=\int g(t)\,dt$ si ha $\ln\lvert y\rvert=G(t)+c$, quindi $y=Ke^{G(t)}$ con $K=\pm e^c\ne0$. Il valore $K=0$ dà la soluzione costante $y\equiv0$: perciò $K$ può essere qualunque numero reale.
+
+**Un'autonoma che sembra un'altra equazione.** $y'+4y=y^2$ equivale a $y'=y(y-4)$. Con i fratti semplici $\frac1{y(y-4)}=\frac14\left(\frac1{y-4}-\frac1y\right)$, e separando si trova la famiglia
+$$y(t)=\frac4{1-Ke^{4t}},\qquad K=1-\frac4{y(0)},$$
+più la costante $y\equiv0$ (la costante $y\equiv4$ si ottiene con $K=0$). Il dato $y(0)=1$ dà $K=-3$, quindi $y=\frac4{3e^{4t}+1}$: è l'opzione che compare in un quesito vero, e si conferma subito con $y(0)=\frac44=1$.
+errori:
+- Dividere per $b(y)$ senza accorgersi che $b$ si annulla: si perdono le soluzioni costanti.
+- Mettere due costanti, una per lato.
+- Scegliere il segno della radice senza guardare il dato iniziale.
+- Dare la formula senza l'intervallo: due opzioni possono differire solo per quello.
+esame:
+Escono multiple con il dato iniziale e opzioni che sono quasi la stessa formula: si risolve con il metodo, poi si controlla $y(t_0)$ su ogni opzione. Se l'equazione è autonoma, controllare le opzioni sostituendo è spesso più rapido che risolvere.
+
+@sezione 9.3
+serve:
+Applicare la formula risolutiva con il fattore integrante; stabilire su quale intervallo vive la soluzione (dipende da dove $a$ e $b$ sono continue e da dove sta $t_0$); saper dire che le lineari hanno soluzioni globali; leggere il comportamento a infinito.
+sapere:
+- Se $A$ è una primitiva di $a$, l'integrale generale è $y=e^{-A(t)}\left(\int b(t)e^{A(t)}dt+C\right)$.
+- Integrale generale = omogenea $Ce^{-A}$ + una soluzione particolare.
+- L'intervallo della soluzione è quello, contenente $t_0$, su cui $a$ e $b$ sono continue.
+- Per le lineari le soluzioni sono globali su quell'intervallo (nessuna esplosione).
+- Con $a>0$ costante, il contributo dell'omogenea decade come $e^{-at}$.
+- Il fattore integrante rende il primo membro la derivata di un prodotto: $(\mu y)'=\mu b$.
+approfondimento:
+**Perché funziona, in una riga.** Si cerca $\mu(t)$ tale che $(\mu y)'=\mu y'+\mu'y$ sia uguale a $\mu(y'+ay)$: serve $\mu'=a\mu$, cioè $\mu=e^{A}$. Allora l'equazione diventa $(\mu y)'=\mu b$ e si integra.
+
+**Dove vive la soluzione.** Nel problema $y'+\frac{2t}{2+t^2}y=\frac1{t(2+t^2)}$, $y(3)=0$ il coefficiente è continuo su $\mathbb R$, ma il termine noto non è definito in $t=0$. Poiché $t_0=3>0$, l'intervallo massimale è $(0,+\infty)$ e la primitiva di $\frac1t$ è $\ln t$. Con un dato in $t_0<0$ sarebbe $(-\infty,0)$ e comparirebbe $\ln\lvert t\rvert$.
+
+**Un cambio di variabile che riporta alle lineari.** Per $y'+4y=y^2$ si pone $z=\frac1y$ (valida dove $y\ne0$): $z'=-\frac{y'}{y^2}=-\frac{y^2-4y}{y^2}=4z-1$, cioè la lineare $z'-4z=-1$ con integrale generale $z=\frac14+Ce^{4t}$. Tornando a $y$ si trova $y=\frac4{1+4Ce^{4t}}$, la stessa famiglia ottenuta per separazione. Due metodi per lo stesso problema permettono di controllarsi.
+
+**Comportamento a infinito.** Se $y'+ay=b$ con $a>0$ e $b$ costanti, ogni soluzione è $\frac ba+Ce^{-at}$: tutte tendono a $\frac ba$. Se $a<0$ le soluzioni divergono, salvo quella costante $\frac ba$.
+errori:
+- Moltiplicare per il fattore integrante solo il primo membro.
+- Aggiungere la costante dopo aver diviso per il fattore (la costante $C$ va aggiunta *prima*, dentro la parentesi).
+- Scrivere $\ln t$ dove l'intervallo del dato contiene valori negativi di $t$.
+- Dare la soluzione su tutto il dominio dei coefficienti invece che sull'intervallo del dato iniziale.
+esame:
+Il caso tipico è un Cauchy con coefficienti razionali, per cui il fattore integrante è una potenza o un logaritmo, e opzioni che valutano $\bar y$ in alcuni punti. Il fattore integrante $e^{\ln(2+t^2)}=2+t^2$ è il tipo di semplificazione da cercare.
+
+@sezione 9.4
+serve:
+Risolvere $y''+ay'+by=0$ nei tre casi dell'equazione caratteristica, scrivere l'integrale generale, fissare le costanti con $y(0)$ e $y'(0)$, leggere il comportamento a $\pm\infty$ dalle radici e ricostruire un'equazione dalle sue soluzioni.
+sapere:
+- Si cerca $y=e^{\lambda x}$: $\lambda$ è radice di $\lambda^2+a\lambda+b=0$.
+- $\Delta>0$: $c_1e^{\lambda_1x}+c_2e^{\lambda_2x}$. $\Delta=0$: $(c_1+c_2x)e^{\lambda x}$. $\Delta<0$, $\lambda=\alpha\pm i\beta$: $e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$.
+- Le soluzioni formano uno spazio vettoriale di dimensione $2$: servono due condizioni per il problema di Cauchy.
+- Somme e multipli di soluzioni sono soluzioni; i prodotti no.
+- La somma delle radici è $-a$ e il prodotto è $b$.
+approfondimento:
+**Il comportamento si legge dalle radici.**
+
+| Radici | Integrale generale | Per $x\to+\infty$ |
+| --- | --- | --- |
+| reali distinte | $c_1e^{\lambda_1x}+c_2e^{\lambda_2x}$ | comanda la radice maggiore; tutto $\to0$ se sono entrambe negative |
+| reale doppia | $(c_1+c_2x)e^{\lambda x}$ | $\to0$ se $\lambda<0$; se $\lambda\ge0$ diverge (salvo soluzioni banali) |
+| complesse, $\alpha<0$ | $e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$ | oscillazioni che si smorzano, $\to0$ |
+| complesse, $\alpha=0$ | $c_1\cos\beta x+c_2\sin\beta x$ | oscillazioni limitate, senza limite |
+| complesse, $\alpha>0$ | come sopra | oscillazioni sempre più ampie |
+
+**Perché serve $xe^{\lambda x}$.** Con radice doppia $e^{\lambda x}$ è una sola funzione e due costanti non bastano: si cerca una seconda soluzione $u(x)e^{\lambda x}$ e si trova $u''=0$, quindi $u=c_1+c_2x$.
+
+**Costruire l'equazione dalle soluzioni.** Se due soluzioni indipendenti sono $e^{x}\cos2x$ ed $e^{x}\sin2x$, le radici sono $1\pm2i$, il polinomio è $(\lambda-1)^2+4=\lambda^2-2\lambda+5$ e l'equazione è $y''-2y'+5y=0$.
+
+**Dal Cauchy alle costanti.** Si deriva l'integrale generale, si valutano $y(0)$ e $y'(0)$ e si risolve il sistema $2\times2$ nelle incognite $c_1,c_2$. Nel caso complesso con $\alpha\ne0$ ricorda che $y'$ contiene anche $\alpha$.
+errori:
+- Nel caso doppio scrivere $c_1e^{\lambda x}+c_2e^{\lambda x}$: è una sola funzione.
+- Nel caso complesso dimenticare il fattore $e^{\alpha x}$ o scambiare $\alpha$ con $\beta$.
+- Sbagliare il segno delle radici: $\lambda^2+a\lambda+b$ ha somma delle radici $-a$.
+- Usare una sola condizione iniziale per un'equazione del secondo ordine.
+esame:
+In 9.4 non sono mai uscite multiple da sole: l'equazione caratteristica compare come primo passo delle multiple di 9.5 (si trova l'omogenea e poi la particolare). I Vero/Falso chiedono la struttura dell'integrale generale e il legame tra radici e soluzioni.
+
+@sezione 9.5
+serve:
+Trovare una soluzione particolare per somiglianza (anche in risonanza), scrivere l'integrale generale, risolvere un problema di Cauchy, usare la sovrapposizione per termini noti somma, e studiare comportamento a infinito o limitatezza. È la sezione più frequente del capitolo.
+sapere:
+- Integrale generale = omogenea + particolare.
+- Termine noto $P_m(x)e^{\mu x}$: si cerca $x^kQ_m(x)e^{\mu x}$, con $Q_m$ dello stesso grado di $P_m$ e $k$ la molteplicità di $\mu$ come radice della caratteristica ($k=0$ se non lo è).
+- Termine noto con $\cos$ o $\sin$: si cerca $x^k e^{\alpha x}(C\cos\beta x+D\sin\beta x)$ con $k=1$ se $\alpha\pm i\beta$ sono radici e $k=0$ altrimenti.
+- Con un solo coseno nel termine noto, in genere compaiono comunque seno **e** coseno nella particolare (se manca $y'$ resta solo il coseno).
+- Termine noto somma: una particolare per ciascun addendo, poi si sommano.
+- Le costanti $c_1,c_2$ si fissano alla fine, sulla soluzione completa.
+approfondimento:
+**Tabella delle forme.**
+
+| Termine noto | Forma di $y_P$ | Risonanza |
+| --- | --- | --- |
+| $P_m(x)$ | $x^kQ_m(x)$ | $0$ è radice ($k$ = molteplicità) |
+| $P_m(x)e^{\mu x}$ | $x^kQ_m(x)e^{\mu x}$ | $\mu$ è radice ($k$ = molteplicità) |
+| $A\cos\omega x+B\sin\omega x$ | $x^k(C\cos\omega x+D\sin\omega x)$ | $\pm i\omega$ sono radici ($k=1$) |
+| $e^{\alpha x}(\ldots)$ con seno/coseno | $x^ke^{\alpha x}(\ldots)$ | $\alpha\pm i\beta$ sono radici ($k=1$) |
+
+**Il calcolo semplificato.** Per un termine noto $P(x)e^{\mu x}$ si pone $y=u(x)\,e^{\mu x}$ e si ottiene
+$$y''+ay'+by=e^{\mu x}\Big(u''+(2\mu+a)\,u'+p(\mu)\,u\Big),\qquad p(\lambda)=\lambda^2+a\lambda+b.$$
+Basta risolvere $u''+(2\mu+a)u'+p(\mu)u=P(x)$ con un polinomio $u$. Per $y''-5y'+6y=e^{2t}$ è $\mu=2$, $p(2)=0$ e $2\mu+a=-1$: l'equazione è $u''-u'=1$, che ha soluzione $u=-t$. Quindi $y_P=-te^{2t}$ senza fare le derivate di $te^{2t}$.
+
+**Perché in risonanza serve $x$.** Se $\mu$ è radice, $e^{\mu x}$ risolve già l'omogenea: sostituendo $Ae^{\mu x}$ a sinistra viene $0$, mai il termine noto. Con $u=Ax$ il termine $p(\mu)u$ sparisce ma resta $(2\mu+a)A$, che è diverso da $0$ se la radice è semplice. Se è doppia anche $2\mu+a=0$ e serve $u=Ax^2$.
+
+**All'infinito comanda un esponenziale.** In $y=c_1e^{\lambda_1x}+c_2e^{\lambda_2x}+y_P$ per $x\to+\infty$ prevale la radice maggiore con coefficiente non nullo; se il coefficiente è nullo, la successiva. Per questo i problemi «per quali $\alpha$ la soluzione tende a $-\infty$» si risolvono scrivendo i coefficienti in funzione di $\alpha$ e guardando i segni, senza dimenticare il caso in cui il coefficiente dominante si annulla.
+
+**Limitatezza.** Su $(-\infty,0)$ gli esponenziali $e^{\lambda x}$ con $\lambda<0$ sono illimitati e vanno eliminati; sopravvivono quelli con $\lambda\ge0$ e i termini $xe^{\lambda x}$ con $\lambda>0$. Su $(0,+\infty)$ vale il contrario.
+
+**Come si risolve una multipla di questo tipo.**
+
+1. Calcola la sola omogenea: spesso le opzioni con un'omogenea diversa cadono subito.
+2. Controlla i dati iniziali su ogni opzione rimasta: costa pochi secondi.
+3. Se restano più opzioni, sostituisci la particolare nell'equazione.
+errori:
+- In risonanza cercare $y_P$ senza moltiplicare per $x$: il sistema viene impossibile.
+- Scrivere solo il coseno quando il termine noto è un coseno e nell'equazione compare $y'$.
+- Fissare $c_1,c_2$ sull'omogenea prima di aggiungere la particolare.
+- Scegliere l'opzione «quasi giusta» senza sostituire: spesso differisce per un segno o un fattore.
+- Con un termine noto somma, dimenticare che serve una particolare per ciascun addendo.
+esame:
+Quasi tutte le multiple di 9.5 sono di tre tipi: scegliere la soluzione giusta di un problema di Cauchy, scegliere una soluzione particolare, oppure rispondere a una domanda su un parametro, un limite o la limitatezza. In ogni caso il percorso è lo stesso: omogenea, particolare, costanti, confronto con le opzioni.

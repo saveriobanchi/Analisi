@@ -1,0 +1,69 @@
+@nvf n105v02
+sec: 10.5
+t: Serie di Taylor del seno
+q: Se $\sin x=\sum_{n\ge0}a_nx^n$ per ogni $x\in\mathbb R$, allora $a_n=0$ per ogni $n$ pari.
+a: V
+perche: Il seno è dispari, quindi nello sviluppo in $0$ compaiono solo le potenze dispari: $\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots$. I coefficienti di $x^0,x^2,x^4,\dots$ sono nulli.
+
+@nvf n105v03
+sec: 10.5
+t: La somma di una serie con i fattoriali pari
+q: La somma della serie di potenze $\sum_{n\ge0}\frac{x^{2n}}{(2n)!}$ è la funzione $\cos x$ per ogni $x\in\mathbb R$.
+a: F
+perche: Lo sviluppo del coseno ha segni alterni, $\cos x=\sum\frac{(-1)^nx^{2n}}{(2n)!}$. Senza il fattore $(-1)^n$ i termini sono tutti positivi e la somma è il coseno iperbolico $\cosh x$, che cresce senza oscillare.
+
+@nvf n105v04
+sec: 10.5
+t: Serie dell'esponenziale
+q: Per ogni $x\in\mathbb R$ la serie $\sum_{n\ge0}\frac{x^n}{n!}$ converge e la sua somma è $e^x$.
+a: V
+perche: Con il rapporto, $\frac{\lvert x\rvert^{n+1}/(n+1)!}{\lvert x\rvert^n/n!}=\frac{\lvert x\rvert}{n+1}\to0$: il raggio è $+\infty$. La somma è $e^x$, che si verifica anche perché la serie coincide con la sua derivata.
+
+@nvf n105v05
+sec: 10.5
+t: Sviluppo di una funzione definita su tutto R
+q: La funzione $\frac1{1+x^2}$ è definita e derivabile su tutto $\mathbb R$: quindi la sua serie di Taylor in $0$ converge per ogni $x\in\mathbb R$.
+a: F
+perche: Lo sviluppo è $\sum(-1)^nx^{2n}$ e ha raggio $1$: per $\lvert x\rvert\ge1$ i termini non tendono a $0$ e la serie non converge. Il raggio dipende dalle singolarità nel piano complesso ($x=\pm i$), non solo da quelle reali.
+
+@nvf n105v06
+sec: 10.5
+t: Derivata di una serie di potenze
+q: Se $f(x)=\sum_{n\ge0}a_nx^n$ per $\lvert x\rvert<R$, allora per $\lvert x\rvert<R$ si ha $f'(x)=\sum_{n\ge1}na_nx^{n-1}$.
+a: V
+perche: Dentro il raggio di convergenza una serie di potenze si può derivare termine a termine, e la serie derivata ha lo stesso raggio $R$.
+
+@nvf n105v07
+sec: 10.5
+t: Somma della serie di ln(1+x) in 1
+q: La serie $\sum_{n\ge1}\frac{(-1)^{n+1}}n$ converge e la sua somma è $\ln2$.
+a: V
+perche: È lo sviluppo $\ln(1+x)=\sum\frac{(-1)^{n+1}}nx^n$ valutato in $x=1$, che è un estremo in cui la serie converge per Leibniz. Per il teorema di Abel la somma è il valore della funzione: $\ln2$.
+
+@nvf n105v08
+sec: 10.5
+t: Estremo sinistro di ln(1+x)
+q: La serie di Taylor $\sum_{n\ge1}\frac{(-1)^{n+1}}nx^n$ di $\ln(1+x)$ converge anche in $x=-1$.
+a: F
+perche: In $x=-1$ i termini diventano $\frac{(-1)^{n+1}(-1)^n}n=-\frac1n$: è l'opposto della serie armonica e diverge. Coerentemente $\ln(1+x)\to-\infty$ per $x\to-1^+$. L'insieme di convergenza è $(-1,1]$.
+
+@nvf n105v09
+sec: 10.5
+t: Funzione pari e derivate in zero
+q: Se $f$ è pari e sviluppabile in serie di potenze in $0$, allora $f^{(n)}(0)=0$ per ogni $n$ dispari.
+a: V
+perche: Se $f$ è pari lo sviluppo contiene solo potenze pari di $x$: i coefficienti $a_n=\frac{f^{(n)}(0)}{n!}$ di indice dispari sono nulli, quindi lo sono le derivate dispari in $0$.
+
+@nvf n105v10
+sec: 10.5
+t: Integrare una serie di potenze
+q: Se $\sum a_nx^n$ ha raggio $R$, la serie $\sum\frac{a_n}{n+1}x^{n+1}$ ottenuta integrando termine a termine ha raggio $R$.
+a: V
+perche: I nuovi coefficienti sono $\frac{a_n}{n+1}$ e $\sqrt[n]{n+1}\to1$: il limite della radice non cambia, quindi nemmeno il raggio. Gli estremi invece vanno ristudiati.
+
+@nvf n105v11
+sec: 10.5
+t: Coefficiente di uno sviluppo per sostituzione
+q: Nello sviluppo di Taylor di $e^{2x}$ in $0$ il coefficiente di $x^3$ è $\frac43$.
+a: V
+perche: Da $e^t=\sum\frac{t^n}{n!}$ con $t=2x$ si ha $e^{2x}=\sum\frac{2^nx^n}{n!}$. Il coefficiente di $x^3$ è $\frac{2^3}{3!}=\frac86=\frac43$. Con la formula dei coefficienti, $\frac{f'''(0)}{3!}=\frac{8}{6}$.

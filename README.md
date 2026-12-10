@@ -236,3 +236,32 @@ allenamento/build.py   genera allenamento/dist/allenamento.html (riusa guida/, e
 La build si ferma se: un Vero/Falso reale non sta in una regola, l'opzione «Giusta» di una guida non coincide con la chiave
 del quesito, una guida cita una derivazione che non esiste, o un metodo non coincide con la ricetta del piano.
 Dopo una modifica: `python3 allenamento/build.py` dalla radice, dopo `esercizi/build.py`.
+
+## Capitoli 9 e 10
+
+`capitoli910/` è il settimo documento: un portale per studiare **a fondo** gli ultimi due capitoli (equazioni
+differenziali e serie), che pesano circa un quarto dei quesiti reali (108 su 417: 55 Vero/Falso e 53 multiple).
+
+- **Dieci sezioni, cinque tappe ciascuna:** teoria (con figure e una nota «come si presenta all'esame»), enunciati da
+  sapere, Vero/Falso per concetto, multiple per metodo con esempi svolti passo per passo, domanda aperta di teoria.
+- **Contenuto:** 12 concetti (36 regole) che coprono tutti i 55 Vero/Falso reali, 30 esempi svolti su quesiti reali
+  (135 passi, 19 derivazioni), 20 enunciati, e per la sezione 10.5, che nei fogli non esce mai da sola, 10 Vero/Falso
+  nuovi segnati come tali.
+- **Strumenti:** due alberi decisionali (che criterio per la serie, che tipo di equazione), il generatore della soluzione
+  particolare per somiglianza, le somme parziali, il grafico di esistenza/unicità/esplosione per Cauchy, il calcolatore
+  della variabile composta e le tabelle di riferimento.
+- **Esame, simulazione, ripasso a intervalli e stima dei punti** sulla sola parte dei capitoli 9 e 10; la stima non
+  compare prima di 6 Vero/Falso e 4 multiple diverse.
+
+I progressi restano nel browser e, quando la pagina è aperta da claude.ai, nell'account (`data/users/<id>/capitoli910`).
+
+```
+capitoli910/content/   sezioni-*, concetti-*, nuovi-*, guide-*, derivazioni-*, strumenti-*, riferimenti-*, pagine-*
+capitoli910/js/        1-core (stato, stima), 2-play, 3-views, 4-sim, 5-tools, 9-main (percorsi, eventi)
+capitoli910/style.css  page.html   struttura e stile
+capitoli910/build.py   genera capitoli910/dist/capitoli910.html (riusa allenamento/build.py, guida/ ed esercizi/dist)
+```
+
+La build si ferma se: un Vero/Falso reale dei capitoli 9 e 10 non sta in una regola, l'opzione «Giusta» di una guida non
+coincide con la chiave del quesito, una guida cita una derivazione che non esiste, o un nodo degli alberi rimanda a un
+nodo che non c'è. Dopo una modifica: `python3 capitoli910/build.py` dalla radice, dopo `esercizi/build.py`.
