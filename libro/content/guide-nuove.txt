@@ -1,0 +1,163 @@
+@guida p260114a07
+metodo: dubbi
+titolo: Un quadrato nascosto: quando l'Hessiana non decide
+riconosci: $f(x,y)=x^2+y^4+2xy^2$ e opzioni sul minimo: «vale $0$ lungo una curva», «può essere negativa». Non c'è nessun punto da classificare: si chiede com'è fatta la funzione.
+
+@passo
+t: Guardare la funzione prima di derivare
+fa: Contiamo le potenze: $x^2$, $y^4$ e il termine misto $2xy^2$.
+conto: $$x^2+2xy^2+y^4=(x+y^2)^2.$$
+perche: $y^4$ è il quadrato di $y^2$, e il termine misto è il doppio prodotto di $x$ e $y^2$. Quando una funzione polinomiale ha questa forma conviene riconoscere il quadrato prima di calcolare gradiente e Hessiana: la risposta si legge subito, senza conti.
+
+@passo
+t: Il segno
+fa: Un quadrato non è mai negativo.
+conto: $$f(x,y)=(x+y^2)^2\ge0\quad\text{per ogni }(x,y).$$
+perche: Quindi $f$ non può assumere valori negativi: l'opzione 2 è falsa. Inoltre $f\ge0$ e il valore $0$ viene davvero raggiunto (nel passo seguente), quindi $0$ è il minimo.
+
+@passo
+t: Dove vale zero
+fa: Un quadrato è zero solo quando la base è zero.
+conto: $$f(x,y)=0\iff x+y^2=0\iff x=-y^2.$$
+perche: Il minimo è assunto in tutti i punti della parabola $x=-y^2$. L'opzione 3 scrive proprio $x+y^2=0$. L'opzione 1 scrive $x^2+y=0$, cioè la parabola con i ruoli scambiati. Un punto che la soddisfa, come $(1,-1)$, dà $f(1,-1)=1+1+2=4\ne0$.
+
+@passo
+t: Perché l'Hessiana qui non aiuta
+fa: Calcoliamo gradiente e Hessiana lungo la parabola.
+conto: $$\nabla f=\big(2x+2y^2,\ 4y^3+4xy\big)=\big(2(x+y^2),\ 4y(y^2+x)\big),\qquad H=\begin{pmatrix}2&4y\\4y&12y^2+4x\end{pmatrix}.$$
+perche: Su $x=-y^2$ il gradiente si annulla in ogni punto: sono tutti punti critici, e sono tutti di minimo. L'Hessiana ha $\det H=2(12y^2+4x)-16y^2=8x+8y^2=8(x+y^2)$, che vale $0$ proprio su quella curva. Quando $\det H=0$ il test non conclude, e qui si vede il motivo: i punti critici non sono isolati ma formano una curva lungo cui $f$ è costante.
+origine: hess-crit
+
+@opzioni
+1: Dice che il minimo è assunto dove $x^2+y=0$: è la parabola sbagliata. In $(1,-1)$ vale $f=4$, non $0$.
+2: Dice che $f$ può essere negativa: falso, è un quadrato.
+3: Giusta. $f=(x+y^2)^2$ vale $0$ esattamente quando $x+y^2=0$, e altrove è positiva.
+4: Falsa, perché la 3 è vera.
+
+@ricorda
+Davanti a una funzione polinomiale con termini misti di grado diverso, prima si cerca un quadrato (o una somma di quadrati) da completare. Se la riconosci, il minimo, il segno e i punti in cui vale zero si leggono senza derivare. Quando l'Hessiana ha determinante nullo, la funzione si studia direttamente, come qui.
+
+@guida p250205a08
+metodo: dubbi
+titolo: Punti critici con un valore assoluto
+riconosci: $f(x,y)=|xy|(x+y-2)$ e la domanda «quanti punti critici ha». Il modulo moltiplica un fattore che cambia segno, quindi $f$ non è derivabile ovunque.
+
+@passo
+t: Dove $f$ è derivabile
+fa: Dividiamo il piano usando il segno di $xy$.
+conto: $$xy>0:\ f=xy(x+y-2)=g(x,y);\qquad xy<0:\ f=-g(x,y);\qquad xy=0:\ \text{da studiare a parte}.$$
+perche: Il valore assoluto $|xy|$ si toglie solo sapendo il segno di $xy$. Nei quadranti aperti $f$ coincide con $g$ oppure con $-g$, entrambe polinomi: derivabili ovunque. Sugli assi $xy=0$ il modulo ha uno spigolo e va controllato punto per punto.
+
+@passo
+t: Punti critici nei quadranti
+fa: Annulliamo il gradiente di $g=x^2y+xy^2-2xy$.
+conto: $$\nabla g=\big(y(2x+y-2),\ x(x+2y-2)\big)=(0,0).$$
+perche: Con $x,y\ne0$ restano $2x+y=2$ e $x+2y=2$, da cui $x=y=\frac23$. Questo punto ha $xy>0$, quindi sta davvero nel quadrante dove $f=g$: è un punto critico. Cambiare segno a $g$ non cambia dove il gradiente si annulla, ma nei quadranti con $xy<0$ la soluzione $\left(\frac23,\frac23\right)$ non cade: lì non ci sono punti critici.
+
+@passo
+t: Gli assi: dove lo spigolo sparisce
+fa: Studiamo $f$ vicino a un punto $(a,0)$ dell'asse $x$.
+conto: $$f(a+h,k)=|a+h|\,|k|\,(a+h+k-2)\approx|a|\,(a-2)\,|k|.$$
+perche: Se $a(a-2)\ne0$ il termine $|k|$ è uno spigolo e $f$ non è derivabile in direzione $y$: il punto non è critico. Se invece $a=2$ il fattore $(a-2)$ si annulla, lo spigolo scompare e rimane $f=O(|k|\cdot\|(h,k)\|)=o(\|(h,k)\|)$: $f$ è differenziabile con gradiente nullo, quindi $(2,0)$ è critico. Lo stesso accade in $(0,2)$ per l'asse $y$.
+origine: abs-diff
+
+@passo
+t: L'origine e il conteggio
+fa: Controlliamo $(0,0)$ e contiamo.
+conto: $$|f(h,k)|=|hk|\,|h+k-2|\le3|hk|\le\tfrac32\,(h^2+k^2)=o(\|(h,k)\|)\ \Rightarrow\ \nabla f(0,0)=(0,0).$$
+perche: Nell'origine il prodotto $|hk|$ è di secondo ordine, quindi $f$ è differenziabile con gradiente nullo: è critico. I punti critici sono $(0,0)$, $(2,0)$, $(0,2)$ e $\left(\frac23,\frac23\right)$: sono quattro.
+
+@opzioni
+1: Un solo punto critico: è quello nel quadrante, che è facile da trovare, ma si dimenticano i tre sugli assi.
+2: Si arriva a due contando, per esempio, solo $(0,0)$ e $\left(\frac23,\frac23\right)$ e dimenticando che il fattore $x+y-2$ si annulla anche in $(2,0)$ e $(0,2)$, dove lo spigolo del modulo sparisce.
+3: Giusta. $(0,0)$, $(2,0)$, $(0,2)$ e $\left(\frac23,\frac23\right)$.
+4: Falsa, perché la 3 è vera.
+
+@ricorda
+Con un valore assoluto nel prodotto si procede in due tempi: nelle zone dove il modulo si toglie si cerca $\nabla=0$ come al solito; sulle curve dove il modulo si annulla un punto è critico solo se lì sparisce lo spigolo, cioè se il fattore che moltiplica il modulo vale zero nel punto (o se il punto è un massimo o un minimo di quel prodotto).
+
+@guida p250122a07
+metodo: limiti
+titolo: Limite con Taylor e moduli al denominatore
+riconosci: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{e^{x-y}-x-1+y}{2|x|+|y|}$ con opzioni «non esiste», «$0$», «$\frac12$». Il denominatore ha i moduli, il numeratore un esponenziale.
+
+@passo
+t: Che cosa c'è nel numeratore
+fa: Raggruppiamo i termini in $t=x-y$.
+conto: $$e^{x-y}-x-1+y=e^{t}-1-t\qquad(t=x-y).$$
+perche: $-x+y=-(x-y)=-t$, quindi il numeratore è proprio $e^t-1-t$: l'esponenziale a cui si tolgono i primi due termini di Taylor. In due variabili basta una sola variabile $t$.
+origine: taylor-eq
+
+@passo
+t: Gli ordini di grandezza
+fa: Confrontiamo il numeratore con il denominatore.
+conto: $$e^{t}-1-t=\frac{t^2}2+o(t^2),\qquad 2|x|+|y|\ \text{è di ordine }1.$$
+perche: Il numeratore è di secondo ordine in $t$, e $t$ è piccolo quanto $x$ e $y$. Il denominatore è di primo ordine. Un numeratore di ordine superiore al denominatore dà un limite uguale a zero. Questo è il candidato.
+
+@passo
+t: Provare due percorsi
+fa: Calcoliamo il limite lungo gli assi.
+conto: $$y=0:\ \frac{e^x-1-x}{2|x|}\sim\frac{x^2}{4|x|}\to0;\qquad x=0:\ \frac{e^{-y}-1+y}{|y|}\sim\frac{y^2}{2|y|}\to0.$$
+perche: Coerente con il candidato $0$, ma due percorsi non dimostrano un limite: dimostrano solo che, se esiste, vale $0$. Per chiudere serve una maggiorazione valida in tutto un intorno.
+
+@passo
+t: La maggiorazione
+fa: Maggioriamo il rapporto con qualcosa che tende a zero.
+conto: $$|e^t-1-t|\le t^2\ \ (|t|\le1),\qquad t^2=(x-y)^2\le(|x|+|y|)^2\le(|x|+|y|)(2|x|+|y|).$$
+perche: Per $|t|\le1$ si ha $e^t-1-t=\frac{t^2}2+\frac{t^3}6+\cdots$, e in valore assoluto non supera $\left(\frac12+\frac16+\frac1{24}+\cdots\right)t^2=(e-2)\,t^2<t^2$. Poi $|x-y|\le|x|+|y|$ e $|x|+|y|\le2|x|+|y|$. Dividendo per $2|x|+|y|$:
+$$\left|\frac{e^{x-y}-x-1+y}{2|x|+|y|}\right|\le|x|+|y|\xrightarrow[(x,y)\to(0,0)]{}0,$$
+e per il teorema del confronto il limite vale $0$.
+
+@opzioni
+1: Dice che il limite non esiste: falso, esiste e si dimostra con la maggiorazione. I moduli al denominatore suggeriscono i percorsi, ma tutti danno $0$.
+2: Giusta. Il numeratore è di secondo ordine, il denominatore di primo: il rapporto va a $0$.
+3: Il valore $\frac12$ è il coefficiente $\frac{t^2}2$ dello sviluppo, ma si è dimenticato che il denominatore è di primo ordine: dividendo $t^2$ per un infinitesimo di ordine $1$ non resta una costante.
+4: Falsa, perché la 2 è vera.
+
+@ricorda
+Per un limite in due variabili si confrontano gli ordini: se il numeratore è di ordine più alto del denominatore, il limite è zero. I percorsi servono a trovare il candidato; la maggiorazione con il teorema del confronto serve a dimostrarlo.
+
+@guida p250205a07
+metodo: limiti
+titolo: Limite in un punto diverso dall'origine
+riconosci: $\displaystyle\lim_{(x,y)\to(1,0)}\frac{y^2\ln x+\sin\big((x-1)^2+y^2\big)}{(x-1)^2+y^2}$ con opzioni «non esiste», «$0$», «$1$». Il punto non è l'origine, e il denominatore è la distanza al quadrato dal punto.
+
+@passo
+t: Spostare il punto nell'origine
+fa: Poniamo $u=x-1$.
+conto: $$(x,y)\to(1,0)\iff(u,y)\to(0,0),\qquad\ln x=\ln(1+u),\qquad(x-1)^2+y^2=u^2+y^2.$$
+perche: Con la traslazione il punto diventa l'origine e il denominatore diventa $u^2+y^2$, il quadrato della distanza. Le tecniche per i limiti in $(0,0)$ (stime, equivalenze) valgono tutte.
+
+@passo
+t: Spezzare la frazione
+fa: Scriviamo il limite come somma di due limiti.
+conto: $$\frac{y^2\ln(1+u)+\sin(u^2+y^2)}{u^2+y^2}=\underbrace{\frac{y^2}{u^2+y^2}\,\ln(1+u)}_{A}+\underbrace{\frac{\sin(u^2+y^2)}{u^2+y^2}}_{B}.$$
+perche: Il numeratore ha due addendi di natura diversa, e il denominatore è lo stesso. Spezzare è lecito se ciascun pezzo ha limite (la somma dei limiti è il limite della somma); lo si verifica pezzo per pezzo.
+
+@passo
+t: Il pezzo $B$: un limite notevole
+fa: Poniamo $s=u^2+y^2\to0$.
+conto: $$B=\frac{\sin s}{s}\to1.$$
+perche: Il denominatore è proprio l'argomento del seno, e tende a zero: è il limite notevole $\frac{\sin s}{s}\to1$, a una variabile dopo aver posto $s=u^2+y^2$.
+origine: taylor-eq
+
+@passo
+t: Il pezzo $A$: limitato per infinitesimo
+fa: Stimiamo il primo fattore.
+conto: $$0\le\frac{y^2}{u^2+y^2}\le1,\qquad\ln(1+u)\to0\ \Longrightarrow\ A\to0.$$
+perche: Il fattore $\frac{y^2}{u^2+y^2}$ non ha limite (vale $0$ sull'asse $u$ e $1$ sull'asse $y$), ma è sempre compreso tra $0$ e $1$. Moltiplicato per $\ln(1+u)$, che tende a zero, dà un infinitesimo: «limitata per infinitesima» fa zero. Il fatto che il primo fattore dipenda dal percorso non conta.
+
+@passo
+t: Somma
+fa: Mettiamo insieme i due limiti.
+conto: $$\lim=0+1=1.$$
+perche: Entrambi i pezzi hanno limite, quindi il limite della somma è la somma dei limiti: $1$.
+
+@opzioni
+1: Dice che il limite non esiste: si lascia ingannare dal fattore $\frac{y^2}{u^2+y^2}$ che dipende dal percorso. Ma è moltiplicato per un infinitesimo.
+2: Il valore $0$ è il limite del pezzo $A$: si è trascurato il pezzo $B$, che tende a $1$.
+3: Giusta. $A\to0$ e $B\to1$.
+4: Falsa, perché la 3 è vera.
+
+@ricorda
+Quando il punto non è l'origine si trasla, e si spezza il numeratore se i due addendi hanno comportamenti diversi. Un fattore che dipende dal percorso ma resta limitato non rovina il limite se è moltiplicato per un infinitesimo.

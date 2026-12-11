@@ -265,3 +265,39 @@ capitoli910/build.py   genera capitoli910/dist/capitoli910.html (riusa allenamen
 La build si ferma se: un Vero/Falso reale dei capitoli 9 e 10 non sta in una regola, l'opzione «Giusta» di una guida non
 coincide con la chiave del quesito, una guida cita una derivazione che non esiste, o un nodo degli alberi rimanda a un
 nodo che non c'è. Dopo una modifica: `python3 capitoli910/build.py` dalla radice, dopo `esercizi/build.py`.
+
+## Il libro
+
+`libro/` è l'ottavo documento e il solo pensato per essere **letto di seguito**, senza scrivere: la teoria dei dieci
+capitoli in ordine di corso, con dentro, sezione per sezione, ciò che serve per l'esame. Dopo la teoria di ogni
+sezione c'è «All'esame»: i concetti dei Vero/Falso con la regola, il «Falso, se dicono» e i quesiti reali in cui sono
+usciti; poi le multiple, con il metodo (la scheda compare nella prima sezione in cui serve) e un esempio svolto passo per
+passo su un quesito reale. Chiude una sezione una riga di «Controllo a mente»: al massimo tre Vero/Falso reali con la
+risposta nascosta, da svelare con un tocco.
+
+- **Due modi di lettura.** «Completo» (circa 8 ore e mezza di lettura, 150 parole al minuto) e «Essenziale»
+  (circa 6 ore), che ripiega le 31 sezioni occasionali o mai chieste, con il pulsante «Leggi comunque».
+- **Contenuto:** 52 sezioni, 37 concetti (104 regole che coprono tutti i 186 Vero/Falso reali), 58 esempi svolti
+  (54 dalle guide esistenti, 4 nuovi, in `libro/content/guide-nuove.txt`) più 10 casi del portale dove una sezione ha
+  multiple reali ma nessuna guida, 49 derivazioni, 34 domande aperte di teoria, il formulario a fine capitolo.
+  Solo quesiti reali: nessun esercizio generato.
+- **Lettura:** apertura («Come leggere questo libro» e «L'esame in dieci minuti»), pagina finale con la lista
+  dell'ultimo giorno, tempo di lettura per sezione e per capitolo, segnalibro e «Riprendi da qui», corpo del testo,
+  larghezza della colonna e tema (automatico, chiaro, seppia, scuro) regolabili, «Pensa prima» (le soluzioni restano
+  chiuse), data dell'esame con i minuti al giorno che servono.
+- **Ripasso senza scrivere:** «Da rivedere» (sezioni segnate da rileggere e carte non sapute) e `#/carte`, un mazzo
+  di 157 carte (regole dei Vero/Falso e «da dove parti?» per le multiple), sessioni da 15.
+- **Progressi:** sezioni lette, da rileggere, carte, modo, data dell'esame e segnalibro restano nel browser e, quando
+  la pagina è aperta da claude.ai, nell'account (`data/users/<id>/libro`), con unione per chiave (vale il valore più
+  recente). Il corpo del testo, la colonna e il tema sono preferenze del dispositivo e non si sincronizzano.
+
+```
+libro/content/   apertura.md, finale.md, guide-nuove.txt (le quattro guide aggiunte)
+libro/js/        1-core (dati, stato, salvataggio), 2-render (sezione, concetti, guide), 3-views (copertina, capitoli, carte, indice), 9-main (percorsi ed eventi)
+libro/style.css  page.html   stile (sopra quello di guida/) e struttura
+libro/build.py   genera libro/dist/libro.html (riusa allenamento/, guida/, capitoli910/, manuale/ ed esercizi/dist)
+```
+
+La build si ferma se: un Vero/Falso reale non sta in una sola regola, il metodo o la chiave di una guida non coincidono
+con la ricetta o con il quesito, una guida cita una derivazione che non c'è. I tempi di lettura sono una stima. Dopo una
+modifica: `python3 libro/build.py` dalla radice, dopo `esercizi/build.py`.
