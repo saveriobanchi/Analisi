@@ -263,4 +263,43 @@ for lhs, rhs in chk:
     ok(eq0(sp.expand_trig(lhs) - rhs) or eq0(lhs - rhs), "identita' %s = %s" % (lhs, rhs))
 ok([sin(k) for k in (0, pi / 6, pi / 4, pi / 3, pi / 2)] == [0, R(1, 2), sqrt(2) / 2, sqrt(3) / 2, 1], "sin in 0, pi/6, pi/4, pi/3, pi/2")
 
+# ----------------------------------------------------------------------------- versione da ricopiare a mano
+print("\n-- foglio a mano --")
+kk = symbols("k", positive=True)
+gk = kk * rho**2
+ok(eq0(sp.sqrt(1 + diff(gk, rho)**2) - sqrt(1 + 4 * kk**2 * rho**2)), "paraboloide z=k rho^2: sqrt(1+g'^2)=sqrt(1+4k^2 rho^2)")
+ok(eq0(sqrt(1 + 4 * R(1, 2)**2 * rho**2) - sqrt(1 + rho**2)), "k=1/2 (2z=x^2+y^2): sqrt(1+rho^2)")
+gr = sqrt(1 + rho**2)
+ok(eq0(1 + diff(gr, rho)**2 - (1 + 2 * rho**2) / (1 + rho**2)), "iperboloide: 1+g'^2=(1+2rho^2)/(1+rho^2)")
+gs = sqrt(Rp**2 - rho**2)
+ok(eq0(1 + diff(gs, rho)**2 - Rp**2 / (Rp**2 - rho**2)), "semisfera: 1+g'^2=R^2/(R^2-rho^2)")
+ok(eq0(sqrt(1 + diff(rho, rho)**2) - sqrt(2)), "cono z=rho: sqrt(1+g'^2)=sqrt2")
+# V/F: direzionali ovunque ma non differenziabile
+th_ = symbols("theta_", real=True)
+fd = x**2 * y / (x**2 + y**2)
+dirv = sp.simplify(fd.subs({x: t * cos(th_), y: t * sin(th_)}) / t)
+ok(eq0(dirv - cos(th_)**2 * sin(th_)), "x^2 y/(x^2+y^2): derivata direzionale in 0 = cos^2(th) sin(th)")
+ok(sp.simplify(dirv.subs(th_, pi / 4)) != 0, "...ma gradiente nullo darebbe 0 ovunque: non differenziabile")
+# V/F: rette uguali, limite diverso
+fl2 = x**2 * y / (x**4 + y**2)
+mm = symbols("m", real=True)
+ok(limit(fl2.subs({x: t, y: mm * t}), t, 0) == 0 and sp.simplify(fl2.subs({x: t, y: t**2})) == R(1, 2), "x^2 y/(x^4+y^2): 0 sulle rette, 1/2 su y=x^2")
+# Hessiana: esempi
+Hh = lambda f_: Matrix([[diff(f_, x, 2), diff(f_, x, y)], [diff(f_, x, y), diff(f_, y, 2)]])
+ok(Hh(x**2 + 2 * y**2 + 4 * x * y).det() < 0, "x^2+2y^2+4xy: det H<0, sella")
+ok(Hh(x**2 - (y - 2)**2).subs(y, 2).det() < 0, "x^2-(y-2)^2: sella in (0,2)")
+a_, b_, c_ = symbols("a_ b_ c_", real=True)
+ok(sp.expand(Hh(a_ * x**2 + b_ * x * y + c_ * y**2).det() - (4 * a_ * c_ - b_**2)) == 0, "Hessiana dal grado 2: det H = 4ac-b^2")
+ok(solveset(36 - symbols("w", real=True)**2 > 0, symbols("w", real=True), S.Reals) == Interval.open(-6, 6), "a11=4, a22=9: det>0 <=> |a12|<6")
+# ODE: y''-3y'=e^{3t}
+ok(check_particular(exp(3 * tt), R(1, 3) * tt * exp(3 * tt), -3, 0), "y''-3y'=e^{3t}: y_P = t e^{3t}/3")
+# curve e integrali
+ok(integrate(sqrt(2**2 + 1**2), (t, 0, 2)) == 2 * sqrt(5), "(2t,t) su [0,2]: lunghezza 2 sqrt5")
+ok(integrate(r**2 * r**2 * sin(ph), (r, 0, 1), (ph, 0, pi), (th, 0, 2 * pi)) == 4 * pi / 5, "int_{B1} (x^2+y^2+z^2) = 4 pi/5")
+ok(sp.simplify(integrate(sin(th)**2, (th, 0, pi / 2)) - pi / 4) == 0 and integrate(sin(th)**3, (th, 0, pi / 2)) == R(2, 3)
+   and sp.simplify(integrate(sin(th)**4, (th, 0, pi / 2)) - 3 * pi / 16) == 0 and integrate(cos(th)**2, (th, 0, 2 * pi)) == pi, "integrali in theta")
+# raggio con termini dominanti: (3/7)^n => R = 7/3
+nn = symbols("nn", positive=True)
+ok(limit(((sqrt(nn) * 2**nn + 3**nn) / (nn**3 * 4**nn + 7**nn) / (R(3, 7)**nn)), nn, oo) == 1, "termini dominanti ~ (3/7)^n, R=7/3")
+
 print("\nTutti i controlli superati: %d" % n_ok)

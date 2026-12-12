@@ -356,3 +356,22 @@ Per rifarlo, dalla radice: `python3 formulario/build.py && node formulario/rende
 ogni blocco e segnala se una colonna sborda o se una formula TeX è sbagliata. Il corpo è a 6,55 pt (carattere Carlito):
 è piccolo, va provato su una stampa vera. Il foglio è in bianco e nero (titoli su fondo nero, trappole in grigio).
 Dopo una modifica al contenuto: `python3 formulario/verifica.py`.
+
+### Versione da ricopiare a mano
+
+`formulario/dist/a-mano.pdf` è la versione per chi **deve scrivere il formulario a mano**. Due facce, due colonne
+per faccia, righe da 4,5 mm (scrittura piccola ma leggibile, circa 48 caratteri per riga): contiene solo ciò che non si
+ricorda con sicurezza (formule lunghe, tabelle, procedure, controesempi). Il **fronte** è per le sette multiple, nell'ordine
+in cui escono; il **retro** per punteggio e strategia, le regole dei Vero/Falso con i controesempi e qualche formula di
+contorno. Un cerchietto al posto del pallino segna le righe da saltare per prime se lo spazio finisce; i numeretti grigi
+(quante volte la regola è uscita nei Vero/Falso reali) non si ricopiano.
+
+```
+formulario/mano-fronte.txt, mano-retro.txt   contenuto (sintassi di build.py, più `~ ` riga facoltativa e `{7}` numeretto grigio)
+formulario/build_mano.py                     python3 formulario/build_mano.py  ->  dist/a-mano.html
+formulario/render.js                         node formulario/render.js a-mano   ->  dist/a-mano.pdf (misura ogni colonna, anche senza righe facoltative)
+```
+
+Capienza misurata: tutte e quattro le colonne occupano il 93-97% dello spazio; togliendo le righe facoltative scende al
+74-93%. Se la scrittura è più grande di 4,5 mm a riga, si salta dalle righe con il cerchietto. Le formule nuove o cambiate
+sono controllate in `formulario/verifica.py` (167 controlli in tutto).

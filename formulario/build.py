@@ -32,6 +32,7 @@ def inline(s):
 
     t = re.sub(r"\$([^$]+)\$", keep, s)
     t = html.escape(t, quote=False)
+    t = re.sub(r"\{(\d+)\}", r'<span class="n">\1</span>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"//(.+?)//", r"<i>\1</i>", t)
     return re.sub(r"\x00(\d+)\x00", lambda m: maths[int(m.group(1))], t)
@@ -77,6 +78,8 @@ def render_blocks(lines):
             cur = True
         elif ln.startswith("- "):
             out.append('<p class="i">%s</p>' % inline(ln[2:]))
+        elif ln.startswith("~ "):
+            out.append('<p class="i o">%s</p>' % inline(ln[2:]))
         elif ln.startswith("! "):
             out.append('<p class="w"><span class="x">!</span>%s</p>' % inline(ln[2:]))
         elif ln.startswith("= "):

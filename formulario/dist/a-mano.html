@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Formulario da ricopiare a mano</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#111}
+body{font-family:Carlito,Calibri,"Liberation Sans",Arial,sans-serif;font-size:10.6pt;line-height:4.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:7mm 8mm 6mm 11mm;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.top{font-size:9.6pt;font-weight:700;line-height:4.5mm;border-bottom:0.8pt solid #1d3b8b;padding-bottom:1mm;margin-bottom:2mm;color:#1d3b8b}
+.top b{font-weight:700}
+.cols{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:0}
+.col{display:flex;flex-direction:column;gap:2.2mm;min-height:0;padding:0 3.2mm 0 0;overflow:visible}
+.col+.col{border-left:0.5pt dashed #999;padding:0 0 0 3.6mm}
+.b{break-inside:avoid;position:relative}
+.b h2{font-size:11.2pt;line-height:4.8mm;margin:0 0 .6mm;font-weight:700;color:#1d3b8b;border-bottom:0.7pt solid #1d3b8b;padding-bottom:.1mm}
+.b p{margin:0 0 .5mm}
+.b p.i{padding-left:3mm;text-indent:-3mm;position:relative}
+.b p.i::before{content:"\2022\00a0\00a0";}
+.b p.i.o::before{content:"";display:inline-block;width:2mm;height:2mm;border:0.6pt solid #777;border-radius:50%;margin:0 1mm 0 0;vertical-align:-.15mm}
+.b p.w{padding-left:3.6mm;text-indent:-3.6mm}
+.b p.w .x{display:inline-block;color:#b3261e;font-weight:700;width:3.6mm;text-indent:0;text-align:left}
+.b p.e{text-align:center;margin:.3mm 0 .6mm}
+.b table{border-collapse:collapse;width:100%;margin:.4mm 0 .8mm}
+.b td{border:0.5pt solid #444;padding:.2mm 1mm;vertical-align:top;line-height:4.5mm}
+span.n{font-size:7.6pt;color:#888;font-weight:400;vertical-align:.8mm;margin-left:.5mm;letter-spacing:0}
+mjx-container{margin:0 !important;text-indent:0;line-height:0}
+mjx-container[jax="SVG"]{display:inline-block}
+mjx-container svg{vertical-align:middle}
+b{font-weight:700}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'none',scale:1.02},startup:{typeset:false}};</script>
+<script src="file:///home/user/Analisi/node_modules/mathjax/es5/tex-svg.js"></script>
+</head><body>
+<div class="page front"><div class="top"><b>FRONTE · le 7 multiple</b> (ogni foglio: cap. 2 · 3 · 5 · 7 · 8 · 9 · 10). Sbagliare costa −1: rispondi se escludi almeno 1 opzione su 4. Il tuo risultato non c'è? Rifai il conto prima di «Nessuna delle precedenti».</div><div class="cols"><div class="col"><section class="b"><h2>Cap. 2 · Funzione a tratti, derivate</h2>
+<p>\(f=g\) fuori da \(P_0\), \(f(P_0)=a\). Tre passi:</p>
+<p class="i"><b>Continua</b> \(\iff\lim g=a\). Esiste: \(|g-a|\le h(\rho)\to0\) (polari, \(h\) senza \(\theta\)). Non esiste: 2 percorsi (\(y=mx\); con \(x^4+y^2\): \(y=mx^2\)).</p>
+<p class="i"><b>Parziali per definizione</b>: \(f_x=\lim\frac{f(t,0)-a}{t}\), idem \(f_y\). Non derivare \(g\).</p>
+<p class="i"><b>Diff.</b> \(\iff\lim\frac{f(h,k)-a-f_xh-f_yk}{\sqrt{h^2+k^2}}=0\).</p>
+<p class="i"><b>Grado</b> \(d=a+b-2c\) in \(\frac{x^ay^b}{(x^2+y^2)^c}\): continua \(\iff d&gt;0\); diff. se \(d&gt;1\); \(d=1\) solo se lineare. Con \(x^4+y^2\): pesi \(x{:}1,\ y{:}2\).</p>
+<p class="i"><b>Direzionale</b> (\(|v|=1\)): \(\partial_vf=\nabla f\cdot v\) (\(f\) diff.); massimo \(|\nabla f|\) lungo \(\nabla f\); «derivata \(=c\)»: \(\nabla f\cdot v=c\).</p>
+</section>
+<section class="b"><h2>Cap. 3 · Estremi</h2>
+<p class="i"><b>Candidati</b>: \(\nabla f=0\) (fattorizza) <b>più</b> i punti non derivabili (\(|\cdot|\), radici). Su compatto: anche ogni lato parametrizzato e i vertici; confronta i valori.</p>
+<p class="i">\(\det H=f_{xx}f_{yy}-f_{xy}^2\): \(&gt;0\) e \(f_{xx}&gt;0\) min; \(&gt;0\) e \(f_{xx}&lt;0\) max; \(&lt;0\) sella; \(=0\) non decide: segno di \(f-f(P_0)\) (\(x^2+y^4\) min, \(x^2-y^4\) sella).</p>
+<p class="i"><b>Dal grado 2</b> in \(0\): \(ax^2+bxy+cy^2\Rightarrow\det H=4ac-b^2\).</p>
+<p class="i"><b>Con parametro</b>: \(ax^2+2bxy+cy^2\) definita \(\iff ac-b^2&gt;0\); indefinita \(\iff ac-b^2&lt;0\).</p>
+<p class="i"><b>\((g)^2+c\)</b>: vale \(c\) su \(g=0\), infiniti minimi. \(h(xy)\), \(h\) strett. crescente: sella in \(0\).</p>
+</section>
+<section class="b"><h2>Cap. 5 · Integrali doppi e tripli</h2>
+<p class="i"><b>Disegna il dominio.</b> Normale: \(a\le x\le b,\ g_1\le y\le g_2\). Cambia ordine se manca la primitiva (\(e^{y^2},\ \sin y^2,\ \frac{\sin y}y\)).</p>
+<p class="i"><b>Polari</b>: \(dx\,dy=\rho\,d\rho\,d\theta\). \(x^2+y^2\le2ax\): \(\rho\le2a\cos\theta\), \(|\theta|\le\frac\pi2\). \(x^2+y^2\le2ay\): \(\rho\le2a\sin\theta\), \(0\le\theta\le\pi\). Retta \(x=c\): \(\rho=\frac c{\cos\theta}\).</p>
+<p class="i"><b>Ellittiche</b> \(x=a\rho\cos\theta,\ y=b\rho\sin\theta\): \(dx\,dy=ab\,\rho\,d\rho\,d\theta\).</p>
+<p class="i"><b>Iperboli</b> \(1\le xy\le2\): \(u=xy,\ v=\frac yx\Rightarrow dx\,dy=\frac{du\,dv}{2v}\).</p>
+<p class="i">\(\int_0^{2\pi}\cos^2=\pi\); \(\int_0^{\pi/2}\sin^2=\frac\pi4\); \(\int_0^{\pi/2}\sin^3=\frac23\); \(\int_0^{\pi/2}\sin^4=\frac{3\pi}{16}\); \(\cos^2=\frac{1+\cos2\theta}2\).</p>
+<p class="i o"><b>Sferiche</b> \(dV=r^2\sin\varphi\,dr\,d\varphi\,d\theta\); cilindriche \(\rho\,d\rho\,d\theta\,dz\).</p>
+</section>
+<section class="b"><h2>Cap. 7 · Campi vettoriali</h2>
+<p class="i"><b>Lavoro</b> \(\int F(\gamma)\cdot\gamma'dt\). <b>Conservativo</b> \(\iff F=\nabla U\iff\) lavoro \(0\) su ogni chiusa. Test \(Q_x=P_y\) (3D: rot \(=0\)); il viceversa solo se il dominio è <b>semplicemente connesso</b>.</p>
+<p class="i"><b>Potenziale</b>: \(U=\int P\,dx+c(y)\); \(U_y=Q\Rightarrow c'(y)\). Controlla \(\nabla U=F\).</p>
+<p class="i"><b>Parametri</b>: \(Q_x=P_y\) identicamente. Fattore \(\mu\): \((\mu Q)_x=(\mu P)_y\).</p>
+<p class="i"><b>Green</b>: \(\oint P\,dx+Q\,dy=\iint(Q_x-P_y)\); area \(=\frac12\oint(x\,dy-y\,dx)\). Curva aperta: chiudi e sottrai.</p>
+</section></div>
+<div class="col"><section class="b"><h2>Cap. 8 · Superfici (esce in ogni prova)</h2>
+<table><tr><td>parametrica \(\mathbf r(u,v)\)</td><td>\(|\mathbf r_u\times\mathbf r_v|\,du\,dv\)</td></tr><tr><td>grafico \(z=g(x,y)\)</td><td>\(\sqrt{1+g_x^2+g_y^2}\,dx\,dy\)</td></tr><tr><td>radiale \(z=g(\rho)\)</td><td>\(\sqrt{1+g'^2}\;\rho\,d\rho\,d\theta\)</td></tr><tr><td>cono \(z=\rho\)</td><td>\(\sqrt2\,\rho\,d\rho\,d\theta\)</td></tr><tr><td>parab. \(z=k\rho^2\)</td><td>\(\rho\sqrt{1+4k^2\rho^2}\,d\rho\,d\theta\)</td></tr><tr><td>iperboloide \(z=\sqrt{1+\rho^2}\)</td><td>\(\rho\sqrt{\frac{1+2\rho^2}{1+\rho^2}}\,d\rho\,d\theta\)</td></tr><tr><td>semisfera \(z=\sqrt{R^2-\rho^2}\)</td><td>\(\frac{R\rho}{\sqrt{R^2-\rho^2}}\,d\rho\,d\theta\)</td></tr><tr><td>sfera</td><td>\(R^2\sin\varphi\,d\varphi\,d\theta\)</td></tr><tr><td>cilindro \(x^2+y^2=R^2\)</td><td>\(R\,d\theta\,dz\)</td></tr></table>
+<p class="i">\(\int\rho\sqrt{1+k\rho^2}\,d\rho=\frac{(1+k\rho^2)^{3/2}}{3k}\). Rotazione: \(\iint x^2d\sigma=\frac12\iint\rho^2d\sigma\).</p>
+<p class="i"><b>Flusso</b> \(\iint F\cdot n\,d\sigma=\pm\iint F(\mathbf r)\cdot\mathbf N\,du\,dv\); grafico verso l'alto: \(\iint(-Pg_x-Qg_y+R)\).</p>
+<p class="i"><b>Gauss</b> \(\iint_{\partial E}F\cdot n=\iiint_E\operatorname{div}F\) (aperta: chiudi e sottrai). <b>Stokes</b> \(\oint F\cdot d\mathbf r=\iint\operatorname{rot}F\cdot n\,d\sigma\).</p>
+</section>
+<section class="b"><h2>Cap. 9 · Equazioni differenziali</h2>
+<p class="i o"><b>Cauchy</b>: \(f_y\) continua \(\Rightarrow\) soluzione unica. \(y'=y^2,\ y(0)=1\): \(\frac1{1-t}\) esplode in \(t=1\).</p>
+<p class="i o"><b>Separabile</b> \(y'=a(t)b(y)\): \(b(\bar y)=0\Rightarrow y\equiv\bar y\); altrimenti \(\int\frac{dy}{b}=\int a\,dt\).</p>
+<p class="i"><b>Lineare</b> \(y'+ay=b\): \(y=e^{-A}\big(\int e^Ab+c\big)\), \(A'=a\).</p>
+<p class="i"><b>2° ordine</b> \(\lambda^2+p\lambda+q=0\): \(\Delta&gt;0\): \(c_1e^{\lambda_1t}+c_2e^{\lambda_2t}\); \(\Delta=0\): \((c_1+c_2t)e^{\lambda t}\); \(\alpha\pm i\beta\): \(e^{\alpha t}(c_1\cos\beta t+c_2\sin\beta t)\).</p>
+<table><tr><td>\(f(t)\)</td><td>\(y_P\)</td></tr><tr><td>\(P_m(t)e^{\mu t}\)</td><td>\(t^sQ_m(t)e^{\mu t}\), \(s\) = molteplicità di \(\mu\)</td></tr><tr><td>\(e^{\alpha t}(P\cos\beta t+Q\sin\beta t)\)</td><td>\(t^se^{\alpha t}(A\cos\beta t+B\sin\beta t)\), sempre seno <b>e</b> coseno</td></tr><tr><td>costante \(c\)</td><td>\(\frac cq\); se \(q=0\): \(\frac cp\,t\)</td></tr></table>
+<p class="i"><b>Scorciatoie</b> \(f=Ke^{\mu t}\), \(\chi=\lambda^2+p\lambda+q\): \(y_P=\frac{Ke^{\mu t}}{\chi(\mu)}\); radice semplice \(\frac{K\,te^{\mu t}}{2\mu+p}\); doppia \(\frac K2t^2e^{\mu t}\).</p>
+<p class="i">\(y''+\omega^2y=A\cos\omega t\Rightarrow y_P=\frac A{2\omega}t\sin\omega t\).</p>
+</section>
+<section class="b"><h2>Cap. 10 · Serie</h2>
+<p class="i"><b>Raggio</b> \(\sum a_n(x-x_0)^n\): \(R=\frac1\ell\), \(\ell=\lim\left|\frac{a_{n+1}}{a_n}\right|=\lim\sqrt[n]{|a_n|}\). Dentro converge; <b>agli estremi</b> studia la serie numerica.</p>
+<p class="i"><b>Dominanti</b>: \(\frac{\sqrt n2^n+3^n}{n^34^n+7^n}\sim\left(\frac37\right)^n\Rightarrow R=\frac73\).</p>
+<p class="i"><b>Variabile composta</b> \(z=g(x)\): trova \(R_z\); risolvi \(|g(x)|&lt;R_z\); poi studia \(g(x)=\pm R_z\). Es. \(\sum\frac{3^n}n\left(\frac x{x+1}\right)^n\): \(R_z=\frac13\Rightarrow-\frac14&lt;x&lt;\frac12\); \(-\frac14\) converge (Leibniz), \(\frac12\) diverge: \([-\frac14,\frac12)\).</p>
+<p class="i o"><b>Numeriche</b>: \(a_n\not\to0\Rightarrow\) diverge. \(\sum\frac1{n^p}\): \(p&gt;1\). \(\sum\frac1{n^a\ln^bn}\): \(a&gt;1\), o \(a=1,b&gt;1\).</p>
+</section></div></div></div>
+<div class="page back"><div class="top"><b>RETRO · Vero/Falso e strategia.</b> Per ogni frase: trova la freccia (\(\Rightarrow,\iff\)) e il suo verso, l'<b>ipotesi che manca</b>, il quantificatore; prova un controesempio. I V sono il 48%: nessuna risposta «di default». (I numeretti grigi non si ricopiano.)</div><div class="cols"><div class="col"><section class="b"><h2>Punteggio e metodo</h2>
+<p class="i">Soglia <b>16</b> punti. Vecchia (max 33): V/F +2/−1 (<b>rispondi sempre</b>), multipla +3/−1. Nuova (max 27): V/F +1/−1 (<b>solo se propendi</b>), multipla +3/−1; sopra 16 si correggono i 2 svolgimenti scritti.</p>
+<p class="i">Multipla: escludi almeno 1 su 4 \(\to\) rispondi. 5 giuste = 15: il 16° viene dai V/F.</p>
+<p class="i">3 passate: sicuri · conti lunghi · decidi. Controllo: valore in un punto, deriva il risultato, dominio e segno.</p>
+<p class="i">Scritto V/F: enunciato \(\to\) teorema o controesempio \(\to\) conclusione.</p>
+</section>
+<section class="b"><h2>V/F · cap. 1–3</h2>
+<p class="i"><b>Limite</b><span class="n">5</span>: \(\lim f=\ell\Rightarrow\) ogni percorso dà \(\ell\); rette uguali non bastano. Negare: 2 percorsi diversi. Dimostrare: \(|f|\le g\,h\), \(g\) limitata, \(h\to0\).</p>
+<p class="i"><b>Weierstrass</b><span class="n">4</span>: continua + chiuso + limitato \(\Rightarrow\) max e min. Manca un'ipotesi: cade.</p>
+<p class="i"><b>Direzionale</b><span class="n">7</span>: \(\partial_vf=g'(0)\), \(g(t)=f(P_0+tv)\). \(=\nabla f\cdot v\) solo se \(f\) diff. e \(|v|=1\).</p>
+<p class="i"><b>Frecce</b><span class="n">8</span>: \(C^1\Rightarrow\) diff. \(\Rightarrow\) continua, parziali, direzionali. Mai il viceversa.</p>
+<p class="i o"><b>\(|g|h\)</b><span class="n">3</span>: non diff. dove \(g=0,\nabla g\ne0,h\ne0\); se \(h=0\) sì.</p>
+<p class="i"><b>Piano tg</b><span class="n">4</span>: stesso valore e gradiente \(\Rightarrow\) stesso piano. <b>Catena</b><span class="n">6</span>: \(\nabla f(\gamma(t_0))\cdot\gamma'(t_0)\).</p>
+<p class="i"><b>Schwarz</b><span class="n">4</span>: \(C^2\Rightarrow f_{xy}=f_{yx}\). Solo «derivabile 2 volte»: no.</p>
+<p class="i"><b>Fermat</b><span class="n">8</span>: \(\nabla f(P_0)\ne0\Rightarrow\) nessun estremo. Un estremo può stare dove \(f\) non è derivabile. Critico di \(f|_D\not\Rightarrow\) estremo assoluto.</p>
+<p class="i"><b>\(h(xy)\)</b><span class="n">4</span>, \(h\) strett. crescente: sella in \(0\). \((xy-1)^2-1\): infiniti minimi.</p>
+<p class="i"><b>Segno \(2\times2\)</b><span class="n">4</span>: def. positiva \(\iff a&gt;0,\ ac-b^2&gt;0\) (\(a_{11}=4,a_{22}=9\): \(|a_{12}|&lt;6\)).</p>
+<p class="i"><b>Hessiana</b><span class="n">10</span>: \(f_{xx},f_{yy}\) discordi \(\Rightarrow\) sella. Min \(\Rightarrow H\) semidef. positiva. Misto grande: sella (\(x^2+2y^2+4xy\)). Vicino a un fattore positivo conta l'altro: \(x^2-(y-2)^2\) sella.</p>
+</section>
+<section class="b"><h2>V/F · cap. 4–6</h2>
+<p class="i o"><b>Ellittiche</b><span class="n">2</span>: tra due ellissi \(=ab\times\) tra due cerchi (semiassi \(3,1\): fattore \(3\), non \(9\)).</p>
+<p class="i"><b>Operatori</b><span class="n">4</span>: \(\operatorname{rot}\nabla f=0\), \(\operatorname{div}\operatorname{rot}F=0\); \(\operatorname{div}\nabla f=\Delta f\ne0\).</p>
+<p class="i"><b>Domini</b><span class="n">6</span>: normale risp. \(x\not\Rightarrow\) risp. \(y\). \(x^2\le y\le x\) diventa \(y\le x\le\sqrt y\).</p>
+<p class="i o"><b>Tripli</b><span class="n">4</span>: per fili: tra le due superfici sopra l'ombra. \(\iiint_{B_1}(x^2+y^2+z^2)=\frac{4\pi}5\).</p>
+<p class="i"><b>Simmetrie</b><span class="n">6</span>: dominio simmetrico e \(f\) <b>dispari</b>: \(0\); <b>pari</b>: no (\(\cos xy\)).</p>
+<p class="i"><b>Curve</b><span class="n">5</span>: chiusa \(\gamma(a)=\gamma(b)\); semplice = niente ripassi. Stesso sostegno \(\not\Rightarrow\) stessi estremi. \(\int f\,ds\) non cambia col verso.</p>
+<p class="i o"><b>Lunghezza</b><span class="n">5</span>: \(\int|\gamma'|\); \((2t,t)\) su \([0,2]\): \(2\sqrt5\); grafico \(\sqrt{1+f'^2}\).</p>
+</section></div>
+<div class="col"><section class="b"><h2>V/F · cap. 7–10</h2>
+<p class="i"><b>Conservativo</b><span class="n">7</span>: \(\Rightarrow\) lavoro \(0\) su ogni chiusa. Una chiusa con lavoro \(\ne0\Rightarrow\) non cons.; una sola con lavoro \(0\) non basta.</p>
+<p class="i"><b>Dominio</b><span class="n">5</span>: irrot. + s. connesso \(\Rightarrow\) cons. Buco che si chiude: s.c.; buco \(\ge c&gt;0\): non s.c.</p>
+<p class="i"><b>Frecce</b><span class="n">6</span>: cons. \(\Rightarrow\) irrot.; irrot. \(\not\Rightarrow\) cons. Lavoro \(\ne0\) su una chiusa esclude cons., <b>non</b> irrot.</p>
+<p class="i"><b>Green/flusso</b><span class="n">5</span>: circuitazione \(\leftrightarrow\) rot; flusso uscente \(\leftrightarrow\) div. Normale al grafico: \((-f_x,-f_y,1)\).</p>
+<p class="i"><b>Esist./unicità</b><span class="n">8</span>: lineare con coeff. continui su \(I\ni t_0\): unica su tutto \(I\). \(y'=g(y)^2+1\): str. crescente, non per forza su \(\mathbb R\).</p>
+<p class="i o"><b>Monotonia</b><span class="n">4</span>: \(f&gt;0\) sempre: crescente. Una soluzione tra due equilibri ha segno fisso.</p>
+<p class="i o"><b>Separabili</b><span class="n">3</span>: \(x^2(y^2+5y)\) sì; \(xy^2+5\) no. <b>Lineari</b><span class="n">4</span>: somma sì, prodotto no.</p>
+<p class="i"><b>Omogenee 2°</b><span class="n">6</span>: \(e^t\) risolve \(y''-2y'+y=0\), non \(y''+2y'+y=0\).</p>
+<p class="i"><b>Struttura</b><span class="n">7</span>: \(L[\alpha y_O+\beta y_P]=\beta f\): solo \(\beta=1\). \(y''-3y'=e^{3t}\): \(y_P=\frac13te^{3t}\) (\(3\) è radice).</p>
+<p class="i"><b>Serie</b><span class="n">12</span>: \(a_n\not\to0\Rightarrow\) diverge; \(a_n\to0\not\Rightarrow\) converge. \(a_n=o(b_n)\), \(\sum b_n&lt;\infty\Rightarrow\sum a_n&lt;\infty\). Leibniz: serve \(a_n\downarrow0\).</p>
+<p class="i"><b>Potenze</b><span class="n">11</span>: converge in \(x_1\Rightarrow\) assolutamente per \(|x-x_0|&lt;|x_1-x_0|\) (aperto); non converge in \(x_1\Rightarrow\) non converge oltre; a pari distanza non si sa.</p>
+</section>
+<section class="b"><h2>Controesempi</h2>
+<table><tr><td>derivabile \(\Rightarrow\) continua</td><td>\(\frac{xy}{x^2+y^2}\) (\(f(0)=0\))</td></tr><tr><td>continua \(\Rightarrow\) derivabile</td><td>\(\sqrt{x^2+y^2}\) in \(0\)</td></tr><tr><td>\(\nabla f=0\Rightarrow\) estremo</td><td>\(x^2-y^2\): sella</td></tr><tr><td>\(H=0\Rightarrow\) sella</td><td>\(x^4+y^4\) min; \(x^4-y^4\) sella</td></tr><tr><td>irrot. \(\Rightarrow\) cons.</td><td>vortice \(\frac{(-y,x)}{x^2+y^2}\): circuitazione \(2\pi\)</td></tr><tr><td>\(a_n\to0\Rightarrow\) conv.</td><td>\(\sum\frac1n,\ \sum\frac1{n\ln n}\)</td></tr><tr><td>conv. \(\Rightarrow\) assol.</td><td>\(\sum\frac{(-1)^n}n\)</td></tr><tr><td>rette uguali \(\Rightarrow\) limite</td><td>\(\frac{x^2y}{x^4+y^2}\): \(0\) sulle rette, \(\frac12\) su \(y=x^2\)</td></tr><tr><td>direzionali ovunque \(\Rightarrow\) diff.</td><td>\(\frac{x^2y}{x^2+y^2}\)</td></tr><tr><td>Cauchy: sol. per ogni \(t\)</td><td>\(y'=y^2\): \(\frac1{1-t}\)</td></tr><tr><td>Cauchy: sol. unica</td><td>\(y'=2\sqrt{|y|}\): \(0\) e \(t^2\)</td></tr></table>
+</section>
+<section class="b"><h2>Per i limiti e le curve</h2>
+<p class="i o">\(t\to0\): \(e^t=1+t+\frac{t^2}2\); \(\sin t=t-\frac{t^3}6\); \(\cos t=1-\frac{t^2}2\); \(\ln(1+t)=t-\frac{t^2}2\); \(\arctan t=t-\frac{t^3}3\); \(\tan t=t+\frac{t^3}3\). Stime: \(|xy|\le\frac{x^2+y^2}2\); \(|x|\le\rho\).</p>
+<p class="i o">\(\operatorname{rot}F=(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)\). Lunghezze: cardioide \(8\), astroide \(6\), cicloide \(8\).</p>
+</section></div></div></div>
+</body></html>
