@@ -275,7 +275,7 @@ def main():
         right = [k for k in keys if opz[0]["f"][k].startswith("Giusta")]
         assert right == [str(ex[gid]["a"])], f"guida {gid}: giusta {right}, la chiave dice {ex[gid]['a']}"
         guides[gid] = {"id": gid, "m": b["f"]["metodo"], "t": il(b["f"]["titolo"]), "r": md(b["f"]["riconosci"]),
-                       "s": steps, "o": [md(re.sub(r"^Giusta\.?\s*", "", opz[0]["f"][k])) if k in right else md(opz[0]["f"][k])
+                       "s": steps, "o": [md(re.sub(r"^Giusta[.:]?\s*", "", opz[0]["f"][k])) if k in right else md(opz[0]["f"][k])
                                          for k in keys], "k": md(rc[0]["f"]["body"])}
     meths = []
     for b in methods:

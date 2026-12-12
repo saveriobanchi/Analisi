@@ -301,3 +301,38 @@ libro/build.py   genera libro/dist/libro.html (riusa allenamento/, guida/, capit
 La build si ferma se: un Vero/Falso reale non sta in una sola regola, il metodo o la chiave di una guida non coincidono
 con la ricetta o con il quesito, una guida cita una derivazione che non c'è. I tempi di lettura sono una stima. Dopo una
 modifica: `python3 libro/build.py` dalla radice, dopo `esercizi/build.py`.
+
+## L'essenziale
+
+`essenziale/` è il documento più corto e il solo pensato per **ridurre**, non per completare: due blocchi al giorno,
+poi basta. Nasce da un'analisi dei 33 fogli: le sette multiple di ogni foglio sono quasi sempre una per capitolo
+(2, 3, 5, 7, 8, 9, 10) e dentro ogni capitolo domina un solo tipo. Otto tipi «del nucleo» (superfici, serie di potenze,
+potenziale, somiglianza, funzioni a tratti, domini normali, coordinate polari, Hessiana) coprono in media 5,3 delle 7
+multiple degli ultimi sei appelli e il 59% di tutte le 231 multiple reali. Cinque multiple giuste fanno 15 punti, il
+sedicesimo viene dai Vero/Falso.
+
+- **Oggi.** Dice che cosa fare oggi (al massimo due blocchi di circa 25 minuti e un giro di Vero/Falso), poi «Per oggi
+  basta». C'è la «giornata leggera» (un blocco), il piano del giorno prima e il testo del giorno dell'esame. Niente
+  serie di giorni consecutivi, niente ore contate, niente percentuale di probabilità.
+- **Multiple.** 16 schede (8 del nucleo, 8 «se hai energia»). Ognuna: come riconosci il quesito, i passi, la trappola,
+  cosa fare se sei bloccato, e un quesito reale svolto passo per passo, da rivelare un passo alla volta dopo aver
+  provato a dirlo a voce. «Mi viene» / «Mi blocco»: le schede segnate «Mi blocco» tornano in «Da rivedere».
+- **Vero/Falso.** Giri da sei quesiti reali, scelti tra i 186, uno per concetto; dopo la risposta c'è la regola. Le
+  «frecce» sono 12 controesempi da tenere a mente, con quattro quesiti per provarli.
+- **Esame.** Come si arriva a 16, un calcolatore del punteggio (vecchia e nuova modalità), quando rispondere e quando
+  lasciare in bianco, come usare il foglio in tre passate, la parte scritta della nuova modalità, la sera prima, la
+  mattina, e che cosa fare se la stanchezza è molta.
+- **Progressi:** blocchi fatti, schede segnate, giri, data dell'esame e giornata leggera restano nel browser e, quando
+  la pagina è aperta da claude.ai, nell'account (`data/users/<id>/essenziale`), con unione per chiave.
+
+```
+essenziale/content/  metodo.md (come lavoriamo), esame.md (la pagina Esame)
+essenziale/js/       1-core (dati, stato, salvataggio), 2-views (Oggi, Multiple, Vero/Falso, Esame), 9-main (percorsi ed eventi)
+essenziale/style.css page.html   stile e struttura (indipendenti da guida/)
+essenziale/build.py  genera essenziale/dist/essenziale.html (riusa allenamento/, strategia/, manuale/ ed esercizi/dist)
+```
+
+La build si ferma se: la guida scelta per un tipo non appartiene a quel tipo, l'opzione «Giusta» non coincide con la
+chiave del quesito, una derivazione citata non esiste, un Vero/Falso reale non ha una regola. Il vincolo «due blocchi al
+giorno» è una regola prudente, non una soglia scientifica. Dopo una modifica: `python3 essenziale/build.py` dalla
+radice, dopo `esercizi/build.py`.
