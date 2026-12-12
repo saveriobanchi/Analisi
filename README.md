@@ -336,3 +336,23 @@ La build si ferma se: la guida scelta per un tipo non appartiene a quel tipo, l'
 chiave del quesito, una derivazione citata non esiste, un Vero/Falso reale non ha una regola. Il vincolo «due blocchi al
 giorno» è una regola prudente, non una soglia scientifica. Dopo una modifica: `python3 essenziale/build.py` dalla
 radice, dopo `esercizi/build.py`.
+
+## Il formulario
+
+`formulario/` produce il foglio A4 fronte-retro da portare all'esame: un PDF di due facce, sei colonne, scritto con le
+sole cose che servono nei 33 fogli. Il **fronte** è per le sette multiple (cap. 2, 3, 5, 7, 8, 9, 10, nell'ordine in cui
+escono): procedure, formule e trappole di ogni tipo. Il **retro** è per i Vero/Falso e per la strategia: punteggio,
+le 36 regole dei Vero/Falso con accanto quanti dei 186 quesiti reali le hanno usate, 13 controesempi pronti, come leggere
+un Vero/Falso, quale metodo scegliere, i cap. 1, 4 e 6, gli strumenti di Analisi 1 e i Taylor per i limiti.
+
+```
+formulario/fronte.txt, retro.txt   contenuto (blocchi `## Titolo`, `@col` per una nuova colonna, `$…$` formule)
+formulario/build.py                genera formulario/dist/formulario.html
+formulario/render.js               carica la pagina in Chromium con MathJax, misura ogni colonna e scrive formulario/dist/formulario.pdf
+formulario/verifica.py             150 controlli SymPy: ogni formula e ogni numero del foglio
+```
+
+Per rifarlo, dalla radice: `python3 formulario/build.py && node formulario/render.js`. `render.js` stampa l'altezza di
+ogni blocco e segnala se una colonna sborda o se una formula TeX è sbagliata. Il corpo è a 6,55 pt (carattere Carlito):
+è piccolo, va provato su una stampa vera. Il foglio è in bianco e nero (titoli su fondo nero, trappole in grigio).
+Dopo una modifica al contenuto: `python3 formulario/verifica.py`.

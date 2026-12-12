@@ -1,0 +1,91 @@
+**ANALISI 2 · FORMULARIO · FRONTE: le 7 multiple.** Ogni foglio ne ha una per argomento, in questo ordine: cap. 2 · 3 · 5 · 7 · 8 · 9 · 10. Escludi 1 opzione su 4: rispondi. Il risultato non è tra le opzioni? Rifai il conto prima di «Nessuna delle precedenti».
+@col
+## Cap. 2 · Continuità, derivate, differenziabilità
+**Funzione a tratti** ($f=g$ fuori da $P_0$, $f(P_0)=a$): tre passi.
+- **Continua** $\iff\lim g=a$. Esiste: $|g-a|\le h(\rho)\to0$ in polari con $h$ senza $\theta$, oppure limitata$\times$infinitesima. Non esiste: due percorsi ($y=mx$; con $x^4+y^2$ anche $y=mx^2$).
+- **Parziali per definizione**: $f_x=\lim_{t\to0}\dfrac{f(P_0+(t,0))-a}{t}$, idem $f_y$. Non derivare $g$ e poi sostituire.
+- **Differenziabile** $\iff\displaystyle\lim_{(h,k)\to0}\dfrac{f(P_0+(h,k))-a-f_xh-f_yk}{\sqrt{h^2+k^2}}=0$. Manca una parziale: no. $|f-a|=o(\rho)$: sì, gradiente $0$.
+- **Grado** $d$ (es. $\frac{x^ay^b}{(x^2+y^2)^c}$, $d=a+b-2c$): continua $\iff d>0$; differenziabile se $d>1$; $d=1$ solo se $g$ è lineare; $d<1$ no. Con $x^4+y^2$ i pesi sono $x\!:\!1,\ y\!:\!2$.
+- **Equivalenti** ($t\to0$): $1-\cos t\sim\tfrac{t^2}2$; $\sin t,\arctan t,\ln(1+t),e^t-1\sim t$. Con $t=\rho^k$ confronta l'esponente di $\rho$ con $1$.
+- **Implicazioni**: $C^1\Rightarrow$ differenziabile $\Rightarrow$ continua, parziali, tutte le direzionali, piano tangente. Nessuna freccia inversa.
+- **Con $|u|$**: $|u|\,h$ non è diff. dove $u=0$ se lì $h\ne0$; se anche $h=0$ lo è (gradiente $0$).
+**Direzionale** ($|v|=1$): $\partial_vf=\lim_{t\to0}\dfrac{f(P_0+tv)-f(P_0)}t=\nabla f\cdot v$ se $f$ differenziabile. Massimo $|\nabla f|$ lungo $\nabla f/|\nabla f|$, minimo $-|\nabla f|$, nulla lungo le curve di livello. «Derivata $=c$»: $\nabla f\cdot v=c$ con $|v|=1$; se $c=|\nabla f|$ il versore è unico.
+**Piano tangente**: $z=f_0+f_x(x-x_0)+f_y(y-y_0)$; normale $(f_x,f_y,-1)$. «Punto sul piano»: sostituisci $(x,y)$, leggi $z$.
+**Catena**: $\dfrac d{dt}f(\gamma)=\nabla f(\gamma)\cdot\gamma'$, derivate calcolate in $\gamma(t)$. Schwarz: $C^2\Rightarrow f_{xy}=f_{yx}$.
+## Cap. 3 · Punti critici, Hessiana, estremi assoluti
+**Candidati interni**: $\nabla f=0$ (fattorizza: un prodotto nullo dà casi) **più** i punti di non derivabilità ($|\cdot|$, radici).
+- $\det H=f_{xx}f_{yy}-f_{xy}^2$. $\det>0,f_{xx}>0$: **min**; $\det>0,f_{xx}<0$: **max**; $\det<0$: **sella**; $\det=0$: il test tace.
+- **Hessiana in $(0,0)$ dal grado 2**: $f\approx ax^2+bxy+cy^2\Rightarrow H=\begin{pmatrix}2a&b\\b&2c\end{pmatrix}$, $\det H=4ac-b^2$.
+- **Forma $ax^2+2bxy+cy^2$ con parametro**: definita $\iff ac-b^2>0$ (segno di $a$); indefinita $\iff ac-b^2<0$. Coefficienti positivi non bastano (misto grande: sella).
+- **$\det H=0$**: studia il segno di $f-f(P_0)$. Due segni vicino a $P_0$: sella. Sempre $\ge0$: min (non stretto se $=0$ anche altrove). Es.: $x^2+y^4$ min; $x^2-y^4$ sella; $x^4+y^4$ min.
+- **Un quadrato nascosto**: $f=(g)^2+c$ vale $c$ su tutta la curva $g=0$: infiniti minimi. $f=h(xy)$, $h$ strettamente crescente: stessi estremi di $xy$ (nessuno; sella in $0$).
+- **Con $|u|$ o radici**: separa per segno; $u=0$ è candidato a parte (la natura cambia se il fattore cambia segno).
+- **Assoluti su compatto** (Weierstrass: continua, chiuso, limitato $\Rightarrow$ max e min esistono): (1) critici interni, (2) non derivabilità, (3) ogni lato parametrizzato ($P+t(Q-P)$, $(R\cos t,R\sin t)$), con i vertici, (4) confronta i valori.
+## Cap. 10 · Serie numeriche
+**Numeriche**: $a_n\not\to0\Rightarrow$ non converge. $\sum_{n\ge n_0}q^n=\frac{q^{n_0}}{1-q}$ per $|q|<1$. $\sum\frac1{n^p}$: converge $\iff p>1$. $\sum\frac1{n^a(\ln n)^b}$: converge $\iff a>1$, oppure $a=1,b>1$. Telescopica: $\sum(b_n-b_{n+1})=b_0-\lim b_n$.
+- **Termini $\ge0$**: confronto, **asintotico** ($a_n\sim b_n$: stesso carattere), rapporto e radice ($\ell<1$ converge, $\ell>1$ diverge, $\ell=1$ non decide). Ordini: $\ln^\beta n\ll n^\alpha\ll q^n\ll n!\ll n^n$. $\sqrt[n]n\to1$; $\sqrt[n]{n!}\sim\frac ne$; $(1+\frac1n)^{n^2}$: radice $\to e$.
+- **Segno qualunque**: assoluta $\Rightarrow$ semplice. **Leibniz**: $\sum(-1)^nb_n$, $b_n\ge0$ decrescente $\to0$ $\Rightarrow$ converge. Senza monotonia il criterio non vale.
+## Cap. 10 · Sviluppi, somme, Taylor
+**Sviluppi** in $0$: $e^x=\sum\frac{x^n}{n!}$, $\sin x=\sum\frac{(-1)^nx^{2n+1}}{(2n+1)!}$, $\cos x=\sum\frac{(-1)^nx^{2n}}{(2n)!}$ su $\mathbb R$; $\sinh,\cosh$ senza $(-1)^n$; $\frac1{1-x}=\sum x^n$ ($|x|<1$); $\ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n+1}x^n}n$ ($(-1,1]$); $\arctan x=\sum\frac{(-1)^nx^{2n+1}}{2n+1}$ ($[-1,1]$); $(1+x)^\alpha=\sum\binom\alpha nx^n$ ($|x|<1$).
+**Somme**: $\sum_{n\ge1}nx^n=\frac x{(1-x)^2}$; $\sum_{n\ge1}\frac{x^n}n=-\ln(1-x)$; $\sum\frac1{n!}=e$; $\sum_{n\ge1}\frac{(-1)^{n+1}}n=\ln2$; $\sum_{n\ge0}\frac{(-1)^n}{2n+1}=\frac\pi4$; $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$; $\sum_{n\ge1}\frac1{n(n+1)}=1$.
+**Taylor**: $f(x)=\sum_{k\le n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o\big((x-x_0)^n\big)$. Se $f=\sum a_nx^n$ allora $f^{(n)}(0)=n!\,a_n$. $C^\infty$ non basta: $e^{-1/x^2}$ (con $0$ in $0$) ha serie di Taylor nulla.
+
+@col
+## Cap. 5 · Integrali doppi e tripli
+**Dominio normale** risp. $x$: $a\le x\le b,\ g_1(x)\le y\le g_2(x)$; risp. $y$: $c\le y\le d,\ h_1(y)\le x\le h_2(y)$. $\iint_Df=\int_a^b\!\!\int_{g_1}^{g_2}f\,dy\,dx$. **Disegna sempre il dominio.** Con $|x|,|y|$: quattro pezzi, simmetrie.
+- **Cambio d'ordine** se l'integrale interno non ha primitiva ($e^{y^2},\sin y^2,\frac{\sin y}y$): $\int_0^1\!\!\int_x^1e^{y^2}dy\,dx=\int_0^1\!\!\int_0^ye^{y^2}dx\,dy=\frac{e-1}2$.
+- **Rettangolo e $f=g(x)h(y)$**: prodotto di due integrali. **Iperboli** $1\le xy\le2$: nell'interno $u=xy$, $dy=du/x$. Con $u=xy,\ v=y/x$: $dx\,dy=\dfrac{du\,dv}{2v}$.
+- **Cambio di variabili**: $\iint_Df=\iint_{D'}f(\Phi)\,|\det J_\Phi|$.
+- **Polari** $x=\rho\cos\theta,\ y=\rho\sin\theta$, $dx\,dy=\rho\,d\rho\,d\theta$. Disco/settore/corona: $\rho\in[R_1,R_2]$, $\theta$ nel settore. $x^2+y^2\le2ax$: $0\le\rho\le2a\cos\theta$, $|\theta|\le\frac\pi2$. $x^2+y^2\le2ay$: $0\le\rho\le2a\sin\theta$, $0\le\theta\le\pi$. Retta $x=c$: $\rho=c/\cos\theta$.
+- **Ellittiche** $x=a\rho\cos\theta,\ y=b\rho\sin\theta$: $dx\,dy=ab\,\rho\,d\rho\,d\theta$ (ellisse: $\rho\le1$; $3x^2+2y^2\le4$: $a=\frac2{\sqrt3},b=\sqrt2$).
+- **Integrali in $\theta$**: $\int_0^{2\pi}\!\cos^2=\int_0^{2\pi}\!\sin^2=\pi$; $\int_0^{\pi/2}\!\sin^2=\int_0^{\pi/2}\!\cos^2=\frac\pi4$; $\int_0^{\pi}\!\sin^2=\frac\pi2$; $\int_0^{\pi/2}\!\sin^3=\int_0^{\pi/2}\!\cos^3=\frac23$; $\int_0^{\pi/2}\!\sin^4=\frac{3\pi}{16}$; $\int_{-\pi/2}^{\pi/2}\!\cos=2$; $\int_0^{2\pi}\!\sin\cos=0$. $\cos^2=\frac{1+\cos2\theta}2$, $\sin^2=\frac{1-\cos2\theta}2$.
+- **Simmetria**: $D$ simmetrico per $x\to-x$ e $f$ dispari in $x$: $\iint=0$; $f$ pari: $2\times$ metà. $D$ invariante per $x\leftrightarrow y$: $\iint x^k=\iint y^k$.
+- **Tripli**: per fili $\iint_D\int_{z_1}^{z_2}f\,dz$; per strati $\int_c^d\iint_{E_z}f$ (volume $=\int A(z)\,dz$). Cilindriche $dV=\rho\,d\rho\,d\theta\,dz$. Sferiche $x=r\sin\varphi\cos\theta,\ y=r\sin\varphi\sin\theta,\ z=r\cos\varphi$, $\varphi\in[0,\pi]$: $dV=r^2\sin\varphi\,dr\,d\varphi\,d\theta$.
+- **Misure**: massa $\iint\mu$; baricentro $\bar x=\frac1m\iint x\mu$ (simmetria: sull'asse); semidisco $\bar y=\frac{4R}{3\pi}$. Volumi: palla $\frac43\pi R^3$; cono $\frac13\pi R^2h$; ellissoide $\frac43\pi abc$; $\{x^2+y^2\le z\le h\}$: $\frac\pi2h^2$; tetraedro unitario $\frac16$. $\iint_{\mathbb R^2}e^{-x^2-y^2}=\pi$, $\int_{\mathbb R}e^{-x^2}=\sqrt\pi$.
+## Cap. 7 · Campi, lavoro, potenziale, Green
+**Lavoro** $\int_\gamma F\cdot d\mathbf r=\int_a^bF(\gamma(t))\cdot\gamma'(t)\,dt$; cambia segno col verso. Curve: segmento $A+t(B-A)$, $t\in[0,1]$; cerchio $(x_0+R\cos t,y_0+R\sin t)$, antiorario; ellisse $(a\cos t,b\sin t)$; grafico $(t,g(t))$.
+- **Conservativo** $\iff F=\nabla U\iff$ lavoro dipende solo dagli estremi $\iff$ lavoro nullo su ogni curva chiusa; lavoro $=U(B)-U(A)$. Una curva chiusa con lavoro $\ne0$ basta per dire «non conservativo»; una sola con lavoro $0$ non basta.
+- **Test** $F=(P,Q)$, $C^1$: conservativo $\Rightarrow Q_x=P_y$. Viceversa solo se il dominio è **semplicemente connesso** (convesso, semipiano, $\mathbb R^2$, $\mathbb R^3\setminus\{0\}$; **no**: $\mathbb R^2\setminus\{0\}$, $\mathbb R^3$ senza un asse). In 3D: $\operatorname{rot}F=0$, cioè $R_y=Q_z,\ P_z=R_x,\ Q_x=P_y$.
+- **Vortice** $F=\dfrac{(-y,x)}{x^2+y^2}$: irrotazionale su $\mathbb R^2\setminus\{0\}$, circuitazione $2\pi$: non conservativo. Su $x>0$ ha potenziale $\arctan\frac yx$.
+- **Potenziale**: $U=\int P\,dx+c(y)$; imponi $U_y=Q$: $c'(y)=Q-\partial_y\!\int P\,dx$; integra. 3D: aggiungi $c(y,z)$, poi $c'(z)$. Controlla $\nabla U=F$. $U$ è unico a meno di una costante. Es.: $U=x^y$ ha $\nabla U=(yx^{y-1},x^y\ln x)$ su $x>0$.
+- **Parametri o fattore incognito**: imponi $Q_x=P_y$ identicamente (uguaglia i coefficienti). Fattore $\mu$: $\partial_x(\mu Q)=\partial_y(\mu P)$. Poi controlla il dominio.
+- **Green** ($\partial D$ antioraria, $F\in C^1$ su tutto $D$): $\oint_{\partial D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)$. Flusso uscente $\oint F\cdot n\,ds=\iint_D\operatorname{div}F$, $\operatorname{div}F=P_x+Q_y$. Area $=\oint x\,dy=-\oint y\,dx=\frac12\oint(x\,dy-y\,dx)$. Curva aperta: chiudila con un segmento e sottrai. Singolarità in $D$: togli un cerchietto.
+## Cap. 10 · Serie di potenze
+**Raggio** di $\sum a_n(x-x_0)^n$: $R=\frac1\ell$, $\ell=\lim\left|\frac{a_{n+1}}{a_n}\right|=\lim\sqrt[n]{|a_n|}$ ($\ell=0$: $R=\infty$; $\ell=\infty$: $R=0$). Dentro $|x-x_0|<R$ converge assolutamente, fuori diverge; **agli estremi** $x_0\pm R$ studia la serie numerica (può convergere in uno, in due o in nessuno).
+- Converge in $x_1$ $\Rightarrow$ converge assolutamente per $|x-x_0|<|x_1-x_0|$; non converge in $x_1$ $\Rightarrow$ non converge più lontano. A pari distanza dal centro: non si sa.
+- **Termini dominanti**: per $n\to\infty$ tieni i dominanti, es. $\frac{\sqrt n\,2^n+3^n}{n^34^n+7^n}\sim\left(\frac37\right)^n\Rightarrow R=\frac73$.
+- **Variabile composta** $z=g(x)$ ($x^2+2x,\ \frac x{x+1},\ \frac1{x-3},\ 3x+2,\ \frac{x-1}{x+2}$): trova $R_z$, risolvi $|g(x)|<R_z$ come disequazione in $x$, poi studia $g(x)=\pm R_z$. Es.: $\sum\frac{3^n}n\left(\frac x{x+1}\right)^n$, $R_z=\frac13$: $|x|<\frac13|x+1|\iff-\frac14<x<\frac12$; $x=-\frac14$ converge (Leibniz), $x=\frac12$ diverge (armonica): $[-\frac14,\frac12)$. In $\frac1{(x-3)^n}$: converge per $|x-3|>\frac1R$.
+- **Termine a termine**: derivare o integrare non cambia $R$ (gli estremi possono cambiare).
+
+@col
+## Cap. 8 · Integrale di superficie (esce in ogni prova)
+**Parametrica** $\mathbf r(u,v)$, $(u,v)\in K$: $\mathbf N=\mathbf r_u\times\mathbf r_v$, $d\sigma=|\mathbf N|\,du\,dv$, $\iint_Sf\,d\sigma=\iint_Kf(\mathbf r)\,|\mathbf N|\,du\,dv$; area $=\iint_Kd\sigma$ (indipendente dall'orientazione).
+- **Grafico** $z=g(x,y)$ su $D$: $d\sigma=\sqrt{1+g_x^2+g_y^2}\,dx\,dy$, $\mathbf N=(-g_x,-g_y,1)$. Implicita $G=0$: $d\sigma=\dfrac{|\nabla G|}{|G_z|}dx\,dy$.
+- **Superficie radiale** $z=g(\rho)$: $d\sigma=\sqrt{1+g'(\rho)^2}\;\rho\,d\rho\,d\theta$. Poi sostituisci $z=g(\rho)$ nell'integranda: spesso si semplifica con la radice di $d\sigma$.
+| piano $z=ax+by+c$ | $\sqrt{1+a^2+b^2}\,dx\,dy$ |
+| cono $z=\sqrt{x^2+y^2}$ | $\sqrt2\,\rho\,d\rho\,d\theta$ |
+| paraboloide $z=\frac{\rho^2}2$ ($2z=x^2+y^2$) | $\rho\sqrt{1+\rho^2}\,d\rho\,d\theta$ |
+| paraboloide $z=\rho^2$ | $\rho\sqrt{1+4\rho^2}\,d\rho\,d\theta$ |
+| iperboloide $z=\sqrt{1+\rho^2}$ | $\rho\sqrt{\frac{1+2\rho^2}{1+\rho^2}}\,d\rho\,d\theta$ |
+| semisfera $z=\sqrt{R^2-\rho^2}$ | $\frac{R\rho}{\sqrt{R^2-\rho^2}}\,d\rho\,d\theta$ |
+| sfera $\mathbf r=R(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi)$ | $R^2\sin\varphi\,d\varphi\,d\theta$ |
+| cilindro $x^2+y^2=R^2$ | $R\,d\theta\,dz$ |
+- **Utile**: $\int\rho\sqrt{1+k\rho^2}\,d\rho=\frac{(1+k\rho^2)^{3/2}}{3k}$. $S$ di rotazione: $\iint x^2d\sigma=\iint y^2d\sigma=\frac12\iint\rho^2d\sigma$. Es.: $\iint_{\text{cono},\rho<1}x^2d\sigma=\sqrt2\cdot\frac14\pi=\frac{\sqrt2\pi}4$. Il settore ($y>0$: $0<\theta<\pi$) cambia solo i limiti in $\theta$.
+- **Flusso** $\iint_SF\cdot n\,d\sigma=\pm\iint_KF(\mathbf r)\cdot\mathbf N\,du\,dv$ (segno secondo $n$). Grafico verso l'alto: $\iint_D(-Pg_x-Qg_y+R)\,dx\,dy$. Sfera: $n=\mathbf r/R$ (uscente).
+- **Gauss** $\iint_{\partial E}F\cdot n=\iiint_E\operatorname{div}F$, $n$ uscente, $F\in C^1$ in $E$. Superficie aperta: chiudi e sottrai il pezzo aggiunto. $F=(x,y,z)$: $\operatorname{div}=3$, flusso $=3\,\mathrm{Vol}$.
+- **Stokes** $\oint_{\partial S}F\cdot d\mathbf r=\iint_S\operatorname{rot}F\cdot n\,d\sigma$ (mano destra). $\operatorname{div}\operatorname{rot}F=0$: il flusso di un rotore su una superficie chiusa è $0$.
+- **Aree**: sfera $4\pi R^2$; cilindro laterale $2\pi Rh$; cono laterale $\pi R\ell$, $\ell=\sqrt{R^2+h^2}$. $F=(x,y,z)$ sulla sfera: flusso $4\pi R^3$.
+## Cap. 9 · Equazioni differenziali
+**Cauchy** $y'=f(t,y)$, $y(t_0)=y_0$: $f$ continua $\Rightarrow$ esiste; $f_y$ continua (o lipschitz in $y$) $\Rightarrow$ unica, localmente. $y'=2\sqrt{|y|}$, $y(0)=0$: $y=0$ e $y=t^2$; $y'=y^2$, $y(0)=1$: $\frac1{1-t}$ esplode in $t=1$. L'intervallo massimale contiene $t_0$ e resta dove i coefficienti sono continui.
+- **Separabili** $y'=a(t)b(y)$: $b(\bar y)=0\Rightarrow y\equiv\bar y$ (equilibrio; dato su un equilibrio: soluzione costante). Altrimenti $\int\frac{dy}{b(y)}=\int a\,dt+c$. Le soluzioni non si incrociano: restano tra equilibri; il segno di $f$ dà la monotonia. $y'+4y=y^2$: equilibri $0,4$.
+- **Lineare 1° ordine** $y'+a(t)y=b(t)$: $y=e^{-A}\Big(\int e^{A}b\,dt+c\Big)$, $A'=a$. Se $a=\frac{f'}f$: $e^A=|f|$ (es. $a=\frac{2t}{2+t^2}$: $e^A=2+t^2$). Coefficienti continui su $\mathbb R$: soluzione su tutto $\mathbb R$.
+- **2° ordine** $y''+py'+qy=f$: $y=y_P+c_1y_1+c_2y_2$. $\lambda^2+p\lambda+q=0$: $\Delta>0$: $c_1e^{\lambda_1t}+c_2e^{\lambda_2t}$; $\Delta=0$: $(c_1+c_2t)e^{\lambda t}$; $\lambda=\alpha\pm i\beta$: $e^{\alpha t}(c_1\cos\beta t+c_2\sin\beta t)$. Se il coefficiente di $y''$ non è $1$, dividi.
+| $f(t)$ | $y_P$ |
+| --- | --- |
+| $P_m(t)e^{\mu t}$ | $t^s\,Q_m(t)\,e^{\mu t}$, $s$ = molteplicità di $\mu$ nella caratteristica ($0,1,2$) |
+| $e^{\alpha t}(P\cos\beta t+Q\sin\beta t)$ | $t^s e^{\alpha t}(A\cos\beta t+B\sin\beta t)$, $s=1$ se $\alpha\pm i\beta$ è radice; metti **sempre** seno e coseno |
+| costante $c$ | $c/q$ se $q\ne0$; se $q=0$: $\frac cp\,t$ |
+| polinomio grado $m$ | grado $m$ se $q\ne0$; se $q=0$: grado $m+1$ senza termine noto |
+- **Scorciatoie** con $\chi(\lambda)=\lambda^2+p\lambda+q$ e $f=Ke^{\mu t}$: $\chi(\mu)\ne0$: $y_P=\frac K{\chi(\mu)}e^{\mu t}$; radice semplice: $y_P=\frac K{2\mu+p}\,te^{\mu t}$; radice doppia: $y_P=\frac K2t^2e^{\mu t}$. Oscillatoria: $y''+\omega^2y=A\cos\omega t\Rightarrow y_P=\frac A{2\omega}t\sin\omega t$; con $A\sin\omega t$: $-\frac A{2\omega}t\cos\omega t$. Con $\cos at$ e $a\ne\pm\omega$: $\frac{\cos at}{\omega^2-a^2}$ (risonanza in $a=\pm\omega$).
+- **Dati iniziali**: impongili sull'integrale **completo**, derivando anche $y_P$. Condizione $\lim_{t\to+\infty}y=0$: annulla i termini con $\lambda\ge0$. Parametro: la risonanza cambia $y_P$ in un valore particolare.
+- **Struttura**: $L[\alpha y_O+\beta y_P]=\beta f$: è soluzione solo se $\beta=1$. Somma di soluzioni di $L=f$: risolve $L=2f$. Il prodotto di soluzioni, in generale, no.

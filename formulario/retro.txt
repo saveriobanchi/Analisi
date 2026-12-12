@@ -1,0 +1,107 @@
+**ANALISI 2 · FORMULARIO · RETRO: Vero/Falso, controesempi, cap. 1 · 4 · 6, strumenti.** Tra parentesi: quanti Vero/Falso reali (su 186) hanno usato quella regola. Per ogni regola: cosa è vero e dove cade il falso.
+@col
+## Punteggio e come usare il foglio
+**Foglio**: 6 Vero/Falso, poi 7 multiple; soglia **16/33**. Vecchia modalità: V/F $+2/-1$, multipla $+3/-1$ (max 33). Nuova: V/F $+1/-1$, multipla $+3/-1$ (max 27); sopra 16 si correggono gli **svolgimenti scritti** (2 domande indicate sul foglio).
+- **Multipla**: rispondi se escludi almeno 1 opzione su 4 (a caso: $4p-1=0$ con $p=\frac14$). **V/F vecchia**: rispondi sempre (a caso $+0{,}5$). **V/F nuova**: solo se propendi (a caso $0$).
+- 5 multiple giuste $=15$ punti: il 16° viene dai V/F. «Nessuna delle precedenti» è giusta in circa il 15% delle multiple: se il tuo risultato non c'è, rifai il conto, poi scegli quella.
+- **Tre passate**: (1) i sicuri, (2) i conti lunghi, (3) decidi sui rimasti. **Controlli**: valore in un punto semplice, deriva la soluzione, deriva il potenziale, dominio e segno.
+- **Svolgimento scritto, V/F**: enunciato $\to$ teorema o controesempio $\to$ conclusione in 3 righe. **Multipla**: impostazione, passaggi chiave, risultato, opzione.
+
+## Vero/Falso · cap. 1–3
+- **Limite e percorsi** (5): se $\lim f=\ell$ ogni percorso con $P_0$ di accumulazione dà $\ell$; **ma** tutte le rette uguali non bastano: $\frac{x^2y}{x^4+y^2}$ vale $0$ sulle rette, $\frac12$ su $y=x^2$.
+- **Calcolare/negare un limite** (5): per **negare** bastano due percorsi con valori diversi (anche due rette). Per **dimostrare** serve una stima $|f|\le g\,h$, $g$ limitata, $h\to0$: mai «ho provato alcune rette».
+- **Weierstrass** (4): continua + chiuso + limitato $\Rightarrow$ max e min. Una ipotesi in meno e cade: $\frac x{1+x}$ su $[0,\infty)$ è limitata, non ha max. Non vale il viceversa.
+- **Direzionale** (7): $\partial_vf=g'(0)$ con $g(t)=f(P_0+tv)$. Esiste $\Rightarrow$ $g$ continua in $0$ (non il viceversa). $=\nabla f\cdot v$ solo se differenziabile e $|v|=1$.
+- **Continua, derivabile, differenziabile** (8): diff. $\Rightarrow$ continua e tutte le direzionali; $C^1\Rightarrow$ diff. Parziali che esistono $\not\Rightarrow$ continua; continua $\not\Rightarrow$ derivabile; derivabile con tutte le direzionali $\not\Rightarrow$ diff. $C^2\Rightarrow C^1\Rightarrow C^0$.
+- **Valori assoluti** (3): $|g|h$ non è diff. dove $g=0,\nabla g\ne0,h\ne0$; se anche $h=0$ lo è (gradiente $0$). $|x|y$ non è diff. in $(0,1)$.
+- **Piano tangente** (4): $z=f_0+\nabla f\cdot(P-P_0)$ (con $z$, non con $f(x,y)$); stesso valore e stesso gradiente $\Rightarrow$ stesso piano.
+- **Catena** (6): $\frac d{dt}f(\gamma)=\nabla f(\gamma)\cdot\gamma'$ calcolato in $\gamma(t_0),\gamma'(t_0)$: con $\gamma=(2t+1,t^2)$, $g'(0)=2f_x(1,0)$.
+- **Schwarz** (4): derivate miste uguali se continue: $C^2\Rightarrow H$ simmetrica; $C^3$: l'ordine delle derivate terze non conta. Solo «derivabile 2 volte»: no.
+- **Estremi, Fermat** (8): minimo relativo: $f(P)\ge f(P_0)$ **in un intorno** (non «per ogni $r$»). $\nabla f(P_0)\neq0\Rightarrow$ nessun estremo. Un estremo può stare dove $f$ non è derivabile: il gradiente nullo non è necessario. Critico di $f|_D$ $\not\Rightarrow$ estremo assoluto.
+- **Funzioni di $xy$** (4): $xy+\sin xy=h(xy)$, $h$ strettamente crescente: nessun max, sella in $0$. $(xy-1)^2-1$: infiniti minimi sull'iperbole $xy=1$.
+- **Segno $2\times2$** (4): def. positiva $\iff a>0,\ ac-b^2>0$; indefinita $\iff ac-b^2<0$. Con $a_{11}=4,a_{22}=9$: $|a_{12}|<6$ (non solo $a_{12}<6$).
+- **Hessiana** (10): $f_{xx},f_{yy}$ discordi $\Rightarrow$ sella; min locale $\Rightarrow H$ semidef. **positiva** (max: negativa). $x^2+2y^2+4xy$ e $3x^2+y^2+6xy$: selle (misto grande, $\det<0$). Vicino a un fattore positivo conta l'altro: $x^2-(y-2)^2$ sella. $\sin\sqrt{x^2+y^2}$: min non diff. in $0$ (punta); $\cos\sqrt{x^2+y^2}$ è liscia.
+
+## Vero/Falso · cap. 4–6
+- **Ellittiche** (2): $x=a\rho\cos\theta,\,y=b\rho\sin\theta$: $dx\,dy=ab\,\rho\,d\rho\,d\theta$; l'integrale tra due ellissi è $ab\times$ quello tra due cerchi (semiassi $3$ e $2$: fattore $6$; semiassi $3$ e $1$: fattore $3$, non $9$).
+- **Operatori** (4): $\operatorname{rot}\nabla f=0$, $\operatorname{div}\operatorname{rot}F=0$ sempre; $\operatorname{div}\nabla f=\Delta f\ne0$. Tipi: $\nabla$ scalare$\to$vettore; $\operatorname{div}$ vettore$\to$scalare; rot vettore$\to$vettore.
+- **Domini normali** (6): normale risp. $x\not\Rightarrow$ risp. $y$ (retta parallela all'altro asse: un solo segmento). $|x|\le1,\,x^2\le y\le|x|$: solo risp. $x$. Cambio d'ordine: $x^2\le y\le x$ diventa $y\le x\le\sqrt y$ (non $\sqrt y\le x\le y$).
+- **Tripli** (4): per fili: ombra sul piano, estremi tra le due superfici (non $0$). $\iiint_{B_1}(x^2+y^2+z^2)=\frac{4\pi}5$ (non $\frac\pi2$); $\iiint_{\text{cil.}}(x^2+y^2)=\frac\pi2$.
+- **Simmetrie** (6): dominio simmetrico e $f$ **dispari** nella variabile: $0$; $f$ **pari**: no (es. $\cos xy$). Disco di centro $(1,0)$: simmetrico solo risp. all'asse $x$. Disco in $0$: $\iint x^2=\iint y^2$, $\iint|x|=\iint|y|$.
+- **Curve** (5): chiusa $\gamma(a)=\gamma(b)$; semplice = niente ripassi ($(\sin t^2,\cos t^2)$ su $[-\sqrt\pi,\sqrt\pi]$ è chiusa, **non** semplice). Stesso sostegno $\not\Rightarrow$ stessi estremi o verso.
+- **Lunghezza** (5): $\int|\gamma'|$; $(2t,t)$ su $[0,2]$: $2\sqrt5$ (non $2\sqrt3$); grafico: $\sqrt{1+f'^2}$ (non $\sqrt{t^2+f'^2}$).
+- **Prima specie** (4): $\int_\gamma f\,ds$ **non** cambia col verso. Integranda dispari in $t$ su $[-1,1]$: $0$ ($xy$ su $(t,\cos t)$); $t\sin t$ è pari: non $0$.
+
+@col
+## Vero/Falso · cap. 7–10
+- **Lavoro e conservativo** (7): conservativo $\Rightarrow$ lavoro $0$ su ogni chiusa regolare; lavoro $0$ su una sola $\not\Rightarrow$ cons.; una chiusa con lavoro $\ne0$ $\Rightarrow$ non cons. Cons. $\iff$ lavoro indipendente dal cammino (non «esiste un cammino con lavoro nullo»). $-\frac{(x,y)}{|(x,y)|^3}=\nabla\frac1{|(x,y)|}$: cons. su $\mathbb R^2\setminus\{0\}$.
+- **Il dominio conta** (5): irrot. + s. connesso $\Rightarrow$ cons. Corona tra sfera e ellissoide interno: s.c.; se l'ellissoide esce dalla sfera: no. Buco di raggio $h(x)$ che si annulla: si chiude (s.c.); buco $\ge c>0$ su tutto l'intervallo: tunnel.
+- **Frecce** (6): cons. $\Rightarrow$ irrot. ($C^1$); irrot. $\not\Rightarrow$ cons. Un lavoro $\ne0$ su una chiusa esclude cons., **non** irrot. Irrot. su tutto $\mathbb R^2$ $\Rightarrow$ lavoro $0$ su ogni chiusa.
+- **Green e flusso** (5): circuitazione $\leftrightarrow$ rot ($Q_x-P_y$); flusso uscente $\leftrightarrow$ div: non scambiarli. $\operatorname{div}F=0\Rightarrow$ flusso uscente $0$ ($F=(x,-y)$ su un cerchio qualsiasi). Normale al grafico: $(-f_x,-f_y,1)$.
+- **Esistenza e unicità** (8): lineare con coefficienti continui su $I\ni t_0$: soluzione unica su tutto $I$ (si ferma dove il coefficiente non è definito: $\ln x$ su $x\le0$). $y'=y^\alpha$ ($\alpha>1$): unica, locale. $y'=2\sqrt y$, $y(0)=0$: non unica. $y'=g(y)^2+1$: strettamente crescente (derivata $\ge1$), ma non per forza definita su $\mathbb R$.
+- **Monotonia** (4): $f>0$ sempre: crescente; $f<0$: decrescente ($y'=-y^4-1$ decresce). Costanti = zeri di $f$; una soluzione resta tra due equilibri, quindi ha segno fisso.
+- **Separabili** (3): $x^2(y^2+5y)$ sì; $xy^2+5$ **no** (somma). Verifica $y=\frac2{3-2t^2}$ per $y'=2ty^2$: derivata e dato.
+- **Lineari 1°** (4): $y_1'+y_1=f,\ y_2'+y_2=g\Rightarrow y_1+y_2$ risolve $y'+y=f+g$; il **prodotto** no. $y'+e^{-x^2}y=1$: soluzione su tutto $\mathbb R$.
+- **Omogenee 2°** (6): $e^t$ risolve $y''-2y'+y=0$ (radice doppia $1$), **non** $y''+2y'+y=0$. Radice doppia $\lambda<0$: tutte le soluzioni $\to0$; $\lambda>0$: le soluzioni non nulle divergono.
+- **Struttura, risonanza** (7): $L[\alpha y_O+\beta y_P]=\beta f$: solo $\beta=1$. $y_P-y_O$ e $y_P+4y_O$ sì; $2y_P+2y_O$ no. Generale $=y_P+c_1y_1+c_2y_2$. $y''-3y'=e^{3t}$: $y_P=\frac13te^{3t}$ ($3$ è radice), non $\frac13e^{3t}$. $u+cv$ risolve $L=cg$.
+- **Condizione necessaria** (6): $a_n\not\to0\Rightarrow$ no converge; $a_n\to0\not\Rightarrow$ converge. $\sum(2\sin x)^k$: converge $\iff|\sin x|<\frac12$ (unione di intervalli). Se $a_n\to\infty$ diverge.
+- **Confronto** (3): $a_n=o(b_n),\ \sum b_n<\infty\Rightarrow\sum a_n<\infty$; con $\sum b_n=\infty$ non si dice niente. $\sum\frac1{n\ln n}$ diverge; $\sum\frac1{n(\ln n)^q}$: $q>1$.
+- **Leibniz** (3): serve $a_n\downarrow0$ (solo $a_n\to0$ non basta); $\sum\frac{(-1)^n}{n^p}$ converge $\iff p>0$.
+- **Potenze: da un punto** (8): converge in $x_1\Rightarrow$ assolutamente per $|x-x_0|<|x_1-x_0|$ (**aperto**, non il chiuso); non converge in $x_1\Rightarrow$ non converge oltre; alla stessa distanza non si sa. **Estremi** (3): con $R$ finito serve uno studio diretto: può convergere in uno solo.
+
+## Controesempi pronti
+| derivabile $\Rightarrow$ continua | $\frac{xy}{x^2+y^2}$ ($f(0)=0$): parziali nulle, non continua |
+| continua $\Rightarrow$ derivabile | $\sqrt{x^2+y^2}$ in $0$ |
+| gradiente nullo $\Rightarrow$ estremo | $x^2-y^2$ in $0$: sella |
+| $H=0\Rightarrow$ sella | $x^4+y^4$ min, $x^4-y^4$ sella |
+| irrot. $\Rightarrow$ conservativo | vortice $\frac{(-y,x)}{x^2+y^2}$: circuitazione $2\pi$ |
+| $a_n\to0\Rightarrow$ converge | $\sum\frac1n,\ \sum\frac1{n\ln n}$ |
+| converge $\Rightarrow$ assolutamente | $\sum\frac{(-1)^n}n$ |
+| continua su limitato: ha max | $x$ sul disco aperto |
+| Cauchy: soluzione per ogni $t$ | $y'=y^2$, $y(0)=1$: $\frac1{1-t}$ |
+| Cauchy: soluzione unica | $y'=2\sqrt{|y|}$: $0$ e $t^2$ |
+| $C^\infty=$ sua serie | $e^{-1/x^2}$ (con $0$ in $0$) |
+| rette uguali $\Rightarrow$ limite | $\frac{x^2y}{x^4+y^2}$: $0$ sulle rette, $\frac12$ su $y=x^2$ |
+| $\partial_v f$ ovunque $\Rightarrow$ diff. | $\frac{x^2y}{x^2+y^2}$: direzionali tutte, non differenziabile |
+
+## Come leggere un Vero/Falso
+- Trova la **freccia** ($\Rightarrow$, $\iff$) e il verso: il verso diretto di un teorema è quasi sempre V, l'inverso quasi sempre F.
+- Cerca l'**ipotesi che manca** (continua? chiuso? limitato? $C^1$? semplicemente connesso? $a_n$ decrescente?): la frase uguale senza l'ipotesi è F.
+- Cambia un **quantificatore o un segno**: «per ogni» / «esiste», «solo se» / «se e solo se», $<$ / $\le$, aperto / chiuso.
+- Prova un **controesempio classico** (tabella qui sotto) o un valore concreto ($f(0,0)$, $\gamma'(t_0)$) prima di rispondere. I V sono il 48%: non c'è una risposta «di default».
+
+@col
+## Quale metodo? (decisioni rapide)
+- **Serie, termini $\ge0$**: $a_n\not\to0$? diverge. Con $n!,\,a^n$: rapporto. Con $(\cdots)^n,\,n^n$: radice. Razionale o radici: asintotico con $\frac1{n^p}$. Con $\ln n$: Bertrand. Segni alterni: assoluta, poi Leibniz.
+- **Equazione $y'=\dots$**: prodotto $a(t)b(y)$: separabile. Si isola $y'+a(t)y=b(t)$: lineare. $y''+py'+qy=f$: caratteristica + somiglianza.
+- **Campo**: $Q_x=P_y$? Poi dominio s.c.? Poi $U$ per integrazione. Lavoro su chiusa: Green se $F\in C^1$ in $D$.
+- **Superficie**: grafico $\to\sqrt{1+|\nabla g|^2}$; radiale $\to\sqrt{1+g'^2}\rho$; sfera/cilindro $\to$ tabella. **Dominio piano**: disegna; cerchi/settori: polari; ellissi: ellittiche; $1\le xy\le2$: $u=xy$.
+- **Funzione a tratti**: continuità $\to$ parziali $\to$ resto; grado $d$ prima di tutto.
+- **Hessiana**: sistema $\nabla f=0$ per fattorizzazione; $\det H$; se $0$, segno di $f-f(P_0)$.
+
+## Cap. 1 · Limiti e topologia
+- **Dominio**: denominatore $\ne0$; radice pari $\ge0$; $\ln$ con argomento $>0$; $\arcsin,\arccos$: $|\cdot|\le1$. **Aperto**: solo $<,>$; **chiuso**: solo $\le,\ge,=$; misto: né l'uno né l'altro; compatto = chiuso e limitato.
+- **Non esiste**: due percorsi ($y=mx$, $y=mx^2$, $x=my^2$). **Esiste**: stima $|f-\ell|\le g(\rho)\to0$, limitata$\times$infinitesima, polari con stima senza $\theta$.
+- **Stime**: $|x|,|y|\le\rho$; $|xy|\le\frac{x^2+y^2}2$; $\frac{x^2}{x^2+y^2}\le1$; $\rho\le|x|+|y|\le\sqrt2\,\rho$; $\frac{|x|^a|y|^b}{(x^2+y^2)^c}\le\rho^{a+b-2c}$.
+- **Notevoli** ($t\to0$): $\frac{\sin t}t,\frac{\tan t}t,\frac{\arctan t}t,\frac{\ln(1+t)}t,\frac{e^t-1}t\to1$; $\frac{1-\cos t}{t^2}\to\frac12$; $\frac{(1+t)^\alpha-1}t\to\alpha$; $\big(1+\frac1n\big)^n\to e$.
+- Somma, prodotto e composizione di funzioni continue sono continue.
+
+## Cap. 4 · Jacobiana e operatori
+- $J_F$ è $m\times n$: righe = componenti, colonne = variabili; $J_{G\circ F}=J_G(F)\,J_F$.
+- $\operatorname{div}F=P_x+Q_y+R_z$; $\operatorname{rot}F=(R_y-Q_z,\,P_z-R_x,\,Q_x-P_y)$; $\Delta f=f_{xx}+f_{yy}+f_{zz}=\operatorname{div}\nabla f$.
+- Jacobiani: polari e cilindriche $\rho$; ellittiche $ab\rho$; sferiche $r^2\sin\varphi$.
+
+## Cap. 6 · Curve
+- **Regolare**: $\gamma\in C^1$, $\gamma'\ne0$ (cuspide dove $\gamma'=0$). Versore tangente $\gamma'/|\gamma'|$.
+- **Lunghezza** $\int_a^b|\gamma'|\,dt$; grafico $\int\sqrt{1+f'^2}$; polare $\rho(\theta)$: $\int\sqrt{\rho^2+\rho'^2}\,d\theta$.
+- $\int_\gamma f\,ds=\int f(\gamma)\,|\gamma'|\,dt$; massa $\int\mu\,ds$; baricentro $\frac1m\int x\mu\,ds$; semicirconferenza: $\bar y=\frac{2R}\pi$.
+- **Lunghezze note**: circonferenza $2\pi R$; elica $(\cos t,\sin t,t)$: $\sqrt2$ per ogni $dt$; cardioide $\rho=1+\cos\theta$: $8$; astroide $(\cos^3t,\sin^3t)$: $6$; un arco di cicloide $(t-\sin t,1-\cos t)$: $8$.
+
+## Analisi 1 · derivate, primitive, trigonometria
+- **Derivate**: $(\tan x)'=1+\tan^2x$; $(\arctan x)'=\frac1{1+x^2}$; $(\arcsin x)'=\frac1{\sqrt{1-x^2}}$; $(a^x)'=a^x\ln a$; $(x^x)'=x^x(\ln x+1)$; $\sinh'=\cosh$, $\cosh'=\sinh$.
+- **Primitive**: $\int\frac1{1+x^2}=\arctan x$; $\int\frac{dx}{\sqrt{1-x^2}}=\arcsin x$; $\int\frac{f'}f=\ln|f|$; $\int\ln x=x\ln x-x$; $\int xe^x=(x-1)e^x$; $\int x\ln x=\frac{x^2}2\ln x-\frac{x^2}4$; $\int\tan x=-\ln|\cos x|$; $\int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa$; $\int\frac{dx}{\sqrt{1+x^2}}=\ln\big(x+\sqrt{1+x^2}\big)$; $\int\sin^2x=\frac x2-\frac{\sin2x}4$; per parti $\int fg'=fg-\int f'g$.
+- **Trigonometria**: $\sin2x=2\sin x\cos x$; $\cos2x=\cos^2x-\sin^2x=2\cos^2x-1$; $\cosh^2-\sinh^2=1$; in $0,\frac\pi6,\frac\pi4,\frac\pi3,\frac\pi2$: $\sin=0,\frac12,\frac{\sqrt2}2,\frac{\sqrt3}2,1$ e $\cos$ al contrario.
+- **Algebra**: $a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)$; $\sqrt{a^2}=|a|$; completa il quadrato $x^2+px=(x+\frac p2)^2-\frac{p^2}4$.
+
+## Sviluppi di Taylor per i limiti ($t\to0$)
+$e^t=1+t+\frac{t^2}2+\frac{t^3}6$; $\sin t=t-\frac{t^3}6$; $\cos t=1-\frac{t^2}2+\frac{t^4}{24}$; $\ln(1+t)=t-\frac{t^2}2+\frac{t^3}3$; $\arctan t=t-\frac{t^3}3$; $\tan t=t+\frac{t^3}3$; $\sqrt{1+t}=1+\frac t2-\frac{t^2}8$; $(1+t)^\alpha=1+\alpha t+\frac{\alpha(\alpha-1)}2t^2$; $\frac1{1-t}=1+t+t^2$.
