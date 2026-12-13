@@ -409,3 +409,30 @@ giorno/build.py  genera giorno/dist/giorno.html (copia di essenziale/build.py, p
 
 La build richiede `esercizi/dist`, `formulario/dist/a-mano.pdf` e `pdftoppm`; si ferma se una multiple reale non ha
 soluzione. Dopo una modifica: `python3 giorno/build.py` dalla radice.
+
+## La teoria in un giorno
+
+`teoria/` è la gemella di `giorno/` per la parte di teoria: una sola giornata che verifica, ripara, ripassa e mette alla
+prova gli enunciati. Il motivo è nei fogli: i sei Vero/Falso di ogni appello sono tutti teoria (186 reali su nove capitoli),
+e il corso ha 34 domande di teoria ufficiali. Gli orari partono da un'ora scelta dall'utente (circa 5 ore e 20 di lavoro,
+due pause e il pranzo) e sono una guida, non un vincolo.
+
+- **Giorno.** La linea del tempo: diagnosi, capitoli (prima e seconda parte), giri di Vero/Falso, domande da rivedere,
+  prova di teoria, errori, «Sei pronto?». In alto c'è sempre il prossimo passo.
+- **Diagnosi.** Diciotto Vero/Falso reali, due per capitolo (il capitolo 8 non ne ha), concetti diversi, una domanda per
+  schermata con «Non lo so». I capitoli con errori passano in cima e ottengono più minuti.
+- **Capitoli.** Per ognuno: le domande di teoria del corso con la risposta (enunciati e definizioni copiati parola per
+  parola dal manuale `guida/`, più i controesempi e le procedure), i concetti dei Vero/Falso con le regole vere, le
+  varianti false e il perché, e quattro Vero/Falso reali da fare. «La so» e «Da rivedere» si salvano.
+- **Prova di teoria.** Diciotto Vero/Falso reali non ancora visti, due per capitolo, in tre mini-fogli da sei; cronometro
+  facoltativo da 25 minuti (stima). Il punteggio è sui soli Vero/Falso (vecchia e nuova modalità) e dice quante multiple
+  giuste servirebbero ancora per arrivare a 16.
+- **Progressi:** nel browser e, da claude.ai, nell'account (`data/users/<id>/teoria`), con unione per chiave.
+
+```
+teoria/content/  domande.md (34 risposte, con i blocchi del manuale), metodo.md, esame.md
+teoria/js/       1-core (dati, stato), 2-views (schermate), 9-main (percorsi ed eventi)
+teoria/build.py  genera teoria/dist/teoria.html; si ferma se una domanda non ha risposta o un blocco non si trova
+```
+
+La build richiede `esercizi/dist`. Dopo una modifica: `python3 teoria/build.py` dalla radice.
