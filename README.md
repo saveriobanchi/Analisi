@@ -375,3 +375,37 @@ formulario/render.js                         node formulario/render.js a-mano   
 Capienza misurata: tutte e quattro le colonne occupano il 93-97% dello spazio; togliendo le righe facoltative scende al
 74-93%. Se la scrittura è più grande di 4,5 mm a riga, si salta dalle righe con il cerchietto. Le formule nuove o cambiate
 sono controllate in `formulario/verifica.py` (167 controlli in tutto).
+
+## L'ultimo giorno
+
+`giorno/` è una sola giornata di lavoro, pensata per chi ha già studiato e vuole passare da «ho studiato» a «so fare lo
+scritto». Non insegna da zero: misura, ripara, ripassa e prova. Gli orari sono calcolati da un'ora di inizio scelta
+dall'utente (circa 5 ore e 40 di lavoro, tre pause e il pranzo) e sono una guida, non un vincolo.
+
+- **Giorno.** La linea del tempo: diagnosi, riparazione delle multiple, Vero/Falso, formulario, prova completa, errori,
+  «Sei pronto?». In alto c'è sempre il prossimo passo; ogni passo fatto si segna da solo.
+- **Diagnosi.** Sette multiple reali, una per capitolo (2, 3, 5, 7, 8, 9, 10), e dieci Vero/Falso reali di dieci concetti
+  diversi, una domanda per schermata, con «Non lo so». Il riepilogo dice quali tipi sono andati male; quei tipi passano in
+  cima alle schede e ottengono più minuti.
+- **Multiple.** Le 8 schede del nucleo (e, ripiegate, le altre 8). Ogni scheda ha il riconoscimento, i passi, la trappola, un
+  quesito svolto passo per passo e **due quesiti reali da fare**, diversi dalla guida e dalla diagnosi, con la soluzione
+  che si apre da sola se sbagli. Tutte le 231 multiple reali hanno la soluzione.
+- **Vero/Falso.** Cinque giri da sei, le frecce (12 controesempi) e le regole dei 186 Vero/Falso reali.
+- **Prova.** Un foglio da 6 Vero/Falso e 7 multiple (una per capitolo) con quesiti non ancora visti, cronometro facoltativo
+  da 45 minuti (stima, la durata vera non è stampata sui fogli), punteggio con la vecchia e la nuova modalità, soglia 16,
+  correzione domanda per domanda. La prova in corso sopravvive a un ricaricamento.
+- **Formulario.** Le due facce di `formulario/dist/a-mano.pdf` come immagini, con le istruzioni per ricopiarlo.
+- **Errori e «Sei pronto?».** Gli errori della giornata con la soluzione e «Ho capito»; una lista di 14 cose da saper fare,
+  autovalutata, senza voto né percentuali.
+- **Progressi:** risposte, schede segnate, giri, prove, errori capiti e lista finale restano nel browser e, quando la pagina
+  è aperta da claude.ai, nell'account (`data/users/<id>/giorno`), con unione per chiave.
+
+```
+giorno/content/  metodo.md (come funziona la giornata), esame.md (la pagina Esame)
+giorno/js/       1-core (dati, stato, salvataggio), 2-views (tutte le schermate), 9-main (percorsi ed eventi)
+giorno/style.css page.html   stile e struttura
+giorno/build.py  genera giorno/dist/giorno.html (copia di essenziale/build.py, più diagnosi, esercizi e prova)
+```
+
+La build richiede `esercizi/dist`, `formulario/dist/a-mano.pdf` e `pdftoppm`; si ferma se una multiple reale non ha
+soluzione. Dopo una modifica: `python3 giorno/build.py` dalla radice.
