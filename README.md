@@ -380,7 +380,7 @@ sono controllate in `formulario/verifica.py` (167 controlli in tutto).
 
 `giorno/` è una sola giornata di lavoro, pensata per chi ha già studiato e vuole passare da «ho studiato» a «so fare lo
 scritto». Non insegna da zero: misura, ripara, ripassa e prova. Gli orari sono calcolati da un'ora di inizio scelta
-dall'utente (circa 5 ore e 40 di lavoro, tre pause e il pranzo) e sono una guida, non un vincolo.
+dall'utente (circa 5 ore e 40 di lavoro, due pause e il pranzo) e sono una guida, non un vincolo.
 
 - **Giorno.** La linea del tempo: diagnosi, riparazione delle multiple, Vero/Falso, formulario, prova completa, errori,
   «Sei pronto?». In alto c'è sempre il prossimo passo; ogni passo fatto si segna da solo.
@@ -436,3 +436,24 @@ teoria/build.py  genera teoria/dist/teoria.html; si ferma se una domanda non ha 
 ```
 
 La build richiede `esercizi/dist`. Dopo una modifica: `python3 teoria/build.py` dalla radice.
+
+## Il disegno «quaderno» (ultimo giorno e teoria in un giorno)
+
+Le due pagine «in un giorno» condividono un solo disegno, in `quaderno/`, incluso da entrambe le build: `base.css`
+(carta a quadretti, penna blu, matita rossa, evidenziatore) e `ui.js` (la giornata in scala, la barra del passo, il
+«prossimo»). `giorno/style.css` e `teoria/style.css` contengono solo ciò che è specifico della pagina.
+
+- **La giornata in scala.** Nella pagina Giorno ogni blocco è alto quanto dura, le pause sono blocchi veri (tratteggiati):
+  si vede a colpo d'occhio quanto pesa la giornata e che il riposo è nel piano. Fatto = barrato a penna con la
+  casella spuntata; adesso = evidenziatore. Il colore ha un solo significato: blu azione o fatto, giallo «qui, ora»,
+  rosso da riparare, verde giusto.
+- **La barra del passo.** Dentro ogni passo c'è in alto la stessa giornata in piccolo (segmenti proporzionali alla
+  durata): dice dove sei e riporta al piano. Quando il passo è fatto, in fondo compare cosa viene dopo, e se è una pausa
+  lo dice prima.
+- **Risposte come sul foglio.** I Vero/Falso hanno le crocette; la correzione è a matita rossa con la spunta o la croce.
+- **Teoria.** Gli enunciati sono riquadri con la barra del titolo; ogni concetto mostra la regola vera e la sua versione
+  falsa a fianco (su schermo largo), con il «perché» in nota gialla.
+- **Font:** Bricolage Grotesque per titoli e interfaccia, Literata per la lettura. Tema chiaro e scuro (lavagna).
+
+I rimandi «Teoria: …» dentro le spiegazioni arrivano dai dati del portale come bottoni; in queste pagine non c'è un
+pannello da aprire e `fx()` li trasforma in note.

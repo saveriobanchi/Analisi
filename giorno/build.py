@@ -375,8 +375,10 @@ def main():
     glyphs = ('<svg id="mj-glyphs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" '
               'style="position:absolute;width:0;height:0;overflow:hidden"><defs>' + paths + "</defs></svg>")
     page = (HERE / "page.html").read_text(encoding="utf-8")
-    css = (HERE / "style.css").read_text(encoding="utf-8")
-    js = "\n".join(f.read_text(encoding="utf-8") for f in sorted((HERE / "js").glob("[0-9]*.js")))
+    css = (ROOT / "quaderno" / "base.css").read_text(encoding="utf-8") + "\n" + (HERE / "style.css").read_text(encoding="utf-8")
+    parts = sorted((HERE / "js").glob("[0-9]*.js"))
+    parts.insert(len(parts) - 1, ROOT / "quaderno" / "ui.js")           # il disegno condiviso, prima del file dei percorsi
+    js = "\n".join(f.read_text(encoding="utf-8") for f in parts)
     assert "/*@DATA@*/" in js and "</script" not in js.lower()
     js = js.replace("/*@DATA@*/null", blob)
     page = page.replace("<!--@GLYPHS@-->", glyphs)

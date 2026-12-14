@@ -12,7 +12,11 @@ const expand = x => x.replace(/[~[\]{}|]/g, c => TOK[c]);
 const mathSpan = m => m[0] === 'd' ? '<span class="mxd">' + expand(m[1]) + '</span>'
   : '<span class="mx" style="vertical-align:' + m[1] + '">' + expand(m[2]) + '</span>';
 const FC = {};
-const fx = x => x ? String(x).replace(/<!--m(\d+)-->/g, (_, i) => FC[i] || (FC[i] = mathSpan(FM[i]))) : '';
+/* I rimandi alla teoria arrivano dai dati come bottoni del portale degli esercizi; qui non c'e' un pannello da aprire: restano una nota, non un falso pulsante. */
+const mx = i => FC[i] || (FC[i] = mathSpan(FM[i]));
+/* una virgola o un punto subito dopo una formula restano attaccati a lei: mai soli a inizio riga */
+const fx = x => x ? String(x).replace(/<!--m(\d+)-->([,.;:!?)\u00bb]+)/g, (_, i, p) => '<span class="nb">' + mx(i) + p + '</span>').replace(/<!--m(\d+)-->/g, (_, i) => mx(i))
+  .replace(/<button type="button" class="tc" data-t="[^"]*"><b>\d+<\/b>([^<]*)<\/button>/g, '<span class="tc">Teoria: $1</span>') : '';
 function markOverflow(root) {
   requestAnimationFrame(() => $$('.mx,.mxd', root || document).forEach(el => {
     const over = el.scrollWidth > el.clientWidth + 1;

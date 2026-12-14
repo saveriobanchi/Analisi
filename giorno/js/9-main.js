@@ -32,8 +32,16 @@ function revealStep(all) {
   const last = walk.lastElementChild;
   if (last) last.scrollIntoView({ block: 'nearest', behavior: reduce() ? 'auto' : 'smooth' });
 }
+/* A quale passo del piano appartiene la pagina: la barra in alto e il «prossimo» in fondo dipendono da questo. */
+function stepOf(h) {
+  if (/^m-/.test(h) || h === 'multiple') return 'mult';
+  return { diagnosi: 'diag', vf: 'vf', giro: 'vf', frecce: 'vf', formulario: 'form', prova: 'prova', 'prova-run': 'prova', errori: 'err', pronto: 'pron' }[h] || '';
+}
 function show(html, tab, top) {
-  main.innerHTML = fx(html);
+  const sid = stepOf((location.hash || '#giorno').slice(1));
+  $('#stepbar').innerHTML = sid ? stepBar(sid) : '';
+  document.body.classList.toggle('hasbar', !!sid);
+  main.innerHTML = fx(html) + (sid && DONE[sid]() ? nextUp(sid) : '');
   $$('#tabs a').forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (top !== false) window.scrollTo(0, 0);
   markOverflow(main);

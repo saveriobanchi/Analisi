@@ -14,8 +14,18 @@ function loadSim() {
 }
 loadSim();
 
+/* A quale passo del piano appartiene la pagina: la barra in alto e il «prossimo» in fondo dipendono da questo. */
+function stepOf(h) {
+  const m = /^c-(\d+)$/.exec(h);
+  if (m) return partChs(0).includes(Number(m[1])) ? 'ca' : 'cb';
+  if (h === 'capitoli') return partDone(0) ? 'cb' : 'ca';
+  return { diagnosi: 'diag', domande: 'dom', vf: 'vf', giro: 'vf', frecce: 'vf', prova: 'prova', 'prova-run': 'prova', errori: 'err', pronto: 'pron' }[h] || '';
+}
 function show(html, tab, top) {
-  main.innerHTML = fx(html);
+  const sid = stepOf((location.hash || '#giorno').slice(1));
+  $('#stepbar').innerHTML = sid ? stepBar(sid) : '';
+  document.body.classList.toggle('hasbar', !!sid);
+  main.innerHTML = fx(html) + (sid && DONE[sid]() ? nextUp(sid) : '');
   $$('#tabs a').forEach(a => { const on = a.dataset.tab === tab; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (top !== false) window.scrollTo(0, 0);
   markOverflow(main);

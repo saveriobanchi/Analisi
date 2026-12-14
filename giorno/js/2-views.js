@@ -49,24 +49,8 @@ function planRows() {
 const hm = min => Math.floor(min / 60) + ' h ' + String(min % 60).padStart(2, '0');
 
 function viewGiorno() {
-  const rows = planRows(), sess = rows.filter(r => r.id), work = sess.reduce((t, r) => t + r.min, 0), end = rows[rows.length - 1].to;
-  const next = sess.find(r => !DONE[r.id]()), nd = sess.filter(r => DONE[r.id]()).length, dl = daysLeft();
-  let h = '<section class="hero"><p class="when">' + esc(dateLong(new Date())) + '</p>';
-  if (dl === 0) {
-    h += '<h1>Oggi è il giorno.</h1><p class="sub">Questa guida è per i giorni prima. Oggi non si studia: leggi «La mattina» nella pagina Esame e vai. Hai già fatto il lavoro.</p><a class="btn" href="#esame">Apri la pagina Esame</a></section>';
-  } else {
-    h += '<h1>' + (next ? esc(next.t) : 'Giornata finita.') + '</h1><p class="sub">' + (next ? esc(next.d) : 'Hai fatto tutto. Adesso basta: niente studio stasera. Quello che hai rifatto oggi si fissa dormendo.') + '</p>'
-      + (next ? '<a class="btn big" href="' + next.href + '">' + (nd ? 'Continua' : 'Comincia') + ': ' + esc(next.t) + '</a>' : '<a class="btn big" href="#esame">Rileggi «La sera prima»</a>')
-      + '<div class="bar" aria-hidden="true"><i style="width:' + Math.round(100 * nd / sess.length) + '%"></i></div><p class="what">' + nd + ' passi su ' + sess.length + ' fatti.</p></section>';
-    if (dl === 1) h += '<section class="card"><p class="fine" style="margin:0">Domani c’è lo scritto: se oggi fai la giornata, non allungarla e finisci entro le ' + end + '. Dopo, niente.</p></section>';
-  }
-  h += '<section class="card"><div class="dtr"><label class="dt" for="startAt">Inizi alle</label><input type="time" id="startAt" value="' + esc(S.start || '09:00') + '"><span class="dl">Fine alle ' + end + '</span></div>'
-    + '<p class="what">Studio vero: circa ' + hm(work) + ' minuti, con tre pause e il pranzo. Gli orari sono una guida: se un passo finisce prima, passa al successivo.</p>'
-    + '<ol class="tl">' + rows.map(r => {
-      if (r.br) return '<li class="brk"><span class="tt">' + r.from + '</span><span class="tb"><b>' + esc(r.t) + ' · ' + r.min + ' min</b><small>' + esc(r.d) + '</small></span></li>';
-      const d = DONE[r.id]();
-      return '<li><a class="tli' + (d ? ' done' : next && next.id === r.id ? ' now' : '') + '" href="' + r.href + '"><span class="tt">' + r.from + '<br>' + r.to + '</span><span class="tb"><b>' + esc(r.t) + '</b><small>' + esc(r.d) + '</small></span><span class="ck">' + (d ? TICK : '') + '</span></a></li>';
-    }).join('') + '</ol></section>';
+  const t = todayHTML(planRows(), daysLeft()), dl = daysLeft();
+  let h = t.html;
   h += '<section class="card"><label class="dt" for="examDate">Data dello scritto</label><div class="dtr"><input type="date" id="examDate" value="' + esc(S.exam) + '">'
     + '<span class="dl">' + (dl === null ? 'Facoltativa' : dl > 1 ? 'Mancano ' + plural(dl, 'giorno', 'giorni') : dl === 1 ? 'È domani' : dl === 0 ? 'È oggi' : 'È passata') + '</span></div></section>';
   h += '<details class="card fold"><summary>Come funziona la giornata</summary><div class="rich">' + D.metodo + '</div></details>';
