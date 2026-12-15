@@ -457,3 +457,41 @@ Le due pagine «in un giorno» condividono un solo disegno, in `quaderno/`, incl
 
 I rimandi «Teoria: …» dentro le spiegazioni arrivano dai dati del portale come bottoni; in queste pagine non c'è un
 pannello da aprire e `fx()` li trasforma in note.
+
+## Il ripasso sereno
+
+L'ultimo strumento, da aprire quando si vuole e senza ordine: niente punteggi, cronometri, serie di giorni o percentuali.
+Tre sezioni, tre schede (in basso sul telefono, in alto su schermo largo).
+
+- **Argomenti.** 40 schede brevi, una per ogni punto del programma (ogni sezione 1.1–10.5 sta in almeno una): in breve,
+  la teoria, in pratica, attenzione, e «Così esce all'esame» con in quante delle 19 prove è uscito e un Vero/Falso reale
+  da provare (Vero, Falso, poi la regola). Il tasto «Spiegamene uno» sceglie uno degli argomenti non ancora riletti, con
+  più probabilità i più frequenti nei fogli, mai lo stesso due volte di fila. C'è una ricerca per parola.
+- **Teoria.** Le 34 domande di teoria del corso con la risposta (gli stessi blocchi del manuale, parola per parola) e,
+  in fondo, gli enunciati del manuale che nessuna risposta riporta per intero. Ogni riga si apre, si segna «la so», e
+  rimanda agli argomenti collegati. Un filtro mostra solo quelle non ancora segnate.
+- **Modello.** Sette multiple reali, una per ognuno dei capitoli 2, 3, 5, 7, 8, 9, 10 (le uniche che compaiono in ogni foglio
+  degli ultimi sei appelli). Per ogni capitolo è scelto il tipo di multipla uscito più spesso in quei fogli; nel capitolo
+  5 la pagina dice anche l'altro tipo. Ogni multipla si prova toccando un'opzione oppure si apre subito lo svolgimento:
+  come lo riconosci, passi con «Cosa fai / Il conto / Perché / Da dove viene», le opzioni una per una, «Da ricordare»
+  e gli argomenti dietro.
+
+```
+ripasso/content/argomenti.md  le 40 schede (titolo, cap, sec, In breve / La teoria / In pratica / Attenzione)
+ripasso/js/                   1-core (dati, stato, salvataggio), 2-views (le tre sezioni), 9-main (percorsi ed eventi)
+ripasso/style.css             il disegno
+ripasso/build.py              genera ripasso/dist/ripasso.html
+```
+
+- **Dati.** La build non inventa: legge il manuale (`guida/`), i concetti e le guide svolte (`allenamento/`, `capitoli910/`,
+  `libro/`) e i quesiti reali (`esercizi/dist`). Si ferma se una sezione del programma non ha argomento, se una domanda
+  di teoria non ha risposta, se la chiave di una multipla del modello non coincide con quella del foglio, o se una
+  guida cita una derivazione che non esiste. Gli esempi numerici delle schede sono stati ricalcolati con SymPy.
+- **Disegno.** Volutamente opposto al «quaderno»: un solo tema chiaro (azzurro-grigio molto pallido, bianco per ciò che si
+  tocca, blu come unico colore che invita, un colore morbido per capitolo), Lexend per i titoli e Source Sans 3 per la
+  lettura. Nessun nero pieno, nessuna ombra dura, un solo tema per scelta (non segue il tema scuro del sistema).
+- **Progressi.** Argomenti riletti, domande segnate «la so» e multiple provate stanno nel browser e, da claude.ai,
+  nell'account (`data/users/<id>/ripasso`), uniti per chiave con vittoria del segno più recente. Le risposte ai
+  Vero/Falso delle schede non si salvano: sono solo da leggere.
+
+Dopo una modifica: `python3 ripasso/build.py` dalla radice (richiede `esercizi/dist`).
