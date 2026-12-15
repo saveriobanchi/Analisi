@@ -495,3 +495,11 @@ ripasso/build.py              genera ripasso/dist/ripasso.html
   Vero/Falso delle schede non si salvano: sono solo da leggere.
 
 Dopo una modifica: `python3 ripasso/build.py` dalla radice (richiede `esercizi/dist`).
+
+## Metodo di somiglianza
+
+Una pagina sola, senza script: la forma generale della soluzione particolare per `y'' + a y' + b y = g(t)` e i sette
+modelli (costante, polinomio, esponenziale, polinomio per esponenziale, seno e coseno, esponenziale per seno e coseno,
+somma di termini), ciascuno con la forma senza risonanza e con risonanza. Le formule sono disegnate in anticipo da
+`tools/math.js` e scritte dentro la pagina. Fondo chiaro, un solo tema.
+Dopo una modifica: `python3 somiglianza/build.py` dalla radice (richiede `esercizi/dist`).
