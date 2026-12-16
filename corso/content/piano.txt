@@ -1,30 +1,31 @@
 # giorno | tipo | titolo | sezioni | in due righe
 # tipo: t = giorno con una lezione nuova, r = giorno di ripasso (nessuna teoria nuova)
+# I giorni 1-21 sono il primo giro del programma, nell'ordine del manuale: le sezioni di tutti i giorni "t" messe in fila sono le 52 del manuale, una volta sola e in ordine (lo controlla build.py).
 # Le date si calcolano da build.py: il giorno 1 e' giovedi' 17 dicembre 2026, lo scritto e' mercoledi' 13 gennaio 2027.
-1 | t | Integrali doppi in coordinate polari | 5.3 | Descrivere il dominio in $\rho$ e $\theta$ e non dimenticare il fattore $\rho$. Parte dalla domanda 11 del 16 dicembre.
-2 | t | Domini normali e scambio dell'ordine | 5.1 5.2 | Scrivere un dominio per fili in $x$ o in $y$ e cambiare l'ordine di integrazione. Domanda 2.
-3 | t | Integrali tripli: fili, strati e cilindriche | 5.4 5.5 | Il volume fra due superfici e il passaggio in coordinate cilindriche. Domanda 13.
-4 | t | Curve e integrale di prima specie | 6.1 6.2 6.3 | Parametrizzare, calcolare $|\vec\gamma'|$ e l'integrale $\int f\,ds$. Domanda 9.
-5 | t | Lavoro, campi conservativi e potenziale | 7.1 7.2 | Calcolare il lavoro, trovare il potenziale, discutere i parametri. Domanda 12.
-6 | t | Campi irrotazionali, singolarità e Green | 7.3 7.4 | Perché irrotazionale non basta e come si calcola la circuitazione attorno a un buco. Domanda 4.
-7 | t | Superfici e integrale di superficie | 8.1 8.2 | Parametrizzare una superficie e trovare l'elemento d'area $d\sigma$.
-8 | t | Equazioni del primo ordine: esistenza, unicità, separabili | 9.1 9.2 | Problema di Cauchy, esistenza e unicità, variabili separabili.
-9 | t | Equazioni lineari del primo ordine | 9.3 | Fattore integrante, intervallo della soluzione, comportamento all'infinito.
-10 | t | Equazioni del secondo ordine omogenee | 9.4 | Radici del polinomio caratteristico e i tre casi.
-11 | t | Metodo di somiglianza e risonanza | 9.5 | La forma di $y_p$ e quando serve il fattore $t$. Domande 3 e 10.
-12 | t | Serie numeriche: i criteri | 10.1 10.2 10.3 | Quale criterio scegliere e come distinguere convergenza semplice e assoluta.
-13 | t | Serie di potenze | 10.4 | Raggio, estremi e insieme di convergenza. Domanda 8.
-14 | t | Taylor e sviluppi notevoli | 10.5 | Gli sviluppi da conoscere e come servono per limiti e serie.
-15 | t | Limiti in più variabili | 1.1 1.2 1.3 1.4 1.5 1.6 1.7 | Quando un limite non esiste, restrizioni, polari nei limiti, Weierstrass. Domanda 1.
-16 | t | Continuità, derivate parziali e direzionali | 2.1 2.2 | Il gradiente e la derivata lungo un vettore. Domanda 6.
-17 | t | Differenziabilità e piano tangente | 2.3 2.4 2.5 | Il test di differenziabilità e le implicazioni fra le proprietà.
-18 | t | Funzioni definite a tratti | 2.6 | Continuità, derivabilità e differenziabilità nell'origine, con i gradi pesati.
-19 | t | Punti critici e matrice hessiana | 3.1 3.2 3.3 | Trovare i punti critici e classificarli. Domande 5 e 7.
-20 | t | Casi dubbi, estremi assoluti e vincolati | 3.4 3.5 | Hessiana degenere, valori assoluti, estremi su un compatto.
-21 | t | Derivate composte, Schwarz e cambio di variabile | 2.7 4.1 4.2 | La regola della catena e la jacobiana.
-22 | r | Ripasso: integrali, curve e campi | 5.1 6.1 7.1 | Una simulazione e il ripasso dei tuoi errori sulla prima settimana.
-23 | r | Ripasso: equazioni differenziali e serie | 9.1 10.1 | Una simulazione e il ripasso della seconda settimana.
-24 | r | Ripasso: calcolo differenziale | 1.1 2.1 3.1 | Una simulazione e il ripasso della terza settimana.
-25 | r | Simulazione completa nel formato più recente | 1.1 | Un foglio intero, senza guardare niente, con il cronometro.
+1 | t | Lo spazio $\mathbb R^n$: norma, distanza e insiemi | 1.1 1.2 | Misurare una distanza, le stime di base e riconoscere insiemi aperti, chiusi, limitati, compatti.
+2 | t | Dominio, curve di livello e il limite | 1.3 1.4 | Dove una funzione è definita, come si legge il suo grafico e che cosa vuol dire che un limite esiste.
+3 | t | Limiti: quando non esistono, quando esistono, continuità | 1.5 1.6 1.7 | Scegliere le restrizioni giuste, usare stime e polari, e riconoscere una funzione continua. Domanda 1 del 16 dicembre.
+4 | t | Derivate parziali, direzionali e gradiente | 2.1 2.2 | Il gradiente e la derivata lungo un vettore. Domanda 6.
+5 | t | Differenziabilità e piano tangente | 2.3 2.4 2.5 | Il test di differenziabilità, le implicazioni fra le proprietà e il piano tangente.
+6 | t | Funzioni a tratti, composte e derivate seconde | 2.6 2.7 | Continuità, derivabilità e differenziabilità nell'origine; regola della catena e Schwarz.
+7 | t | Punti critici e forme quadratiche | 3.1 3.2 | Il teorema di Fermat e come si legge il segno di una forma quadratica.
+8 | t | Hessiana, casi dubbi ed estremi assoluti | 3.3 3.4 3.5 | Classificare i punti critici, che cosa fare se l'Hessiana è degenere, massimo e minimo su un compatto. Domande 5 e 7.
+9 | t | Funzioni vettoriali, jacobiana e cambi di variabile | 4.1 4.2 4.3 | La matrice jacobiana, la catena con le matrici e le coordinate polari ed ellittiche.
+10 | t | Coordinate cilindriche e sferiche, gradiente, divergenza e rotore | 4.4 4.5 | Le due terne di coordinate nello spazio e i tre operatori differenziali.
+11 | t | Integrali doppi: Fubini, domini normali, polari | 5.1 5.2 5.3 | Scrivere un dominio, scambiare l'ordine di integrazione e passare in coordinate polari. Domande 2 e 11.
+12 | t | Integrali tripli, cilindriche, simmetrie e baricentri | 5.4 5.5 5.6 | Il volume fra due superfici, il passaggio alle cilindriche e come le simmetrie accorciano i conti. Domanda 13.
+13 | t | Curve: lunghezza e integrale di prima specie | 6.1 6.2 6.3 | Parametrizzare, calcolare $\lvert\vec\gamma'\rvert$ e l'integrale $\int f\,ds$. Domanda 9.
+14 | t | Lavoro, campi conservativi e potenziale | 7.1 7.2 7.3 | Calcolare il lavoro, trovare il potenziale e capire perché irrotazionale non basta. Domanda 12.
+15 | t | La formula di Green | 7.4 | Circuitazione e integrale doppio, anche attorno a un buco. Domanda 4.
+16 | t | Superfici, area e flusso | 8.1 8.2 8.3 | Parametrizzare una superficie, trovare l'elemento d'area $d\sigma$ e impostare un flusso.
+17 | t | I teoremi di Gauss e di Stokes | 8.4 8.5 | Quando un flusso si trasforma in un integrale triplo e una circuitazione in un flusso.
+18 | t | Equazioni del primo ordine | 9.1 9.2 9.3 | Cauchy, esistenza e unicità, variabili separabili e lineari con il fattore integrante.
+19 | t | Equazioni del secondo ordine: omogenee e somiglianza | 9.4 9.5 | Le radici caratteristiche e la forma di $y_p$, compresa la risonanza. Domande 3 e 10.
+20 | t | Serie numeriche: i criteri | 10.1 10.2 10.3 | Quale criterio scegliere e come distinguere convergenza semplice e assoluta.
+21 | t | Serie di potenze e Taylor | 10.4 10.5 | Raggio, estremi, insieme di convergenza e gli sviluppi notevoli. Domanda 8.
+22 | r | Ripasso: capitoli 1, 2 e 3 | 1.4 2.3 3.3 | Una simulazione e il ripasso dei tuoi errori su limiti, differenziabilità ed estremi.
+23 | r | Ripasso: capitoli 4, 5 e 6 | 4.3 5.3 6.3 | Una simulazione e il ripasso dei tuoi errori su cambi di variabile, integrali e curve.
+24 | r | Ripasso: capitoli 7, 8, 9 e 10 | 7.2 9.5 10.4 | Una simulazione e il ripasso dei tuoi errori su campi, equazioni e serie.
+25 | r | Simulazione completa nel formato più recente | 1.1 | Un foglio intero, senza guardare niente, con il cronometro da due ore.
 26 | r | Gli errori e il formulario | 1.1 | Rifare solo le domande sbagliate e preparare il formulario scritto a mano.
 27 | r | Giorno leggero | 1.1 | Solo il formulario e una rilettura. Niente di nuovo, e si dorme.

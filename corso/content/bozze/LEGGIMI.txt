@@ -1,0 +1,3 @@
+Lezioni gia' scritte per un giorno che non e' ancora il suo.
+bozze/polari.md: integrali doppi in coordinate polari (5.3). Va riassorbita nel giorno 11 (5.1 5.2 5.3) quando lo costruiamo.
+La build non legge questa cartella.

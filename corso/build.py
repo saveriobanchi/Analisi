@@ -85,7 +85,26 @@ def fig_polari():
     )
 
 
-FIGURES = {"polari": fig_polari}
+# ------------------------------------------------------------------ figura: un punto interno, uno di frontiera e uno esterno
+def fig_topologia():
+    cx, cy, R = 150, 115, 85                         # il disco E
+    ang = math.radians(20)
+    qx, qy = cx + R * math.cos(ang), cy - R * math.sin(ang)   # punto di frontiera sulla circonferenza
+    return (
+        '<svg class="fgs" viewBox="0 0 400 240" role="img" aria-label="Un disco con un punto interno, uno di frontiera e uno esterno, ciascuno con la sua palla">'
+        f'<circle class="f-sec" cx="{cx}" cy="{cy}" r="{R}"/>'
+        f'<circle class="f-dash" cx="125" cy="105" r="32"/><circle class="f-pt" cx="125" cy="105" r="3.6"/>'
+        '<text x="125" y="160" text-anchor="middle">interno</text>'
+        f'<circle class="f-dash" cx="{qx:.1f}" cy="{qy:.1f}" r="34"/><circle class="f-pt" cx="{qx:.1f}" cy="{qy:.1f}" r="3.6"/>'
+        f'<text x="{qx + 42:.1f}" y="{qy - 28:.1f}">di frontiera</text>'
+        '<circle class="f-dash" cx="320" cy="180" r="30"/><circle class="f-pt" cx="320" cy="180" r="3.6"/>'
+        '<text x="320" y="226" text-anchor="middle">esterno</text>'
+        '<text class="f-d" x="176" y="76" text-anchor="middle">E</text>'
+        '</svg>'
+    )
+
+
+FIGURES = {"polari": fig_polari, "topologia": fig_topologia}
 
 
 # ------------------------------------------------------------------ lettura dei file di contenuto
@@ -145,8 +164,10 @@ def main():
     assert streak >= 5 and mc_tripli == 0 and mc_curve_recent == 0, (streak, mc_tripli, mc_curve_recent)
 
     # le sezioni del programma (per controllare il piano)
-    prog = {m.group(1) for p in (ROOT / "guida" / "content").glob("[0-9][0-9]-*.md")
-            for m in re.finditer(r"^##\s+(\d+\.\d+)\s", p.read_text(encoding="utf-8"), re.M)}
+    prog_list = [m.group(1) for p in sorted((ROOT / "guida" / "content").glob("[0-9][0-9]-*.md"))
+                 for m in re.finditer(r"^##\s+(\d+\.\d+)\s", p.read_text(encoding="utf-8"), re.M)]
+    prog = set(prog_list)
+    assert len(prog_list) == len(prog) == 52, len(prog_list)
 
     bank_ids = []
 
@@ -235,6 +256,10 @@ def main():
         assert all(s in prog for s in secs), f"piano.txt:{ln}: sezione inesistente in {secs}"
         plan.append({"n": n, "tp": tp, "t": il(title), "secs": secs, "note": il(note), "d": (START + timedelta(days=n - 1)).isoformat()})
     assert len(plan) == NDAYS and plan[-1]["d"] == "2027-01-12"
+    # il primo giro: i giorni con una lezione nuova, messi in fila, sono le 52 sezioni del manuale una volta sola e nell'ordine del programma
+    first_round = [s for d in plan if d["tp"] == "t" for s in d["secs"]]
+    assert first_round == prog_list, "il piano non segue l'ordine del programma"
+    assert [d["tp"] for d in plan] == ["t"] * 21 + ["r"] * 6, "ventuno giorni di lezione e sei di ripasso"
     assert (EXAM - START).days == NDAYS
 
     # ---------------------------------------------------------------- il compito del 16 dicembre

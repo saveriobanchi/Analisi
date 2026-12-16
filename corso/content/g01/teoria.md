@@ -1,120 +1,151 @@
-titolo: Integrali doppi in coordinate polari
-sezioni: 5.3
+titolo: Lo spazio $\mathbb R^n$: norma, distanza e insiemi
+sezioni: 1.1 1.2
 minuti: 20
-dopo: Sai riconoscere quando usare le polari, scrivere il dominio in $\rho$ e $\theta$ e chiudere i conti senza dimenticare il fattore $\rho$.
-parte: Domanda 11 del 16 dicembre: hai scelto $e^2-1$, la risposta giusta era $2-2\sqrt2$.
+dopo: Sai misurare una distanza, usare Cauchy–Schwarz e le stime di base, e dire se un insieme descritto da disuguaglianze è aperto, chiuso, limitato o compatto.
+parte: Dall'inizio del programma, e ti basta Pitagora. Le stime di oggi tornano nei limiti del giorno 3, come la domanda 1 del 16 dicembre.
 
-## Quando servono le polari
-Una regola sola: **cerchi e raggi**. Conviene passare alle polari quando succede una di queste due cose.
-- Il dominio è un disco, una corona, un settore o un semipiano tagliato da rette che passano per l'origine.
-- L'integranda contiene $x^2+y^2$, anche con un esponente frazionario come $(x^2+y^2)^{3/2}$.
+## Perché si comincia da qui
+In Analisi 1 un punto stava su una retta e la distanza tra due numeri era $\lvert x-y\rvert$. Adesso un punto ha più coordinate, $(x,y)$ nel piano e $(x,y,z)$ nello spazio, e tutto il corso riparte da una domanda: come si misura la distanza?
 
-In cartesiane questi domini hanno estremi con radici e arcoseni, difficili da integrare. In polari un settore di corona diventa un rettangolo.
-:::figura polari
-Il dominio della domanda 11 (a sinistra, non in scala) e la sua immagine nel piano $(\rho,\theta)$ (a destra): un rettangolo.
-:::
+Queste due sezioni non hanno quesiti d'esame loro: sono lo strumento che sta sotto quasi tutto il resto. Le stime di oggi servono ai limiti del giorno 3. I versori servono alle derivate direzionali del giorno 4. Gli insiemi compatti servono al teorema di Weierstrass e ai massimi assoluti del giorno 8.
+
+Alla fine di oggi avrai tre cose.
+- Una formula per la distanza e una per la lunghezza di un vettore.
+- Una disuguaglianza famosa (Cauchy–Schwarz) e cinque stime pratiche.
+- Un modo per classificare un insieme in pochi secondi.
+
+## Prodotto scalare, norma e distanza
+Per $x=(x_1,\dots,x_n)$ e $y=(y_1,\dots,y_n)$ si definiscono
+$$x\cdot y=x_1y_1+\dots+x_ny_n,\qquad \|x\|=\sqrt{x\cdot x}=\sqrt{x_1^2+\dots+x_n^2},\qquad d(x,y)=\|x-y\|.$$
+La norma è la lunghezza del vettore: è il teorema di Pitagora. La distanza tra due punti è la norma della loro differenza. Nel piano la distanza dall'origine compare così spesso che ha un nome, $r=\sqrt{x^2+y^2}$.
+
+Un vettore di norma 1 si chiama **versore**. Da ogni $v\neq0$ se ne ottiene uno dividendo per la lunghezza: $v/\|v\|$.
+
+Esempio, con $v=(3,4)$ e i punti $P=(1,2)$, $Q=(4,6)$.
++ **Norma.** $\|v\|=\sqrt{3^2+4^2}=\sqrt{25}=5$.
++ **Versore.** $v/\|v\|=\left(\tfrac35,\tfrac45\right)$. Controllo: $\tfrac9{25}+\tfrac{16}{25}=1$.
++ **Distanza.** $d(P,Q)=\|Q-P\|=\|(3,4)\|=5$.
+= Il segmento da $P$ a $Q$ è lungo 5, e il suo versore è $\left(\tfrac35,\tfrac45\right)$.
 :::perche
-Un rettangolo ha estremi costanti. L'integrale doppio diventa il prodotto di due integrali semplici: uno in $\rho$ e uno in $\theta$.
+Dividere per la lunghezza toglie la lunghezza e lascia solo la direzione. Per questo le derivate direzionali (giorno 4) si fanno sempre lungo un versore: così il risultato misura la variazione per unità di spazio.
 :::
-
-## La formula e il perché del $\rho$
-Si passa da $(x,y)$ a $(\rho,\theta)$ con
-$$x=\rho\cos\theta,\qquad y=\rho\sin\theta,\qquad \rho\ge0.$$
-La formula da sapere a memoria è
-$$\iint_D f(x,y)\,dx\,dy=\iint_{D'}f(\rho\cos\theta,\ \rho\sin\theta)\;\rho\;d\rho\,d\theta.$$
-:::perche
-Un rettangolino $d\rho\times d\theta$ diventa un pezzetto di corona. Il lato radiale è lungo $d\rho$. Il lato ad arco, a distanza $\rho$ dall'origine, è lungo $\rho\,d\theta$. L'area è quindi $\rho\,d\rho\,d\theta$: lontano dall'origine lo stesso angolo copre più area, e il fattore $\rho$ lo conta.
-:::
-Il fattore è lo Jacobiano della trasformazione:
-$$\det\begin{pmatrix}\cos\theta&-\rho\sin\theta\\ \sin\theta&\rho\cos\theta\end{pmatrix}=\rho\cos^2\theta+\rho\sin^2\theta=\rho.$$
 :::ricorda
-Dopo aver sostituito $x$ e $y$, **moltiplica sempre per $\rho$**. È la dimenticanza più frequente.
+Una norma si comporta come una lunghezza. È positiva e si annulla solo nel vettore nullo. Inoltre $\|\lambda x\|=\lvert\lambda\rvert\,\|x\|$ e vale la disuguaglianza triangolare $\|x+y\|\le\|x\|+\|y\|$.
 :::
 
-## Il dominio in $\rho$ e $\theta$
-Qui si decide tutto. Si traduce ogni condizione del dominio.
-| Il dominio dice | In polari |
-| $x^2+y^2\le R^2$ | $0\le\rho\le R$ |
-| $r^2\le x^2+y^2\le R^2$ | $r\le\rho\le R$ |
-| $x\ge0$ | $-\frac\pi2\le\theta\le\frac\pi2$ |
-| $y\ge0$ | $0\le\theta\le\pi$ |
-| $x\ge0,\ y\ge0$ | $0\le\theta\le\frac\pi2$ |
-| $y\ge x$ | $\frac\pi4\le\theta\le\frac{5\pi}4$ |
-| $y\ge\lvert x\rvert$ | $\frac\pi4\le\theta\le\frac{3\pi}4$ |
-
-Le condizioni su $x^2+y^2$ fissano $\rho$. Le condizioni su rette per l'origine fissano $\theta$. Se le condizioni sull'angolo sono due, si **intersecano** gli intervalli. Esempio: $0\le x\le y$.
-+ $x\ge0$ vuol dire $\theta\in[-\frac\pi2,\frac\pi2]$, il semipiano di destra.
-+ $y\ge x$ vuol dire $\theta\in[\frac\pi4,\frac{5\pi}4]$, la parte sopra la bisettrice.
-= L'intersezione è $\theta\in[\frac\pi4,\frac\pi2]$.
-:::controllo
-Prendi un punto del dominio, per esempio $(1,2)$, che soddisfa $0\le x\le y$. Il suo angolo è $\arctan2\approx63^\circ$, che sta fra $45^\circ$ e $90^\circ$. Se il punto di prova esce dall'intervallo, c'è un errore.
+## Cauchy–Schwarz e la disuguaglianza triangolare
+:::thm Disuguaglianza di Cauchy–Schwarz [teoria]
+Per ogni $x,y\in\mathbb R^n$ vale $\lvert x\cdot y\rvert\le\|x\|\,\|y\|$. L'uguaglianza vale se e solo se $x$ e $y$ sono paralleli.
 :::
-
-## Un esempio completo: la domanda 11
-Il quesito del 16 dicembre. Calcolare $I=\displaystyle\iint_D\frac{x-y}{(x^2+y^2)^{3/2}}\,dx\,dy$, con $D=\{1\le x^2+y^2\le e^4,\ 0\le x\le y\}$. Le opzioni erano $1-\sqrt2$, $e^2-1$, $2-2\sqrt2$ e «Nessuna delle precedenti».
-+ **Riconosci.** C'è una potenza di $x^2+y^2$ nell'integranda e il dominio è una corona tagliata da rette per l'origine: polari.
-+ **Dominio.** $1\le x^2+y^2\le e^4$ dà $1\le\rho\le e^2$. Poi $0\le x\le y$ dà $\frac\pi4\le\theta\le\frac\pi2$, come nel passo precedente.
-+ **Integranda.** $\dfrac{x-y}{(x^2+y^2)^{3/2}}=\dfrac{\rho(\cos\theta-\sin\theta)}{\rho^3}=\dfrac{\cos\theta-\sin\theta}{\rho^2}$. Qui $(\rho^2)^{3/2}=\rho^3$, perché $\rho\ge0$.
-+ **Il fattore $\rho$.** $\dfrac{\cos\theta-\sin\theta}{\rho^2}\cdot\rho=\dfrac{\cos\theta-\sin\theta}{\rho}$.
-+ **Due integrali separati.** $I=\displaystyle\int_1^{e^2}\frac{d\rho}{\rho}\cdot\int_{\pi/4}^{\pi/2}(\cos\theta-\sin\theta)\,d\theta$.
-+ **Parte radiale.** $\big[\ln\rho\big]_1^{e^2}=\ln e^2-\ln1=2$.
-+ **Parte angolare.** $\big[\sin\theta+\cos\theta\big]_{\pi/4}^{\pi/2}=(1+0)-\big(\tfrac{\sqrt2}2+\tfrac{\sqrt2}2\big)=1-\sqrt2$.
-= $I=2\,(1-\sqrt2)=2-2\sqrt2$: opzione 3.
-:::attenzione
-Senza il fattore $\rho$ l'integrale radiale sarebbe $\int_1^{e^2}\rho^{-2}\,d\rho=1-e^{-2}$, un risultato che non è fra le opzioni. Con il $\rho$ diventa $\int\rho^{-1}\,d\rho=\ln\rho$. Controlla sempre la potenza di $\rho$ prima di integrare.
-:::
-
-## Il disco che non è centrato nell'origine
-Il disco $x^2+y^2\le2x$ ha centro $(1,0)$ e raggio $1$: completando il quadrato, $(x-1)^2+y^2\le1$. Passa per l'origine. In polari la condizione diventa $\rho^2\le2\rho\cos\theta$, cioè $0\le\rho\le2\cos\theta$, con $\theta\in[-\frac\pi2,\frac\pi2]$ (dove $\cos\theta\ge0$). Gli estremi di $\rho$ dipendono da $\theta$: va bene, si integra prima in $\rho$.
-
-Esempio: $\displaystyle\iint_{x^2+y^2\le2x}(x^2+y^2)\,dx\,dy$.
-+ Dominio: $-\frac\pi2\le\theta\le\frac\pi2$ e $0\le\rho\le2\cos\theta$.
-+ Integranda per $\rho$: $\rho^2\cdot\rho=\rho^3$.
-+ Integrale interno: $\displaystyle\int_0^{2\cos\theta}\rho^3\,d\rho=\frac{(2\cos\theta)^4}{4}=4\cos^4\theta$.
-+ Integrale esterno: $\displaystyle4\int_{-\pi/2}^{\pi/2}\cos^4\theta\,d\theta=4\cdot\frac{3\pi}{8}$, perché $\cos^4\theta=\dfrac{3+4\cos2\theta+\cos4\theta}{8}$ e i due coseni si annullano su un intervallo lungo $\pi$.
-= Il risultato è $\dfrac{3\pi}{2}$.
+È la disuguaglianza più usata del corso, e la sua dimostrazione si chiede come domanda di teoria. Se $y=0$ la tesi è ovvia. Per $y\neq0$:
++ Per ogni numero reale $t$ la norma al quadrato di $x+ty$ non è negativa: $0\le\|x+ty\|^2=\|x\|^2+2t\,(x\cdot y)+t^2\|y\|^2$.
++ A destra c'è un polinomio di secondo grado in $t$ che non scende mai sotto zero. Il suo discriminante è quindi minore o uguale a zero: $(x\cdot y)^2-\|x\|^2\|y\|^2\le0$.
+= Questa è la tesi.
 :::perche
-Si può anche spostare il centro: con $x=1+\rho\cos\theta$, $y=\rho\sin\theta$ gli estremi tornano costanti ($0\le\rho\le1$), ma l'integranda si complica. Conviene quando la funzione dipende da $(x-1)^2+y^2$.
+Un polinomio di secondo grado che non diventa mai negativo non può avere due radici distinte, e questo vuol dire discriminante $\le0$. Geometricamente la disuguaglianza dice che $x\cdot y=\|x\|\,\|y\|\cos\alpha$, dove $\alpha$ è l'angolo tra i vettori, e un coseno non supera 1 in valore assoluto.
+:::
+Due controlli numerici.
++ Con $x=(1,2,2)$ e $y=(2,1,2)$ si ha $x\cdot y=8$ e $\|x\|=\|y\|=3$, quindi $8\le9$. Il coseno dell'angolo è $\tfrac89$.
++ Con $x=(1,2)$ e $y=(2,4)$, paralleli, si ha $x\cdot y=10$ e $\|x\|\,\|y\|=\sqrt5\cdot\sqrt{20}=10$: vale l'uguaglianza.
+= La disuguaglianza è stretta quando i vettori non sono paralleli.
+
+La **disuguaglianza triangolare** segue subito: $\|x+y\|^2=\|x\|^2+2\,x\cdot y+\|y\|^2\le\left(\|x\|+\|y\|\right)^2$. Esempio: $x=(3,0)$ e $y=(0,4)$ danno $\|x+y\|=5\le3+4=7$.
+
+## Le stime che servono nei limiti
+Quando $(x,y)\to(0,0)$ la quantità che tende a zero in modo onesto è $r$. Per questo, nei limiti, si maggiora tutto con potenze di $r$. Le stime da sapere sono poche.
+| Stima | Perché vale |
+| $\lvert x\rvert\le r$ e $\lvert y\rvert\le r$ | $x^2\le x^2+y^2$ |
+| $\lvert x^ay^b\rvert\le r^{a+b}$ | si applica la prima a ogni fattore |
+| $\lvert xy\rvert\le\dfrac{r^2}{2}$ | da $(\lvert x\rvert-\lvert y\rvert)^2\ge0$ |
+| $0\le\dfrac{x^2}{x^2+y^2}\le1$ | il numeratore è un pezzo del denominatore |
+| $r\le\lvert x\rvert+\lvert y\rvert\le\sqrt2\,r$ | la somma dei cateti non è l'ipotenusa |
+
+Un monomio di grado $k$ è al più $r^k$. Una frazione come $\dfrac{x^2}{x^2+y^2}$ è compresa tra 0 e 1, e quando la incontri puoi toglierla maggiorandola con 1.
+
+Esempio: $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2y}{x^2+y^2}$.
++ **Grado.** Il numeratore ha grado 3 e il denominatore grado 2: c'è un grado in più, ed è il segnale che il limite può essere 0.
++ **Si isola la frazione limitata.** $\left\lvert\dfrac{x^2y}{x^2+y^2}\right\rvert=\dfrac{x^2}{x^2+y^2}\,\lvert y\rvert\le1\cdot\lvert y\rvert$.
++ **Si maggiora con $r$.** $\lvert y\rvert\le r\to0$.
+= Per il teorema del confronto il limite è 0.
+:::attenzione
+$\sqrt{x^2+y^2}$ non è $\lvert x\rvert+\lvert y\rvert$: vale solo $r\le\lvert x\rvert+\lvert y\rvert\le\sqrt2\,r$. Inoltre le stime si fanno sui valori assoluti: $xy\le r^2/2$ da solo non dice niente su quanto $xy$ può essere negativo. Serve $\lvert xy\rvert\le r^2/2$.
+:::
+:::controllo
+Se numeratore e denominatore hanno lo stesso grado, come in $\dfrac{xy}{x^2+y^2}$, nessuna stima porta a zero. Lungo $y=0$ la funzione vale 0, lungo $y=x$ vale $\tfrac12$: il limite non esiste. Lo vedrai al giorno 3.
 :::
 
-## Se il dominio è un'ellisse
-Per $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le1$ si usano le **polari ellittiche**:
-$$x=a\rho\cos\theta,\qquad y=b\rho\sin\theta,\qquad dx\,dy=ab\,\rho\,d\rho\,d\theta,$$
-con $0\le\rho\le1$ e $0\le\theta\le2\pi$. Lo Jacobiano è $ab\rho$, e l'area dell'ellisse viene in una riga: $\displaystyle\int_0^{2\pi}\!\!\int_0^1ab\,\rho\,d\rho\,d\theta=\pi ab$. Una mezza ellisse è comparsa in un appello del 2024. Il fattore da ricordare è $ab\rho$, non solo $\rho$.
+## Palle e posizione di un punto
+Per parlare di punti vicini a $x_0$ si usa la **palla** aperta di centro $x_0$ e raggio $r>0$:
+$$B_r(x_0)=\{x\in\mathbb R^n:\ \|x-x_0\|<r\}.$$
+Nel piano è un disco senza la circonferenza, nello spazio una sfera piena senza la superficie. Guardando che cosa contengono le palle piccole attorno a un punto si capisce dove si trova rispetto a un insieme $E$.
+:::figura topologia
+Un punto interno ha una palla tutta dentro $E$. Per un punto di frontiera ogni palla esce da $E$, per quanto piccola. Un punto esterno ha una palla che non tocca $E$.
+:::
+:::def Interno, esterno, di frontiera, di accumulazione [teoria]
+Un punto $x_0$ è **interno** a $E$ se qualche palla $B_r(x_0)$ è tutta contenuta in $E$. È **esterno** se qualche palla non contiene punti di $E$. È **di frontiera** se ogni palla contiene sia punti di $E$ sia punti del complementare: la frontiera si indica con $\partial E$. È **di accumulazione** se ogni palla attorno a $x_0$ contiene punti di $E$ diversi da $x_0$. Un punto di $E$ che non è di accumulazione si dice **isolato**.
+:::
+
+## Aperti, chiusi, limitati, compatti
+Con questi punti si classificano gli insiemi.
+- **Aperto.** Ogni suo punto è interno: non contiene nessun punto della propria frontiera.
+- **Chiuso.** Il complementare è aperto, cioè contiene tutta la propria frontiera.
+- **Limitato.** Sta dentro una palla abbastanza grande, $E\subseteq B_R(0)$.
+- **Compatto.** È chiuso e limitato. È l'ipotesi del teorema di Weierstrass.
+
+«Aperto» e «chiuso» non sono l'uno il contrario dell'altro. Un insieme può non essere né aperto né chiuso, se contiene solo una parte della frontiera. $\mathbb R^n$ e l'insieme vuoto sono invece entrambi, perché non hanno frontiera. Un insieme finito di punti è chiuso.
+
+All'esame gli insiemi sono dati da disuguaglianze, e la ricetta è questa.
+1. **Il bordo.** Disegna il bordo sostituendo ogni disuguaglianza con un'uguaglianza.
+2. **Il verso.** Se le funzioni sono continue, un insieme definito solo da disuguaglianze strette ($<$, $>$, $\neq$) è aperto. Uno definito solo da disuguaglianze larghe o da uguaglianze ($\le$, $\ge$, $=$) è chiuso. Se ci sono entrambe, di solito non è né aperto né chiuso: contiene un pezzo di bordo e non l'altro.
+3. **La limitatezza.** Cerca un cerchio che contenga tutto l'insieme. Una retta, un semipiano o un ramo di iperbole lo rendono illimitato.
+
+Sette insiemi da riconoscere.
+| Insieme | Che cos'è | Frontiera |
+| $x^2+y^2<1$ | aperto, limitato, non compatto | la circonferenza di raggio 1 |
+| $x^2+y^2\le1$ | chiuso, limitato, compatto | la circonferenza di raggio 1 |
+| $1\le x^2+y^2<4$ | né aperto né chiuso, limitato | le due circonferenze |
+| $y>0$ | aperto, illimitato | la retta $y=0$ |
+| $x\ge0,\ y\ge0,\ x+y\le1$ | chiuso, limitato, compatto (un triangolo) | i tre lati |
+| $xy\ge1$ | chiuso, illimitato | i due rami dell'iperbole $xy=1$ |
+| $0<x^2+y^2\le1$ | né aperto né chiuso, limitato | la circonferenza e l'origine |
+:::perche
+L'ultimo insieme non è chiuso perché l'origine è di frontiera ma non gli appartiene. Non è aperto perché i punti della circonferenza gli appartengono e hanno palle che escono dall'insieme. Una frontiera può mancare in un punto solo e basta per non essere chiusi.
+:::
 
 ## Come si presenta all'esame
-Nei fogli reali le polari escono come multipla del capitolo 5: un settore di corona, un semipiano tagliato da una retta, una funzione di $x^2+y^2$. Sono 17 delle 231 multiple dei fogli. Ecco una dell'appello del 15 luglio 2026: prova a svolgerla a mente, poi apri lo svolgimento.
-:::quesito p260715x07
+Queste due sezioni non sono mai uscite da sole nei 33 fogli reali. Compaiono come strumento. Le stime stanno dentro i limiti del capitolo 1, che vedrai al giorno 3. La compattezza sta nelle ipotesi di Weierstrass, che esce nei Vero/Falso, anche in forma contronominale (24 gennaio 2024). Ecco un Vero/Falso reale del 17 dicembre 2025: bisogna riconoscere che un insieme chiuso contenuto in una palla è compatto.
+:::quesito p251217a04
 :::
 
-## Le quattro trappole
-1. **Dimenticare il $\rho$.** Dopo aver sostituito, moltiplica per $\rho$.
-2. **L'angolo di un semipiano.** $y\ge x$ è $[\frac\pi4,\frac{5\pi}4]$, non $[0,\frac\pi4]$. Controlla con un punto del dominio.
-3. **La potenza.** $(x^2+y^2)^{3/2}=\rho^3$. Non $\rho^{3/2}$, non $\rho^2$.
-4. **Il logaritmo.** $\int_a^b\frac{d\rho}{\rho}=\ln\frac ba$. Con $a=1$ e $b=e^2$ vale $2$: se esce un altro numero, guarda gli estremi.
+## Le trappole
+1. **Chiuso non vuol dire non aperto.** Esistono insiemi che non sono né aperti né chiusi, e due che sono entrambi, $\mathbb R^n$ e l'insieme vuoto.
+2. **Il bordo va guardato un lato alla volta.** In $1\le x^2+y^2<4$ una circonferenza è dentro e l'altra è fuori.
+3. **Limitato non basta.** Per Weierstrass servono insieme chiuso e limitato. La funzione $f(x)=x$ su $(0,1)$ è continua su un limitato ma non ha massimo. Su $[0,\infty)$, che è chiuso ma illimitato, non ha massimo nemmeno.
+4. **La radice non si spezza.** $\sqrt{x^2+y^2}\neq\lvert x\rvert+\lvert y\rvert$, e una stima si scrive sempre con i valori assoluti.
 
 ## Prova tu
-Due esercizi brevi, senza punteggio. Scrivi il dominio in $\rho$ e $\theta$ prima di aprire la risposta.
+Due esercizi brevi, senza punteggio. Prova a rispondere prima di aprire la risposta.
 :::prova
-**Prima prova.** $D=\{1\le x^2+y^2\le9,\ x\ge0,\ y\ge0\}$. Calcola $\displaystyle\iint_D\frac{1}{x^2+y^2}\,dx\,dy$.
+**Prima prova.** Classifica $E=\{(x,y):\ \lvert x\rvert<1,\ \lvert y\rvert\le1\}$ e scrivi la sua frontiera.
 :::
 :::risposta
-Dominio: $1\le\rho\le3$ e $0\le\theta\le\frac\pi2$. L'integranda per $\rho$ è $\frac1{\rho^2}\cdot\rho=\frac1\rho$, quindi $I=\displaystyle\int_1^3\frac{d\rho}{\rho}\cdot\int_0^{\pi/2}d\theta=\ln3\cdot\frac\pi2$.
+$E$ è un rettangolo. I punti con $y=\pm1$ appartengono a $E$, ma ogni palla attorno a loro esce da $E$: quindi non è aperto. I punti con $x=\pm1$ non appartengono a $E$, ma ogni palla attorno a loro contiene punti di $E$: quindi il complementare non è aperto e $E$ non è chiuso. È contenuto nella palla di raggio 2, perché ogni suo punto ha norma al più $\sqrt2$.
 
-Risultato: $\dfrac\pi2\ln3$.
+Risultato: né aperto né chiuso, limitato, non compatto. La frontiera è il perimetro del quadrato di vertici $(\pm1,\pm1)$.
 :::
 :::prova
-**Seconda prova.** $D=\{x^2+y^2\le1,\ y\ge|x|\}$. Calcola $\displaystyle\iint_Dy\,dx\,dy$. Prima chiediti: in quali $\theta$ vive $D$?
+**Seconda prova.** Calcola $\displaystyle\lim_{(x,y)\to(0,0)}\frac{xy}{\sqrt{x^2+y^2}}$.
 :::
 :::risposta
-$y\ge|x|$ è il settore sopra le due bisettrici: $\frac\pi4\le\theta\le\frac{3\pi}4$, con $0\le\rho\le1$. L'integranda per $\rho$ è $\rho\sin\theta\cdot\rho=\rho^2\sin\theta$, quindi $I=\displaystyle\int_0^1\rho^2\,d\rho\cdot\int_{\pi/4}^{3\pi/4}\sin\theta\,d\theta=\frac13\cdot\sqrt2$.
+Il numeratore ha grado 2 e il denominatore grado 1: c'è un grado in più. Si usa $\lvert xy\rvert\le\frac{r^2}{2}$ e si divide per $r$:
+$$\left\lvert\frac{xy}{\sqrt{x^2+y^2}}\right\rvert\le\frac{r^2/2}{r}=\frac r2\to0.$$
 
-Risultato: $\dfrac{\sqrt2}{3}$.
+Risultato: il limite vale 0.
 :::
 
 ## In cinque righe
-1. Cerchi, raggi o $x^2+y^2$: **polari**.
-2. $x=\rho\cos\theta$, $y=\rho\sin\theta$, $dx\,dy=\rho\,d\rho\,d\theta$. **Il $\rho$ si moltiplica sempre.**
-3. $x^2+y^2$ fissa $\rho$. Le rette per l'origine fissano $\theta$. Più condizioni sull'angolo si intersecano.
-4. Se l'integranda si separa, l'integrale è un prodotto di due integrali semplici. Il $\ln$ viene da $\int d\rho/\rho$.
-5. Il disco $x^2+y^2\le2x$ ha $0\le\rho\le2\cos\theta$. L'ellisse ha lo Jacobiano $ab\rho$.
+1. Norma = Pitagora. Distanza = norma della differenza. Versore = $v/\|v\|$.
+2. $\lvert x\cdot y\rvert\le\|x\|\,\|y\|$, con uguaglianza solo per vettori paralleli. Vale anche $\|x+y\|\le\|x\|+\|y\|$.
+3. Nei limiti si usano $\lvert x\rvert\le r$, $\lvert xy\rvert\le r^2/2$ e $x^2/(x^2+y^2)\le1$, sempre con i valori assoluti.
+4. Aperto: tutti i punti sono interni. Chiuso: contiene la frontiera. Compatto: chiuso e limitato.
+5. Dalle disuguaglianze: solo strette, aperto. Solo larghe, chiuso. Miste, di solito né l'uno né l'altro. Limitato se sta in un cerchio.

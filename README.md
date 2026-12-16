@@ -507,13 +507,14 @@ Dopo una modifica: `python3 somiglianza/build.py` dalla radice (richiede `eserci
 ## Verso il 13 gennaio
 
 Un portale che cresce un giorno alla volta, per i 27 giorni dal 17 dicembre 2026 allo scritto del 13 gennaio 2027
-(21 di lezione, 6 di ripasso). Ogni giorno ha due cose: una **simulazione** di 13 quesiti reali con la forma e il punteggio
+(21 di lezione, 6 di ripasso). I 21 giorni di lezione sono il primo giro del programma **nell'ordine del manuale**:
+giorno 1 dalla sezione 1.1, poi in fila fino alla 10.5 (le 52 sezioni, una volta sola). Ogni giorno ha due cose: una **simulazione** di 13 quesiti reali con la forma e il punteggio
 del compito (6 Vero/Falso a +1/−1/0, 7 multiple a quattro opzioni a +3/−1/0, massimo 27, soglia 16) e una **lezione**
 di teoria su un solo argomento, a passi. In più la lettura del compito del 16 dicembre 2026 (13 su 27: 8 giuste, 3
 sbagliate, 2 in bianco) con la risposta giusta, lo svolgimento e il giorno del piano che recupera ogni errore.
 
 ```
-corso/content/piano.txt       i 27 giorni: n | t/r | titolo | sezioni | nota
+corso/content/piano.txt       i 27 giorni: n | t/r | titolo | sezioni | nota (i giorni t, in fila, sono le 52 sezioni)
 corso/content/analisi-1612.md le 13 domande del 16 dicembre (@q N, campi, ---, spiegazione)
 corso/content/gNN/sim.txt     titolo, forma, vf (6 id), mc (7 id): tutti quesiti reali del banco
 corso/content/gNN/teoria.md   testata (titolo, sezioni, minuti, dopo, parte) e passi «## …»
@@ -523,20 +524,23 @@ corso/style.css, page.html    il disegno e la struttura
 corso/build.py                genera corso/dist/corso.html (e index.html con il viewport, per le prove)
 ```
 
+- **Bozze.** `corso/content/bozze/` non entra nella build: ci sta la lezione sugli integrali doppi in polari, scritta per
+  il primo schema del piano, da riprendere al giorno 11 (sezioni 5.1–5.3).
 - **Come si aggiunge un giorno.** Si crea `corso/content/gNN/` con `sim.txt` e `teoria.md` e si rilancia
   `python3 corso/build.py` dalla radice (richiede `esercizi/dist`). I giorni senza cartella restano nel calendario come
   «in arrivo» e non si aprono: la pagina non finge che esistano.
 - **Riquadri nella lezione.** Oltre ai blocchi del manuale (`:::def :::thm :::ex :::exam`): `:::perche`, `:::attenzione`,
   `:::ricorda`, `:::controllo`, `:::esame`, `:::figura NOME`, `:::quesito ID` (un quesito reale con lo svolgimento a
   richiesta) e la coppia `:::prova` / `:::risposta`. Nelle tabelle non si scrive `|` dentro una formula: si usa `\lvert x\rvert`.
-- **Controlli della build.** Si ferma se una sezione del piano non esiste nel manuale, se un quesito non è reale o non ha le
+- **Controlli della build.** Si ferma se i giorni di lezione, messi in fila, non sono le 52 sezioni del manuale una volta
+  sola e nell'ordine del programma (e se non sono 21 di lezione seguiti da 6 di ripasso), se una sezione del piano non esiste nel manuale, se un quesito non è reale o non ha le
   note «Perché», se una simulazione non ha 6 Vero/Falso e 7 multiple diverse a quattro opzioni, se la lezione ha meno di 6
   o più di 12 passi, o se il punteggio del 16 dicembre non torna (13/27, 18 con la 11 giusta e la 3 in bianco). Verifica
   anche che nei 33 fogli le multiple sui tripli (5.4, 5.5) siano 0 e che gli ultimi 6 appelli abbiano avuto le multiple
   dei capitoli 2, 3, 5, 7, 8, 9, 10: il compito del 16 dicembre ha rotto questo schema.
 - **Simulazione.** Una domanda per pagina, griglia di navigazione, «Contrassegna», «Cancella la mia scelta», riepilogo e
-  consegna con conferma nella pagina. Il cronometro da 45 minuti è facoltativo ed è una stima mia: dai fogli non risulta
-  la durata. Si può uscire e riprendere. La correzione mette prima gli errori e le domande in bianco, con lo svolgimento
+  consegna con conferma nella pagina. Il cronometro è facoltativo ed è di **due ore**, il tempo reale dello scritto come
+  l'ha indicato lo studente (non risulta dai fogli); nel risultato compare il tempo usato. Si può uscire e riprendere. La correzione mette prima gli errori e le domande in bianco, con lo svolgimento
   passo per passo. «Rifai da capo» azzera le risposte ma conserva il risultato della prima consegna.
 - **Disegno.** Un calendario da parete su carta fredda, un solo tema chiaro, verde-petrolio come unico colore che invita,
   evidenziatore giallo per «oggi» e «da ricordare». Schibsted Grotesk e Source Serif 4. Nessuna serie di giorni, nessuna

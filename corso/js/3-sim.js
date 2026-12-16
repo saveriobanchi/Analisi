@@ -1,13 +1,14 @@
 /* La simulazione: stessa forma del compito del 16 dicembre (quesito a una pagina, navigazione, riepilogo, consegna). Si può interrompere e riprendere. */
 
-const LIMIT_MIN = 45;                       // stima mia: dai fogli non risulta la durata
+const LIMIT_MIN = 120;                      // due ore: il tempo reale dello scritto, come lo ha dato lo studente
 let EXAMING = false, CLOCK = 0;
 const EXAM_ON = () => EXAMING;
 const maxTxt = k => num(maxOf(k).toFixed(2));
 const ansOf = (n, id) => ((S.sims[n] || {}).ans || {})[id];
 const hasAns = (n, id) => { const a = ansOf(n, id); return a != null && a !== ''; };
 const deadline = n => { const s = S.sims[n]; return s && s.lim ? s.t0 + LIMIT_MIN * 60000 : 0; };
-const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s % 60).padStart(2, '0'); };
+const durTxt = ms => { const m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); };
 
 /* ---------------------------------------------------------------- prima di cominciare */
 function viewSimIntro(n) {
@@ -21,7 +22,7 @@ function viewSimIntro(n) {
     + '<li><b>Massimo 27 punti.</b> La soglia stampata sui fogli è ' + THR + '.</li>'
     + '<li>Puoi saltare, tornare indietro e contrassegnare una domanda. Il riepilogo finale dice quali sono ancora senza risposta.</li></ul>'
     + '<p class="tip">Se resti in dubbio su una multipla, ricorda che una risposta sbagliata toglie 1 punto e una lasciata in bianco ne toglie 0.</p></section>'
-    + '<section class="card opt"><label class="chk"><input type="checkbox" id="lim"><span class="bx2" aria-hidden="true"></span><span><b>Con il cronometro.</b> ' + LIMIT_MIN + ' minuti. È una mia stima: dai fogli non risulta la durata dell’esame. Puoi lasciarlo spento.</span></label></section>'
+    + '<section class="card opt"><label class="chk"><input type="checkbox" id="lim"><span class="bx2" aria-hidden="true"></span><span><b>Con il cronometro.</b> Due ore, il tempo che hai davvero allo scritto. Se ne usi meno, il risultato ti dice quanto. Puoi lasciarlo spento.</span></label></section>'
     + '<div class="row"><button type="button" class="btn primary big" data-act="sim-start" data-n="' + n + '">' + 'Comincia la simulazione' + '</button><a class="btn" href="#giorno-' + n + '">Non adesso</a></div>';
 }
 
@@ -91,7 +92,8 @@ function viewResult(n) {
     + '<ol class="rs" aria-label="Esito domanda per domanda">' + r.rows.map(x => '<li class="' + x.st + '"><a href="#sim-' + n + '" data-act="sim-jump" data-i="' + x.i + '" aria-label="Domanda ' + (x.i + 1) + ', ' + (x.st === 'ok' ? 'giusta' : x.st === 'ko' ? 'sbagliata' : 'in bianco') + '">' + (x.i + 1) + '</a></li>').join('') + '</ol></header>'
     + '<section class="card brk"><h2 class="sh">Dove sono finiti i punti</h2><ul class="bl">'
     + '<li><span>Vero/Falso</span><b>' + r.vf + ' su 6</b></li><li><span>Multiple</span><b>' + r.mc + ' su 21</b></li>'
-    + '<li><span>Sbagliate (' + r.wrong + ')</span><b>' + (r.wrong ? '−' + r.wrongPts : '0') + '</b></li><li><span>In bianco (' + r.blank + ')</span><b>' + (r.blank ? 'valevano ' + r.blankPts : '0') + '</b></li></ul>'
+    + '<li><span>Sbagliate (' + r.wrong + ')</span><b>' + (r.wrong ? '−' + r.wrongPts : '0') + '</b></li><li><span>In bianco (' + r.blank + ')</span><b>' + (r.blank ? 'valevano ' + r.blankPts : '0') + '</b></li>'
+    + (res.used ? '<li><span>Tempo usato</span><b>' + durTxt(res.used) + ' su 2 h</b></li>' : '') + '</ul>'
     + (first && first.tot !== r.tot ? '<p class="fine">La prima volta, a freddo, avevi fatto ' + first.tot + '. È quel numero che conta.</p>' : '')
     + '<p class="fine">Una sola simulazione è un’indicazione. Conta di più se superi ' + THR + ' in più prove, in giorni diversi.</p></section>';
   if (bad.length) h += '<h2 class="sh sec">Da rivedere (' + bad.length + ')</h2><div class="aql">' + bad.map(x => reviewItem(n, x)).join('') + '</div>';
@@ -109,7 +111,8 @@ function startSim(n) {
 }
 function finishSim(n, auto) {
   const r = scoreSim(n), s = simOf(n);
-  setSim(n, { st: 'done', res: { tot: r.tot, max: r.max, vf: r.vf, mc: r.mc, wrong: r.wrong, blank: r.blank, t: Date.now() }, first: s.first || { tot: r.tot } });
+  const used = s.lim ? Math.min(Date.now() - s.t0, LIMIT_MIN * 60000) : 0;      // solo con il cronometro: senza, la prova può essere ripresa un altro giorno
+  setSim(n, { st: 'done', res: { tot: r.tot, max: r.max, vf: r.vf, mc: r.mc, wrong: r.wrong, blank: r.blank, t: Date.now(), used }, first: s.first || { tot: r.tot } });
   stopClock();
   if (auto) toast('Tempo finito: ho consegnato le risposte che avevi dato.', 4200);
 }
@@ -120,7 +123,7 @@ function tickClock(n) {
   const left = dl - Date.now();
   if (left <= 0) { finishSim(n, true); route(); return; }
   el.textContent = mmss(left);
-  el.classList.toggle('late', left <= 5 * 60000);
+  el.classList.toggle('late', left <= 10 * 60000);
 }
 function startClock(n) {
   stopClock();

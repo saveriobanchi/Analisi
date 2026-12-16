@@ -9,7 +9,7 @@ tema: Limite che non esiste (stesso grado)
 testo: $\displaystyle\lim_{(x,y)\to(0,2)}\frac{x\,(y-2)}{x^2+(y-2)^2}=1$
 tua: F
 giusta: F
-giorno: 15
+giorno: 3
 ---
 **Falso.** Numeratore e denominatore hanno lo stesso grado in $(x,\,y-2)$: di solito vuol dire che il limite non esiste.
 + Poni $u=y-2$: serve il limite di $\dfrac{xu}{x^2+u^2}$ in $(0,0)$.
@@ -23,7 +23,7 @@ tema: Scambio dell'ordine di integrazione
 testo: Sia $D:=\{(x,y)\in\mathbb R^2:\ 0\le y\le 2,\ 0\le x\le \frac{y^2}{2}\}$ e sia $f:D\to\mathbb R$ continua. Allora $\displaystyle\iint_D f(x,y)\,dx\,dy=\int_0^2\Big(\int_{\sqrt{2x}}^{2}f(x,y)\,dy\Big)dx$.
 tua: V
 giusta: V
-giorno: 2
+giorno: 11
 ---
 **Vero.** Il dominio sta fra l'asse $y$ e la parabola $x=\frac{y^2}{2}$, sotto la retta $y=2$.
 + La $x$ va da $0$ fino al valore massimo di $\frac{y^2}2$, cioè $\frac{2^2}{2}=2$.
@@ -37,7 +37,7 @@ tema: Risonanza nel metodo di somiglianza
 testo: L'equazione differenziale $y''+9y=\cos(3t)$ ammette una soluzione particolare della forma $y_p(t)=A\sin(3t)+B\cos(3t)$, con $A,B\in\mathbb R$ costanti.
 tua: V
 giusta: F
-giorno: 11
+giorno: 19
 ---
 **Falso.** Qui si è perso un punto, e la regola si impara in un minuto.
 + Il polinomio caratteristico di $y''+9y=0$ è $\lambda^2+9$, con radici $\lambda=\pm3i$.
@@ -56,7 +56,7 @@ tema: Circuitazione attorno a una singolarità
 testo: Sia $\vec F(x,y)=\Big(\dfrac{-y}{9x^2+4y^2},\ \dfrac{x}{9x^2+4y^2}\Big)$ definito su $\mathbb R^2\setminus\{(0,0)\}$ e sia $\vec\gamma$ l'ellisse di equazione $\dfrac{x^2}{4}+\dfrac{y^2}{9}=1$, percorsa una volta in senso antiorario. Allora $\displaystyle\int_{\vec\gamma}\langle\vec F,\vec T\rangle\,ds=\dfrac{\pi}{6}$.
 tua:
 giusta: F
-giorno: 6
+giorno: 15
 ---
 **Falso**: l'integrale vale $\frac{\pi}{3}$. Lasciare in bianco ha dato $0$ punti. Rispondere sarebbe valso $+1$.
 + Sull'ellisse $x=2\cos t$, $y=3\sin t$, e il denominatore è costante: $9x^2+4y^2=36\cos^2t+36\sin^2t=36$.
@@ -74,7 +74,7 @@ tema: Hessiana nulla e sella
 testo: La funzione $f(x,y)=x^4-y^4$ ha in $(0,0)$ un punto critico con matrice hessiana nulla, e $(0,0)$ è un punto di sella per $f$.
 tua: V
 giusta: V
-giorno: 19
+giorno: 8
 ---
 **Vero.**
 + $\nabla f=(4x^3,\,-4y^3)$ si annulla in $(0,0)$, e l'hessiana $\operatorname{diag}(12x^2,\,-12y^2)$ è nulla lì: il test dell'hessiana non decide.
@@ -88,7 +88,7 @@ tema: Derivata direzionale con il gradiente
 testo: Sia $A$ aperto di $\mathbb R^2$, sia $f:A\to\mathbb R$ differenziabile in $P\in A$ con $\dfrac{\partial f}{\partial y}(P)=2$. Se, posto $\vec v=\Big(\dfrac1{\sqrt2},-\dfrac1{\sqrt2}\Big)$, si ha $\dfrac{\partial f}{\partial\vec v}(P)=0$, allora $\dfrac{\partial f}{\partial x}(P)=2$.
 tua: V
 giusta: V
-giorno: 16
+giorno: 4
 ---
 **Vero.** Se $f$ è differenziabile in $P$, la derivata direzionale è il prodotto scalare con il gradiente.
 + $\dfrac{\partial f}{\partial\vec v}(P)=\nabla f(P)\cdot\vec v=\dfrac{f_x(P)-f_y(P)}{\sqrt2}$.
@@ -106,7 +106,7 @@ o3: ha un punto di minimo relativo in $(2,2)$ e un punto di sella in $(-1,-1)$
 o4: Nessuna delle precedenti
 tua: 3
 giusta: 3
-giorno: 19
+giorno: 8
 ---
 **Opzione 3.**
 + $f_x=6x^2-6y-12$ e $f_y=6y-6x$. Da $f_y=0$ segue $y=x$.
@@ -126,7 +126,7 @@ o3: Il più ampio insieme di convergenza puntuale è $(-2,4]$
 o4: Nessuna delle precedenti
 tua: 4
 giusta: 4
-giorno: 13
+giorno: 21
 ---
 **Opzione 4.** Tutte e tre le affermazioni sono false.
 + Il coefficiente è $a_n=\dfrac{n}{(n^2+2)\,3^n}$ e il rapporto $\dfrac{a_{n+1}}{a_n}\to\dfrac13$: il raggio è $R=3$ (non $\frac13$) e il centro è $1$. L'intervallo aperto è $(-2,4)$.
@@ -145,7 +145,7 @@ o3: $J=0$
 o4: Nessuna delle precedenti
 tua: 2
 giusta: 1
-giorno: 4
+giorno: 13
 ---
 **Opzione 1.** Il punto è l'elemento di lunghezza $ds=|\vec\gamma'(t)|\,dt$.
 + $\vec\gamma'(t)=(1,\ 2t,\ 2t^2)$, quindi $|\vec\gamma'|^2=1+4t^2+4t^4=(1+2t^2)^2$.
@@ -167,7 +167,7 @@ o3: ammette soluzioni limitate in $(-\infty,0]$
 o4: Nessuna delle precedenti
 tua: 1
 giusta: 1
-giorno: 11
+giorno: 19
 ---
 **Opzione 1.**
 + Polinomio caratteristico $\lambda^2+2\lambda-3=(\lambda+3)(\lambda-1)$: radici $-3$ e $1$.
@@ -187,9 +187,9 @@ o3: $I=2-2\sqrt2$
 o4: Nessuna delle precedenti
 tua: 2
 giusta: 3
-giorno: 1
+giorno: 11
 ---
-**Opzione 3.** È un integrale in polari: la potenza di $x^2+y^2$ e il dominio fatto di cerchi e rette per l'origine lo dicono. Il giorno 1 lo spiega passo per passo.
+**Opzione 3.** È un integrale in polari: la potenza di $x^2+y^2$ e il dominio fatto di cerchi e rette per l'origine lo dicono. Il giorno 11 lo spiega passo per passo.
 + Dominio: $1\le\rho\le e^2$ e $\frac\pi4\le\theta\le\frac\pi2$.
 + Integranda per $\rho$: $\dfrac{\rho(\cos\theta-\sin\theta)}{\rho^3}\cdot\rho=\dfrac{\cos\theta-\sin\theta}{\rho}$.
 + Parte radiale: $\displaystyle\int_1^{e^2}\frac{d\rho}{\rho}=2$. Parte angolare: $\displaystyle\int_{\pi/4}^{\pi/2}(\cos\theta-\sin\theta)\,d\theta=1-\sqrt2$.
@@ -206,7 +206,7 @@ o3: Per $a=b=2$, un potenziale di $\vec F_{2,2}$ è $U(x,y)=ye^x+2x^2y^2+x^3+y^3
 o4: Nessuna delle precedenti
 tua: 2
 giusta: 2
-giorno: 5
+giorno: 14
 ---
 **Opzione 2.**
 + Rotore: $\partial_xQ-\partial_yP=(e^x+2bxy)-(e^x+2axy)=2xy\,(b-a)$. Il campo è conservativo su $\mathbb R^2$ se e solo se $a=b$. L'opzione 1 è falsa.
@@ -225,7 +225,7 @@ o3: $I=\dfrac{3\pi}{4}$
 o4: Nessuna delle precedenti
 tua:
 giusta: 1
-giorno: 3
+giorno: 12
 ---
 **Opzione 1.** Il solido ha un asse di simmetria, l'asse $z$: coordinate cilindriche, con $dx\,dy\,dz=\rho\,d\rho\,d\theta\,dz$.
 + Le due superfici sono $z=2\rho^2$ e $z=3-\rho$. Si incontrano dove $2\rho^2=3-\rho$, cioè $2\rho^2+\rho-3=0$, con $\rho=1$ (l'altra radice è negativa).

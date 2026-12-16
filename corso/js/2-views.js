@@ -28,8 +28,8 @@ function solHTML(b) {
 }
 
 /* ---------------------------------------------------------------- piano */
-const TEMA = n => (n <= 7 ? 1 : n <= 14 ? 2 : n <= 21 ? 3 : 4);
-const TEMI = ['', 'Integrali, curve e campi', 'Equazioni differenziali e serie', 'Calcolo differenziale', 'Ripasso finale'];
+const TEMA = n => (n <= 10 ? 1 : n <= 17 ? 2 : n <= 21 ? 3 : 4);          // capitoli 1-4, 5-8, 9-10, ripasso
+const TEMI = ['', 'Funzioni di più variabili (cap. 1–4)', 'Integrali, curve, campi e superfici (cap. 5–8)', 'Equazioni differenziali e serie (cap. 9–10)', 'Ripasso finale'];
 function dayState(n) {
   const d = DAYS[n];
   if (!d) return 'plan';
@@ -95,7 +95,7 @@ function viewPiano() {
     + plural(ready, 'giorno pronto', 'giorni pronti') + ' su ' + NDAYS + ', ' + fatti + ' fatti.</p></section>'
     + '<section class="card ana-l"><h2 class="sh">Il compito di oggi, letto con calma</h2><p>Le tredici domande del 16 dicembre con la risposta giusta, dove si sono persi i punti e quale giorno del piano li recupera.</p><a class="btn" href="#analisi">Apri la lettura</a></section>'
     + '<section class="note"><h2 class="sh">Come si usa ogni giorno</h2><ol class="how"><li><b>Simulazione a freddo.</b> Senza aprire niente. Il cronometro è facoltativo.</li><li><b>Correzione.</b> Prima gli errori e le domande in bianco, con lo svolgimento passo per passo.</li><li><b>Lezione.</b> Un solo argomento, in venti minuti circa, e finisce lì.</li></ol>'
-    + '<p>Se un giorno sei stanco, fai la metà che ti serve di più e basta: il piano si adatta, non si recupera. Il calcolo del punteggio e la soglia di 16 sono quelli stampati sui fogli; la durata di 45 minuti è una mia stima.</p></section>';
+    + '<p>Se un giorno sei stanco, fai la metà che ti serve di più e basta: il piano si adatta, non si recupera. Il calcolo del punteggio e la soglia di 16 sono quelli stampati sui fogli; il cronometro facoltativo è di due ore, il tempo reale dello scritto.</p></section>';
 }
 
 /* ---------------------------------------------------------------- giorno */
@@ -144,7 +144,7 @@ function viewAnalisi() {
     + '<li><b>Le due in bianco valevano ' + gain + ' punti.</b> La ' + bi.map(q => q.n).join(' e la ') + ' sono la circuitazione attorno a un buco e l’integrale triplo in cilindriche. Lasciare in bianco non toglie niente, ma qui il metodo giusto le avrebbe chiuse.</li>'
     + '<li><b>Con due correzioni eri sopra.</b> La 11 giusta e la 3 lasciata in bianco danno ' + a.whatif + ' punti, cioè sopra ' + a.thr + '.</li>'
     + '<li><b>Il foglio non ha seguito lo schema degli ultimi ' + D.st.streak + ' appelli.</b> Le multiple erano dei capitoli 3, 5, 5, 6, 7, 9 e 10, senza il 2 né l’8. Per questo il piano copre tutto il programma, non sette argomenti.</li>'
-    + '<li><b>Un tipo nuovo come multipla.</b> L’integrale triplo (sezioni 5.4 e 5.5) non compariva in nessuna delle 231 multiple dei fogli precedenti. Il giorno 3 lo copre.</li></ol>'
+    + '<li><b>Un tipo nuovo come multipla.</b> L’integrale triplo (sezioni 5.4 e 5.5) non compariva in nessuna delle 231 multiple dei fogli precedenti. Il giorno ' + a.q.find(q => q.n === 13).day + ' lo copre.</li></ol>'
     + '<p class="fine">Dalla schermata non si vede l’intestazione della domanda 1: l’ho contata giusta perché la risposta «Falso» ha la spunta verde.</p></section>'
     + '<div class="seg" role="group" aria-label="Quali domande mostrare"><button type="button" data-act="ana" data-v="bad" aria-pressed="' + !ANA_ALL + '">Da rivedere (' + bad.length + ')</button><button type="button" data-act="ana" data-v="all" aria-pressed="' + ANA_ALL + '">Tutte (' + a.q.length + ')</button></div>'
     + '<div class="aql">' + list.map(anaItem).join('') + '</div>';
