@@ -1,0 +1,4 @@
+titolo: Simulazione 1
+forma: Stessa forma del compito del 16 dicembre. Sei Vero/Falso nello stesso ordine di capitoli, poi sette multiple negli stessi capitoli (3, 5, 5, 6, 7, 9, 10), mescolate. Tutti quesiti reali di appelli passati, con quattro opzioni.
+vf: p250625a04 p260701x06 p250611b02 p250611b04 p260715x06 p250205b06
+mc: p260114a09 p260701x09 p260114a10 p260128x07 p260715x12 p250122a13 p250903a09
